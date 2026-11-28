@@ -12,6 +12,7 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import shutil
 import tempfile
 import zipfile
 from pathlib import Path
@@ -23,8 +24,10 @@ from src import config
 from src.assemble.pdf_export import export_pdf
 from src.subjects.templates import check_template
 
-SOURCE = (config.REFERENCE_DIR / "standard" /
-          "UTM_STANDARD_MARKING_SCHEME.docx")
+FIX_SOURCE = (config.subject_reference_dir("ICT502") /
+              "scheme-coverpage-fix.docx")
+SOURCE = FIX_SOURCE if FIX_SOURCE.is_file() else (
+    config.REFERENCE_DIR / "standard" / "UTM_STANDARD_MARKING_SCHEME.docx")
 TARGET = config.subject_reference_dir("ICT502") / "ICT502 SCHEME.docx"
 TRACKING = config.TRACKING_DIR / "ict502"
 
@@ -108,10 +111,16 @@ def build_candidate(source: Path = SOURCE, target: Path = TARGET,
         return result
 
     target.parent.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory() as tmp:
-        rewritten = Path(tmp) / "rewritten.docx"
-        _rewrite_docx_xml(source, rewritten)
-        document = docx.Document(str(rewritten))
+    if source.name.endswith("fix.docx"):
+        # Owner-supplied fixed cover: copy verbatim so the manual layout is
+        # preserved; do not re-patch or re-typeset it.
+        shutil.copy2(source, target)
+        document = docx.Document(str(target))
+    else:
+        with tempfile.TemporaryDirectory() as tmp:
+            rewritten = Path(tmp) / "rewritten.docx"
+            _rewrite_docx_xml(source, rewritten)
+            document = docx.Document(str(rewritten))
         for paragraph in list(document.paragraphs):
             text = paragraph.text.strip()
             for prefix, replacement in PARAGRAPH_REPLACEMENTS.items():

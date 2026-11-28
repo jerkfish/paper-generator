@@ -11,7 +11,11 @@ from src.subjects.ict502.bank_build import (
 )
 from src.subjects.ict502.answers import _part_level_points
 from src.subjects.ict502.assemble_v5 import (_is_code_continuation,
-                                             _is_code_line)
+                                             _is_code_line,
+                                             _is_table_separator,
+                                             _iter_mermaid_blocks,
+                                             _scheme_markdown,
+                                             _table_cells)
 from src.subjects.ict502.review_apply import _apply_asset, _owner_html
 
 
@@ -165,6 +169,19 @@ def test_sql_code_detection_ignores_prose_imperatives():
     assert _is_code_continuation("AND Sc.ScYear = 2024")
     assert not _is_code_line("Select four distinct problems and state each briefly.")
     assert not _is_code_line("From Table 1, identify the measure Quantity.")
+
+
+def test_markdown_table_and_mermaid_detection():
+    assert _table_cells("| Entity | Attributes |") == ["Entity", "Attributes"]
+    assert _is_table_separator("|---|---|")
+    assert _is_table_separator("|:---|---:|")
+    assert not _is_table_separator("| Entity | Attributes |")
+    blocks = list(_iter_mermaid_blocks(
+        "Text\n\n```mermaid\nflowchart LR\n  A --> B\n```\n"))
+    assert blocks == ["flowchart LR\n  A --> B"]
+    markdown = _scheme_markdown("ICT502-2025-JUL-Q4", "a")
+    assert "| Entity | Attributes and keys |" in markdown
+    assert "```mermaid" in markdown
 
 
 def test_part_level_points_sum_to_question_marks():

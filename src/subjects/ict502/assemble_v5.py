@@ -11,6 +11,8 @@ Run:
 from __future__ import annotations
 
 import argparse
+import functools
+import hashlib
 import html
 import json
 import re
@@ -20,13 +22,18 @@ from pathlib import Path
 
 import docx
 import pymupdf
+from docx.enum.section import WD_ORIENT, WD_SECTION
+from docx.enum.table import WD_TABLE_ALIGNMENT
 from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_BREAK
+from docx.oxml import OxmlElement
+from docx.oxml.ns import qn
 from docx.shared import Cm, Pt
 
 import src.subjects.csc404.assemble_v5 as render
 from src import config
 from src.assemble.pdf_export import export_pdf
 from src.bank.store import BankStore, load_json, save_json
+from src.subjects.ict502 import diagrams as ict502_diagrams
 from src.subjects.mat133.render_v5 import (
     _add_rich_text,
     _marks_line,
@@ -40,6 +47,10 @@ PAPER_TEMPLATE = config.subject_reference_dir("ICT502") / "ICT502 TEMPLATE.docx"
 SCHEME_TEMPLATE = config.subject_reference_dir("ICT502") / "ICT502 SCHEME.docx"
 OUT = config.PROJECT_ROOT / "outputs" / "review" / "ict502_v2" / "seeds"
 CACHE = OUT / "_math"
+DIAGRAMS = TRACKING / "diagrams" / "index.json"
+SCHEME_MD_DIR = TRACKING / "scheme_markdown"
+PART_MARKER = re.compile(
+    r"<!--\s*part:\s*([A-Za-z0-9]+)\s*-->", re.IGNORECASE)
 ROLES = ("Q1", "Q2", "Q3", "Q4", "Q5")
 REUSE_CAP = 4
 TARGET_MARKS = 100
@@ -396,6 +407,278 @@ def _is_code_continuation(line: str) -> bool:
     return False
 
 
+@functools.lru_cache(maxsize=None)
+def _scheme_markdown(question_id: str, part: str) -> str:
+    """Return authored scheme Markdown for a question part, if present."""
+    path = SCHEME_MD_DIR / f"{question_id}.md"
+    if not path.is_file():
+        return ""
+    text = path.read_text(encoding="utf-8")
+    matches = list(PART_MARKER.finditer(text))
+    for index, match in enumerate(matches):
+        if match.group(1).lower() != part.lower():
+            continue
+        end = (matches[index + 1].start()
+               if index + 1 < len(matches) else len(text))
+        return text[match.end():end].strip()
+    return ""
+
+
+def _mermaid_caption(source: str, fallback: str = "Mermaid diagram") -> str:
+    for line in source.splitlines():
+        match = re.match(r"%%\s*caption:\s*(.+)", line, re.IGNORECASE)
+        if match:
+            return match.group(1).strip()
+    return fallback
+
+
+def _add_md_inline(paragraph, text: str, size: float = 9.5,
+                   *, bold: bool = False) -> None:
+    """Add bold/`code` inline Markdown to a paragraph."""
+    for token in re.split(r"(\*\*.+?\*\*|`[^`]+`)", str(text)):
+        if not token:
+            continue
+        if token.startswith("**") and token.endswith("**"):
+            run = paragraph.add_run(token[2:-2])
+            _set_run_font(run, size, bold=True)
+        elif token.startswith("`") and token.endswith("`"):
+            run = paragraph.add_run(token[1:-1])
+            _set_run_font(run, size - 0.5)
+            run.font.name = "Consolas"
+        else:
+            run = paragraph.add_run(token)
+            _set_run_font(run, size, bold=bold)
+
+
+def _table_cells(line: str) -> list[str]:
+    value = line.strip()
+    if value.startswith("|"):
+        value = value[1:]
+    if value.endswith("|"):
+        value = value[:-1]
+    return [cell.strip() for cell in value.split("|")]
+
+
+def _is_table_separator(line: str) -> bool:
+    cells = _table_cells(line)
+    return bool(cells) and all(
+        re.fullmatch(r":?-{3,}:?", cell) for cell in cells)
+
+
+def _set_table_borders(table) -> None:
+    borders = OxmlElement("w:tblBorders")
+    for edge in ("top", "left", "bottom", "right", "insideH", "insideV"):
+        element = OxmlElement(f"w:{edge}")
+        element.set(qn("w:val"), "single")
+        element.set(qn("w:sz"), "4")
+        element.set(qn("w:space"), "0")
+        element.set(qn("w:color"), "808080")
+        borders.append(element)
+    table._tbl.tblPr.append(borders)
+
+
+def _shade_cell(cell, fill: str) -> None:
+    shading = OxmlElement("w:shd")
+    shading.set(qn("w:val"), "clear")
+    shading.set(qn("w:color"), "auto")
+    shading.set(qn("w:fill"), fill)
+    cell._tc.get_or_add_tcPr().append(shading)
+
+
+def _add_markdown_table(doc, headers: list[str], rows: list[list[str]],
+                        size: float = 8.5) -> None:
+    columns = len(headers)
+    table = doc.add_table(rows=1, cols=columns)
+    table.alignment = WD_TABLE_ALIGNMENT.CENTER
+    table.autofit = False
+    _set_table_borders(table)
+    margins = OxmlElement("w:tblCellMar")
+    for edge, width in (("top", 30), ("bottom", 30),
+                        ("left", 80), ("right", 80)):
+        element = OxmlElement(f"w:{edge}")
+        element.set(qn("w:w"), str(width))
+        element.set(qn("w:type"), "dxa")
+        margins.append(element)
+    table._tbl.tblPr.append(margins)
+    section = doc.sections[-1]
+    total_cm = (section.page_width - section.left_margin
+                - section.right_margin) / 360000
+    if columns == 2:
+        fractions = [0.34, 0.66]
+    elif columns == 3:
+        fractions = [0.24, 0.38, 0.38]
+    elif columns == 4:
+        fractions = [0.22, 0.22, 0.28, 0.28]
+    else:
+        fractions = [1 / columns] * columns
+
+    def fill_row(cells, values, *, header=False):
+        for column, (cell, value) in enumerate(zip(cells, values)):
+            cell.width = Cm(total_cm * fractions[column])
+            paragraph = cell.paragraphs[0]
+            paragraph.paragraph_format.space_before = Pt(0)
+            paragraph.paragraph_format.space_after = Pt(0)
+            paragraph.paragraph_format.line_spacing = 1.0
+            run = paragraph.add_run(str(value).replace("**", "")
+                                    .replace("`", ""))
+            _set_run_font(run, size, bold=header)
+
+    header_row = table.rows[0]
+    fill_row(header_row.cells, headers, header=True)
+    for cell in header_row.cells:
+        _shade_cell(cell, "D9E2F3")
+    tr_pr = header_row._tr.get_or_add_trPr()
+    repeat = OxmlElement("w:tblHeader")
+    repeat.set(qn("w:val"), "true")
+    tr_pr.append(repeat)
+    for values in rows:
+        values = (list(values) + [""] * columns)[:columns]
+        row = table.add_row()
+        fill_row(row.cells, values)
+        cant_split = OxmlElement("w:cantSplit")
+        row._tr.get_or_add_trPr().append(cant_split)
+    for row in table.rows:
+        for cell in row.cells:
+            for paragraph in cell.paragraphs:
+                paragraph.paragraph_format.space_after = Pt(0)
+    spacer = doc.add_paragraph()
+    spacer.paragraph_format.space_before = Pt(0)
+    spacer.paragraph_format.space_after = Pt(0)
+    spacer.paragraph_format.line_spacing = Pt(2)
+
+
+def _add_md_paragraph(doc, text: str, cache: Path, key: str,
+                      size: float = 9.5, *, indent: float = 0.5,
+                      bullet: bool = False, number: str = "",
+                      heading: bool = False) -> None:
+    paragraph = doc.add_paragraph()
+    paragraph.paragraph_format.left_indent = Cm(indent)
+    paragraph.paragraph_format.space_before = Pt(3 if heading else 0)
+    paragraph.paragraph_format.space_after = Pt(0)
+    if heading or str(text).rstrip().endswith(":"):
+        paragraph.paragraph_format.keep_with_next = True
+    if bullet:
+        run = paragraph.add_run("• ")
+        _set_run_font(run, size)
+    if number:
+        run = paragraph.add_run(f"{number} ")
+        _set_run_font(run, size, bold=True)
+    _add_md_inline(paragraph, text, size, bold=heading)
+
+
+def _add_markdown_answer(doc, text: str, cache: Path, key: str,
+                         label: str = "", size: float = 9.5,
+                         diagram_paths: dict[str, Path] | None = None) -> None:
+    diagram_paths = diagram_paths or {}
+    lines = str(text or "").splitlines()
+    index = 0
+    if label:
+        label_p = doc.add_paragraph()
+        label_p.paragraph_format.left_indent = Cm(0.5)
+        label_p.paragraph_format.space_before = Pt(2)
+        label_p.paragraph_format.space_after = Pt(0)
+        label_p.paragraph_format.keep_with_next = True
+        run = label_p.add_run(f"{label})")
+        _set_run_font(run, 10, bold=True)
+    while index < len(lines):
+        line = lines[index]
+        stripped = line.strip()
+        if not stripped:
+            index += 1
+            continue
+        if stripped.startswith("```"):
+            language = stripped[3:].strip().lower()
+            block = []
+            index += 1
+            while index < len(lines) and not lines[index].strip().startswith(
+                    "```"):
+                block.append(lines[index])
+                index += 1
+            index += 1
+            source = "\n".join(block).strip()
+            if language == "mermaid":
+                digest = hashlib.sha1(source.encode("utf-8")).hexdigest()[:16]
+                path = diagram_paths.get(digest)
+                if path is not None and Path(path).is_file():
+                    _add_diagram(doc, Path(path),
+                                 _mermaid_caption(source))
+                else:
+                    render._add_code_block(doc, block)
+            else:
+                render._add_code_block(doc, block)
+            continue
+        if "|" in line and index + 1 < len(lines) and _is_table_separator(
+                lines[index + 1]):
+            headers = _table_cells(line)
+            rows = []
+            index += 2
+            while index < len(lines):
+                candidate = lines[index].strip()
+                if not candidate or "|" not in candidate:
+                    break
+                rows.append(_table_cells(candidate))
+                index += 1
+            _add_markdown_table(doc, headers, rows, size=size - 0.5)
+            continue
+        heading = re.match(r"^(#{2,4})\s+(.*)$", stripped)
+        if heading:
+            _add_md_paragraph(doc, heading.group(2), cache, key,
+                              size=size + 0.5, indent=0.5, heading=True)
+            index += 1
+            continue
+        if re.fullmatch(r"-{3,}|\*{3,}", stripped):
+            index += 1
+            continue
+        bullet = re.match(r"^[-*]\s+(.*)$", stripped)
+        if bullet:
+            _add_md_paragraph(doc, bullet.group(1), cache, key, size=size,
+                              indent=0.8, bullet=True)
+            index += 1
+            continue
+        numbered = re.match(r"^(\d+)[.)]\s+(.*)$", stripped)
+        if numbered:
+            _add_md_paragraph(doc, numbered.group(2), cache, key, size=size,
+                              indent=0.8, number=f"{numbered.group(1)}.")
+            index += 1
+            continue
+        _add_md_paragraph(doc, stripped, cache, key, size=size)
+        index += 1
+
+
+def _iter_mermaid_blocks(markdown: str):
+    lines = str(markdown or "").splitlines()
+    index = 0
+    while index < len(lines):
+        stripped = lines[index].strip()
+        if not stripped.startswith("```"):
+            index += 1
+            continue
+        language = stripped[3:].strip().lower()
+        index += 1
+        block = []
+        while index < len(lines) and not lines[index].strip().startswith(
+                "```"):
+            block.append(lines[index])
+            index += 1
+        index += 1
+        if language == "mermaid":
+            yield "\n".join(block).strip()
+
+
+def _collect_scheme_diagrams(plan: dict, questions: dict[str, dict]
+                             ) -> dict[str, str]:
+    sources: dict[str, str] = {}
+    for slot in plan.get("slots") or []:
+        question = questions.get(slot["question_id"]) or {}
+        for part in question.get("parts") or []:
+            markdown = _scheme_markdown(question["id"],
+                                        str(part.get("label") or ""))
+            for source in _iter_mermaid_blocks(markdown):
+                digest = hashlib.sha1(source.encode("utf-8")).hexdigest()[:16]
+                sources[digest] = source
+    return sources
+
+
 def _add_answer_lines(doc, text: str, cache: Path, key: str,
                       label: str = "", size: float = 9.5) -> None:
     lines = str(text or "").splitlines() or [""]
@@ -440,8 +723,49 @@ def _add_answer_lines(doc, text: str, cache: Path, key: str,
         index += 1
 
 
+def _add_diagram(doc, path: Path, caption: str) -> None:
+    if not path.is_file():
+        return
+    try:
+        from PIL import Image
+        with Image.open(path) as image:
+            width_px, height_px = image.size
+        width_cm = 16.5
+        height_cm = width_cm * height_px / max(1, width_px)
+        if height_cm > 12.0:
+            height_cm = 12.0
+            width_cm = height_cm * width_px / max(1, height_px)
+    except Exception:
+        width_cm, height_cm = 16.5, None
+    p = doc.add_paragraph()
+    p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    p.paragraph_format.space_before = Pt(8)
+    p.paragraph_format.space_after = Pt(2)
+    p.paragraph_format.keep_with_next = True
+    if height_cm:
+        p.add_run().add_picture(str(path), width=Cm(width_cm),
+                                height=Cm(height_cm))
+    else:
+        p.add_run().add_picture(str(path), width=Cm(width_cm))
+    cap = doc.add_paragraph()
+    cap.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    cap.paragraph_format.space_before = Pt(2)
+    cap.paragraph_format.space_after = Pt(8)
+    cap.paragraph_format.keep_together = True
+    run = cap.add_run(caption)
+    _set_run_font(run, 8.5, italic=True)
+
+
+def _diagrams_for(question_id: str, part: str) -> list[dict]:
+    index = load_json(DIAGRAMS, {})
+    rows = (index.get("by_question") or {}).get(question_id) or []
+    return [row for row in rows
+            if str(row.get("part") or "").lower() == part.lower()]
+
+
 def _add_scheme_question(doc, question: dict, number: int,
-                         cache: Path) -> None:
+                         cache: Path,
+                         diagram_paths: dict[str, Path] | None = None) -> None:
     heading = doc.add_paragraph()
     heading.paragraph_format.space_before = Pt(8)
     heading.paragraph_format.space_after = Pt(2)
@@ -459,11 +783,25 @@ def _add_scheme_question(doc, question: dict, number: int,
     for part in question.get("parts") or []:
         label = str(part.get("label") or "")
         sub = subparts.get(label.lower()) or {}
-        _add_answer_lines(doc, str(sub.get("answer") or "No answer."),
-                          cache, question["id"], label=label)
+        markdown = _scheme_markdown(question["id"], label)
+        if markdown:
+            _add_markdown_answer(doc, markdown, cache, question["id"],
+                                 label=label,
+                                 diagram_paths=diagram_paths)
+        else:
+            _add_answer_lines(doc, str(sub.get("answer") or "No answer."),
+                              cache, question["id"], label=label)
+        diagrams = _diagrams_for(question["id"], label)
+        if diagrams:
+            note = doc.add_paragraph()
+            run = note.add_run(
+                "See the ERD appendix at the end of this scheme for the "
+                "diagram.")
+            _set_run_font(run, 8.5, italic=True)
         _marks_line(doc, int(part.get("marks") or 0))
-        for line in sub.get("working") or []:
-            _add_answer_lines(doc, str(line), cache, question["id"])
+        if not markdown:
+            for line in sub.get("working") or []:
+                _add_answer_lines(doc, str(line), cache, question["id"])
     points = answer.get("marking_points") or []
     if points:
         p = doc.add_paragraph()
@@ -477,6 +815,7 @@ def _add_scheme_question(doc, question: dict, number: int,
             bp.paragraph_format.left_indent = Cm(0.5)
             bp.paragraph_format.space_before = Pt(0)
             bp.paragraph_format.space_after = Pt(0)
+            bp.paragraph_format.keep_together = True
             run = bp.add_run("• ")
             _set_run_font(run, 9)
             _add_rich_text(bp, str(point), cache, question["id"], size=9)
@@ -498,14 +837,212 @@ def build_paper(plan: dict, out_dir: Path) -> Path:
     return target
 
 
+def _add_appendix_diagram(doc, path: Path, caption: str) -> None:
+    if not path.is_file():
+        return
+    try:
+        from PIL import Image
+        with Image.open(path) as image:
+            width_px, height_px = image.size
+        width_cm = 18.5
+        height_cm = width_cm * height_px / max(1, width_px)
+        if height_cm > 14.0:
+            height_cm = 14.0
+            width_cm = height_cm * width_px / max(1, height_px)
+    except Exception:
+        width_cm, height_cm = 18.5, None
+    p = doc.add_paragraph()
+    p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    p.paragraph_format.space_before = Pt(4)
+    p.paragraph_format.space_after = Pt(2)
+    p.paragraph_format.keep_with_next = True
+    if height_cm:
+        p.add_run().add_picture(str(path), width=Cm(width_cm),
+                                height=Cm(height_cm))
+    else:
+        p.add_run().add_picture(str(path), width=Cm(width_cm))
+    cap = doc.add_paragraph()
+    cap.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    cap.paragraph_format.space_before = Pt(2)
+    cap.paragraph_format.space_after = Pt(4)
+    run = cap.add_run(caption)
+    _set_run_font(run, 9, italic=True)
+
+
+def _add_erd_appendix(doc, plan: dict) -> None:
+    questions = _questions()
+    entries = []
+    for number, slot in enumerate(plan["slots"], start=1):
+        question = questions.get(slot["question_id"]) or {}
+        for part in question.get("parts") or []:
+            for diagram in _diagrams_for(question.get("id", ""),
+                                         str(part.get("label") or "")):
+                entries.append((number, question, diagram))
+    if not entries:
+        return
+    section = doc.add_section(WD_SECTION.NEW_PAGE)
+    section.orientation = WD_ORIENT.LANDSCAPE
+    section.page_width = Cm(29.7)
+    section.page_height = Cm(21.0)
+    section.left_margin = Cm(1.8)
+    section.right_margin = Cm(1.8)
+    section.top_margin = Cm(3.0)
+    section.bottom_margin = Cm(1.6)
+    section.header_distance = Cm(0.8)
+    heading = doc.add_paragraph()
+    run = heading.add_run("APPENDIX — ERD ANSWERS")
+    _set_run_font(run, 14, bold=True)
+    heading.paragraph_format.space_after = Pt(6)
+    for index, (number, question, diagram) in enumerate(entries):
+        if index:
+            _page_break(doc)
+        title = doc.add_paragraph()
+        run = title.add_run(
+            f"QUESTION {number} — {diagram.get('title') or 'ERD'}")
+        _set_run_font(run, 11, bold=True)
+        title.paragraph_format.space_after = Pt(2)
+        source = doc.add_paragraph()
+        run = source.add_run(
+            f"Source: {question.get('source_paper', '')}  |  "
+            f"part {diagram.get('part', '')}  |  model_unofficial")
+        _set_run_font(run, 8.5, italic=True)
+        _add_appendix_diagram(
+            doc, Path(str(diagram.get("path") or "")),
+            str(diagram.get("caption") or diagram.get("title") or "ERD"))
+        attributes = diagram.get("attributes") or []
+        if attributes:
+            table = doc.add_table(rows=1, cols=2)
+            from docx.oxml import OxmlElement
+            from docx.oxml.ns import qn
+            borders = OxmlElement("w:tblBorders")
+            for edge in ("top", "left", "bottom", "right", "insideH",
+                         "insideV"):
+                element = OxmlElement(f"w:{edge}")
+                element.set(qn("w:val"), "single")
+                element.set(qn("w:sz"), "4")
+                element.set(qn("w:space"), "0")
+                element.set(qn("w:color"), "808080")
+                borders.append(element)
+            table._tbl.tblPr.append(borders)
+            headers = ("Entity", "Attributes and keys")
+            for cell, text in zip(table.rows[0].cells, headers):
+                cell.text = ""
+                shading = OxmlElement("w:shd")
+                shading.set(qn("w:val"), "clear")
+                shading.set(qn("w:color"), "auto")
+                shading.set(qn("w:fill"), "EDEDED")
+                cell._tc.get_or_add_tcPr().append(shading)
+                run = cell.paragraphs[0].add_run(text)
+                _set_run_font(run, 8.5, bold=True)
+            for entity, attrs in attributes:
+                cells = table.add_row().cells
+                run = cells[0].paragraphs[0].add_run(str(entity))
+                _set_run_font(run, 8.5, bold=True)
+                run = cells[1].paragraphs[0].add_run(str(attrs))
+                _set_run_font(run, 8.5)
+            for row in table.rows:
+                row.cells[0].width = Cm(4.6)
+                row.cells[1].width = Cm(21.0)
+            # Word needs a paragraph after the final table.  Keep it at 1 pt
+            # (with a space so LibreOffice lays it out) so it cannot spill
+            # onto an extra blank page.
+            spacer = doc.add_paragraph()
+            run = spacer.add_run(" ")
+            run.font.size = Pt(1)
+            spacer.paragraph_format.space_before = Pt(0)
+            spacer.paragraph_format.space_after = Pt(0)
+            spacer.paragraph_format.line_spacing = Pt(1)
+
+
+def _fix_header_page_numbers(document) -> None:
+    """Widen the template's fixed-width PAGE box so two-digit pages fit.
+
+    The scheme template puts the PAGE field in a ~0.4 cm text box, so pages
+    10 and 11 render clipped ("1(").  Widen the box symmetrically and centre
+    the field; the cached value is left for the PDF engine to refresh.
+    """
+    import re
+
+    from docx.oxml import OxmlElement
+    from docx.oxml.ns import qn
+
+    target_emu = 381000  # 30 pt
+    target_pt = 30.0
+    seen: set[int] = set()
+    for section in document.sections:
+        header = section.header._element
+        if id(header) in seen:
+            continue
+        seen.add(id(header))
+        for anchor in header.iter(qn("wp:anchor")):
+            if not any("PAGE" in (t.text or "")
+                       for t in anchor.iter(qn("w:instrText"))):
+                continue
+            extent = anchor.find(qn("wp:extent"))
+            if extent is None or int(extent.get("cx") or 0) >= target_emu:
+                continue
+            old_emu = int(extent.get("cx") or 0)
+            extent.set("cx", str(target_emu))
+            for alt_extent in anchor.iter(
+                    "{http://schemas.openxmlformats.org/drawingml/2006/main}ext"):
+                if alt_extent.get("cx") == str(old_emu):
+                    alt_extent.set("cx", str(target_emu))
+            holder = anchor.find(qn("wp:positionH"))
+            offset = holder.find(qn("wp:posOffset")) if holder is not None else None
+            if offset is not None and offset.text:
+                offset.text = str(int(offset.text)
+                                  - (target_emu - old_emu) // 2)
+            for paragraph in anchor.iter(qn("w:p")):
+                if not any("PAGE" in (t.text or "")
+                           for t in paragraph.iter(qn("w:instrText"))):
+                    continue
+                properties = paragraph.find(qn("w:pPr"))
+                if properties is None:
+                    properties = OxmlElement("w:pPr")
+                    paragraph.insert(0, properties)
+                align = properties.find(qn("w:jc"))
+                if align is None:
+                    align = OxmlElement("w:jc")
+                    properties.append(align)
+                align.set(qn("w:val"), "center")
+        for shape in header.iter(
+                "{urn:schemas-microsoft-com:vml}shape"):
+            if not any("PAGE" in (t.text or "")
+                       for t in shape.iter(qn("w:instrText"))):
+                continue
+            style = shape.get("style") or ""
+            width = re.search(r"width:([\d.]+)pt", style)
+            left = re.search(r"margin-left:([\d.]+)pt", style)
+            if not width or float(width.group(1)) >= target_pt:
+                continue
+            if left:
+                shift = (target_pt - float(width.group(1))) / 2
+                style = style.replace(
+                    left.group(0),
+                    f"margin-left:{float(left.group(1)) - shift:.2f}pt")
+            style = style.replace(width.group(0), f"width:{target_pt:g}pt")
+            if "text-align:center" not in style:
+                style = style.replace("position:absolute;",
+                                      "position:absolute;text-align:center;")
+            shape.set("style", style)
+
+
 def build_scheme(plan: dict, out_dir: Path) -> Path:
     questions = _questions()
     target = out_dir / "scheme.docx"
+    sources = _collect_scheme_diagrams(plan, questions)
+    diagram_paths = (
+        ict502_diagrams.render_sources(
+            sources, TRACKING / "diagrams" / "scheme")
+        if sources else {})
     document = docx.Document(str(SCHEME_TEMPLATE))
-    _page_break(document)
+    # The owner's cover ends with a next-page section break; adding another
+    # page break here produced a blank page before QUESTION 1.
     for number, slot in enumerate(plan["slots"], start=1):
         _add_scheme_question(document, questions[slot["question_id"]],
-                             number, CACHE)
+                             number, CACHE, diagram_paths=diagram_paths)
+    _add_erd_appendix(document, plan)
+    _fix_header_page_numbers(document)
     document.save(str(target))
     return target
 
@@ -577,6 +1114,17 @@ def qa_seed(plan: dict, out_dir: Path) -> dict:
                 problems.append("paper leaks the model provenance label")
             if path == scheme_pdf and "Marking points" not in text:
                 problems.append("scheme has no marking points")
+            erd_expected = any(
+                _diagrams_for(str(row["question_id"]), "a")
+                or _diagrams_for(str(row["question_id"]), "c")
+                for row in slots)
+            if path == scheme_pdf and erd_expected:
+                if "APPENDIX — ERD ANSWERS" not in text:
+                    problems.append("scheme is missing the ERD appendix")
+                if "Attributes and keys" not in text:
+                    problems.append("ERD appendix is missing the attribute table")
+                if not any(page.rect.width > page.rect.height for page in pdf):
+                    problems.append("ERD appendix has no landscape page")
             for page_number, page in enumerate(pdf, start=1):
                 width, height = page.rect.width, page.rect.height
                 for block in page.get_text("blocks"):
@@ -594,6 +1142,15 @@ def qa_seed(plan: dict, out_dir: Path) -> dict:
             problems.append(
                 f"paper inserted {len(document.inline_shapes)} images for "
                 f"{expected_assets} assets")
+    scheme_md = out_dir / "scheme.md"
+    if scheme_md.is_file():
+        markdown = scheme_md.read_text(encoding="utf-8")
+        if "ASCII DIAGRAM" in markdown.upper():
+            problems.append("scheme.md still contains an ASCII diagram")
+        if "|---" not in markdown:
+            problems.append("scheme.md has no GFM table")
+        if "```mermaid" not in markdown:
+            problems.append("scheme.md has no Mermaid fence")
     return {
         "seed": plan["seed"],
         "slots": len(slots),
@@ -602,6 +1159,45 @@ def qa_seed(plan: dict, out_dir: Path) -> dict:
         "topic_coverage": plan.get("topic_coverage") or [],
         "problems": problems,
     }
+
+
+def build_scheme_markdown(plan: dict, out_dir: Path) -> Path:
+    """Write the GFM/Mermaid source of the scheme's answers."""
+    questions = _questions()
+    lines = [
+        f"# ICT502 — Seed {plan['seed']} marking scheme", "",
+        "Five questions, 20 marks each, **100 marks** total.",
+        "All answers are `model_unofficial`.", "",
+    ]
+    for number, slot in enumerate(plan["slots"], start=1):
+        question = questions.get(slot["question_id"]) or {}
+        answer = question.get("_answer") or {}
+        subparts = {str(row.get("label") or "").lower(): row
+                    for row in answer.get("subparts") or []}
+        lines += [
+            f"## QUESTION {number}", "",
+            f"Source: `{question.get('source_paper', '')}` · "
+            f"{question.get('marks', 0)} marks · `model_unofficial`", "",
+        ]
+        for part in question.get("parts") or []:
+            label = str(part.get("label") or "")
+            sub = subparts.get(label.lower()) or {}
+            markdown = _scheme_markdown(question["id"], label)
+            marks = part.get("marks", 0)
+            if isinstance(marks, float) and marks.is_integer():
+                marks = int(marks)
+            lines += [f"### Part {label})", ""]
+            lines.append(markdown if markdown
+                         else str(sub.get("answer") or "No answer."))
+            lines += ["", f"*{marks} marks*", ""]
+        points = answer.get("marking_points") or []
+        if points:
+            lines += ["**Marking points**", ""]
+            lines += [f"- {point}" for point in points]
+            lines.append("")
+    path = out_dir / "scheme.md"
+    path.write_text("\n".join(lines).rstrip() + "\n", encoding="utf-8")
+    return path
 
 
 def build_seed(seed: int, out_dir: Path | None = None) -> dict:
@@ -615,6 +1211,7 @@ def build_seed(seed: int, out_dir: Path | None = None) -> dict:
     save_json(target / "plan.json", plan)
     paper = build_paper(plan, target)
     scheme = build_scheme(plan, target)
+    scheme_md = build_scheme_markdown(plan, target)
     paper_pdf = target / "paper.pdf"
     scheme_pdf = target / "scheme.pdf"
     export_pdf(paper, paper_pdf)
@@ -652,6 +1249,7 @@ def build_seed(seed: int, out_dir: Path | None = None) -> dict:
             "paper_pdf": str(paper_pdf),
             "scheme_docx": str(scheme),
             "scheme_pdf": str(scheme_pdf),
+            "scheme_md": str(scheme_md),
         },
     }
     save_json(target / "meta.json", meta)
@@ -660,6 +1258,7 @@ def build_seed(seed: int, out_dir: Path | None = None) -> dict:
         "qa": qa,
         "paper_pages": paper_pages,
         "scheme_pages": scheme_pages,
+        "scheme_md": str(scheme_md),
     })
     return {"seed": seed, "path": str(target), "qa": qa,
             "paper_pages": paper_pages,

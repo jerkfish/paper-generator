@@ -7,7 +7,7 @@
   "strategy": "recycle",
   "lifecycle_status": "in_progress",
   "created": "2026-11-22T10:55:45Z",
-  "updated": "2026-11-28T06:20:02Z",
+  "updated": "2026-11-28T15:18:23Z",
   "stages": {
     "pre_v0": {
       "status": "done",
@@ -106,7 +106,8 @@
         "data/tracking/ict502/template_cover.png",
         "data/tracking/ict502/scheme_cover.png",
         "data/tracking/ict502/templates_preview/",
-        "subjects/ICT502/subject.json"
+        "subjects/ICT502/subject.json",
+        "data/reference/ICT502/scheme-coverpage-fix.docx"
       ],
       "llm_cost_usd": 0.0,
       "blockers": [],
@@ -117,7 +118,7 @@
         "on": "",
         "note": ""
       },
-      "notes": "Five questions x 20 marks = 100, 3 HOURS. Paper cover derived from UTM_STANDARD_COVERv2.docx; scheme cover from UTM_STANDARD_MARKING_SCHEME.docx. Template check: 0 problems."
+      "notes": "Five questions x 20 marks = 100, 3 HOURS. Paper cover derived from UTM_STANDARD_COVERv2.docx; scheme cover uses the owner-fixed scheme-coverpage-fix.docx copied verbatim. Template check: 0 problems."
     },
     "V4_answers": {
       "status": "done",
@@ -147,7 +148,10 @@
         "data/tracking/ict502/GATE_B_REPORT.md",
         "outputs/review/ict502_v2/seeds/seed_01/",
         "outputs/review/ict502_v2/seeds/seed_02/",
-        "outputs/review/ict502_v2/seeds/seed_03/"
+        "outputs/review/ict502_v2/seeds/seed_03/",
+        "data/tracking/ict502/diagrams/",
+        "data/tracking/ict502/diagrams/scheme/",
+        "data/tracking/ict502/scheme_markdown/"
       ],
       "llm_cost_usd": 0.0,
       "blockers": [],
@@ -158,7 +162,7 @@
         "on": "",
         "note": ""
       },
-      "notes": "Seeds 1-3 built: 5 questions, 100 marks, 5 distinct papers each; 15 distinct questions across seeds; QA clean (0 problems). Feasibility: 20 seeds within the reuse cap. Gate B pending."
+      "notes": "Seeds 1-3 rebuilt: 5 questions, 100 marks, 5 distinct papers each; 15 distinct questions across seeds; QA clean (0 problems). Scheme answers use GFM tables for comparative/multi-attribute/numeric content and coloured Mermaid diagrams for flow/architecture/relationships; no ASCII diagrams. Each seed ships scheme.md plus PDF. ERD appendix in every scheme; two-digit page numbers and no blank pages. Feasibility: 20 seeds within the reuse cap. Gate B pending."
     },
     "V6_library": {
       "status": "pending",
