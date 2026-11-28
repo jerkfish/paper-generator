@@ -159,9 +159,9 @@ def template_check() -> dict:
         "format_profile": str(FORMAT),
         "notes": ("Paper cover is derived from UTM_STANDARD_COVERv2.docx with "
                   "the ICT502 course, code, five-question instruction and "
-                  "3 HOURS. Scheme cover is derived from "
-                  "UTM_STANDARD_MARKING_SCHEME.docx with the ICT502 fields; "
-                  "all answers remain model_unofficial."),
+                  "3 HOURS. Scheme cover uses the owner-fixed "
+                  "scheme-coverpage-fix.docx copied verbatim; all answers "
+                  "remain model_unofficial."),
         "problems": problems,
     }
     CHECK.parent.mkdir(parents=True, exist_ok=True)
