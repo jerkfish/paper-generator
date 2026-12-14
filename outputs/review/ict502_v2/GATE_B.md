@@ -1,6 +1,6 @@
 # ICT502 — Gate B review (seeds 1–3)
 
-Status: **pending owner approval**
+Status: **approved by owner, 2026-11-29**
 
 ## Seed 1
 
@@ -42,4 +42,4 @@ Status: **pending owner approval**
 - Template covers: `data/tracking/ict502/template_cover.png` and
   `data/tracking/ict502/scheme_cover.png`.
 
-Gate B is not approved. Seeds 4+ remain blocked.
+Gate B is **approved** (owner, 2026-11-29). Seeds 4+ and V6 may proceed.

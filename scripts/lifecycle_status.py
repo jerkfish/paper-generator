@@ -117,11 +117,12 @@ def _print(data: dict) -> None:
              if v2 else ""))
     if not data.get("initialized"):
         print("lifecycle_state.json: MISSING")
-    if data.get("lifecycle_status") == "stopped":
-        print("Lifecycle: STOPPED")
+    if data.get("lifecycle_status") in {"stopped", "paused"}:
+        label = "PAUSED" if data.get("lifecycle_status") == "paused" else "STOPPED"
+        print(f"Lifecycle: {label}")
         if data.get("stop_reason"):
             print(f"Stop reason: {data['stop_reason']}")
-        print("Next stage: none (lifecycle stopped)")
+        print(f"Next stage: none (lifecycle {label.lower()})")
     elif data.get("next_stage") is None and data.get("unsure"):
         print("Next stage: none — lifecycle has open blocking unsure items")
     elif data.get("next_stage") is None:

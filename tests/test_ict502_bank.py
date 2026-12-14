@@ -10,12 +10,16 @@ from src.subjects.ict502.bank_build import (
     _topic_tags,
 )
 from src.subjects.ict502.answers import _part_level_points
-from src.subjects.ict502.assemble_v5 import (_is_code_continuation,
+from collections import Counter
+
+from src.subjects.ict502.assemble_v5 import (REUSE_CAP,
+                                             _is_code_continuation,
                                              _is_code_line,
                                              _is_table_separator,
                                              _iter_mermaid_blocks,
                                              _scheme_markdown,
-                                             _table_cells)
+                                             _table_cells,
+                                             build_plans)
 from src.subjects.ict502.review_apply import _apply_asset, _owner_html
 
 
@@ -182,6 +186,22 @@ def test_markdown_table_and_mermaid_detection():
     markdown = _scheme_markdown("ICT502-2025-JUL-Q4", "a")
     assert "| Entity | Attributes and keys |" in markdown
     assert "```mermaid" in markdown
+
+
+def test_library_plans_hit_20_seeds_within_reuse_cap():
+    plans = build_plans(20)
+    assert len(plans) == 20
+    uses = Counter()
+    for plan in plans:
+        ids = [slot["question_id"] for slot in plan["slots"]]
+        assert len(ids) == 5
+        assert len(set(ids)) == 5
+        assert len({slot["source_paper"] for slot in plan["slots"]}) == 5
+        uses.update(ids)
+    assert max(uses.values()) <= REUSE_CAP
+    first_three = [slot["question_id"] for plan in plans[:3]
+                   for slot in plan["slots"]]
+    assert len(first_three) == len(set(first_three)) == 15
 
 
 def test_part_level_points_sum_to_question_marks():

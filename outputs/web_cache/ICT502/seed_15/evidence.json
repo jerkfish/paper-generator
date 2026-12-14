@@ -1,0 +1,103 @@
+{
+  "plan": {
+    "schema_version": 3,
+    "subject": "ICT502",
+    "seed": 15,
+    "slots": [
+      {
+        "slot": "Q1",
+        "question_id": "ICT502-2025-FEB-Q1",
+        "marks": 20,
+        "source_paper": "ICT502-2025-FEB",
+        "topic_tags": [
+          "data_warehouse",
+          "database_concepts",
+          "relational_model"
+        ]
+      },
+      {
+        "slot": "Q2",
+        "question_id": "ICT502-2018-JUN-Q2",
+        "marks": 20,
+        "source_paper": "ICT502-2018-JUN",
+        "topic_tags": [
+          "relational_model",
+          "sql"
+        ]
+      },
+      {
+        "slot": "Q3",
+        "question_id": "ICT502-2024-JAN-Q4",
+        "marks": 20,
+        "source_paper": "ICT502-2024-JAN",
+        "topic_tags": [
+          "transaction",
+          "database_concepts",
+          "recovery"
+        ]
+      },
+      {
+        "slot": "Q4",
+        "question_id": "ICT502-2024-JUL-Q3",
+        "marks": 20,
+        "source_paper": "ICT502-2024-JUL",
+        "topic_tags": [
+          "distributed_db",
+          "relational_model",
+          "query_processing"
+        ]
+      },
+      {
+        "slot": "Q5",
+        "question_id": "ICT502-2019-JUN-Q4",
+        "marks": 20,
+        "source_paper": "ICT502-2019-JUN",
+        "topic_tags": [
+          "erd",
+          "database_development",
+          "database_concepts"
+        ]
+      }
+    ],
+    "total_marks": 100,
+    "distinct_papers": 5,
+    "topic_coverage": [
+      "data_warehouse",
+      "database_concepts",
+      "database_development",
+      "distributed_db",
+      "erd",
+      "query_processing",
+      "recovery",
+      "relational_model",
+      "sql",
+      "transaction"
+    ],
+    "reuse_cap": 4
+  },
+  "qa": {
+    "seed": 15,
+    "slots": 5,
+    "total_marks": 100,
+    "distinct_papers": 5,
+    "topic_coverage": [
+      "data_warehouse",
+      "database_concepts",
+      "database_development",
+      "distributed_db",
+      "erd",
+      "query_processing",
+      "recovery",
+      "relational_model",
+      "sql",
+      "transaction"
+    ],
+    "problems": [
+      "scheme.md has no GFM table",
+      "scheme.md has no Mermaid fence"
+    ]
+  },
+  "paper_pages": 5,
+  "scheme_pages": 10,
+  "scheme_md": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\outputs\\web_cache\\ICT502\\seed_15\\scheme.md"
+}

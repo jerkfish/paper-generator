@@ -50,7 +50,7 @@ CACHE = OUT / "_math"
 DIAGRAMS = TRACKING / "diagrams" / "index.json"
 SCHEME_MD_DIR = TRACKING / "scheme_markdown"
 PART_MARKER = re.compile(
-    r"<!--\s*part:\s*([A-Za-z0-9]+)\s*-->", re.IGNORECASE)
+    r"<!--\s*part:\s*([A-Za-z0-9]*)\s*-->", re.IGNORECASE)
 ROLES = ("Q1", "Q2", "Q3", "Q4", "Q5")
 REUSE_CAP = 4
 TARGET_MARKS = 100
@@ -150,7 +150,9 @@ def build_plans(seed_count: int = 3) -> list[dict]:
                     continue
                 if uses[qid] >= REUSE_CAP:
                     continue
-                if qid in used_any:
+                # Seeds 1-3 are the Gate B set and must stay fully distinct.
+                # Later seeds may recycle questions up to REUSE_CAP.
+                if seed <= 3 and qid in used_any:
                     continue
                 if any(qid == chosen_id for _, chosen_id in chosen):
                     continue
@@ -1200,11 +1202,13 @@ def build_scheme_markdown(plan: dict, out_dir: Path) -> Path:
     return path
 
 
-def build_seed(seed: int, out_dir: Path | None = None) -> dict:
-    plans = build_plans(seed_count=seed)
-    if len(plans) < seed:
-        raise ValueError(f"only {len(plans)} seeds are feasible")
-    plan = plans[seed - 1]
+def build_seed(seed: int, out_dir: Path | None = None,
+               plan: dict | None = None) -> dict:
+    if plan is None:
+        plans = build_plans(seed_count=seed)
+        if len(plans) < seed:
+            raise ValueError(f"only {len(plans)} seeds are feasible")
+        plan = plans[seed - 1]
     target = Path(out_dir) if out_dir else OUT / f"seed_{seed:02d}"
     target.mkdir(parents=True, exist_ok=True)
     CACHE.mkdir(parents=True, exist_ok=True)
@@ -1265,11 +1269,98 @@ def build_seed(seed: int, out_dir: Path | None = None) -> dict:
             "scheme_pages": scheme_pages}
 
 
+def build_library(seed_count: int = 20) -> dict:
+    """Build the V6 Library cache and its manifests."""
+    plans = build_plans(seed_count=seed_count)
+    if len(plans) != seed_count:
+        raise ValueError(
+            f"only {len(plans)} seeds are feasible, requested {seed_count}")
+    root = config.WEB_CACHE_DIR / SUBJECT
+    root.mkdir(parents=True, exist_ok=True)
+    rows = []
+    reuse: Counter[str] = Counter()
+    for plan in plans:
+        seed = int(plan["seed"])
+        target = root / f"seed_{seed:02d}"
+        result = build_seed(seed, target, plan=plan)
+        question_ids = [slot["question_id"] for slot in plan["slots"]]
+        reuse.update(question_ids)
+        rows.append({
+            "seed": seed,
+            "path": str(target),
+            "paper_pdf": str(target / "paper.pdf"),
+            "scheme_pdf": str(target / "scheme.pdf"),
+            "scheme_md": str(target / "scheme.md"),
+            "paper_pages": result["paper_pages"],
+            "scheme_pages": result["scheme_pages"],
+            "total_marks": plan["total_marks"],
+            "distinct_papers": plan["distinct_papers"],
+            "questions": question_ids,
+            "qa": result["qa"]["problems"],
+        })
+    max_reuse = max(reuse.values(), default=0)
+    if max_reuse > REUSE_CAP:
+        raise ValueError(
+            f"reuse cap exceeded: {max_reuse} > {REUSE_CAP}")
+    manifest = {
+        "schema_version": 3,
+        "subject": SUBJECT,
+        "title": "Database Engineering",
+        "generated_on": _now(),
+        "seed_cap": seed_count,
+        "seed_count": len(rows),
+        "total_papers": len(rows),
+        "total_marks": sum(row["total_marks"] for row in rows),
+        "reuse_cap": REUSE_CAP,
+        "max_reuse": max_reuse,
+        "reuse": dict(sorted(reuse.items())),
+        "seeds": rows,
+    }
+    save_json(root / "manifest.json", manifest)
+    save_json(root / "library_manifest.json", manifest)
+    save_json(root / "reuse_report.json", {
+        "schema_version": 1,
+        "subject": SUBJECT,
+        "reuse_cap": REUSE_CAP,
+        "max_reuse": max_reuse,
+        "counts": dict(sorted(reuse.items())),
+    })
+    lines = [
+        "# ICT502 — V6 Library manifest", "",
+        f"- Seeds: **{len(rows)}**",
+        f"- Papers: **{len(rows)}** · 100 marks each · "
+        f"{manifest['total_marks']} marks total",
+        f"- Reuse cap: **{REUSE_CAP}** · maximum use: **{max_reuse}**",
+        "", "| Seed | Paper pages | Scheme pages | Marks | Distinct papers | Questions | QA |",
+        "|---:|---:|---:|---:|---:|---|---|",
+    ]
+    for row in rows:
+        questions = ", ".join(f"`{qid}`" for qid in row["questions"])
+        qa = "clean" if not row["qa"] else "; ".join(row["qa"])
+        lines.append(
+            f"| {row['seed']} | {row['paper_pages']} | "
+            f"{row['scheme_pages']} | {row['total_marks']} | "
+            f"{row['distinct_papers']} | {questions} | {qa} |")
+    (root / "library_manifest.md").write_text(
+        "\n".join(lines) + "\n", encoding="utf-8")
+    return {
+        "path": str(root),
+        "seeds": len(rows),
+        "total_marks": manifest["total_marks"],
+        "max_reuse": max_reuse,
+        "qa_problems": [row["seed"] for row in rows if row["qa"]],
+    }
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--seeds", default="1-3")
     parser.add_argument("--out", type=Path, default=None)
+    parser.add_argument("--library", action="store_true")
     args = parser.parse_args()
+    if args.library:
+        print(json.dumps(build_library(20), indent=2))
+        return
     if "-" in args.seeds:
         first, last = args.seeds.split("-", 1)
         seeds = list(range(int(first), int(last) + 1))
