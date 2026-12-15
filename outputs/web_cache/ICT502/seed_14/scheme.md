@@ -9,108 +9,63 @@ Source: `ICT502-2025-JUL` · 20 marks · `model_unofficial`
 
 ### Part a)
 
-Logical data independence is the capacity to change the conceptual (logical) schema without having to change the external schemas or application programs. It insulates users/applications from changes to the logical structure (e.g. adding a new entity, adding/removing a column, splitting a table) by adjusting the mapping between the external and conceptual levels. It is harder to achieve than physical data independence because applications are written against the logical structure.
-
-Physical data independence is the capacity to change the internal (physical) schema without having to change the conceptual schema or external schemas. It insulates the conceptual level from changes in storage structures and access methods (e.g. changing file organisation, adding an index, moving data to a different disk, changing the storage engine) by adjusting the mapping between the conceptual and internal levels. It is easier to achieve because the conceptual schema does not depend on physical storage details.
+| Aspect | Logical data independence | Physical data independence |
+|---|---|---|
+| Definition | Capacity to change the conceptual (logical) schema without changing external schemas or application programs. | Capacity to change the internal (physical) schema without changing the conceptual schema or external schemas. |
+| Changes covered | Adding a new entity, adding/removing a column, splitting a table; adjusted through the external-to-conceptual mapping. | Changing file organisation, adding an index, moving data to another disk, changing the storage engine; adjusted through the conceptual-to-internal mapping. |
+| Difficulty | Harder to achieve because applications are written against the logical structure. | Easier to achieve because the conceptual schema does not depend on physical storage details. |
 
 *4 marks*
 
 ### Part b)
 
-i) Suitable ROLAP model: a STAR SCHEMA (a ROLAP star schema). The fact table is SALES, containing the measures Quantity (and a count of SalesID) plus foreign keys to the dimension tables FOOD, STAFF, BRANCH and STATE. Because STAFF references BRANCH and BRANCH references STATE, the dimension hierarchy is Staff -> Branch -> State, which can be represented either as a star with a denormalised (flattened) dimension or as a snowflake; the star schema is the suitable ROLAP model for this schema.
+### i) Suitable ROLAP model
 
-ii) ROLAP star schema (ASCII):
+A **star schema** is suitable. The fact table is SALES, containing the measures Quantity (and a count of SalesID) plus foreign keys to dimension tables FOOD, STAFF, BRANCH and STATE. Because STAFF references BRANCH and BRANCH references STATE, the dimension hierarchy is Staff → Branch → State, represented either as a star with a denormalised dimension or as a snowflake; the star schema is the suitable ROLAP model.
 
-                 DIM_FOOD
-        +--------------------------+
-        | FoodID (PK)              |
-        | FoodName                 |
-        | FoodPrice                |
-        | FoodCategory             |
-        | FoodExpiryDate           |
-        +------------+-------------+
-                     |
-                     |
-  DIM_STAFF          |          FACT_SALES
-+------------------+  |   +---------------------------+
-| StaffID (PK)     |  |   | SalesID (PK)              |
-| StaffName        |  +-->| FoodID (FK)               |
-| StaffEmail       |      | StaffID (FK)              |
-| StaffPhone       |      | BranchID (FK)             |
-| StaffSalary      |      | StateID (FK)              |
-| BranchID (FK)    |      | SalesDate                 |
-+--------+---------+      | Quantity (measure)        |
-         |                +-------------+-------------+
-         |                              |
-         v                              v
-     DIM_BRANCH                    DIM_STATE
-+----------------------+     +----------------------+
-| BranchID (PK)        |     | StateID (PK)         |
-| BranchName           |     | StateName            |
-| BranchPhone          |     +----------------------+
-| BranchAddress        |
-| StateID (FK)         |
-+----------+-----------+
-           |
-           v
-       DIM_STATE (StateID PK, StateName)
+### ii) ROLAP star schema
 
-Fact table FACT_SALES: SalesID (PK), SalesDate, FoodID (FK), StaffID (FK), BranchID (FK), StateID (FK), Quantity (additive measure). Dimension tables: DIM_FOOD (FoodID PK, FoodName, FoodPrice, FoodCategory, FoodExpiryDate); DIM_STAFF (StaffID PK, StaffName, StaffEmail, StaffPhone, StaffSalary, BranchID FK); DIM_BRANCH (BranchID PK, BranchName, BranchPhone, BranchAddress, StateID FK); DIM_STATE (StateID PK, StateName). The star has one fact table surrounded by dimension tables; the hierarchy Staff->Branch->State is captured by the foreign keys (a snowflaked dimension).
+| Table | Type | Key | Foreign keys / measures |
+|---|---|---|---|
+| FACT_SALES | Fact | SalesID PK | SalesDate, FoodID FK, StaffID FK, BranchID FK, StateID FK, Quantity |
+| DIM_FOOD | Dimension | FoodID PK | FoodName, FoodPrice, FoodCategory, FoodExpiryDate |
+| DIM_STAFF | Dimension | StaffID PK | StaffName, StaffEmail, StaffPhone, StaffSalary, BranchID FK |
+| DIM_BRANCH | Dimension | BranchID PK | BranchName, BranchPhone, BranchAddress, StateID FK |
+| DIM_STATE | Dimension | StateID PK | StateName |
 
-iii) With PURCHASES and SUPPLIER added, a second fact table exists: PURCHASES (PrID PK, PrDate, Quantity, FoodID FK, StaffID FK, SupplD FK) with measures Quantity (and count of PrID). This creates a GALAXY SCHEMA (fact constellation): two fact tables, SALES and PURCHASES, sharing the conformed dimensions FOOD and STAFF, with SUPPLIER as an additional dimension (SupplD PK, Supp, SuppPhone, SuppAddress, StateID FK) linked to STATE. The shared/conformed dimensions (FOOD, STAFF, and STATE via BRANCH/SUPPLIER) allow the two facts to be compared and drilled across consistently.
+```mermaid
+%%{init: {'themeVariables': {'primaryColor': '#EAF2FB', 'primaryBorderColor': '#1F4E79', 'lineColor': '#1F4E79'}}}%%
+%% caption: ROLAP star schema for FACT_SALES
+erDiagram
+  DIM_FOOD ||--o{ FACT_SALES : "1:N"
+  DIM_STAFF ||--o{ FACT_SALES : "1:N"
+  DIM_BRANCH ||--o{ FACT_SALES : "1:N"
+  DIM_STATE ||--o{ FACT_SALES : "1:N"
+```
 
-iv) Complete ROLAP galaxy schema (ASCII):
+The hierarchy Staff → Branch → State is captured by the foreign keys, giving a snowflaked dimension.
 
-   DIM_FOOD                         DIM_STAFF
-+------------------+            +------------------+
-| FoodID (PK)      |            | StaffID (PK)     |
-| FoodName         |            | StaffName        |
-| FoodPrice        |            | StaffEmail       |
-| FoodCategory     |            | StaffPhone       |
-| FoodExpiryDate   |            | StaffSalary      |
-+--------+---------+            | BranchID (FK)    |
-         |                      +--------+---------+
-         |                               |
-         |                               v
-         |                        DIM_BRANCH
-         |                  +----------------------+
-         |                  | BranchID (PK)        |
-         |                  | BranchName           |
-         |                  | BranchPhone          |
-         |                  | BranchAddress        |
-         |                  | StateID (FK)         |
-         |                  +----------+-----------+
-         |                             |
-         |                             v
-         |                        DIM_STATE
-         |                  +----------------------+
-         |                  | StateID (PK)         |
-         |                  | StateName            |
-         |                  +----------+-----------+
-         |                             ^
-         |                             |
-         |                      DIM_SUPPLIER
-         |                  +----------------------+
-         |                  | SupplD (PK)          |
-         |                  | Supp                 |
-         |                  | SuppPhone            |
-         |                  | SuppAddress          |
-         |                  | StateID (FK)         |
-         |                  +----------+-----------+
-         |                             |
-         v                             v
-  FACT_SALES                    FACT_PURCHASES
-+---------------------------+  +---------------------------+
-| SalesID (PK)              |  | PrID (PK)                 |
-| SalesDate                 |  | PrDate                    |
-| FoodID (FK)               |  | FoodID (FK)               |
-| StaffID (FK)              |  | StaffID (FK)              |
-| BranchID (FK)             |  | SupplD (FK)               |
-| StateID (FK)              |  | Quantity (measure)        |
-| Quantity (measure)        |  +---------------------------+
-+---------------------------+
+### iii) Adding PURCHASES and SUPPLIER
 
-Both fact tables share the conformed dimensions DIM_FOOD and DIM_STAFF; DIM_BRANCH and DIM_SUPPLIER both roll up to DIM_STATE, giving a galaxy (fact constellation) schema with two fact tables and five dimension tables.
+With PURCHASES and SUPPLIER added, a second fact table exists: PURCHASES (PrID PK, PrDate, Quantity, FoodID FK, StaffID FK, SupplD FK) with measure Quantity (and count of PrID). This creates a **galaxy schema** (fact constellation): two fact tables, SALES and PURCHASES, sharing conformed dimensions FOOD and STAFF, with SUPPLIER as an additional dimension (SupplD PK, Supp, SuppPhone, SuppAddress, StateID FK) linked to STATE.
+
+### iv) Complete ROLAP galaxy schema
+
+```mermaid
+%%{init: {'themeVariables': {'primaryColor': '#EAF2FB', 'primaryBorderColor': '#1F4E79', 'lineColor': '#1F4E79'}}}%%
+%% caption: Galaxy schema with FACT_SALES and FACT_PURCHASES
+erDiagram
+  DIM_FOOD ||--o{ FACT_SALES : "1:N"
+  DIM_FOOD ||--o{ FACT_PURCHASES : "1:N"
+  DIM_STAFF ||--o{ FACT_SALES : "1:N"
+  DIM_STAFF ||--o{ FACT_PURCHASES : "1:N"
+  DIM_BRANCH ||--o{ FACT_SALES : "1:N"
+  DIM_SUPPLIER ||--o{ FACT_PURCHASES : "1:N"
+  DIM_STATE ||--o{ DIM_BRANCH : "1:N"
+  DIM_STATE ||--o{ DIM_SUPPLIER : "1:N"
+```
+
+Both fact tables share the conformed dimensions DIM_FOOD and DIM_STAFF; DIM_BRANCH and DIM_SUPPLIER both roll up to DIM_STATE, giving a galaxy (fact constellation) schema with two fact tables and five dimension tables. FACT_PURCHASES contains PrID PK, PrDate, Quantity (measure), and FKs FoodID, StaffID, SupplD.
 
 *16 marks*
 
@@ -125,40 +80,71 @@ Source: `ICT502-2019-DEC` · 20 marks · `model_unofficial`
 
 ### Part a)
 
-i) INSERT INTO PRODUCT (P_ID, P_NAME, P_PRICE, P_DATELAUNCHED) VALUES (2208, 'MERDEKA60', 825, DATE '2019-08-31');
+i) Insert the product row:
 
-ii) Yes, a COMMIT is needed (assuming the session is not in autocommit mode). The INSERT in (i) is a DML transaction; until COMMIT is issued the new row is only visible to the current transaction and can be rolled back. COMMIT makes the insertion permanent and visible to other users.
+```sql
+INSERT INTO PRODUCT (P_ID, P_NAME, P_PRICE, P_DATELAUNCHED)
+VALUES (2208, 'MERDEKA60', 825, DATE '2019-08-31');
+```
+
+ii) Commit requirement:
+
+| Aspect | Explanation |
+|---|---|
+| Is COMMIT needed? | Yes, assuming the session is not in autocommit mode. |
+| Before COMMIT | The INSERT is a DML transaction; the new row is visible only to the current transaction and can be rolled back. |
+| After COMMIT | The insertion is permanent and visible to other users. |
 
 *5 marks*
 
 ### Part b)
 
-i) SQL:
+### i) Total quantity sold per product in October 2019
+
+```sql
 SELECT p.P_NAME, SUM(rp.QUANTITY) AS TOTAL_QTY
 FROM PRODUCT p
 JOIN RECEIPT_PROD rp ON p.P_ID = rp.P_ID
 JOIN RECEIPT r ON rp.R_ID = r.R_ID
 WHERE r.R_DATE >= DATE '2019-10-01' AND r.R_DATE < DATE '2019-11-01'
 GROUP BY p.P_ID, p.P_NAME;
+```
 
-Relational Algebra:
-π P_NAME, TOTAL_QTY ( P_NAME γ SUM(QUANTITY) ( PRODUCT ⋈ RECEIPT_PROD ⋈ σ R_DATE≥'2019-10-01' ∧ R_DATE<'2019-11-01' (RECEIPT) ) )
+```text
+RA:
+π P_NAME, TOTAL_QTY (
+  P_NAME γ SUM(QUANTITY) (
+    PRODUCT ⋈ RECEIPT_PROD ⋈
+    σ R_DATE≥'2019-10-01' ∧ R_DATE<'2019-11-01' (RECEIPT)
+  )
+)
+```
 
-ii) SQL:
+### ii) Staff email addresses without an underscore
+
+```sql
 SELECT *
 FROM STAFF
 WHERE S_EMAIL NOT LIKE '%\_%' ESCAPE '\';
+```
 
-Relational Algebra:
+```text
+RA:
 σ S_EMAIL NOT LIKE '%\_%' ESCAPE '\' (STAFF)
+```
 
-iii) SQL:
+### iii) Products launched exactly two months later
+
+```sql
 SELECT P_NAME
 FROM PRODUCT
 WHERE P_DATELAUNCHED = ADD_MONTHS(P_DATELAUNCHED, 2);
+```
 
-Relational Algebra:
-π P_NAME ( σ P_DATELAUNCHED = ADD_MONTHS(P_DATELAUNCHED,2) (PRODUCT) )
+```text
+RA:
+π P_NAME ( σ P_DATELAUNCHED = ADD_MONTHS(P_DATELAUNCHED, 2) (PRODUCT) )
+```
 
 *15 marks*
 
@@ -191,41 +177,64 @@ Source: `ICT502-2026-FEB` · 20 marks · `model_unofficial`
 
 ### Part a)
 
-i) T1 is the transaction that started before the checkpoint (time 6) and had already committed before the checkpoint was taken. In the timeline T1's bar lies entirely to the left of the checkpoint line, so at checkpoint time T1 is a committed transaction. Its description is therefore: T1 = committed transaction, finished before the checkpoint; it needs no REDO and no UNDO during recovery (its updates are already reflected in the database and in the checkpoint's active-transaction list it does not appear).
+### i) Transaction T1
 
-ii) Immediate update with the stable (commit/checkpoint) point at time 7. Under immediate update, a transaction's updates are written to the database as they occur, but a transaction's effect is only made permanent (committed) at its commit point; any transaction that has not committed by the crash must be undone (rolled back to its before-image), and committed transactions are kept (redone if needed).
+T1 started before the checkpoint (time 6) and had already committed before the checkpoint was taken. Its bar lies entirely to the left of the checkpoint line, so at checkpoint time T1 is a committed transaction: it finished before the checkpoint and needs no REDO or UNDO during recovery. Its updates are already reflected in the database, and it does not appear in the checkpoint's active-transaction list.
 
-- T2: X = 2 at time 0, X = 10 at time 6, X = 10 at time 10. T2 started before the checkpoint and is still active at the crash (it never commits), so it must be UNDONE. Its value is rolled back to its before-image, i.e. X returns to the value it had before T2 wrote it. Final value of X = 2 (the pre-T2 value).
-- T3: Y = 4 at time 0, Y = 4 at time 6, Y = 20 at time 10. T3 also never commits before the crash, so it is UNDONE and Y is restored to its before-image. Final value of Y = 4.
-- T4: Z = 10 at time 0, Z = 12 at time 6, Z = 12 at time 10. T4 is still uncommitted at the crash, so it is UNDONE and Z is restored to its before-image. Final value of Z = 10.
+### ii) Immediate update with stable point at time 7
 
-(All three transactions are losers at the crash, so all three are rolled back to their before-images: X = 2, Y = 4, Z = 10.)
+Under immediate update, a transaction's updates are written to the database as they occur, but its effect is only permanent at its commit point. Any transaction that has not committed by the crash must be undone (rolled back to its before-image), while committed transactions are kept (redone if needed).
+
+| Transaction | Values at times 0 / 6 / 10 | Committed? | Recovery | Final value |
+|---|---|---|---|---|
+| T2 | X = 2 / 10 / 10 | No — active at crash | UNDO to before-image | X = 2 |
+| T3 | Y = 4 / 4 / 20 | No — active at crash | UNDO to before-image | Y = 4 |
+| T4 | Z = 10 / 12 / 12 | No — active at crash | UNDO to before-image | Z = 10 |
+
+All three transactions are losers at the crash, so all three are rolled back to their before-images: X = 2, Y = 4, Z = 10.
 
 *8 marks*
 
 ### Part b)
 
-i) The problem is the lost-update (write–write) problem caused by the rollback of Transaction 2. Transaction 1 reads X (=200), adds 20 and writes X = 220. Transaction 2 then reads the same X, and when it rolls back it restores X to X − 100 = 200, overwriting Transaction 1's committed update. Transaction 1's update is lost. The supposed (correct) value of X after both transactions is X = 200 + 20 = 220 (Transaction 2's rollback should not affect Transaction 1's committed value).
+### i) Problem
 
-ii) The needed solution is concurrency control that prevents one transaction from overwriting another's uncommitted/committed data — i.e. the schedule must be made serializable. This is achieved by locking: Transaction 1 must hold an exclusive lock (X-lock) on X from before it reads X until it commits, and Transaction 2 must not be allowed to read/write X until Transaction 1 releases the lock. Equivalently, Transaction 2's rollback must restore only its own before-image and must not overwrite Transaction 1's committed value; the two transactions must be serialized (T1 then T2, or T2 then T1).
+| Aspect | Detail |
+|---|---|
+| Problem | Lost update (write–write problem) caused by rollback of Transaction 2. |
+| Sequence | T1 reads X = 200, adds 20 and writes X = 220. T2 reads the same X; when it rolls back it restores X to X − 100 = 200, overwriting T1's committed update. |
+| Correct value | X = 200 + 20 = 220; T2's rollback should not affect T1's committed value. |
 
-iii) Rewritten serializable schedule (T1 completed first, then T2):
+### ii) Solution
 
-Time | Transaction 1        | Transaction 2
-1    | Start                |
-2    | X-lock(X)            |
-3    | Read X               |
-4    | X = X + 20           |
-5    | Write X              |
-6    | Commit; unlock(X)    |
-7    |                      | Start
-8    |                      | X-lock(X)
-9    |                      | Read X
-10   |                      | X = X − 100
-11   |                      | Write X
-12   |                      | Rollback; unlock(X)
+Use concurrency control that prevents one transaction from overwriting another's data — make the schedule serializable using locking. T1 must hold an exclusive lock (X-lock) on X from before it reads X until it commits, and T2 must not read/write X until T1 releases the lock. Equivalently, T2's rollback must restore only its own before-image and must not overwrite T1's committed value; the transactions must be serialized (T1 then T2, or T2 then T1).
 
-After T1 commits, X = 220; T2 then reads 220, and its rollback restores X to 220 (its own before-image), so the final value of X = 220 and T1's update is not lost.
+### iii) Rewritten serializable schedule (T1 first, then T2)
+
+| Time | Transaction 1 | Transaction 2 |
+|---:|---|---|
+| 1 | Start |  |
+| 2 | X-lock(X) |  |
+| 3 | Read X |  |
+| 4 | X = X + 20 |  |
+| 5 | Write X |  |
+| 6 | Commit; unlock(X) |  |
+| 7 |  | Start |
+| 8 |  | X-lock(X) |
+| 9 |  | Read X |
+| 10 |  | X = X − 100 |
+| 11 |  | Write X |
+| 12 |  | Rollback; unlock(X) |
+
+```mermaid
+%% caption: Serial T1-then-T2 execution preserving X = 220
+flowchart LR
+  T1["T1: lock X<br/>X = 220<br/>commit"] --> T2["T2: lock X<br/>read 220<br/>rollback to 220"]
+  classDef txn fill:#EAF2FB,stroke:#1F4E79,stroke-width:2px,color:#102A43
+  class T1,T2 txn
+```
+
+After T1 commits, X = 220; T2 then reads 220, and its rollback restores X to 220 (its own before-image). The final value is X = 220 and T1's update is not lost.
 
 *12 marks*
 
@@ -330,74 +339,68 @@ Source: `ICT502-2023-FEB` · 20 marks · `model_unofficial`
 
 ### Part a)
 
-System definition is the first phase of the database development life cycle (DDLC). Its importance is that it establishes the scope, boundaries, objectives and constraints of the proposed database system before any design or coding begins. It identifies the users, the business problems to be solved, the requirements and the resources/feasibility, so that the project has a clear, agreed direction and later phases (design, implementation) do not drift or waste effort on out-of-scope work.
+| Aspect | System definition (first DDLC phase) |
+|---|---|
+| Purpose | Establishes the scope, boundaries, objectives and constraints of the proposed database system before design or coding begins. |
+| Activities | Identifies users, business problems, requirements, resources and feasibility. |
+| Importance | Gives the project a clear, agreed direction so later phases do not drift or waste effort on out-of-scope work. |
 
 *2 marks*
 
 ### Part b)
 
-Entities, attributes and keys:
+### Entities and attributes
 
-1. BRANCH (BranchID PK, BranchName, BranchAddress)
-2. STAFF (StaffID PK, FullName, Email, Salary, BranchID FK)
-3. QUARTERS (QuartersID PK, QuartersType {Terrace, Apartment}, Address, MonthlyRent, NoOfBedrooms, Status/Availability)
-   - Subtypes (different attributes):
-     • TERRACE (QuartersID PK/FK, LandArea, NoOfFloors)
-     • APARTMENT (QuartersID PK/FK, FloorLevel, BlockName, NoOfUnits)
-4. MANAGER (ManagerID PK, ManagerName, Email, BranchID FK)
-5. APPLICATION (ApplicationID PK, ApplicationDate, Status {pending, approved, rejected}, DecisionDate, Remarks, StaffID FK, QuartersID FK, ManagerID FK)
+| Entity | Attributes and keys |
+|---|---|
+| BRANCH | BranchID PK, BranchName, BranchAddress |
+| STAFF | StaffID PK, FullName, Email, Salary, BranchID FK |
+| QUARTERS | QuartersID PK, QuartersType {Terrace, Apartment}, Address, MonthlyRent, NoOfBedrooms, Status/Availability |
+| TERRACE | QuartersID PK/FK, LandArea, NoOfFloors |
+| APARTMENT | QuartersID PK/FK, FloorLevel, BlockName, NoOfUnits |
+| MANAGER | ManagerID PK, ManagerName, Email, BranchID FK |
+| APPLICATION | ApplicationID PK, ApplicationDate, Status {pending, approved, rejected}, DecisionDate, Remarks, StaffID FK, QuartersID FK, ManagerID FK |
 
-Relationships, cardinality and modality:
+### Relationships, cardinality and modality
 
-- BRANCH — STAFF: "A branch has many staff; each staff belongs to one current branch."
-  BRANCH (1,1) ——< employs >—— (0,N) STAFF
-  (Branch side: one and only one branch per staff; Staff side: a branch may have zero to many staff.)
+| Relationship | Cardinality / modality | Rule |
+|---|---|---|
+| BRANCH — employs — STAFF | BRANCH (1,1) — STAFF (0,N) | A branch has many staff; each staff belongs to one current branch. |
+| STAFF — submits — APPLICATION | STAFF (1,1) — APPLICATION (0,N) | Many staff can apply; a staff can make many applications including re-applications after rejection. |
+| QUARTERS — is for — APPLICATION | QUARTERS (1,1) — APPLICATION (0,N) | An application is for one quarters unit; a quarters unit may be applied for by many staff over time. |
+| MANAGER — decides — APPLICATION | MANAGER (1,1) — APPLICATION (0,N) | Each application is approved/rejected by exactly one manager; a manager may decide zero or many applications. |
+| BRANCH — managed by — MANAGER | BRANCH (1,1) — MANAGER (1,1) | A manager manages one branch; a branch has one manager. |
+| QUARTERS — TERRACE / APARTMENT | Disjoint, total specialization | Every quarters is either a terrace or an apartment. |
 
-- STAFF — APPLICATION: "Many staff can apply for quarters; a staff can make many applications (including re-applications after rejection)."
-  STAFF (1,1) ——< submits >—— (0,N) APPLICATION
-  (Each application is submitted by exactly one staff; a staff may have zero or many applications.)
-
-- QUARTERS — APPLICATION: "An application is for one quarters unit; a quarters unit may be applied for by many staff over time."
-  QUARTERS (1,1) ——< is for >—— (0,N) APPLICATION
-  (Each application refers to exactly one quarters unit; a quarters unit may appear in zero or many applications.)
-
-- MANAGER — APPLICATION: "Applications are approved/rejected by the manager."
-  MANAGER (1,1) ——< decides >—— (0,N) APPLICATION
-  (Each application is decided by exactly one manager; a manager may decide zero or many applications.)
-
-- MANAGER — BRANCH: "A manager manages one branch; a branch has one manager."
-  BRANCH (1,1) ——< managed by >—— (1,1) MANAGER
-
-- QUARTERS supertype — TERRACE / APARTMENT subtypes: disjoint, total specialization (every quarters is either terrace or apartment).
-
-ASCII ERD:
-
-  BRANCH (1,1) ----< employs >---- (0,N) STAFF (1,1) ----< submits >---- (0,N) APPLICATION (0,N) ----< is for >---- (1,1) QUARTERS
-     |                                                                              |
-     | (1,1)                                                                        | (0,N)
-     |                                                                              |
-  MANAGER (1,1) ----< decides >---- (0,N) APPLICATION                              |
-                                                                                   |
-                                              QUARTERS (supertype, disjoint, total)
-                                                 /            \
-                                          TERRACE            APARTMENT
+```mermaid
+%%{init: {'themeVariables': {'primaryColor': '#EAF2FB', 'primaryBorderColor': '#1F4E79', 'lineColor': '#1F4E79'}}}%%
+%% caption: Staff quarters application ERD
+erDiagram
+  BRANCH ||--o{ STAFF : "1..1 employs 0..N"
+  STAFF ||--o{ APPLICATION : "1..1 submits 0..N"
+  QUARTERS ||--o{ APPLICATION : "1..1 is for 0..N"
+  MANAGER ||--o{ APPLICATION : "1..1 decides 0..N"
+  BRANCH ||--|| MANAGER : "1..1 managed by"
+  QUARTERS ||--o| TERRACE : "ISA disjoint total"
+  QUARTERS ||--o| APARTMENT : "ISA disjoint total"
+```
 
 Business rules captured:
-- Status attribute on APPLICATION is restricted to {pending, approved, rejected}.
-- Re-application is supported because STAFF has a 1:N relationship with APPLICATION (many applications per staff).
+
+- Status on APPLICATION is restricted to {pending, approved, rejected}.
+- Re-application is supported because STAFF has a 1:N relationship with APPLICATION.
 - Quarters type is modelled by specialization so terrace and apartment can have different attributes.
 
 *14 marks*
 
 ### Part c)
 
-Two criteria for an optimal data model:
+| Criterion | Meaning |
+|---|---|
+| Completeness and correctness | The model must capture all required entities, attributes, relationships, cardinalities, modalities and business rules with no missing or incorrect facts, supporting current and foreseeable information needs. |
+| Simplicity / minimal redundancy | Only necessary entities and relationships; avoid redundant attributes and repeating groups; normalise to at least 3NF to avoid update, insert and delete anomalies; easy to understand, maintain and implement. |
 
-1. Completeness and correctness (faithful representation): the model must capture all the required entities, attributes, relationships, cardinalities, modalities and business rules stated by the users, with no missing or incorrect facts. It should support all current and reasonably foreseeable information needs.
-
-2. Simplicity / minimal redundancy (well-normalised, no unnecessary duplication): the model should contain only necessary entities and relationships, avoid redundant attributes and repeating groups, and be normalised to at least 3NF so that update, insert and delete anomalies are avoided. This makes the model easy to understand, maintain and implement.
-
-(Other acceptable criteria: scalability/extensibility, integrity and security constraints, clear and consistent naming, efficient performance, and ease of implementation.)
+Other acceptable criteria: scalability/extensibility, integrity and security constraints, clear naming, efficient performance, ease of implementation.
 
 *4 marks*
 

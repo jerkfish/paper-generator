@@ -9,56 +9,75 @@ Source: `ICT502-2024-JAN` · 20 marks · `model_unofficial`
 
 ### Part a)
 
-SQL:
+```sql
 SELECT PID, PNAME, PMANUFACTDATE, PEXPIRYDATE
 FROM PRODUCTS
 WHERE PEXPIRYDATE < PMANUFACTDATE + INTERVAL '1 year';
+```
 
-Relational algebra:
-π PID, PNAME, PMANUFACTDATE, PEXPIRYDATE (σ PEXPIRYDATE < PMANUFACTDATE + '1 year' (PRODUCTS))
+```text
+RA:
+π PID, PNAME, PMANUFACTDATE, PEXPIRYDATE
+  (σ PEXPIRYDATE < PMANUFACTDATE + '1 year' (PRODUCTS))
+```
 
 *3 marks*
 
 ### Part b)
 
-SQL:
+```sql
 SELECT S.SNAME
 FROM STAFFS S
 WHERE S.SSEX = 'Male'
   AND NOT EXISTS (SELECT * FROM SALES SL WHERE SL.SID = S.SID);
+```
 
-Relational algebra:
-π SNAME (σ SSEX = 'Male' (STAFFS)) − π SNAME (σ SSEX = 'Male' (STAFFS) ⋈ SALES)
+```text
+RA:
+π SNAME (σ SSEX = 'Male' (STAFFS))
+−
+π SNAME (σ SSEX = 'Male' (STAFFS) ⋈ SALES)
+```
 
 *5 marks*
 
 ### Part c)
 
-SQL:
+```sql
 SELECT C.CNAME, COUNT(SL.SLID) AS ORDER_COUNT
 FROM CUSTOMERS C
 JOIN SALES SL ON SL.CID = C.CID
 WHERE SL.SLDATE >= DATE '2023-01-01'
   AND SL.SLDATE < DATE '2024-01-01'
 GROUP BY C.CID, C.CNAME;
+```
 
-Relational algebra (using aggregation γ):
-CNAME γ COUNT(SLID) (σ SLDATE ≥ '2023-01-01' ∧ SLDATE < '2024-01-01' (CUSTOMERS ⋈ SALES))
+```text
+RA:
+CNAME γ COUNT(SLID) (
+  σ SLDATE ≥ '2023-01-01' ∧ SLDATE < '2024-01-01'
+    (CUSTOMERS ⋈ SALES)
+)
+```
 
 *5 marks*
 
 ### Part d)
 
-SQL:
+```sql
 SELECT S.SNAME, SUM(P.PPRICE * SP.SPQUANTITY) AS TOTAL_SALES
 FROM STAFFS S
 JOIN SALES SL ON SL.SID = S.SID
 JOIN SALES_PRODUCTS SP ON SP.SLID = SL.SLID
 JOIN PRODUCTS P ON P.PID = SP.PID
 GROUP BY S.SID, S.SNAME;
+```
 
-Relational algebra (using aggregation γ):
-SNAME γ SUM(PPRICE × SPQUANTITY) (STAFFS ⋈ SALES ⋈ SALES_PRODUCTS ⋈ PRODUCTS)
+```text
+RA:
+SNAME γ SUM(PPRICE × SPQUANTITY)
+  (STAFFS ⋈ SALES ⋈ SALES_PRODUCTS ⋈ PRODUCTS)
+```
 
 *7 marks*
 
@@ -267,27 +286,67 @@ Source: `ICT502-2024-JUL` · 20 marks · `model_unofficial`
 
 ### Part a)
 
-The four blanks in Figure 1 (Query Processing) are: (i) Query (input to Query Decomposition); (ii) Query Optimisation (the stage that uses database statistics); (iii) Query Evaluation / Query Execution Plan (the optimised plan produced using statistics); (iv) Query Results (output of Runtime Query Execution).
+The four blanks in the Query Processing figure:
+
+| Blank | Stage / item | Role |
+|---|---|---|
+| (i) | Query | Input to Query Decomposition. |
+| (ii) | Query Optimisation | Stage that uses database statistics. |
+| (iii) | Query Evaluation / Query Execution Plan | The optimised plan produced using statistics. |
+| (iv) | Query Results | Output of Runtime Query Execution. |
+
+```mermaid
+%% caption: Query processing pipeline
+flowchart LR
+  Q[Query] --> D[Query Decomposition]
+  D --> O[Query Optimisation<br/>uses statistics]
+  O --> P[Query Evaluation /<br/>Execution Plan]
+  P --> E[Runtime Query Execution]
+  E --> R[Query Results]
+  classDef input fill:#FFF4D6,stroke:#B7791F,color:#5C3D00
+  classDef stage fill:#EAF2FB,stroke:#1F4E79,color:#102A43
+  classDef output fill:#E8F5E9,stroke:#2F855A,color:#1C4532
+  class Q input
+  class D,O,P,E stage
+  class R output
+```
 
 *4 marks*
 
 ### Part b)
 
-Two problems of a centralized database: (1) Single point of failure / poor reliability and availability — all data and processing sit on one site, so a crash or network loss makes the whole system unavailable and can lose data. (2) Bottleneck and poor scalability / high communication cost — all users and transactions contend for one server, so performance degrades as load and geographic spread grow, and remote users incur high communication delays and cost.
+| Problem of a centralized database | Explanation |
+|---|---|
+| Single point of failure / poor reliability and availability | All data and processing sit on one site, so a crash or network loss makes the whole system unavailable and can lose data. |
+| Bottleneck and poor scalability / high communication cost | All users and transactions contend for one server, so performance degrades as load and geographic spread grow; remote users incur high communication delays and cost. |
 
 *4 marks*
 
 ### Part c)
 
-i) Vertical fragmentation. The STAFF relation is split by columns (attributes) into a personal fragment and a work fragment, both sharing the key STAFFID so the original relation can be reconstructed by a join.
+### i) STAFF fragmentation type
 
-ii) Personal fragment: π(STAFFID, STAFFNAME, STAFFADDRESS, STAFFPHONE, STAFFEMAIL)(STAFF). Work fragment: π(STAFFID, STAFFSALARY, STAFFROLE, STAFFDEPT)(STAFF).
+**Vertical fragmentation.** STAFF is split by columns (attributes) into a personal fragment and a work fragment, both sharing the key STAFFID so the original relation can be reconstructed by a join.
 
-iii) Horizontal fragmentation (range/derived horizontal fragmentation on SALESDATE). The SALES relation is split by rows into three fragments according to the year ranges 2011–2015, 2016–2020 and 2021–2025.
+### ii) Personal and work fragments
 
-iv) F1 = σ(SALESDATE ≥ '2011-01-01' ∧ SALESDATE ≤ '2015-12-31')(SALES)
-F2 = σ(SALESDATE ≥ '2016-01-01' ∧ SALESDATE ≤ '2020-12-31')(SALES)
-F3 = σ(SALESDATE ≥ '2021-01-01' ∧ SALESDATE ≤ '2025-12-31')(SALES)
+```text
+Personal = π(STAFFID, STAFFNAME, STAFFADDRESS, STAFFPHONE, STAFFEMAIL)(STAFF)
+Work     = π(STAFFID, STAFFSALARY, STAFFROLE, STAFFDEPT)(STAFF)
+```
+
+### iii) SALES fragmentation type
+
+**Horizontal fragmentation** (range/derived horizontal fragmentation on SALESDATE). SALES is split by rows into three fragments according to the year ranges 2011–2015, 2016–2020 and 2021–2025.
+
+### iv) SALES fragments
+
+| Fragment | Predicate |
+|---|---|
+| F1 | σ(SALESDATE ≥ '2011-01-01' ∧ SALESDATE ≤ '2015-12-31')(SALES) |
+| F2 | σ(SALESDATE ≥ '2016-01-01' ∧ SALESDATE ≤ '2020-12-31')(SALES) |
+| F3 | σ(SALESDATE ≥ '2021-01-01' ∧ SALESDATE ≤ '2025-12-31')(SALES) |
+
 Reconstruction: SALES = F1 ∪ F2 ∪ F3.
 
 *12 marks*

@@ -115,6 +115,7 @@ Source: `ICT502-2025-JUL` · 20 marks · `model_unofficial`
 
 ### Part a)
 
+```sql
 CREATE TABLE TOURNAMENT (
   TourID NUMBER(10) PRIMARY KEY,
   TourName VARCHAR2(20) NOT NULL,
@@ -124,21 +125,29 @@ CREATE TABLE TOURNAMENT (
   CONSTRAINT chk_tour_dates CHECK (TourEndDate >= TourStartDate),
   CONSTRAINT chk_tour_prize CHECK (TourPrizePool >= 10000)
 );
+```
 
 *5 marks*
 
 ### Part b)
 
-i) SQL:
-SELECT m.MatchID, t.TourName, p1.PlyName AS "Name Player 1", p2.PlyName AS "Name Player 2", w.PlyName AS "Winner"
+### i) Matches won by a right-handed player
+
+```sql
+SELECT m.MatchID, t.TourName,
+       p1.PlyName AS "Name Player 1",
+       p2.PlyName AS "Name Player 2",
+       w.PlyName AS "Winner"
 FROM MATCH m
 JOIN TOURNAMENT t ON m.TourID = t.TourID
 JOIN PLAYERS p1 ON m.Player1 = p1.PlyID
 JOIN PLAYERS p2 ON m.Player2 = p2.PlyID
 JOIN PLAYERS w ON m.WinnerPlayer = w.PlyID
 WHERE w.PlyHand = 'Right-handed';
+```
 
-Relational Algebra:
+```text
+RA:
 π MatchID, TourName, PlyName1, PlyName2, WinnerName (
   σ WinnerHand = 'Right-handed' (
     MATCH ⋈ TourID=TourID TOURNAMENT
@@ -147,20 +156,26 @@ Relational Algebra:
           ⋈ WinnerPlayer=PlyID (ρ PlyID→WID, PlyName→WinnerName, PlyHand→WinnerHand PLAYERS)
   )
 )
+```
 
-ii) SQL:
+### ii) Number of players under 20 whose coach has no expertise
+
+```sql
 SELECT COUNT(*) AS "Number of Players"
 FROM PLAYERS p
 JOIN COACH c ON p.CoachID = c.CoachID
 WHERE MONTHS_BETWEEN(SYSDATE, p.PlyDOB) / 12 < 20
   AND c.CoachExpertise IS NULL;
+```
 
-Relational Algebra:
+```text
+RA:
 ℱ COUNT(PlyID) (
   σ (Age < 20) ∧ (CoachExpertise = NULL) (
     PLAYERS ⋈ CoachID=CoachID COACH
   )
 )
+```
 
 *15 marks*
 
@@ -374,87 +389,69 @@ Source: `ICT502-2024-JAN` · 20 marks · `model_unofficial`
 
 ### Part a)
 
-Entities, attributes, relationships (with cardinality/modality) and the resulting ERD.
+### Entities and attributes
 
-ENTITIES AND ATTRIBUTES (PK underlined, FK marked):
-1. TEAM — TeamID (PK), TeamName, TeamCity, CoachName, ContactNo
-2. PLAYER — PlayerID (PK), PlayerName, Age, Birthplace, Position, TeamID (FK to TEAM)
-3. MATCH — MatchID (PK), MatchDate, MatchVenue, HomeScore, AwayScore, ResultComment, WinningTeamID (FK to TEAM)
-4. REFEREE — RefereeID (PK), RefereeName, RefereeGrade, ContactNo
-5. MATCH_REFEREE (associative entity resolving M:N) — MatchID (PK, FK to MATCH), RefereeID (PK, FK to REFEREE), Designation (e.g. Centre Referee, Assistant Referee 1, Assistant Referee 2, Fourth Official)
+| Entity | Attributes and keys |
+|---|---|
+| TEAM | TeamID PK, TeamName, TeamCity, CoachName, ContactNo |
+| PLAYER | PlayerID PK, PlayerName, Age, Birthplace, Position, TeamID FK → TEAM |
+| MATCH | MatchID PK, MatchDate, MatchVenue, HomeScore, AwayScore, ResultComment, HomeTeamID FK, AwayTeamID FK, WinningTeamID FK |
+| REFEREE | RefereeID PK, RefereeName, RefereeGrade, ContactNo |
+| MATCH_REFEREE | MatchID PK/FK → MATCH, RefereeID PK/FK → REFEREE, Designation |
 
-RELATIONSHIPS:
-R1 TEAM (1) —— has —— (M) PLAYER
-   One team has many players; each player belongs to exactly one team.
-   Cardinality: 1:M (Team side 1, Player side M).
-   Modality: Team side partial (a team may exist with no player yet recorded); Player side mandatory (every player must belong to a team).
+### Relationships, cardinality and modality
 
-R2 TEAM (1) —— plays as home / away in —— (M) MATCH  (two participating teams)
-   Each match involves exactly two teams; a team plays many matches.
-   Cardinality: M:N between TEAM and MATCH, resolved by the two roles HomeTeam and AwayTeam (both FKs to TEAM in MATCH).
-   Modality: Match side mandatory (every match must have exactly two participating teams); Team side partial (a team may not yet have played a match).
+| Relationship | Cardinality | Modality |
+|---|---|---|
+| R1 TEAM — has — PLAYER | 1 : M | Team side partial (a team may have no player yet recorded); Player side mandatory (every player must belong to a team). |
+| R2 TEAM — plays as home/away in — MATCH | M : N resolved by HomeTeam and AwayTeam FKs | Match side mandatory (every match has exactly two participating teams); Team side partial. |
+| R3 TEAM — wins — MATCH | 1 : M | Match side mandatory (every match has a winning team, including on penalties for a draw); Team side partial. |
+| R4 MATCH — officiated by — REFEREE via MATCH_REFEREE | M : N | Match side mandatory (every match has referees); Referee side mandatory (each assignment references a match and a referee). Designation is an attribute of the relationship. |
 
-R3 TEAM (1) —— wins —— (M) MATCH
-   Each match has exactly one winning team; a team can win many matches.
-   Cardinality: 1:M (Team 1, Match M).
-   Modality: Match side mandatory (every match must have a winning team — for a draw the winner is decided on penalties and the penalty score is recorded in ResultComment); Team side partial (a team may win no match).
-
-R4 MATCH (M) —— officiated by —— (N) REFEREE, via MATCH_REFEREE
-   Each match has a few (many) referees; one referee takes part in many matches; the designation can differ per match, so Designation is an attribute of the relationship (stored in MATCH_REFEREE).
-   Cardinality: M:N.
-   Modality: Match side mandatory (every match must have at least one/few referees); Referee side mandatory (every referee assignment must reference a match and a referee).
-
-ASCII ERD:
-
-  TEAM (TeamID PK, TeamName, TeamCity, CoachName, ContactNo)
-    |1                         |1                    |1
-    | has                     | home/away          | wins
-    |M                         |M                    |M
-  PLAYER                    MATCH                 MATCH
-  (PlayerID PK,             (MatchID PK,          (WinningTeamID FK)
-   PlayerName, Age,          MatchDate, MatchVenue,
-   Birthplace, Position,     HomeScore, AwayScore,
-   TeamID FK)                ResultComment,
-                             HomeTeamID FK,
-                             AwayTeamID FK,
-                             WinningTeamID FK)
-                                  |M
-                                  | officiated by (Designation)
-                                  |N
-                             REFEREE
-                             (RefereeID PK, RefereeName,
-                              RefereeGrade, ContactNo)
-
-  MATCH_REFEREE (MatchID PK/FK, RefereeID PK/FK, Designation)
-
-Note: the M:N MATCH–REFEREE relationship is shown resolved through MATCH_REFEREE so that Designation (which changes per match) is correctly placed on the relationship.
+```mermaid
+%%{init: {'themeVariables': {'primaryColor': '#EAF2FB', 'primaryBorderColor': '#1F4E79', 'lineColor': '#1F4E79'}}}%%
+%% caption: Football league ERD
+erDiagram
+  TEAM ||--o{ PLAYER : "1 has 0..N"
+  TEAM ||--o{ MATCH : "1 home/away 0..N"
+  TEAM ||--o{ MATCH : "1 wins 0..N"
+  MATCH ||--|{ MATCH_REFEREE : "1 officiated by 1..N"
+  REFEREE ||--o{ MATCH_REFEREE : "1 assigned to 0..N"
+```
 
 *14 marks*
 
 ### Part b)
 
-A sample result set joining MATCH with TEAM twice (home and away) to show participating teams, score and result comment. Example rows (illustrative data):
+### Sample result set
 
-MatchID | MatchDate  | HomeTeam        | AwayTeam        | Score | ResultComment
-M01     | 2024-01-10 | Melaka United   | MBMB FC         | 2-1   | Melaka United won in normal time
-M02     | 2024-01-12 | Hang Tuah FC    | Melaka United   | 1-1   | Draw; penalty 4-3 to Hang Tuah FC
-M03     | 2024-01-15 | MBMB FC         | Hang Tuah FC    | 0-3   | Hang Tuah FC won comfortably
+| MatchID | MatchDate | HomeTeam | AwayTeam | Score | ResultComment |
+|---|---|---|---|---|---|
+| M01 | 2024-01-10 | Melaka United | MBMB FC | 2-1 | Melaka United won in normal time |
+| M02 | 2024-01-12 | Hang Tuah FC | Melaka United | 1-1 | Draw; penalty 4-3 to Hang Tuah FC |
+| M03 | 2024-01-15 | MBMB FC | Hang Tuah FC | 0-3 | Hang Tuah FC won comfortably |
 
-SQL used to extract it:
+```sql
 SELECT m.MatchID, m.MatchDate,
        h.TeamName AS HomeTeam,
        a.TeamName AS AwayTeam,
-       CONCAT(m.HomeScore,'-',m.AwayScore) AS Score,
+       CONCAT(m.HomeScore, '-', m.AwayScore) AS Score,
        m.ResultComment
 FROM MATCH m
 JOIN TEAM h ON m.HomeTeamID = h.TeamID
 JOIN TEAM a ON m.AwayTeamID = a.TeamID;
+```
 
 *4 marks*
 
 ### Part c)
 
-Indexes on non-primary key columns are important because queries frequently filter, join or sort on those columns (e.g. TeamName, MatchDate, PlayerName). Without an index the DBMS must perform a full table scan, which is slow as data grows. A suitable index on such columns speeds up SELECT ... WHERE, JOIN and ORDER BY operations and can enforce uniqueness where required. The trade-off is extra storage and slower INSERT/UPDATE/DELETE because the index must be maintained, so indexes should be chosen for columns used often in search and join conditions.
+| Aspect | Index on non-primary-key columns |
+|---|---|
+| Why useful | Queries frequently filter, join or sort on columns such as TeamName, MatchDate or PlayerName. Without an index the DBMS performs a full table scan, which is slow as data grows. |
+| Benefit | Speeds up SELECT ... WHERE, JOIN and ORDER BY, and can enforce uniqueness where required. |
+| Trade-off | Extra storage and slower INSERT/UPDATE/DELETE because the index must be maintained. |
+| Choice rule | Index columns used often in search and join conditions. |
 
 *2 marks*
 

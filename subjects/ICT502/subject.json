@@ -1,7 +1,7 @@
 {
   "code": "ICT502",
   "title": "Database Engineering",
-  "status": "coming_soon",
+  "status": "available",
   "type": "D",
   "order": 11,
   "has_practice_mode": false,
@@ -63,11 +63,11 @@
       "notes": "MinerU only; full ZIP and dossier retained; credentials never logged."
     },
     "publication": {
-      "allowed": false,
-      "basis": "Gate C not requested.",
-      "confirmed_by": "",
-      "confirmed_on": "",
-      "notes": "Do not publish until Gate C."
+      "allowed": true,
+      "basis": "Gate C approved by the owner on 2026-12-15 for the 20-seed ICT502 v2 Library.",
+      "confirmed_by": "owner",
+      "confirmed_on": "2026-12-15",
+      "notes": "Scoped publication: ICT502 v2 papers, schemes, manifest and subject metadata only; shared site index files may be refreshed."
     }
   },
   "plugins": {
@@ -94,5 +94,41 @@
     "keep_full_zip": true,
     "fallback": "page_crop"
   },
-  "scheme_template_path": "data/reference/ICT502/ICT502 SCHEME.docx"
+  "scheme_template_path": "data/reference/ICT502/ICT502 SCHEME.docx",
+  "documents": {
+    "versions": [
+      2
+    ],
+    "public_versions": [
+      2
+    ],
+    "labels": {
+      "2": "v2"
+    },
+    "v2_playbook_version": "3.0",
+    "v2_status": "V6 complete",
+    "v2_built_seeds": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "v2_publication": "published library-only on 2026-12-15 under Gate C; v1 is legacy and not public"
+  }
 }

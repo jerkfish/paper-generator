@@ -5,9 +5,9 @@
   "title": "Database Engineering",
   "type": "D",
   "strategy": "recycle",
-  "lifecycle_status": "in_progress",
+  "lifecycle_status": "complete",
   "created": "2026-11-22T10:55:45Z",
-  "updated": "2026-12-14T00:00:00Z",
+  "updated": "2026-12-15T00:45:00Z",
   "stages": {
     "pre_v0": {
       "status": "done",
@@ -165,20 +165,19 @@
       "notes": "Seeds 1-3 rebuilt and approved at Gate B 2026-11-29. Scheme answers use GFM tables for comparative/multi-attribute/numeric content and coloured Mermaid diagrams for flow/architecture/relationships; each seed ships scheme.md plus PDF."
     },
     "V6_library": {
-      "status": "in_progress",
+      "status": "done",
       "evidence": [
         "data/tracking/ict502/V6_REPORT.md",
         "outputs/web_cache/ICT502/manifest.json",
         "outputs/web_cache/ICT502/library_manifest.json",
         "outputs/web_cache/ICT502/library_manifest.md",
         "outputs/web_cache/ICT502/reuse_report.json",
+        "data/tracking/ict502/scheme_markdown/",
         "outputs/web_cache/ICT502/seed_01/",
         "outputs/web_cache/ICT502/seed_20/"
       ],
       "llm_cost_usd": 0.0,
-      "blockers": [
-        "11 of 20 library schemes still contain legacy ASCII/CLI answer formatting; a GFM/Mermaid pass is required before Gate C."
-      ],
+      "blockers": [],
       "human_approval": {
         "required": false,
         "approved": false,
@@ -186,11 +185,18 @@
         "on": "",
         "note": ""
       },
-      "notes": "V6 cache built deterministically: 20 seeds, 2000 marks, 53 distinct questions, max reuse 4, $0.00. Seeds 1-3 carry the Gate B-approved GFM/Mermaid formatting; 11 later schemes still contain legacy ASCII answer text, so V6 is not closed and Gate C is blocked."
+      "notes": "V6 Library complete: 20 seeds, 2000 marks, 53 distinct questions, max reuse 4, QA clean (0 problems), $0.00. Formatting pass applied to all 55 answers: GFM tables + coloured Mermaid diagrams; 0 ASCII diagrams in scheme PDFs/Markdown. Word PDF engine."
     },
     "V7_publish": {
-      "status": "pending",
-      "evidence": [],
+      "status": "done",
+      "evidence": [
+        "data/tracking/ict502/GATE_C_REPORT.md",
+        "outputs/public_bundle/library/ICT502/manifest.json",
+        "outputs/public_bundle/library/ICT502/papers/",
+        "outputs/public_bundle/library/ICT502/schemes/",
+        "outputs/r2_sync_state.json",
+        "outputs/r2_quota_ledger.json"
+      ],
       "llm_cost_usd": 0.0,
       "blockers": [],
       "human_approval": {
@@ -200,11 +206,16 @@
         "on": "",
         "note": ""
       },
-      "notes": ""
+      "notes": "Gate C approved 2026-12-15. ICT502 v2 bundle built and validated (20 papers, 20 schemes, 80 docs); 91 objects uploaded to R2 bucket exampapers; Worker papergen deployed (version bfa9e52b-ca6d-4f09-a73a-760774b2193c); live routes verified."
     },
     "V8_close_out": {
-      "status": "pending",
-      "evidence": [],
+      "status": "done",
+      "evidence": [
+        "subjects/ICT502/lifecycle_state.json",
+        "docs/ICT502.md",
+        "data/tracking/ict502/V6_REPORT.md",
+        "data/tracking/ict502/GATE_C_REPORT.md"
+      ],
       "llm_cost_usd": 0.0,
       "blockers": [],
       "human_approval": {
@@ -214,7 +225,7 @@
         "on": "",
         "note": ""
       },
-      "notes": ""
+      "notes": "Close-out complete. Pre-V0 through V8 done; Gate A/B/C approved; published library-only at https://uitmpapergen.download/ict502/. Safety scan ok; 468 tests passed, 12 skipped; Worker 7 passed."
     }
   },
   "gates": {
@@ -243,10 +254,14 @@
       ]
     },
     "C": {
-      "status": "pending",
-      "by": "",
-      "on": "",
-      "evidence": []
+      "status": "approved",
+      "by": "owner",
+      "on": "2026-12-15",
+      "evidence": [
+        "data/tracking/ict502/GATE_C_REPORT.md",
+        "outputs/public_bundle/library/ICT502/manifest.json",
+        "outputs/web_cache/ICT502/manifest.json"
+      ]
     }
   },
   "bank": {
@@ -288,5 +303,5 @@
       "V8_close_out": 0.0
     }
   },
-  "stop_reason": "Resumed by owner 2026-12-14. Applying GFM/Mermaid formatting pass to all remaining ICT502 answers before rebuilding V6."
+  "stop_reason": "ICT502 complete: V8 close-out done; published library-only on 2026-12-15 under Gate C."
 }

@@ -9,51 +9,71 @@ Source: `ICT502-2024-JAN` · 20 marks · `model_unofficial`
 
 ### Part a)
 
-Naïve users are end users who have little or no knowledge of the database or DBMS and interact with it only indirectly, through pre-written application programs, menus, forms or reports (e.g. a cashier entering a sale, a clerk printing a report). They do not write queries and are unaware of the underlying schema. Sophisticated users are end users with a good understanding of the database structure and the DBMS; they interact directly with the database by writing their own queries and reports using tools such as SQL, query languages or report generators (e.g. analysts, engineers, managers who query data themselves).
+| User type | Knowledge and interaction |
+|---|---|
+| Naïve users | Little or no knowledge of the database or DBMS; interact indirectly through pre-written application programs, menus, forms or reports (e.g. a cashier entering a sale, a clerk printing a report). They do not write queries and are unaware of the schema. |
+| Sophisticated users | Good understanding of the database structure and DBMS; interact directly by writing their own queries and reports using SQL, query languages or report generators (e.g. analysts, engineers, managers who query data themselves). |
 
 *4 marks*
 
 ### Part b)
 
-i) The suitable ROLAP model is a star schema built on the relational tables. SALES is the fact table: its measures are the sale event (SLID, SLDATE) and its foreign keys SID, FID and STID link to the dimension tables. The dimension tables are STAFFS (staff who made the sale), FOODS (food sold) and STORES (store where the sale occurred). Each dimension has a surrogate/primary key that is referenced by the fact table, giving one central fact table surrounded by three denormalised dimension tables.
+### i) ROLAP model
 
-ii) ROLAP star schema (ASCII):
+A star schema built on the relational tables. SALES is the fact table: its measures are the sale event (SLID, SLDATE) and its foreign keys SID, FID and STID link to the dimension tables. The dimension tables are STAFFS (staff who made the sale), FOODS (food sold) and STORES (store where the sale occurred). Each dimension has a surrogate/primary key referenced by the fact table.
 
-            STAFFS (SID, SNAME, SADDRESS, SEMAIL, SSALARY, SPHONE)
-                                   | 1
-                                   |
-                                   | N
-  FOODS (FID, FNAME, FPRICE, FDETAILS) --- N --- SALES (SLID, SLDATE, SID, FID, STID) --- N --- STORES (STID, STNAME, STADDRESS, STPHONE)
+| Table | Type | Key | Attributes |
+|---|---|---|---|
+| SALES | Fact | SLID PK | SLDATE; FKs SID, FID, STID |
+| STAFFS | Dimension | SID PK | SNAME, SADDRESS, SEMAIL, SSALARY, SPHONE |
+| FOODS | Dimension | FID PK | FNAME, FPRICE, FDETAILS |
+| STORES | Dimension | STID PK | STNAME, STADDRESS, STPHONE |
 
-  - SALES is the fact table; PK = SLID; FKs = SID -> STAFFS, FID -> FOODS, STID -> STORES.
-  - STAFFS, FOODS and STORES are dimension tables, each 1:N to SALES.
-  - Measures/attributes of the fact: SLID, SLDATE (and the three FKs).
+### ii) ROLAP star schema
 
-iii) No, the model in (ii) is a star schema, not a snowflake schema, because each dimension is a single flat (denormalised) table. It can be extended to a snowflake schema by normalising the dimensions into sub-dimensions, e.g.:
+```mermaid
+%%{init: {'themeVariables': {'primaryColor': '#EAF2FB', 'primaryBorderColor': '#1F4E79', 'lineColor': '#1F4E79'}}}%%
+%% caption: ROLAP star schema for SALES
+erDiagram
+  STAFFS ||--o{ SALES : "1:N"
+  FOODS ||--o{ SALES : "1:N"
+  STORES ||--o{ SALES : "1:N"
+```
 
-  - STORES -> STORE_ADDRESS (STADDRESS) and STORE_PHONE (STPHONE) sub-dimensions, or split address into street/city.
-  - STAFFS -> STAFF_ADDRESS (SADDRESS) and STAFF_CONTACT (SEMAIL, SPHONE) sub-dimensions.
-  - FOODS -> FOOD_DETAILS (FDETAILS) sub-dimension.
+SALES is the fact table; PK = SLID; FKs = SID → STAFFS, FID → FOODS, STID → STORES. STAFFS, FOODS and STORES are dimension tables, each 1:N to SALES.
 
-  Example snowflake:
+### iii) Star or snowflake?
 
-  SALES (SLID, SLDATE, SID, FID, STID)
-    SID -> STAFFS (SID, SNAME, SADDRESS_ID, SCONTACT_ID)
-             SADDRESS_ID -> STAFF_ADDRESS (SADDRESS_ID, SADDRESS)
-             SCONTACT_ID -> STAFF_CONTACT (SCONTACT_ID, SEMAIL, SPHONE)
-    FID -> FOODS (FID, FNAME, FPRICE, FDETAILS_ID)
-             FDETAILS_ID -> FOOD_DETAILS (FDETAILS_ID, FDETAILS)
-    STID -> STORES (STID, STNAME, STADDRESS_ID, STPHONE_ID)
-             STADDRESS_ID -> STORE_ADDRESS (STADDRESS_ID, STADDRESS)
-             STPHONE_ID -> STORE_PHONE (STPHONE_ID, STPHONE)
+No — the model in (ii) is a **star schema**, not a snowflake schema, because each dimension is a single flat (denormalised) table. It can be extended to a snowflake by normalising the dimensions into sub-dimensions:
 
-  This produces a central fact table with normalised dimension hierarchies (snowflake).
+| Dimension | Possible snowflake sub-dimensions |
+|---|---|
+| STORES | STORE_ADDRESS (STADDRESS), STORE_PHONE (STPHONE), or split address into street/city. |
+| STAFFS | STAFF_ADDRESS (SADDRESS) and STAFF_CONTACT (SEMAIL, SPHONE). |
+| FOODS | FOOD_DETAILS (FDETAILS). |
+
+```text
+SALES (SLID, SLDATE, SID, FID, STID)
+  SID  → STAFFS (SID, SNAME, SADDRESS_ID, SCONTACT_ID)
+           SADDRESS_ID → STAFF_ADDRESS (SADDRESS_ID, SADDRESS)
+           SCONTACT_ID → STAFF_CONTACT (SCONTACT_ID, SEMAIL, SPHONE)
+  FID  → FOODS (FID, FNAME, FPRICE, FDETAILS_ID)
+           FDETAILS_ID → FOOD_DETAILS (FDETAILS_ID, FDETAILS)
+  STID → STORES (STID, STNAME, STADDRESS_ID, STPHONE_ID)
+           STADDRESS_ID → STORE_ADDRESS (STADDRESS_ID, STADDRESS)
+           STPHONE_ID → STORE_PHONE (STPHONE_ID, STPHONE)
+```
+
+This produces a central fact table with normalised dimension hierarchies (snowflake).
 
 *12 marks*
 
 ### Part c)
 
-Data mining is the process of automatically discovering previously unknown, valid, potentially useful patterns, correlations, trends and rules from large volumes of data (often in a data warehouse) using techniques such as classification, clustering, association rule mining and prediction. Example in education: analysing student records (attendance, grades, LMS activity) to predict which students are at risk of failing or dropping out, or to find associations between study habits and performance, so that lecturers can intervene early.
+| Aspect | Data mining |
+|---|---|
+| Definition | Automatically discovering previously unknown, valid, potentially useful patterns, correlations, trends and rules from large volumes of data using classification, clustering, association rule mining and prediction. |
+| Education example | Analyse student records (attendance, grades, LMS activity) to predict which students are at risk of failing or dropping out, or find associations between study habits and performance, so lecturers can intervene early. |
 
 *4 marks*
 
@@ -81,75 +101,108 @@ Source: `ICT502-2018-DEC` · 20 marks · `model_unofficial`
 
 ### Part a)
 
+```sql
 ALTER TABLE BRANCH
   MODIFY BRADDRESS VARCHAR(30);
 
 ALTER TABLE BRANCH
   MODIFY BRCAPACITY NUMBER(5);
+```
 
 *2 marks*
 
 ### Part b)
 
+```sql
 INSERT INTO BRANCH (BRID, BRNAME, BRADDRESS, BRMANAGERNO)
-VALUES (2288, 'JASIN BESTARI', 'NO 30, JALAN ILMU 2, BANDAR JASIN BESTARI, 77000, JASIN, MELAKA', 101);
+VALUES (2288, 'JASIN BESTARI',
+        'NO 30, JALAN ILMU 2, BANDAR JASIN BESTARI, 77000, JASIN, MELAKA',
+        101);
+```
 
 *2 marks*
 
 ### Part c)
 
-A COMMIT permanently saves the inserted row(s) to the database. Until a COMMIT is issued, the INSERT is part of an uncommitted transaction: the change is only visible to the current session, it holds locks on the affected rows/table, and it can still be rolled back or lost if the session terminates abnormally. COMMIT makes the change durable (survives failure), releases the locks, and makes the new data visible to other users/sessions.
+| Stage | INSERT before COMMIT | INSERT after COMMIT |
+|---|---|---|
+| Visibility | Only the current session can see the new row. | The new data is visible to other users and sessions. |
+| Locks | Locks are held on the affected rows/table. | Locks are released. |
+| Durability | The change can still be rolled back or lost if the session terminates abnormally. | The change is permanent and survives failure. |
 
 *2 marks*
 
 ### Part d)
 
-i) SQL:
+### i) Agents who are not supervisors
+
+```sql
 SELECT *
 FROM AGENT
-WHERE AGID NOT IN (SELECT SUPERVISORID
-                   FROM AGENT
-                   WHERE SUPERVISORID IS NOT NULL);
+WHERE AGID NOT IN (
+  SELECT SUPERVISORID FROM AGENT WHERE SUPERVISORID IS NOT NULL
+);
+```
 
-Relational Algebra:
-π AGID, AGNAME, AGPHONE, AGEMAIL, BRID, SUPERVISORID (AGENT) −
-π AGID, AGNAME, AGPHONE, AGEMAIL, BRID, SUPERVISORID (AGENT ⋈ AGID = SUPERVISORID ρ S(AGENT))
+```text
+RA:
+π AGID, AGNAME, AGPHONE, AGEMAIL, BRID, SUPERVISORID (AGENT)
+−
+π AGID, AGNAME, AGPHONE, AGEMAIL, BRID, SUPERVISORID
+  (AGENT ⋈ AGID = SUPERVISORID ρ_S(AGENT))
+```
 
-(Equivalently: AGENT − π all AGENT attributes (AGENT ⋈ AGID = SUPERVISORID ρ S(AGENT)))
+### ii) Allowed quantity per product for Yusof on 22 August 2018
 
-ii) SQL:
+```sql
 SELECT P.PRODNAME,
        (100 - NVL(SUM(BP.QUANTITY), 0)) AS TOTAL_ALLOWED_QUANTITY
 FROM PRODUCT P
 LEFT JOIN BOOK_PRODUCT BP ON P.PRODID = BP.PRODID
 LEFT JOIN BOOKING B ON BP.BOOKID = B.BOOKID
-     AND B.BOOKDATE = DATE '2018-08-22'
-     AND B.AGID = (SELECT AGID FROM AGENT WHERE AGNAME = 'Yusof')
+  AND B.BOOKDATE = DATE '2018-08-22'
+  AND B.AGID = (SELECT AGID FROM AGENT WHERE AGNAME = 'Yusof')
 GROUP BY P.PRODID, P.PRODNAME;
+```
 
-Relational Algebra (allowed quantity per product for Yusof on 22 Aug 2018):
+```text
 Let Y = π AGID (σ AGNAME = 'Yusof' (AGENT))
-Let Q = π PRODID, QUANTITY (σ BOOKDATE = '22-08-2018' (BOOKING) ⋈ BOOK_PRODUCT ⋈ Y)
+Let Q = π PRODID, QUANTITY
+          (σ BOOKDATE = '22-08-2018' (BOOKING) ⋈ BOOK_PRODUCT ⋈ Y)
 Result = π PRODNAME, (100 − SUM(QUANTITY)) (PRODUCT ⟕ PRODID Q)
+```
 
-iii) SQL:
+### iii) Branch managed by Aiman Tino
+
+```sql
 SELECT B.*
 FROM BRANCH B
 JOIN AGENT A ON B.BRMANAGERNO = A.AGID
 WHERE A.AGNAME = 'Aiman Tino';
+```
 
-Relational Algebra:
-π BRID, BRNAME, BRADDRESS, BRMANAGERNO (BRANCH ⋈ BRMANAGERNO = AGID σ AGNAME = 'Aiman Tino' (AGENT))
+```text
+RA:
+π BRID, BRNAME, BRADDRESS, BRMANAGERNO
+  (BRANCH ⋈ BRMANAGERNO = AGID σ AGNAME = 'Aiman Tino' (AGENT))
+```
 
-iv) SQL:
+### iv) Agents with booking information
+
+```sql
 SELECT A.AGID, A.AGNAME, A.AGPHONE, A.AGEMAIL, A.BRID, A.SUPERVISORID,
        NVL(TO_CHAR(B.BOOKID), 'No Booking Made') AS BOOKING_INFO
 FROM AGENT A
 LEFT OUTER JOIN BOOKING B ON A.AGID = B.AGID;
+```
 
-Relational Algebra:
+```text
+RA:
 AGENT ⟕ AGID = AGID BOOKING
-(i.e. π AGENT.*, BOOKID, BOOKDATE, BOOKADDRESS, BOOKPRICE (AGENT ⟕ AGID = AGID BOOKING), with NULL booking attributes replaced by 'No Booking Made')
+(π AGENT.*, BOOKID, BOOKDATE, BOOKADDRESS, BOOKPRICE
+ (AGENT ⟕ AGID = AGID BOOKING), with NULL booking attributes replaced
+ by 'No Booking Made')
+```
 
 *14 marks*
 
@@ -182,48 +235,75 @@ Source: `ICT502-2019-JUN` · 20 marks · `model_unofficial`
 
 ### Part a)
 
-The failure is a media/disk failure (non-volatile storage failure) — more precisely, the deposit transaction was not durably committed: the RM1,000 update was lost because the write of the updated page to disk failed (or the transaction aborted after the CDM accepted the cash), so the account balance on the database does not reflect the deposit. It is a transaction/system failure whose effects were not undone/redone correctly, i.e. the deposit was lost (lost update / failure with loss of the database update).
+| Aspect | Detail |
+|---|---|
+| Failure type | Media/disk failure (non-volatile storage failure), or a transaction/system failure where the deposit was not durably committed. |
+| What happened | The RM1,000 deposit update was lost because the write of the updated page to disk failed (or the transaction aborted after the CDM accepted the cash). |
+| Result | The account balance does not reflect the deposit — the deposit was lost (lost update / failure with loss of the database update). |
 
 *3 marks*
 
 ### Part b)
 
-i) Problems in Table 2.0:
-(1) Lost update / dirty read (uncommitted dependency): Transaction 2 reads X and Y and updates X and Y while Transaction 1 is still running; Transaction 1 reads X before T2 writes it and reads Y after T2 has written it, so T1's SUM mixes old and new values. T1 also reads Y after T2 wrote Y but before T2 commits (dirty read), and T2's update of X overwrites the value T1 read (lost update).
-(2) Inconsistent analysis (unrepeatable read): T1 computes S1 = Sum + X using the old X = 520, then reads Y = 280 after T2 changed it, giving S2 = 520 + 280 = 800 instead of the correct 520 + 380 = 900 (or 720 + 280 = 1000 after T2). The sum is therefore wrong — an inconsistent retrieval.
-(3) The transactions are not serializable: the interleaving is equivalent to neither T1 then T2 nor T2 then T1, so the schedule is incorrect.
+### i) Problems in Table 2.0
 
-ii) Locks needed:
-- Transaction 1: shared (read) locks on X and Y — S-lock(X) and S-lock(Y) — because it only reads X and Y to compute the sum.
-- Transaction 2: exclusive (write) locks on X and Y — X-lock(X) and X-lock(Y) — because it reads and updates both X and Y.
+| Problem | Detail |
+|---|---|
+| Lost update / dirty read | T2 reads and updates X and Y while T1 is still running. T1 reads X before T2 writes it and reads Y after T2 writes it, so T1's SUM mixes old and new values. T1 also reads Y after T2 wrote Y but before T2 commits (dirty read), and T2's update of X overwrites the value T1 read (lost update). |
+| Inconsistent analysis | T1 computes S1 = Sum + X using old X = 520, then reads Y = 280 after T2 changed it, giving S2 = 520 + 280 = 800 instead of 900 (or 1000 after T2). The sum is wrong. |
+| Not serializable | The interleaving is equivalent to neither T1 then T2 nor T2 then T1. |
 
-iii) Solution using two-phase locking (2PL):
+### ii) Locks needed
 
-Time | Transaction 1 | Transaction 2
------|---------------|---------------
-t1 | Start | 
-t2 | Sum = 0 | Start
-t3 | S-lock(X) granted; Read X | 
-t4 | S1 = Sum + X (=520) | request X-lock(X) — waits (T1 holds S-lock on X)
-t5 | S-lock(Y) granted; Read Y | waits
-t6 | S2 = S1 + Y (=520+380=900) | waits
-t7 | Commit; release S-lock(X), S-lock(Y) | 
-t8 | | X-lock(X) granted; Read X (=520)
-t9 | | X = X + 200 (=720); Write X
-t10 | | X-lock(Y) granted; Read Y (=380)
-t11 | | Y = Y - 100 (=280); Write Y
-t12 | | Commit; release X-lock(X), X-lock(Y)
+| Transaction | Locks | Reason |
+|---|---|---|
+| T1 | S-lock(X) and S-lock(Y) | It only reads X and Y to compute the sum. |
+| T2 | X-lock(X) and X-lock(Y) | It reads and updates both X and Y. |
 
-Result: T1 computes the correct sum 900 (or, if T2 runs first, 720 + 280 = 1000); the schedule is serializable and free of lost update/dirty read/inconsistent analysis. Locks are held until commit (strict 2PL), preventing the problem.
+### iii) Solution using two-phase locking
+
+| Time | Transaction 1 | Transaction 2 |
+|---|---|---|
+| t1 | Start |  |
+| t2 | Sum = 0 | Start |
+| t3 | S-lock(X) granted; Read X |  |
+| t4 | S1 = Sum + X (=520) | request X-lock(X) — waits (T1 holds S-lock on X) |
+| t5 | S-lock(Y) granted; Read Y | waits |
+| t6 | S2 = S1 + Y (=520+380=900) | waits |
+| t7 | Commit; release S-lock(X), S-lock(Y) |  |
+| t8 |  | X-lock(X) granted; Read X (=520) |
+| t9 |  | X = X + 200 (=720); Write X |
+| t10 |  | X-lock(Y) granted; Read Y (=380) |
+| t11 |  | Y = Y − 100 (=280); Write Y |
+| t12 |  | Commit; release X-lock(X), X-lock(Y) |
+
+T1 computes the correct sum 900 (or, if T2 runs first, 720 + 280 = 1000); the schedule is serializable and free of lost update, dirty read and inconsistent analysis. Strict 2PL holds locks until commit.
 
 *13 marks*
 
 ### Part c)
 
-(i) Current page table (the page table pointing to the current/live database pages).
-(ii) Shadow page table (the page table pointing to the shadow/old consistent copy of the database pages).
+| Page table | Role |
+|---|---|
+| Current page table | Points to the current/live database pages. |
+| Shadow page table | Points to the shadow/old consistent copy of the database pages. |
 
-Shadow paging recovery concept: The database is made up of pages; a page table maps logical page numbers to physical disk pages. Two page tables are maintained: the current page table and the shadow page table. During a transaction, updates are written to new (free) pages and the current page table is changed to point to these new pages; the shadow page table is left unchanged and continues to point to the original, consistent pages. On commit, the current page table becomes the new shadow page table (the pointer to the page table is updated atomically), so the committed state is durable. If the transaction fails or the system crashes before commit, recovery simply discards the current page table and restores the shadow page table, which still points to the pre-transaction consistent database — no undo/redo is needed. Thus shadow paging provides atomicity and durability by switching between two page tables.
+```mermaid
+%% caption: Shadow paging recovery flow
+flowchart LR
+  S["Shadow page table<br/>page 1 → A"] --> C{"Transaction updates page 1"}
+  C -->|"write new block A'"| N["Current page table<br/>page 1 → A'"]
+  N -->|"COMMIT"| K["Make CPT the new SPT<br/>keep A'"]
+  N -->|"FAILURE / ABORT"| R["Discard CPT<br/>restore SPT → A"]
+  classDef state fill:#EAF2FB,stroke:#1F4E79,color:#102A43
+  classDef commit fill:#E8F5E9,stroke:#2F855A,color:#1C4532
+  classDef recovery fill:#FDECEA,stroke:#C53030,color:#742A2A
+  class S,N,C state
+  class K commit
+  class R recovery
+```
+
+Two page tables are maintained: the current page table and the shadow page table. Updates are written to new free pages and the current page table is changed to point to them; the shadow page table stays unchanged and points to the original consistent pages. On commit, the current page table becomes the new shadow page table (the pointer update is atomic). On failure, recovery discards the current page table and restores the shadow page table — no undo/redo is needed.
 
 *4 marks*
 
@@ -354,77 +434,57 @@ Source: `ICT502-2019-DEC` · 20 marks · `model_unofficial`
 
 ### Part a)
 
-The ERD is most widely used at the conceptual (external/conceptual) level — specifically the conceptual level of the ANSI-SPARC three-level architecture. The conceptual level describes the enterprise's data in a DBMS-independent, high-level way (entities, attributes, relationships, constraints) without concern for physical storage or the specific DBMS, which is exactly what an ERD models. (It may also be used to derive external views, but its principal and most widespread use is the conceptual schema.)
+The ERD is most widely used at the **conceptual level** of the ANSI-SPARC three-level architecture. The conceptual level describes the enterprise's data in a DBMS-independent, high-level way (entities, attributes, relationships and constraints) without concern for physical storage or the specific DBMS — exactly what an ERD models. It may also be used to derive external views, but its principal use is the conceptual schema.
 
 *2 marks*
 
 ### Part b)
 
-Entities, keys and attributes:
+### Entities and attributes
 
-1. PROGRAM (ProgramID [PK], ProgramName, ...)
-2. STAFF (StaffID [PK], StaffName, ...)
-3. EVENT (EventID [PK], EventName, EventDate, ... , StaffID [FK -> STAFF])
-4. STUDENT (StudentID [PK], StudentName, Email, PhoneNo, Address, ProgramID [FK -> PROGRAM], StudentType)
-   - Supertype/subtype on StudentType: LOCAL_STUDENT (StudentID [PK][FK -> STUDENT], ICNo) and INTERNATIONAL_STUDENT (StudentID [PK][FK -> STUDENT], PassportNo, PassportExpiryDate).
-5. FEEDBACK (FeedbackID [PK], FeedbackText/Rating, FeedbackDate, StudentID [FK -> STUDENT], EventID [FK -> EVENT]) — the associative entity resolving the M:N between STUDENT and EVENT.
+| Entity | Attributes and keys |
+|---|---|
+| PROGRAM | ProgramID PK, ProgramName |
+| STAFF | StaffID PK, StaffName |
+| EVENT | EventID PK, EventName, EventDate, StaffID FK → STAFF |
+| STUDENT | StudentID PK, StudentName, Email, PhoneNo, Address, ProgramID FK → PROGRAM, StudentType |
+| LOCAL_STUDENT | StudentID PK/FK → STUDENT, ICNo |
+| INTERNATIONAL_STUDENT | StudentID PK/FK → STUDENT, PassportNo, PassportExpiryDate |
+| FEEDBACK | FeedbackID PK, FeedbackText/Rating, FeedbackDate, StudentID FK → STUDENT, EventID FK → EVENT |
 
-Relationships and multiplicities (min..max):
-- PROGRAM (1..1) — enrolled by — (0..*) STUDENT: one program has many students; each student enrols in exactly one program.
-- STAFF (0..1) — manages — (1..1) EVENT: each event has exactly one responsible staff; a staff manages zero or many events.
-- STUDENT (0..*) — gives — (0..*) EVENT, implemented via FEEDBACK: a student gives zero or many feedbacks; an event receives zero or many feedbacks; each feedback is given by exactly one student about exactly one event.
-- STUDENT (1..1) — is a — (0..1) LOCAL_STUDENT / (0..1) INTERNATIONAL_STUDENT: disjoint, total specialization (every student is either local or international, never both).
+### Relationships and multiplicities
 
-ASCII ERD:
+| Relationship | Multiplicity (min..max) | Rule |
+|---|---|---|
+| PROGRAM — enrolled by — STUDENT | PROGRAM (1..1) — STUDENT (0..*) | One program has many students; each student enrols in exactly one program. |
+| STAFF — manages — EVENT | STAFF (0..1) — EVENT (1..1) | Each event has exactly one responsible staff; a staff manages zero or many events. |
+| STUDENT — gives — EVENT via FEEDBACK | STUDENT (0..*) — EVENT (0..*) | A student gives zero or many feedbacks; an event receives zero or many feedbacks; each feedback is given by exactly one student about exactly one event. |
+| STUDENT — is a — LOCAL_STUDENT / INTERNATIONAL_STUDENT | STUDENT (1..1) — subtype (0..1) | Disjoint, total specialization: every student is either local or international, never both. |
 
-  PROGRAM
-  PK ProgramID
-     ProgramName
-        | 1
-        |
-        | enrolled by
-        |
-        | 0..*
-  STUDENT
-  PK StudentID
-     StudentName
-     Email
-     PhoneNo
-     Address
-  FK ProgramID -> PROGRAM
-     StudentType (discriminator)
-        | 1
-        +---------------------+
-        |                     |
-   LOCAL_STUDENT      INTERNATIONAL_STUDENT
-   PK/FK StudentID    PK/FK StudentID
-   ICNo               PassportNo
-                      PassportExpiryDate
-
-  STUDENT 0..* ---- gives ---- 0..* EVENT
-                 (resolved by)
-                 FEEDBACK
-                 PK FeedbackID
-                 FeedbackText/Rating
-                 FeedbackDate
-                 FK StudentID -> STUDENT
-                 FK EventID -> EVENT
-
-  STAFF 0..1 ---- manages ---- 1..1 EVENT
-  STAFF: PK StaffID, StaffName
-  EVENT: PK EventID, EventName, EventDate, FK StaffID -> STAFF
+```mermaid
+%%{init: {'themeVariables': {'primaryColor': '#EAF2FB', 'primaryBorderColor': '#1F4E79', 'lineColor': '#1F4E79'}}}%%
+%% caption: University feedback ERD
+erDiagram
+  PROGRAM ||--o{ STUDENT : "1..1 enrols 0..N"
+  STAFF ||--o{ EVENT : "0..1 manages 1..M"
+  STUDENT ||--o{ FEEDBACK : "1..1 gives 0..N"
+  EVENT ||--o{ FEEDBACK : "1..1 receives 0..N"
+  STUDENT ||--o| LOCAL_STUDENT : "ISA disjoint total"
+  STUDENT ||--o| INTERNATIONAL_STUDENT : "ISA disjoint total"
+```
 
 *14 marks*
 
 ### Part c)
 
-Chosen relationship: STAFF (0..1) — manages — (1..1) EVENT.
+Chosen relationship: **STAFF (0..1) — manages — (1..1) EVENT**.
 
-Participation constraints:
-- EVENT side: total (mandatory) participation — every event must have exactly one responsible staff, so the minimum multiplicity on the Event side is 1. The StaffID foreign key in EVENT cannot be null.
-- STAFF side: partial (optional) participation — a staff member need not manage any event (minimum 0), but may manage many (maximum *).
+| Participation side | Type | Meaning |
+|---|---|---|
+| EVENT side | Total (mandatory) | Every event must have exactly one responsible staff, so the minimum multiplicity is 1; StaffID in EVENT cannot be null. |
+| STAFF side | Partial (optional) | A staff member need not manage any event (minimum 0) but may manage many (maximum *). |
 
-So the relationship is 1:N from Staff to Event with total participation on the Event side and partial participation on the Staff side.
+So the relationship is 1:N from STAFF to EVENT with total participation on the EVENT side and partial participation on the STAFF side.
 
 *4 marks*
 

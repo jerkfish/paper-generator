@@ -188,6 +188,22 @@ def test_markdown_table_and_mermaid_detection():
     assert "```mermaid" in markdown
 
 
+def test_every_bank_answer_has_formatted_markdown():
+    import json
+    from pathlib import Path
+
+    answers = json.loads(
+        Path("data/tracking/ict502/bank/answers.json").read_text(
+            encoding="utf-8"))["by_qid"]
+    for qid, answer in answers.items():
+        for subpart in answer.get("subparts") or []:
+            label = str(subpart.get("label") or "")
+            markdown = _scheme_markdown(qid, label)
+            assert markdown, f"{qid} part {label!r} has no markdown"
+            assert "ASCII" not in markdown.upper()
+    assert _scheme_markdown("ICT502-2025-FEB-Q4", "")
+
+
 def test_library_plans_hit_20_seeds_within_reuse_cap():
     plans = build_plans(20)
     assert len(plans) == 20

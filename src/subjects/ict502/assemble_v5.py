@@ -1255,6 +1255,19 @@ def build_seed(seed: int, out_dir: Path | None = None,
             "scheme_pdf": str(scheme_pdf),
             "scheme_md": str(scheme_md),
         },
+        "document_versions": {
+            "2": {
+                "label": "v2",
+                "playbook_version": "3.0",
+                "built": datetime.now(timezone.utc).timestamp(),
+                "files": {
+                    "paper_docx": str(paper),
+                    "paper_pdf": str(paper_pdf),
+                    "scheme_docx": str(scheme),
+                    "scheme_pdf": str(scheme_pdf),
+                },
+            },
+        },
     }
     save_json(target / "meta.json", meta)
     save_json(target / "evidence.json", {

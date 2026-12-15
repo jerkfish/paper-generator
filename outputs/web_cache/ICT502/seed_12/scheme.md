@@ -9,62 +9,63 @@ Source: `ICT502-2023-JUL` · 20 marks · `model_unofficial`
 
 ### Part a)
 
-Simplicity criteria in producing an optimal data model mean that the model should be as easy to understand and as uncomplicated as possible while still meeting all requirements. The model should: (1) contain only the entities, attributes and relationships that are actually needed — no redundant or derived data and no unnecessary entities; (2) use clear, meaningful and consistent names for entities, attributes and relationships; (3) avoid unnecessary complexity such as over-use of supertypes/subtypes, recursive relationships or many-to-many relationships where a simpler structure suffices; (4) be easy for users, designers and developers to read and communicate, so that it can be validated with the client and later implemented without ambiguity. In short, the simplest model that fully satisfies the requirements is preferred.
+| Simplicity criterion | Requirement |
+|---|---|
+| Only necessary elements | Contain only the entities, attributes and relationships actually needed — no redundant or derived data and no unnecessary entities. |
+| Clear names | Use clear, meaningful and consistent names for entities, attributes and relationships. |
+| Avoid unnecessary complexity | Avoid over-use of supertypes/subtypes, recursive relationships or many-to-many relationships where a simpler structure suffices. |
+| Easy to read and validate | Easy for users, designers and developers to read and communicate so the model can be validated with the client and implemented without ambiguity. |
+
+In short, the simplest model that fully satisfies the requirements is preferred.
 
 *2 marks*
 
 ### Part b)
 
-Entities, attributes and keys:
+### Entities and attributes
 
-1. PATIENT (PatientIC [PK], FullName, PhoneNo, Address, Occupation)
-2. STAFF (StaffID [PK], StaffName, StaffPhone, StaffAddress)
-3. DOCTOR — subtype of STAFF (StaffID [PK/FK to STAFF], LicenseNo, Expertise)
-4. TREATMENT (TreatmentID [PK], TreatmentDate, ConditionDescription, PatientIC [FK to PATIENT], DoctorStaffID [FK to DOCTOR], RegisteredByStaffID [FK to STAFF])
-5. MEDICINE (MedicineID [PK], MedicineName, MedicineType, Dosage)
-6. PRESCRIPTION — associative entity resolving the M:N between TREATMENT and MEDICINE (TreatmentID [PK/FK to TREATMENT], MedicineID [PK/FK to MEDICINE], Quantity, Instructions)
+| Entity | Attributes and keys |
+|---|---|
+| PATIENT | PatientIC PK, FullName, PhoneNo, Address, Occupation |
+| STAFF | StaffID PK, StaffName, StaffPhone, StaffAddress |
+| DOCTOR | StaffID PK/FK → STAFF, LicenseNo, Expertise |
+| TREATMENT | TreatmentID PK, TreatmentDate, ConditionDescription, PatientIC FK → PATIENT, DoctorStaffID FK → DOCTOR, RegisteredByStaffID FK → STAFF |
+| MEDICINE | MedicineID PK, MedicineName, MedicineType, Dosage |
+| PRESCRIPTION | TreatmentID PK/FK → TREATMENT, MedicineID PK/FK → MEDICINE, Quantity, Instructions |
 
-Relationships, cardinality and modality:
+### Relationships, cardinality and modality
 
-- PATIENT (1) —— receives —— (0..N) TREATMENT: one patient can have zero, one or many treatments; each treatment belongs to exactly one patient. Modality: PATIENT optional (0) on the TREATMENT side; TREATMENT mandatory (1) on the PATIENT side.
-- DOCTOR (1) —— treats —— (0..N) TREATMENT: one doctor treats zero or many treatments; each treatment is treated by exactly one doctor. Modality: optional (0) on the TREATMENT side; mandatory (1) on the DOCTOR side.
-- STAFF (1) —— registers —— (0..N) TREATMENT: one staff member registers zero or many treatments; each treatment is registered by exactly one staff member. Modality: optional (0) on the TREATMENT side; mandatory (1) on the STAFF side.
-- TREATMENT (1) —— includes —— (1..N) PRESCRIPTION: each treatment has one or many prescribed medicines; each prescription line belongs to exactly one treatment. Modality: mandatory (1) on the PRESCRIPTION side; mandatory (1) on the TREATMENT side.
-- MEDICINE (1) —— appears in —— (0..N) PRESCRIPTION: one medicine can be prescribed in zero or many prescriptions (to the same or different patients); each prescription line refers to exactly one medicine. Modality: optional (0) on the PRESCRIPTION side; mandatory (1) on the MEDICINE side.
-- STAFF/DOCTOR supertype–subtype: every DOCTOR is a STAFF member (mandatory, exclusive subtype); a STAFF member may or may not be a DOCTOR (optional).
+| Relationship | Cardinality / modality | Rule |
+|---|---|---|
+| PATIENT — receives — TREATMENT | PATIENT (1) — TREATMENT (0..N) | One patient can have zero, one or many treatments; each treatment belongs to exactly one patient. Treatment side optional; patient side mandatory. |
+| DOCTOR — treats — TREATMENT | DOCTOR (1) — TREATMENT (0..N) | One doctor treats zero or many treatments; each treatment is treated by exactly one doctor. |
+| STAFF — registers — TREATMENT | STAFF (1) — TREATMENT (0..N) | One staff member registers zero or many treatments; each treatment is registered by exactly one staff member. |
+| TREATMENT — includes — PRESCRIPTION | TREATMENT (1) — PRESCRIPTION (1..N) | Each treatment has one or many prescribed medicines; each prescription line belongs to exactly one treatment. |
+| MEDICINE — appears in — PRESCRIPTION | MEDICINE (1) — PRESCRIPTION (0..N) | One medicine can be prescribed in zero or many prescriptions; each prescription line refers to exactly one medicine. |
+| STAFF / DOCTOR | Supertype–subtype | Every DOCTOR is a STAFF member (mandatory, exclusive subtype); a STAFF member may or may not be a DOCTOR. |
 
-ASCII ERD:
+```mermaid
+%%{init: {'themeVariables': {'primaryColor': '#EAF2FB', 'primaryBorderColor': '#1F4E79', 'lineColor': '#1F4E79'}}}%%
+%% caption: Clinic treatment and prescription ERD
+erDiagram
+  PATIENT ||--o{ TREATMENT : "1 receives 0..N"
+  DOCTOR ||--o{ TREATMENT : "1 treats 0..N"
+  STAFF ||--o{ TREATMENT : "1 registers 0..N"
+  TREATMENT ||--|{ PRESCRIPTION : "1 includes 1..N"
+  MEDICINE ||--o{ PRESCRIPTION : "1 appears in 0..N"
+  STAFF ||--o| DOCTOR : "ISA optional"
+```
 
-  PATIENT (PatientIC PK, FullName, PhoneNo, Address, Occupation)
-     | 1
-     | receives
-     | 0..N
-  TREATMENT (TreatmentID PK, TreatmentDate, ConditionDescription,
-             PatientIC FK, DoctorStaffID FK, RegisteredByStaffID FK)
-     | 1                 | 1                         | 1
-     | includes          | treated by                | registered by
-     | 1..N              | 1                         | 1
-  PRESCRIPTION      DOCTOR (StaffID PK/FK, LicenseNo, Expertise)
-  (TreatmentID PK/FK,     | 1
-   MedicineID PK/FK,      | is a (subtype)
-   Quantity,              | 1
-   Instructions)      STAFF (StaffID PK, StaffName, StaffPhone, StaffAddress)
-     | 0..N
-     | refers to
-     | 1
-  MEDICINE (MedicineID PK, MedicineName, MedicineType, Dosage)
-
-Note: the M:N between TREATMENT and MEDICINE is resolved by the associative entity PRESCRIPTION, which carries the prescription attributes (Quantity, Instructions).
+PRESCRIPTION is the associative entity resolving the M:N between TREATMENT and MEDICINE; it carries Quantity and Instructions.
 
 *14 marks*
 
 ### Part c)
 
-Two reports that can be generated from the ERD:
-
-1. Patient Treatment History Report — for a selected patient (or all patients), list each treatment date, the treating doctor's name and license number, the staff member who registered the treatment, and the long description of the patient's condition. This uses PATIENT, TREATMENT, DOCTOR and STAFF. Purpose: to give doctors a complete clinical history of a patient at each visit.
-
-2. Medicine Prescription Report — for a selected period (or per doctor/patient), list each medicine prescribed, the quantity and instructions, the patient who received it, the prescribing doctor and the treatment date. This uses MEDICINE, PRESCRIPTION, TREATMENT, PATIENT and DOCTOR. Purpose: to monitor medicine usage, stock planning and to check what was prescribed to whom.
+| Report | Fields | Tables used | Purpose |
+|---|---|---|---|
+| Patient Treatment History Report | For a selected patient (or all): each treatment date, treating doctor's name and license number, staff member who registered the treatment, and the long description of the patient's condition. | PATIENT, TREATMENT, DOCTOR, STAFF | Give doctors a complete clinical history of a patient at each visit. |
+| Medicine Prescription Report | For a selected period (or per doctor/patient): each medicine prescribed, quantity and instructions, patient who received it, prescribing doctor and treatment date. | MEDICINE, PRESCRIPTION, TREATMENT, PATIENT, DOCTOR | Monitor medicine usage, stock planning and check what was prescribed to whom. |
 
 *4 marks*
 
@@ -88,52 +89,67 @@ Source: `ICT502-2023-FEB` · 20 marks · `model_unofficial`
 
 ### Part a)
 
-i) SELECT * FROM STUDENT WHERE stcitycode = 'Kuala Lumpur' FOR UPDATE;
+```sql
+-- i)
+SELECT *
+FROM STUDENT
+WHERE stcitycode = 'Kuala Lumpur'
+FOR UPDATE;
 
-ii) UPDATE STUDENT SET stcitycode = 'WPKL' WHERE stcitycode = 'Kuala Lumpur';
+-- ii)
+UPDATE STUDENT
+SET stcitycode = 'WPKL'
+WHERE stcitycode = 'Kuala Lumpur';
 
-iii) COMMIT;
+-- iii)
+COMMIT;
+```
 
 *5 marks*
 
 ### Part b)
 
-i) Relational algebra:
+### i) Lecturers with more than two subjects
 
-  T1 <- LECTURER ⋈ SUBJECT
-  T2 <- lecid, lecname γ COUNT(subcode) AS numsub (T1)
-  Result <- σ numsub > 2 (T2)
+```text
+RA:
+T1     <- LECTURER ⋈ SUBJECT
+T2     <- lecid, lecname γ COUNT(subcode) AS numsub (T1)
+Result <- σ numsub > 2 (T2)
+```
 
-(equivalently: π lecname, numsub ( σ numsub>2 ( lecid, lecname γ COUNT(subcode)→numsub (LECTURER ⋈ lecid=lecid SUBJECT) ) ) )
+```sql
+SELECT L.lecname, COUNT(S.subcode) AS numsub
+FROM LECTURER L
+JOIN SUBJECT S ON L.lecid = S.lecid
+GROUP BY L.lecid, L.lecname
+HAVING COUNT(S.subcode) > 2;
+```
 
-SQL:
+### ii) Subjects examined for Siti Nurhaliza in January 2020
 
-  SELECT L.lecname, COUNT(S.subcode) AS numsub
-  FROM LECTURER L JOIN SUBJECT S ON L.lecid = S.lecid
-  GROUP BY L.lecid, L.lecname
-  HAVING COUNT(S.subcode) > 2;
+```text
+RA:
+T1     <- σ stname = 'Siti Nurhaliza' (STUDENT)
+T2     <- T1 ⋈ EXAM
+T3     <- σ examdate >= '01-JAN-2020' AND examdate <= '31-JAN-2020' (T2)
+Result <- π subcode (T3)
+```
 
-ii) Relational algebra:
+```sql
+SELECT DISTINCT E.subcode
+FROM STUDENT S
+JOIN EXAM E ON S.stid = E.stid
+WHERE S.stname = 'Siti Nurhaliza'
+  AND E.examdate BETWEEN '01-JAN-2020' AND '31-JAN-2020';
+```
 
-  T1 <- σ stname = 'Siti Nurhaliza' (STUDENT)
-  T2 <- T1 ⋈ EXAM
-  T3 <- σ examdate >= '01-JAN-2020' AND examdate <= '31-JAN-2020' (T2)
-  Result <- π subcode (T3)
-
-SQL:
-
-  SELECT DISTINCT E.subcode
-  FROM STUDENT S JOIN EXAM E ON S.stid = E.stid
-  WHERE S.stname = 'Siti Nurhaliza'
-    AND E.examdate BETWEEN '01-JAN-2020' AND '31-JAN-2020';
-
-Expected output (format of Table 2.0):
-
-  SUBJECT CODE
-  ITS571
-  ITS570
-  ITS544
-  ITS520
+| SUBJECT CODE |
+|---|
+| ITS571 |
+| ITS570 |
+| ITS544 |
+| ITS520 |
 
 *15 marks*
 

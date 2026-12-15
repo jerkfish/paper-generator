@@ -9,17 +9,28 @@ Source: `ICT502-2023-JUL` · 20 marks · `model_unofficial`
 
 ### Part a)
 
-i) ALTER TABLE RECORD ADD CONSTRAINT fk_record_country FOREIGN KEY (PRODUCEDCOUNTRYID) REFERENCES COUNTRY(COUNTRYID);
+```sql
+-- i)
+ALTER TABLE RECORD
+  ADD CONSTRAINT fk_record_country
+  FOREIGN KEY (PRODUCEDCOUNTRYID) REFERENCES COUNTRY(COUNTRYID);
 
-ii) DELETE FROM COUNTRY;
+-- ii)
+DELETE FROM COUNTRY;
 
-iii) Yes, a COMMIT is required. The DELETE is a DML operation and is not automatically committed (it is only made permanent by an explicit COMMIT, or by a DDL statement / normal session termination). To make the removal permanent and release the locks, issue COMMIT;
+-- iii)
+COMMIT;
+```
+
+Yes, a COMMIT is required. The DELETE is a DML operation and is not automatically committed; it is made permanent only by an explicit COMMIT (or by a DDL statement / normal session termination). COMMIT makes the removal permanent and releases the locks.
 
 *5 marks*
 
 ### Part b)
 
-i) SQL:
+### i) Singers whose record was produced in a different country in 2021–2022
+
+```sql
 SELECT S.*
 FROM SINGER S
 WHERE S.SINGERID IN (
@@ -30,28 +41,43 @@ WHERE S.SINGERID IN (
   WHERE R.PRODUCEDCOUNTRYID <> S2.COUNTRYID
     AND EXTRACT(YEAR FROM R.RECORDDATE) IN (2021, 2022)
 );
+```
 
-Relational Algebra:
+```text
+RA:
 π_{SINGERID, SINGERNAME, BIRTHDATE, VOCALTYPE, COUNTRYID}(SINGER) ⋈ (
-  π_{SINGERID}( σ_{PRODUCEDCOUNTRYID ≠ COUNTRYID ∧ (YEAR(RECORDDATE)=2021 ∨ YEAR(RECORDDATE)=2022)}( RECORD ⋈ SINGER ) )
+  π_{SINGERID}(
+    σ_{PRODUCEDCOUNTRYID ≠ COUNTRYID
+       ∧ (YEAR(RECORDDATE)=2021 ∨ YEAR(RECORDDATE)=2022)}(
+      RECORD ⋈ SINGER
+    )
+  )
 )
+```
 
-ii) SQL:
+### ii) Singer with the most albums
+
+```sql
 SELECT S.SINGERNAME, COUNT(SA.ALBUMID) AS TOTAL_ALBUMS
 FROM SINGER S
 JOIN SINGER_ALBUM SA ON S.SINGERID = SA.SINGERID
 GROUP BY S.SINGERID, S.SINGERNAME
 HAVING COUNT(SA.ALBUMID) = (
-  SELECT MAX(cnt) FROM (
+  SELECT MAX(cnt)
+  FROM (
     SELECT COUNT(ALBUMID) AS cnt
     FROM SINGER_ALBUM
     GROUP BY SINGERID
   )
 );
+```
 
-Relational Algebra:
-γ_{SINGERNAME, COUNT(ALBUMID) AS TOTAL_ALBUMS}( SINGER ⋈ SINGER_ALBUM )
-with selection of the maximum count via a nested aggregation (MAX over the grouped counts).
+```text
+RA:
+γ_{SINGERNAME, COUNT(ALBUMID) AS TOTAL_ALBUMS}(SINGER ⋈ SINGER_ALBUM)
+with selection of the maximum count via a nested aggregation
+(MAX over the grouped counts).
+```
 
 *15 marks*
 

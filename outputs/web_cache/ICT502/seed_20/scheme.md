@@ -9,66 +9,72 @@ Source: `ICT502-2026-FEB` · 20 marks · `model_unofficial`
 
 ### Part a)
 
-Four characteristics of a data warehouse: (1) Subject-oriented — organized around major subjects (e.g. sales, customers, products) rather than around applications. (2) Integrated — data from multiple heterogeneous sources is cleaned, transformed and made consistent (consistent naming, formats, codes). (3) Non-volatile — data is loaded and accessed but not updated in place; it is read-only for analysis, preserving history. (4) Time-variant — data is stored with a time dimension, holding historical snapshots over long periods to support trend analysis.
+| Characteristic | Explanation |
+|---|---|
+| Subject-oriented | Organised around major subjects (e.g. sales, customers, products) rather than around applications. |
+| Integrated | Data from multiple heterogeneous sources is cleaned, transformed and made consistent (names, formats, codes). |
+| Non-volatile | Data is loaded and accessed but not updated in place; it is read-only for analysis, preserving history. |
+| Time-variant | Data is stored with a time dimension, holding historical snapshots over long periods to support trend analysis. |
 
 *4 marks*
 
 ### Part b)
 
-A single corporate Enterprise Data Warehouse (EDW) at the centre, fed by the operational source systems, with three dependent departmental data marts hanging off the EDW (each mart holds only the subset relevant to its department).
+A single corporate Enterprise Data Warehouse (EDW) sits at the centre, fed by the operational source systems, with three dependent departmental data marts hanging off the EDW. Each mart holds only the subset relevant to its department; users query their mart rather than the EDW directly.
 
-ASCII illustration:
-
-  [Operational / Source Systems]
-              |  (extract, transform, load)
-              v
-  +-------------------------------+
-  |   Enterprise Data Warehouse   |
-  |   (central, historical +      |
-  |    operational, corporate)    |
-  +-------------------------------+
-        |          |          |
-        v          v          v
-  +-----------+ +-------------+ +-------------+
-  | Finance   | | Development | | Production  |
-  | Data Mart | | Data Mart   | | Data Mart   |
-  | profits,  | | innovations,| | output,     |
-  | invest.,  | | R&D costs,  | | downtime,   |
-  | forecasts | | project     | | supply      |
-  |           | | success     | | chain       |
-  +-----------+ +-------------+ +-------------+
-        |             |               |
-        v             v               v
-   Finance users  Dev. analysts  Production users
-
-Key points: one EDW at corporate level; three data marts (Finance, Development, Production) each connected to (dependent on) the EDW; each mart contains only its department's relevant data; users query their mart, not the EDW directly.
+```mermaid
+%% caption: Enterprise data warehouse with three dependent data marts
+flowchart LR
+  S[Operational / Source Systems] -->|"extract, transform, load"| E["Enterprise Data Warehouse<br/>central, historical + operational, corporate"]
+  E --> F["Finance Data Mart<br/>profits, investment, forecasts"]
+  E --> D["Development Data Mart<br/>innovations, R&D costs, project success"]
+  E --> P["Production Data Mart<br/>output, downtime, supply chain"]
+  F --> FU[Finance users]
+  D --> DU[Development analysts]
+  P --> PU[Production users]
+  classDef source fill:#FFF4D6,stroke:#B7791F,color:#5C3D00
+  classDef core fill:#EAF2FB,stroke:#1F4E79,color:#102A43
+  classDef mart fill:#E8F5E9,stroke:#2F855A,color:#1C4532
+  class S source
+  class E core
+  class F,D,P,FU,DU,PU mart
+```
 
 *4 marks*
 
 ### Part c)
 
-i) The fact table is the CP World Sales fact table (Table 2.0), with SaleID as its identifier and Sales and Revenue as the measures; Product, Category, Location and Year are the dimension attributes. (There is a single fact table in this simplified star schema.)
+### i) Fact table and dimensions
 
-ii) Data cube for sales of a product for each location in year 2025 — slice on Year = 2025, giving a 2-D cube (Product x Location) with Sales as the measure:
+| Component | Tables / columns |
+|---|---|
+| Fact table | CP World Sales fact table (Table 2.0), identifier SaleID, measures Sales and Revenue. |
+| Dimension attributes | Product, Category, Location, Year. |
+| Model | Single fact table in this simplified star schema. |
 
-                 Kuala
-  Product        Lumpur  Penang  Selangor  Johor  Sabah  Sarawak
-  -------------- ------- ------- --------- ------ ------ -------
-  Laptop            60      -        -       25     -       -
-  Smartphone         -     45        -        -     -      30
-  Desk Chair         -      -        -        -     -       -
-  Notebook           -      -        -        -     40      -
+### ii) Data cube for sales by product and location in 2025
 
-  (Cells with '-' have no 2025 transaction in Table 2.0.)
-  Supporting 2025 rows: S004 Smartphone/Selangor 35; S007 Notebook/Sabah 70; S009 Laptop/Johor 25; S010 Laptop/KL 60; S011 Smartphone/Penang 45; S013 Notebook/Sabah 40; S015 Smartphone/Sarawak 30.
+Slice on Year = 2025, giving a 2-D cube Product × Location with Sales as the measure:
 
-iii) Dice the data for Sarawak — restrict the cube to Location = Sarawak, returning all products/categories/years for that location:
+| Product | Kuala Lumpur | Penang | Selangor | Johor | Sabah | Sarawak |
+|---|---:|---:|---:|---:|---:|---:|
+| Laptop | 60 | — | — | 25 | — | — |
+| Smartphone | — | 45 | — | — | — | 30 |
+| Desk Chair | — | — | — | — | — | — |
+| Notebook | — | — | — | — | 40 | — |
 
-  SaleID Product     Category     Location  Year  Sales  Revenue
-  S008   Notebook    Stationery   Sarawak   2024   30     4500
-  S015   Smartphone  Electronics  Sarawak   2025   30     15000
+Cells with — have no 2025 transaction. Supporting 2025 rows: S004 Smartphone/Selangor 35; S007 Notebook/Sabah 70; S009 Laptop/Johor 25; S010 Laptop/KL 60; S011 Smartphone/Penang 45; S013 Notebook/Sabah 40; S015 Smartphone/Sarawak 30.
 
-  (Only these two rows in Table 2.0 have Location = Sarawak.)
+### iii) Dice for Sarawak
+
+Restrict the cube to Location = Sarawak, returning all products/categories/years for that location:
+
+| SaleID | Product | Category | Location | Year | Sales | Revenue |
+|---|---|---|---|---:|---:|---:|
+| S008 | Notebook | Stationery | Sarawak | 2024 | 30 | 4500 |
+| S015 | Smartphone | Electronics | Sarawak | 2025 | 30 | 15000 |
+
+Only these two rows in Table 2.0 have Location = Sarawak.
 
 *12 marks*
 
@@ -92,6 +98,7 @@ Source: `ICT502-2025-JUL` · 20 marks · `model_unofficial`
 
 ### Part a)
 
+```sql
 CREATE TABLE TOURNAMENT (
   TourID NUMBER(10) PRIMARY KEY,
   TourName VARCHAR2(20) NOT NULL,
@@ -101,21 +108,29 @@ CREATE TABLE TOURNAMENT (
   CONSTRAINT chk_tour_dates CHECK (TourEndDate >= TourStartDate),
   CONSTRAINT chk_tour_prize CHECK (TourPrizePool >= 10000)
 );
+```
 
 *5 marks*
 
 ### Part b)
 
-i) SQL:
-SELECT m.MatchID, t.TourName, p1.PlyName AS "Name Player 1", p2.PlyName AS "Name Player 2", w.PlyName AS "Winner"
+### i) Matches won by a right-handed player
+
+```sql
+SELECT m.MatchID, t.TourName,
+       p1.PlyName AS "Name Player 1",
+       p2.PlyName AS "Name Player 2",
+       w.PlyName AS "Winner"
 FROM MATCH m
 JOIN TOURNAMENT t ON m.TourID = t.TourID
 JOIN PLAYERS p1 ON m.Player1 = p1.PlyID
 JOIN PLAYERS p2 ON m.Player2 = p2.PlyID
 JOIN PLAYERS w ON m.WinnerPlayer = w.PlyID
 WHERE w.PlyHand = 'Right-handed';
+```
 
-Relational Algebra:
+```text
+RA:
 π MatchID, TourName, PlyName1, PlyName2, WinnerName (
   σ WinnerHand = 'Right-handed' (
     MATCH ⋈ TourID=TourID TOURNAMENT
@@ -124,20 +139,26 @@ Relational Algebra:
           ⋈ WinnerPlayer=PlyID (ρ PlyID→WID, PlyName→WinnerName, PlyHand→WinnerHand PLAYERS)
   )
 )
+```
 
-ii) SQL:
+### ii) Number of players under 20 whose coach has no expertise
+
+```sql
 SELECT COUNT(*) AS "Number of Players"
 FROM PLAYERS p
 JOIN COACH c ON p.CoachID = c.CoachID
 WHERE MONTHS_BETWEEN(SYSDATE, p.PlyDOB) / 12 < 20
   AND c.CoachExpertise IS NULL;
+```
 
-Relational Algebra:
+```text
+RA:
 ℱ COUNT(PlyID) (
   σ (Age < 20) ∧ (CoachExpertise = NULL) (
     PLAYERS ⋈ CoachID=CoachID COACH
   )
 )
+```
 
 *15 marks*
 
@@ -152,59 +173,71 @@ Source: `ICT502-2018-DEC` · 20 marks · `model_unofficial`
 
 ### Part a)
 
-Two outcomes of a database transaction are: (1) COMMIT — the transaction completes successfully; all its changes are made permanent (durable) in the database and its locks are released. (2) ROLLBACK/ABORT — the transaction fails or is cancelled; all changes made by the transaction are undone so the database is restored to the state before the transaction started, and its locks are released.
+| Outcome | Meaning | Effect |
+|---|---|---|
+| COMMIT | The transaction completes successfully. | Changes are made permanent (durable) and locks are released. |
+| ROLLBACK / ABORT | The transaction fails or is cancelled. | All changes are undone, the database returns to its pre-transaction state, and locks are released. |
 
 *4 marks*
 
 ### Part b)
 
-Three problems that may occur without concurrency control: (1) Lost update — two transactions read the same data and one overwrites the other's update. (2) Uncommitted dependency (dirty read) — a transaction reads data written by another transaction that has not yet committed (and may roll back). (3) Inconsistent analysis (unrepeatable read) — a transaction reads the same data twice and gets different values because another transaction changed it in between.
+| Problem | Description |
+|---|---|
+| Lost update | Two transactions read the same data and one overwrites the other's update. |
+| Uncommitted dependency (dirty read) | A transaction reads data written by another transaction that has not yet committed and may roll back. |
+| Inconsistent analysis (unrepeatable read) | A transaction reads the same data twice and gets different values because another transaction changed it in between. |
 
 *3 marks*
 
 ### Part c)
 
-i) Transaction table for Schedule 1.0 (time runs left to right; each column is one operation in the given order):
+### i) Transaction table for Schedule 1.0
 
 | Time | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |
-|------|---|---|---|---|---|---|---|---|---|----|----|----|
-| T1   | R(X) |  | R(Y) | W(X) |  |  |  |  |  | R(A) |  |  |
-| T2   |  | R(X) |  |  | R(Y) |  |  |  |  |  | W(Z) |  |
-| T3   |  |  |  |  |  | R(Y) |  | R(A) |  |  |  | W(X) |
-| T4   |  |  |  |  |  |  | W(A) |  | R(Z) |  |  |  |
+|---:|---|---|---|---|---|---|---|---|---|---|---|---|
+| T1 | R(X) |  | R(Y) | W(X) |  |  |  |  |  | R(A) |  |  |
+| T2 |  | R(X) |  |  | R(Y) |  |  |  |  |  | W(Z) |  |
+| T3 |  |  |  |  |  | R(Y) |  | R(A) |  |  |  | W(X) |
+| T4 |  |  |  |  |  |  | W(A) |  | R(Z) |  |  |  |
 
-ii) Precedence graph and serializability:
+### ii) Precedence graph and serializability
 
-Conflicting operations (same data item, at least one write, different transactions), in schedule order:
-- X: R1(X) before W1(X) (same transaction, ignored); R2(X) before W1(X) → T2 → T1; R2(X) before W3(X) → T2 → T3; W1(X) before W3(X) → T1 → T3.
-- Y: R1(Y) before R2(Y) (read-read, no conflict); R1(Y) before R3(Y) (read-read, no conflict); R2(Y) before R3(Y) (read-read, no conflict).
-- A: W4(A) before R3(A) → T4 → T3; W4(A) before R1(A) → T4 → T1.
-- Z: R4(Z) before W2(Z) → T4 → T2.
+| Item | Conflicting operations in schedule order | Edge |
+|---|---|---|
+| X | R2(X) before W1(X) | T2 → T1 |
+| X | R2(X) before W3(X) | T2 → T3 |
+| X | W1(X) before W3(X) | T1 → T3 |
+| Y | R1(Y), R2(Y), R3(Y) are read-read only | No edge |
+| A | W4(A) before R3(A) | T4 → T3 |
+| A | W4(A) before R1(A) | T4 → T1 |
+| Z | R4(Z) before W2(Z) | T4 → T2 |
 
-Edges: T2→T1, T2→T3, T1→T3, T4→T3, T4→T1, T4→T2.
+```mermaid
+%% caption: Precedence graph for Schedule 1.0 — acyclic
+flowchart LR
+  T4([T4]) --> T1([T1])
+  T4 --> T2([T2])
+  T4 --> T3([T3])
+  T2 --> T1
+  T2 --> T3
+  T1 --> T3
+  classDef txn fill:#EAF2FB,stroke:#1F4E79,stroke-width:2px,color:#102A43
+  class T1,T2,T3,T4 txn
+```
 
-ASCII precedence graph:
-
-        T4
-       / | \
-      v  v  v
-     T1  T2  T3
-      \  /   ^
-       v v   /
-        T3--/
-
-(more precisely: T4→T1, T4→T2, T4→T3, T2→T1, T2→T3, T1→T3)
-
-There is no cycle in this graph (T4 is a source; T3 is a sink; order T4, T2, T1, T3 is a topological order). Therefore Schedule 1.0 is conflict-serializable, and it is equivalent to the serial schedule T4, T2, T1, T3.
+The graph is acyclic (T4 is a source, T3 is a sink; T4, T2, T1, T3 is a topological order). Schedule 1.0 is conflict-serializable and equivalent to the serial schedule T4, T2, T1, T3.
 
 *9 marks*
 
 ### Part d)
 
-Two tools/facilities needed for recovery and how recovery is done:
-1) Backup (database backup facility, e.g. RMAN/export dump): a previous consistent copy of the database or affected data files is restored, replacing the corrupted block/file.
-2) Transaction log / redo log and undo (archive log) facility: after restoring the backup, the redo log is applied (roll forward) to redo committed transactions and the undo information is used to roll back uncommitted transactions, bringing the database to a consistent state.
-(Alternatively: DBCC/DBMS recovery utilities or the flashback facility can be used to recover the corrupted block.)
+| Recovery tool / facility | How recovery uses it |
+|---|---|
+| Backup (database backup, e.g. RMAN/export dump) | Restores a previous consistent copy of the database or affected data files, replacing the corrupted block/file. |
+| Transaction log / redo and undo (archive log) | After restoring the backup, redo is applied (roll forward) to redo committed transactions and undo information rolls back uncommitted transactions. |
+
+Alternatively, DBCC/DBMS recovery utilities or the flashback facility can recover the corrupted block.
 
 *4 marks*
 
@@ -231,93 +264,112 @@ Source: `ICT502-2019-JUN` · 20 marks · `model_unofficial`
 
 ### Part a)
 
-A centralized database: one central database (and DBMS) stored at a single node/site of the network; all other nodes (terminals/clients) have no database of their own and send all requests over the communication network to that central node, which processes them and returns the results.
+A centralized database has one central database (and DBMS) stored at a single node/site. All other nodes (terminals/clients) have no database of their own and send requests over the communication network to the central node, which processes them and returns results. Key features: single database copy, single controlling DBMS, all data/processing at the central node, and remote nodes only request/display data.
 
-ASCII concept diagram:
-
-   +-----------+   +-----------+   +-----------+
-   | Terminal1 |   | Terminal2 |   | Terminal3 |   (clients / user nodes)
-   +-----+-----+   +-----+-----+   +-----+-----+
-         |               |               |
-         +---------------+---------------+
-                         |  communication network
-                         |
-                 +-------+--------+
-                 |  CENTRAL NODE  |
-                 |  +----------+  |
-                 |  |   DBMS   |  |
-                 |  +----------+  |
-                 |  | DATABASE |  |
-                 |  +----------+  |
-                 +----------------+
-
-Key features to show: single database copy, single controlling DBMS, all data/processing at the central node, remote nodes only request/display data.
+```mermaid
+%% caption: Centralized database architecture
+flowchart LR
+  T1[Terminal 1] --> N((Communication network))
+  T2[Terminal 2] --> N
+  T3[Terminal 3] --> N
+  N --> C[Central node]
+  C --> D[(Single database)]
+  C --> M[DBMS]
+  classDef client fill:#FFF4D6,stroke:#B7791F,color:#5C3D00
+  classDef server fill:#EAF2FB,stroke:#1F4E79,color:#102A43
+  classDef store fill:#E8F5E9,stroke:#2F855A,color:#1C4532
+  class T1,T2,T3 client
+  class N,C,M server
+  class D store
+```
 
 *3 marks*
 
 ### Part b)
 
-Homogeneous DDBMS: all sites run the same DBMS product (same vendor/version) and use the same data model, schema and query language; communication and integration are simple because every node 'speaks the same language'. Example: every site runs the same Oracle/MySQL release.
-
-Heterogeneous DDBMS: sites run different DBMS products (different vendors, different data models, different query languages); the system needs extra translation/middleware (gateways, wrappers, multi-database query processor) to let the different local DBMSs interoperate, so design, query processing and transaction management are more complex and less efficient.
-
-Summary table:
-| Aspect | Homogeneous | Heterogeneous |
+| Aspect | Homogeneous DDBMS | Heterogeneous DDBMS |
 |---|---|---|
-| DBMS at each site | Same DBMS product/version | Different DBMS products |
-| Data model / language | Same | May differ |
-| Complexity | Lower | Higher (needs translation layer) |
-| Integration/communication | Easy, direct | Difficult, via gateways/middleware |
-| Performance/overhead | Better | Extra overhead from translation |
+| DBMS at each site | Same DBMS product/version (same vendor). | Different DBMS products from different vendors. |
+| Data model / language | Same data model, schema and query language. | May differ in data model, schema and query language. |
+| Complexity | Lower. | Higher; needs translation/middleware. |
+| Integration / communication | Easy, direct; every node "speaks the same language". | Difficult; requires gateways, wrappers or a multi-database query processor. |
+| Performance / overhead | Better. | Extra overhead from translation; less efficient. |
 
 *4 marks*
 
 ### Part c)
 
-Any THREE of the DDBMS transparencies:
-1. Fragmentation transparency – the user is unaware that a relation has been horizontally/vertically fragmented.
-2. Replication transparency – the user is unaware that copies of data are stored at several sites.
-3. Location (distribution) transparency – the user does not need to know at which site the data is stored.
-4. Network transparency – the user is unaware of the communication network details.
-5. DBMS (heterogeneity) transparency – the user is unaware of the different DBMSs used at the sites.
-6. Performance/transaction transparency – the user is unaware of how queries/transactions are executed and kept consistent across sites.
+| Transparency | What the user does not need to know |
+|---|---|
+| Fragmentation transparency | The user is unaware that a relation has been horizontally or vertically fragmented. |
+| Replication transparency | The user is unaware that copies of data are stored at several sites. |
+| Location (distribution) transparency | The user does not need to know at which site the data is stored. |
+| Network transparency | The user is unaware of the communication network details. |
+| DBMS (heterogeneity) transparency | The user is unaware of the different DBMSs used at the sites. |
+| Performance/transaction transparency | The user is unaware of how queries/transactions are executed and kept consistent across sites. |
+
+Any three of these are acceptable.
 
 *3 marks*
 
 ### Part d)
 
-i) Horizontal fragmentation (horizontal partitioning) of PRODUCT, defined by the predicate on PROD_TYPE. Each fragment holds all columns but only the rows of one product type:
-PRODUCT_H = σ(PROD_TYPE='Healthcare')(PRODUCT)
-PRODUCT_F = σ(PROD_TYPE='Food')(PRODUCT)
-PRODUCT_E = σ(PROD_TYPE='Electronic')(PRODUCT)
-(These fragments are complete and disjoint, so the original relation can be reconstructed by union.)
+### i) Horizontal fragmentation of PRODUCT
 
-ii) Relational algebra for the horizontal fragmentation of PRODUCT:
+| Fragment | Predicate |
+|---|---|
+| PRODUCT_H | σ(PROD_TYPE = 'Healthcare')(PRODUCT) |
+| PRODUCT_F | σ(PROD_TYPE = 'Food')(PRODUCT) |
+| PRODUCT_E | σ(PROD_TYPE = 'Electronic')(PRODUCT) |
+
+Each fragment holds all columns but only rows of one product type. The fragments are complete and disjoint, so reconstruction is by union.
+
+### ii) Relational algebra and reconstruction
+
+```text
 PRODUCT_H = σ PROD_TYPE = 'Healthcare' (PRODUCT)
 PRODUCT_F = σ PROD_TYPE = 'Food' (PRODUCT)
 PRODUCT_E = σ PROD_TYPE = 'Electronic' (PRODUCT)
 Reconstruction: PRODUCT = PRODUCT_H ∪ PRODUCT_F ∪ PRODUCT_E
+```
 
-iii) BOOK_PROD cannot be fragmented on PROD_TYPE directly (it has no PROD_TYPE column), so it is derived horizontal fragmentation (semi-join): each BOOK_PROD fragment is the set of BOOK_PROD tuples whose PROD_ID belongs to the corresponding PRODUCT fragment:
+### iii) Derived fragmentation of BOOK_PROD
+
+BOOK_PROD cannot be fragmented on PROD_TYPE directly because it has no PROD_TYPE column. Each BOOK_PROD fragment contains the tuples whose PROD_ID belongs to the corresponding PRODUCT fragment:
+
+```text
 BOOK_PROD_H = BOOK_PROD ⋉ PRODUCT_H
 BOOK_PROD_F = BOOK_PROD ⋉ PRODUCT_F
 BOOK_PROD_E = BOOK_PROD ⋉ PRODUCT_E
-(equivalently BOOK_PROD ⋉ (σ PROD_TYPE='Healthcare'(PRODUCT)), etc.)
+```
 
-iv) For each product type, join the BOOK_PROD fragment with its PRODUCT fragment, group by product, compute SUM(QUANTITY × PRICE) as the order price, and keep groups with sum < 5000. Using the printed operator notation (γ for grouping/aggregation):
+Equivalently, `BOOK_PROD ⋉ (σ PROD_TYPE='Healthcare'(PRODUCT))`, etc.
 
+### iv) Order-price query for each product type
+
+For each product type, join the BOOK_PROD fragment with its PRODUCT fragment, group by product, compute `SUM(QUANTITY × PRICE)` as TOTAL, and keep groups with TOTAL < 5000:
+
+```text
 Healthcare:
-γ PROD_ID, PROD_NAME; SUM(QUANTITY*PRICE)→TOTAL ( BOOK_PROD_H ⋈ PRODUCT_H )
-  then σ TOTAL < 5000 of that result, i.e.
-σ TOTAL < 5000 ( γ PROD_ID, PROD_NAME; SUM(QUANTITY*PRICE)→TOTAL ( BOOK_PROD_H ⋈ PRODUCT_H ) )
+σ TOTAL < 5000 (
+  γ PROD_ID, PROD_NAME; SUM(QUANTITY*PRICE) → TOTAL
+    (BOOK_PROD_H ⋈ PRODUCT_H)
+)
 
 Food:
-σ TOTAL < 5000 ( γ PROD_ID, PROD_NAME; SUM(QUANTITY*PRICE)→TOTAL ( BOOK_PROD_F ⋈ PRODUCT_F ) )
+σ TOTAL < 5000 (
+  γ PROD_ID, PROD_NAME; SUM(QUANTITY*PRICE) → TOTAL
+    (BOOK_PROD_F ⋈ PRODUCT_F)
+)
 
 Electronic:
-σ TOTAL < 5000 ( γ PROD_ID, PROD_NAME; SUM(QUANTITY*PRICE)→TOTAL ( BOOK_PROD_E ⋈ PRODUCT_E ) )
+σ TOTAL < 5000 (
+  γ PROD_ID, PROD_NAME; SUM(QUANTITY*PRICE) → TOTAL
+    (BOOK_PROD_E ⋈ PRODUCT_E)
+)
+```
 
-(If the sum is required per booking rather than per product, group by B_ID instead of PROD_ID; the structure of the expression is unchanged.)
+If the sum is required per booking rather than per product, group by B_ID instead of PROD_ID; the expression structure is unchanged.
 
 *10 marks*
 
@@ -350,62 +402,68 @@ Source: `ICT502-2024-JUL` · 20 marks · `model_unofficial`
 
 ### Part a)
 
-ERD (entities, attributes, relationships, cardinalities, modalities):
+### Entities and attributes
 
-Entities and attributes (PK underlined with *, FK marked):
-1. STAFF (StaffID*, StaffName, StaffEmail, StaffPhone, Department, Position)
-2. COURSE (CourseID*, CourseTitle, CourseType {Technical, Non-Technical}, DurationHours, CourseFee)
-3. TRAINING_APPLICATION (ApplicationID*, ApplicationDate, ApprovalStatus {Approved, Rejected, Pending}, ApprovalDate, Remarks; FK StaffID, CourseID, ManagerID)
-4. EXTERNAL_COMPANY (CompanyID*, CompanyName, CompanyAddress, ContactPerson, ContactPhone)
+| Entity | Attributes and keys |
+|---|---|
+| STAFF | StaffID PK, StaffName, StaffEmail, StaffPhone, Department, Position |
+| COURSE | CourseID PK, CourseTitle, CourseType {Technical, Non-Technical}, DurationHours, CourseFee |
+| TRAINING_APPLICATION | ApplicationID PK, ApplicationDate, ApprovalStatus {Approved, Rejected, Pending}, ApprovalDate, Remarks, StaffID FK, CourseID FK, ManagerID FK |
+| EXTERNAL_COMPANY | CompanyID PK, CompanyName, CompanyAddress, ContactPerson, ContactPhone |
+| TECHNICAL_COURSE | CourseID PK/FK → COURSE (subtype) |
+| NON_TECHNICAL_COURSE | CourseID PK/FK → COURSE (subtype) |
 
-Relationships:
-- APPLIES (STAFF — TRAINING_APPLICATION): binary 1:N. One staff can make many applications; each application is made by exactly one staff. Staff side: cardinality 1, modality partial (a staff may have zero applications). Application side: cardinality N, modality total (every application must belong to a staff).
-- FOR (TRAINING_APPLICATION — COURSE): binary M:N resolved through the application entity; effectively one course can appear in many applications and each application is for exactly one course. Course side: cardinality 1, modality partial (a course may have no applications yet). Application side: cardinality N, modality total.
-- APPROVES (STAFF as Manager — TRAINING_APPLICATION): binary 1:N. One manager (who is a staff) can approve/reject many applications; each application is approved/rejected by exactly one manager. Manager side: cardinality 1, modality partial (a staff member who is not a manager approves none). Application side: cardinality N, modality total.
-- MANAGES (STAFF as Manager — STAFF as Subordinate): unary 1:N. One manager supervises many staff; each staff has exactly one manager. Manager side: cardinality 1, modality partial (top manager has no manager). Subordinate side: cardinality N, modality total.
-- COOPERATES_WITH (COURSE — EXTERNAL_COMPANY): binary 1:N for technical courses only. One external company can cooperate on many technical courses; each technical course is linked to exactly one external company. Company side: cardinality 1, modality partial (a company may have no course yet). Course side: cardinality N, modality partial overall because non-technical courses have no company (total only within the Technical subtype).
+### Relationships, cardinality and modality
 
-Supertype/subtype:
-- COURSE is a supertype with subtypes TECHNICAL_COURSE and NON_TECHNICAL_COURSE (disjoint, total specialization). TECHNICAL_COURSE inherits CourseID and has relationship COOPERATES_WITH to EXTERNAL_COMPANY. NON_TECHNICAL_COURSE has no extra relationship.
+| Relationship | Cardinality / modality | Rule |
+|---|---|---|
+| APPLIES (STAFF — TRAINING_APPLICATION) | 1 : N; staff partial, application total | One staff can make many applications; each application is made by exactly one staff. |
+| FOR (TRAINING_APPLICATION — COURSE) | M : N resolved through the application entity; course partial, application total | One course can appear in many applications; each application is for exactly one course. |
+| APPROVES (STAFF as Manager — TRAINING_APPLICATION) | 1 : N; manager partial, application total | One manager can approve/reject many applications; each application is approved/rejected by exactly one manager. |
+| MANAGES (STAFF as Manager — STAFF as Subordinate) | Unary 1 : N; manager partial, subordinate total | One manager supervises many staff; each staff has exactly one manager; the top manager has no manager. |
+| COOPERATES_WITH (COURSE — EXTERNAL_COMPANY) | 1 : N for technical courses only; company partial, course partial overall | One external company can cooperate on many technical courses; each technical course links to exactly one company. Non-technical courses have no company. |
 
-ASCII diagram:
+COURSE is a supertype with disjoint, total subtypes TECHNICAL_COURSE and NON_TECHNICAL_COURSE. TECHNICAL_COURSE inherits CourseID and has COOPERATES_WITH to EXTERNAL_COMPANY; NON_TECHNICAL_COURSE has no extra relationship.
 
-STAFF (StaffID*, StaffName, ...)
-  |1            |1 (manager)
-  |             |
-  |N            |N
-TRAINING_APPLICATION (ApplicationID*, ApplicationDate, ApprovalStatus, ...)
-  |N
-  |
-  |1
-COURSE (CourseID*, CourseTitle, CourseType, DurationHours)
-  |
-  +-- TECHNICAL_COURSE --N-- COOPERATES_WITH --1-- EXTERNAL_COMPANY (CompanyID*, CompanyName, ...)
-  +-- NON_TECHNICAL_COURSE
-
-Unary MANAGES: STAFF (manager 1) ---- manages ---- (N subordinate) STAFF
-
-Legend: 1 = one, N = many; total participation shown by double line in a full diagram (application side of APPLIES, FOR, APPROVES and subordinate side of MANAGES are total; staff/manager/course/company sides are partial).
+```mermaid
+%%{init: {'themeVariables': {'primaryColor': '#EAF2FB', 'primaryBorderColor': '#1F4E79', 'lineColor': '#1F4E79'}}}%%
+%% caption: Training application ERD
+erDiagram
+  STAFF ||--o{ TRAINING_APPLICATION : "1 applies 0..N"
+  STAFF ||--o{ TRAINING_APPLICATION : "1 manager approves 0..N"
+  TRAINING_APPLICATION }o--|| COURSE : "N for 1"
+  STAFF ||--o{ STAFF : "1 manages 0..N"
+  COURSE ||--o| TECHNICAL_COURSE : "ISA disjoint total"
+  COURSE ||--o| NON_TECHNICAL_COURSE : "ISA disjoint total"
+  TECHNICAL_COURSE ||--o{ EXTERNAL_COMPANY : "N cooperates with 1"
+```
 
 *12 marks*
 
 ### Part b)
 
-Example aggregated report for the manager: a Training Application Summary report that, for each course (or for each staff member the manager supervises), shows the total number of training applications, the number approved, the number rejected and the number still pending, together with the total training hours requested. For example: 'For each course, list CourseID, CourseTitle, COUNT(ApplicationID) AS TotalApplications, SUM(CASE WHEN ApprovalStatus='Approved' THEN 1 ELSE 0 END) AS Approved, SUM(CASE WHEN ApprovalStatus='Rejected' THEN 1 ELSE 0 END) AS Rejected, SUM(CASE WHEN ApprovalStatus='Pending' THEN 1 ELSE 0 END) AS Pending, and SUM(DurationHours) AS TotalHours.' This is an aggregated (GROUP BY) report that helps the manager monitor training progress against the 40-hour annual requirement.
+| Report field | Aggregation |
+|---|---|
+| CourseID, CourseTitle | Grouping key |
+| TotalApplications | COUNT(ApplicationID) |
+| Approved | SUM(CASE WHEN ApprovalStatus='Approved' THEN 1 ELSE 0 END) |
+| Rejected | SUM(CASE WHEN ApprovalStatus='Rejected' THEN 1 ELSE 0 END) |
+| Pending | SUM(CASE WHEN ApprovalStatus='Pending' THEN 1 ELSE 0 END) |
+| TotalHours | SUM(DurationHours) |
+
+This is an aggregated (GROUP BY) Training Application Summary report that helps the manager monitor training progress against the 40-hour annual requirement.
 
 *2 marks*
 
 ### Part c)
 
-Chosen binary relationship: APPLIES between STAFF and TRAINING_APPLICATION.
-
-Cardinality: 1:N (one-to-many). One STAFF member can submit many TRAINING_APPLICATION records, but each TRAINING_APPLICATION is submitted by exactly one STAFF member.
-
-Participation (modality):
-- STAFF side: partial participation. A staff member may exist in the database without having submitted any training application (e.g., a newly hired staff member).
-- TRAINING_APPLICATION side: total participation. Every training application must be linked to exactly one staff member; an application cannot exist without an applicant.
-
-In ERD notation: the STAFF entity is connected to APPLIES with cardinality 1 and a single line (partial); the TRAINING_APPLICATION entity is connected with cardinality N and a double line (total).
+| Aspect | APPLIES relationship |
+|---|---|
+| Entities | STAFF and TRAINING_APPLICATION |
+| Cardinality | 1:N (one-to-many). One STAFF member can submit many TRAINING_APPLICATION records, but each application is submitted by exactly one STAFF member. |
+| STAFF participation | Partial: a staff member may exist without having submitted any training application (e.g. a newly hired staff member). |
+| TRAINING_APPLICATION participation | Total: every training application must be linked to exactly one staff member; an application cannot exist without an applicant. |
+| ERD notation | STAFF connects to APPLIES with cardinality 1 and a single line (partial); TRAINING_APPLICATION connects with cardinality N and a double line (total). |
 
 *6 marks*
 

@@ -115,43 +115,80 @@ Source: `ICT502-2026-FEB` · 20 marks · `model_unofficial`
 
 ### Part a)
 
-i) ALTER TABLE REVIEW ADD CONSTRAINT fk_review_reviewer FOREIGN KEY (ReviewerID) REFERENCES REVIEWER(ReviewerID) ON DELETE SET NULL;
+```sql
+-- i)
+ALTER TABLE REVIEW
+  ADD CONSTRAINT fk_review_reviewer
+  FOREIGN KEY (ReviewerID) REFERENCES REVIEWER(ReviewerID)
+  ON DELETE SET NULL;
 
-ii) UPDATE PAPER SET ReviewStatus = 'Accepted' WHERE PaperID = 'P22';
+-- ii)
+UPDATE PAPER
+SET ReviewStatus = 'Accepted'
+WHERE PaperID = 'P22';
+```
 
 *4 marks*
 
 ### Part b)
 
-i) SQL:
+### i) Reviewers with more than three reviews
+
+```sql
 SELECT r.ReviewerName
-FROM REVIEWER r JOIN REVIEW rev ON r.ReviewerID = rev.ReviewerID
+FROM REVIEWER r
+JOIN REVIEW rev ON r.ReviewerID = rev.ReviewerID
 GROUP BY r.ReviewerID, r.ReviewerName
 HAVING COUNT(rev.PaperID) > 3;
+```
 
+```text
 RA:
-π ReviewerName ( Reviewer ⋈ ( ReviewerID γ COUNT(PaperID) AS cnt (REVIEW) ) ) where cnt > 3
+π ReviewerName (
+  REVIEWER ⋈ (
+    ReviewerID γ COUNT(PaperID) AS cnt (REVIEW)
+  )
+) where cnt > 3
+```
 
-ii) SQL:
+### ii) Total review score for paper P25
+
+```sql
 SELECT p.Title, c.ConfName, SUM(r.Score) AS TotalScore
 FROM PAPER p
 JOIN CONFERENCE c ON p.ConfID = c.ConfID
 JOIN REVIEW r ON p.PaperID = r.PaperID
 WHERE p.PaperID = 'P25'
 GROUP BY p.PaperID, p.Title, c.ConfName;
+```
 
+```text
 RA:
-π Title, ConfName, TotalScore ( (PAPER ⋈ CONFERENCE ⋈ ( PaperID γ SUM(Score) AS TotalScore (REVIEW) )) where PaperID = 'P25' )
+π Title, ConfName, TotalScore (
+  (PAPER ⋈ CONFERENCE ⋈ (
+    PaperID γ SUM(Score) AS TotalScore (REVIEW)
+  )) where PaperID = 'P25'
+)
+```
 
-iii) SQL:
+### iii) Reviewer with the highest score
+
+```sql
 SELECT p.Title, rv.ReviewerName, r.Score
 FROM REVIEW r
 JOIN PAPER p ON r.PaperID = p.PaperID
 JOIN REVIEWER rv ON r.ReviewerID = rv.ReviewerID
 WHERE r.Score = (SELECT MAX(Score) FROM REVIEW);
+```
 
+```text
 RA:
-π Title, ReviewerName, Score ( PAPER ⋈ REVIEW ⋈ REVIEWER ⋈ ( Score γ MAX(Score) AS MaxScore (REVIEW) ) ) where Score = MaxScore
+π Title, ReviewerName, Score (
+  PAPER ⋈ REVIEW ⋈ REVIEWER ⋈ (
+    Score γ MAX(Score) AS MaxScore (REVIEW)
+  )
+) where Score = MaxScore
+```
 
 *16 marks*
 

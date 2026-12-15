@@ -47,11 +47,11 @@ acquisition** (PERMATA scraper) before V0 intake. The shared `src/bank/` and
 `src/assemble/recycle.py` code is in use; CSC429 remains the reference
 implementation. CSC404 is the newest completed Type D recycle subject: 20
 seeds, Gate A/B/C approved and published on 2026-11-22. ICT502 is the first
-v3 pilot: Pre-V0 downloaded 11 papers, V0 intake, V1 extraction and V2 bank
-build are complete (55 questions, 50 assets). Gate A was approved on
-2026-11-28 after two review rounds and 23 owner recreations. V3 templates, V4
-answers (55/55 model_unofficial) and V5 seeds 1–3 are complete; Gate B is
-pending owner review.
+v3 pilot: Pre-V0 through V8 are complete. Gate A was approved on 2026-11-28
+after two review rounds and 23 owner recreations. Gate B was approved on
+2026-11-29 after the schemes were rebuilt with GFM tables and coloured Mermaid
+diagrams; Gate C was approved on 2026-12-15. The 20-seed v2 Library is
+published at <https://uitmpapergen.download/ict502/>.
 ICT450 v1 remains archived. v1 documents are legacy only; new subjects
 publish v2. See
 `docs/SUBJECT_PLAYBOOK.md`, `docs/CSC404.md` and `docs/ICT502.md`.
@@ -282,9 +282,10 @@ Public builds fail closed if the real key is missing.
 | MAT133 | Pre-Calculus | B | Available | Published | Complete |
 | MAT406 | Foundation Mathematics | D | Available | Published | **Complete V0–V8; Gate C 2026-11-22; 12 seeds** |
 | ICT450 | Database Design and Development | D | V0 reset | Not published | **v1 archived; V0 permission re-check; pilot stops at Gate A** |
-| ICT502 | Database Engineering | D | Pre-V0–V5 done | Not published | **v3 pilot: 11 papers; 55/55 questions approved; seeds 1–3 built; Gate B pending** |
+| ICT502 | Database Engineering | D | Available | Published | **v3 pilot complete: Pre-V0–V8 done; Gate A/B/C approved; 20 seeds, v2 only; published 2026-12-15** |
 
-The remaining 32 registry entries are empty `coming_soon` stubs. Under v3 they
+The remaining 35 registry entries are empty `coming_soon` or `not_available`
+stubs. Under v3 they
 default to recycle (type D) with Pre-V0 paper acquisition when onboarding
 starts. CTU552, CTU554, HBU111 and
 HBU121 are `not_available` and will not be built; CTU554 has too few past
@@ -411,7 +412,7 @@ actual LLM cost so far.
 | Document | Read it for |
 |---|---|
 | `docs/SUBJECT_PLAYBOOK.md` | **Authoritative v3 stages Pre-V0–V8, gates A/B/C, bank/format/assembler rules** |
-| `docs/ICT502.md` | First v3 pilot: Pre-V0 through V5 (bank, templates, answers, seeds 1–3) |
+| `docs/ICT502.md` | First v3 pilot: Pre-V0 through V8, 20-seed v2 Library published 2026-12-15 |
 | `docs/V2_AUDIT.md` | Phase 0 read-only audit of every subject, code reuse map and open decisions |
 | `docs/V2_REPORT.md` | Phase 2 shared bank/assembler/gate reports, CSC429 regression and test evidence |
 | `docs/archive/SUBJECT_PLAYBOOK_v1.md` | Archived v1 playbook, verbatim |

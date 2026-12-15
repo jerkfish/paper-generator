@@ -185,57 +185,88 @@ Source: `ICT502-2019-DEC` · 20 marks · `model_unofficial`
 
 ### Part a)
 
-Asiah's transaction failed because of a system/process failure (a soft crash at the client/application level), not a media failure. The web browser hung and Asiah killed the process tree, so the transaction was aborted before it could commit. This is a system crash / process failure type of failure: the DBMS must undo the uncommitted transaction (rollback) and restart, but the database on disk is not damaged. It is not a transaction-local error (e.g. division by zero) nor a disk/media failure.
+| Aspect | Detail |
+|---|---|
+| Failure type | System/process failure (a soft crash at the client/application level), not a media failure. |
+| Cause | The web browser hung and Asiah killed the process tree, so the transaction was aborted before it could commit. |
+| Recovery | The DBMS undoes the uncommitted transaction (rollback) and restarts; the database on disk is not damaged. |
+| Not this | Not a transaction-local error (e.g. division by zero) and not a disk/media failure. |
 
 *3 marks*
 
 ### Part b)
 
-i) Transaction 1.0 (non-serial schedule) — operations in the given order, with time slots:
+### i) Transaction 1.0 — non-serial schedule
 
 | Time | T1 | T2 | T3 |
-|------|----|----|----|
-| t1 | | | W3(A) |
-| t2 | | R2(B) | |
-| t3 | | W2(C) | |
-| t4 | R1(A) | | |
-| t5 | | | W3(C) |
-| t6 | W1(C) | | |
+|---|---|---|---|
+| t1 |  |  | W3(A) |
+| t2 |  | R2(B) |  |
+| t3 |  | W2(C) |  |
+| t4 | R1(A) |  |  |
+| t5 |  |  | W3(C) |
+| t6 | W1(C) |  |  |
 
-ii) Transaction 2.0 — serial schedule T2 → T3 → T1:
+### ii) Transaction 2.0 — serial schedule T2 → T3 → T1
 
 | Time | T1 | T2 | T3 |
-|------|----|----|----|
-| t1 | | R2(B) | |
-| t2 | | W2(C) | |
-| t3 | | | W3(A) |
-| t4 | | | W3(C) |
-| t5 | R1(A) | | |
-| t6 | W1(C) | | |
+|---|---|---|---|
+| t1 |  | R2(B) |  |
+| t2 |  | W2(C) |  |
+| t3 |  |  | W3(A) |
+| t4 |  |  | W3(C) |
+| t5 | R1(A) |  |  |
+| t6 | W1(C) |  |  |
 
-iii) The non-serial schedule in (i) is NOT conflict-serializable, because it is not conflict-equivalent to the serial schedule T2→T3→T1 (nor to any serial order).
+### iii) Serializability analysis
 
-Conflict analysis of (i):
-- A: W3(A) at t1 precedes R1(A) at t4 → conflict W3(A) → R1(A), giving T3 → T1.
-- C: W2(C) at t3 precedes W3(C) at t5 → conflict W2(C) → W3(C), giving T2 → T3.
-- C: W2(C) at t3 precedes W1(C) at t6 → conflict W2(C) → W1(C), giving T2 → T1.
-- C: W3(C) at t5 precedes W1(C) at t6 → conflict W3(C) → W1(C), giving T3 → T1.
+| Item | Conflict | Edge |
+|---|---|---|
+| A | W3(A) at t1 before R1(A) at t4 | T3 → T1 |
+| C | W2(C) at t3 before W3(C) at t5 | T2 → T3 |
+| C | W2(C) at t3 before W1(C) at t6 | T2 → T1 |
+| C | W3(C) at t5 before W1(C) at t6 | T3 → T1 |
 
-Precedence graph: T2 → T3, T2 → T1, T3 → T1. This graph is acyclic, so the schedule is conflict-serializable, and the equivalent serial order is T2 → T3 → T1 — exactly the order used in (ii). Therefore the two schedules are conflict-equivalent and Transaction 1.0 is serializable (its serial equivalent is Transaction 2.0).
+```mermaid
+%% caption: Precedence graph for Transaction 1.0
+flowchart LR
+  T2([T2]) --> T3([T3])
+  T2 --> T1([T1])
+  T3 --> T1
+  classDef txn fill:#EAF2FB,stroke:#1F4E79,stroke-width:2px,color:#102A43
+  class T1,T2,T3 txn
+```
 
-(Note: the final value of C is the same in both schedules — the last write to C is W1(C) — and A is written by T3 then read by T1, consistent with T3 before T1.)
+The precedence graph is acyclic (T2 → T3, T2 → T1, T3 → T1), so the schedule is conflict-serializable and equivalent to T2 → T3 → T1 — exactly Transaction 2.0. The two schedules are conflict-equivalent.
 
 *13 marks*
 
 ### Part c)
 
-i) The flow is: INSERT 200 DATA → SAVEPOINT A → READ ALL DATA → ERROR! → SAVEPOINT B → DELETE 50 DATA → LOCK 50 DATA. To bring back only the 50 deleted rows without disturbing the 200 inserted rows, roll back to SAVEPOINT B (the savepoint taken after the 200 inserts and before the delete):
+### i) Rolling back only the delete
 
+| Step | Operation | Effect |
+|---|---|---|
+| 1 | INSERT 200 DATA | Adds 200 rows. |
+| 2 | SAVEPOINT A | Marks the state after the inserts. |
+| 3 | READ ALL DATA | Reads the data. |
+| 4 | ERROR! | Error occurs. |
+| 5 | SAVEPOINT B | Marks the state after the 200 inserts and before the delete. |
+| 6 | DELETE 50 DATA | Deletes 50 rows. |
+| 7 | LOCK 50 DATA | Locks the deleted rows. |
+
+```sql
 ROLLBACK TO SAVEPOINT B;
+```
 
-(Equivalently, in the syntax of the DBMS: ROLLBACK TO B; or ROLLBACK TRANSACTION B;.) This undoes only the DELETE 50 DATA, restoring the 50 rows, while the 200 inserted rows (which are before SAVEPOINT B) remain intact.
+This undoes only the DELETE of 50 rows, restoring them while the 200 inserted rows before SAVEPOINT B remain intact. Equivalent syntax: `ROLLBACK TO B;` or `ROLLBACK TRANSACTION B;`.
 
-ii) A full ROLLBACK undoes the entire transaction back to its start, i.e. it would also undo the INSERT of the 200 new rows that were inserted earlier and are wanted. It would therefore discard valid work and interfere with the 200 rows, which is exactly what must be avoided. Rolling back to SAVEPOINT B undoes only the delete, preserving the 200 inserts, so a full ROLLBACK is not desired.
+### ii) Why not a full ROLLBACK
+
+| Action | Scope | Result |
+|---|---|---|
+| ROLLBACK TO SAVEPOINT B | Undoes only the work after B (the delete). | Restores the 50 rows and keeps the 200 inserts. |
+| Full ROLLBACK | Undoes the entire transaction to its start. | Also discards the 200 wanted rows; valid work is lost. |
 
 *4 marks*
 
@@ -268,6 +299,7 @@ Source: `ICT502-2024-JAN` · 20 marks · `model_unofficial`
 
 ### Part a)
 
+```sql
 SELECT d.department_name
 FROM departments d
 JOIN locations l ON d.location_id = l.location_id
@@ -275,40 +307,55 @@ JOIN countries c ON l.country_id = c.country_id
 WHERE d.department_name LIKE '%ng'
   AND l.city = 'Jasin'
   AND c.country_name = 'Malaysia';
+```
 
 *4 marks*
 
 ### Part b)
 
-A centralized database is a database in which the complete database (all data and the DBMS) is stored, managed and processed at a single central location/site (one server or one data centre). All users and application programs at remote or local sites connect to that single central site to store, retrieve and update data; there is no distribution of the data across multiple sites. Advantages include simpler design and administration, easier enforcement of consistency, integrity and security, and simpler backup/recovery, because there is only one copy of the data to control. Disadvantages include a single point of failure, heavy communication/network load and poor response time for distant users, and limited scalability.
+| Aspect | Centralized database |
+|---|---|
+| Definition | Complete database (all data and the DBMS) stored, managed and processed at a single central location/site (one server or data centre). |
+| Access | Remote and local users connect to that single central site to store, retrieve and update data; there is no distribution across sites. |
+| Advantages | Simpler design and administration; easier enforcement of consistency, integrity and security; simpler backup/recovery because there is one copy. |
+| Disadvantages | Single point of failure; heavy communication/network load and poor response time for distant users; limited scalability. |
 
 *4 marks*
 
 ### Part c)
 
-i) Horizontal fragmentation (also called sharding) can be applied to the drama genre. The Drama relation is split into four fragments by rows, one fragment per genre value: Musical, Comedy, Opera and Tragedy. Each fragment contains all attributes but only the tuples whose dramaGenre equals that value. Because the four genre values are disjoint and together cover all tuples, the fragmentation is complete, disjoint and reconstructable by union.
+### i) Horizontal fragmentation by drama genre
 
-ii) Let DRAMA(dramaID, dramaName, dramaYear, dramaGenre, dramaOrigin).
-Musical = σ dramaGenre = 'Musical' (DRAMA)
-Comedy = σ dramaGenre = 'Comedy' (DRAMA)
-Opera = σ dramaGenre = 'Opera' (DRAMA)
-Tragedy = σ dramaGenre = 'Tragedy' (DRAMA)
+Horizontal fragmentation (sharding) splits DRAMA into four fragments by rows, one per genre: Musical, Comedy, Opera and Tragedy. Each fragment contains all attributes but only tuples whose dramaGenre equals that value. The four genre values are disjoint and cover all tuples, so the fragmentation is complete, disjoint and reconstructable by union.
+
+### ii) Fragments
+
+| Fragment | Predicate |
+|---|---|
+| Musical | σ dramaGenre = 'Musical' (DRAMA) |
+| Comedy | σ dramaGenre = 'Comedy' (DRAMA) |
+| Opera | σ dramaGenre = 'Opera' (DRAMA) |
+| Tragedy | σ dramaGenre = 'Tragedy' (DRAMA) |
+
 Reconstruction: DRAMA = Musical ∪ Comedy ∪ Opera ∪ Tragedy.
 
-iii) The other attribute that can be fragmentized is dramaOrigin (the country of origin). Since the dramas currently come from 10 different countries, horizontal fragmentation by dramaOrigin can be used, giving one fragment per country (e.g. Malaysia, Korea, Indonesia, ...). This is again horizontal fragmentation, but on the dramaOrigin attribute instead of dramaGenre. (Vertical fragmentation by columns, e.g. separating dramaID/dramaName from dramaYear/dramaGenre/dramaOrigin, is also possible but the natural second choice here is dramaOrigin.)
+### iii) Other attribute for fragmentation
 
-iv) Example data if the dramaOrigin fragment is realized (using the rows supplied in Table 1):
-Malaysia fragment:
-101 | 8 Hari Berpuasa | 2023 | Musical | Malaysia
-104 | Dia Menantu Hantu | 2022 | Comedy | Malaysia
-106 | Jangan Marah Cinta | 2022 | Tragedy | Malaysia
-Korea fragment:
-102 | Pujaan Hati Mama | 2022 | Comedy | Korea
-103 | Lelaki Kiriman J&T | 2022 | Opera | Korea
-Indonesia fragment:
-105 | Tarik Aku ke Jannah | 2023 | Opera | Indonesia
-107 | Curi Curi Keropok | 2023 | Opera | Indonesia
-(The remaining countries would each have their own fragment in the same way.)
+Another attribute is **dramaOrigin** (country of origin). With dramas from 10 countries, horizontal fragmentation by dramaOrigin gives one fragment per country (Malaysia, Korea, Indonesia, ...). Vertical fragmentation by columns is also possible, but dramaOrigin is the natural second choice.
+
+### iv) Example fragments by dramaOrigin
+
+| Fragment | dramaID | dramaName | dramaYear | dramaGenre | dramaOrigin |
+|---|---:|---|---:|---|---|
+| Malaysia | 101 | 8 Hari Berpuasa | 2023 | Musical | Malaysia |
+| Malaysia | 104 | Dia Menantu Hantu | 2022 | Comedy | Malaysia |
+| Malaysia | 106 | Jangan Marah Cinta | 2022 | Tragedy | Malaysia |
+| Korea | 102 | Pujaan Hati Mama | 2022 | Comedy | Korea |
+| Korea | 103 | Lelaki Kiriman J&T | 2022 | Opera | Korea |
+| Indonesia | 105 | Tarik Aku ke Jannah | 2023 | Opera | Indonesia |
+| Indonesia | 107 | Curi Curi Keropok | 2023 | Opera | Indonesia |
+
+The remaining countries each have their own fragment in the same way.
 
 *12 marks*
 
@@ -341,69 +388,62 @@ Source: `ICT502-2018-DEC` · 20 marks · `model_unofficial`
 
 ### Part a)
 
-i) The company is using the file-based (file-processing / decentralized) database approach: each of the four departments (HR, Finance, IT, Infrastructure) keeps its own separate database, and there is no single shared corporate database. Data about the same real-world object (e.g. employee Faris) is stored redundantly — Faris's details are entered once in HR's database and again in Finance's database — so the data is duplicated and the databases are isolated from one another.
+### i) Database approach used
 
-ii) Two limitations of this file-based approach:
-1. Data redundancy and inconsistency — the same employee data (Faris) is stored in both HR and Finance databases; if Faris's details change in one department and not the other, the copies become inconsistent.
-2. Data isolation / lack of sharing and difficult access — each department's data is locked in its own separate database, so there is no integrated, company-wide view; combining data across departments (e.g. HR + Finance) requires ad-hoc programs and is slow and error-prone. (Other acceptable limitations: program-data dependence, integrity problems, concurrent-access/security problems.)
+The company uses the **file-based (file-processing / decentralized) database approach**: each department (HR, Finance, IT, Infrastructure) keeps its own separate database, with no single shared corporate database. Employee data such as Faris's details is entered in HR and again in Finance, so the data is duplicated and the databases are isolated.
+
+### ii) Limitations of the file-based approach
+
+| Limitation | Evidence in the case | Consequence |
+|---|---|---|
+| Data redundancy and inconsistency | Faris's employee data is stored in both the HR and Finance databases. | A change in one department and not the other makes the copies inconsistent. |
+| Data isolation / lack of sharing | Each department's data is locked in its own separate database. | There is no integrated company-wide view; combining HR and Finance data needs ad-hoc programs and is slow and error-prone. |
+
+Other acceptable limitations: program–data dependence, integrity problems, concurrency/security problems.
 
 *6 marks*
 
 ### Part b)
 
-Data mining is the process of automatically discovering hidden, previously unknown and potentially useful patterns, correlations, trends and rules from large volumes of data (e.g. in a data warehouse). It is important because it turns raw stored data into actionable knowledge that supports decision making — for example identifying customer buying patterns, predicting trends, segmenting customers, detecting fraud and helping management plan strategy (such as the CEO's coffee-sales planning).
+| Term | Definition | Why it matters |
+|---|---|---|
+| Data mining | Automatically discovering hidden, previously unknown and potentially useful patterns, correlations, trends and rules from large volumes of data (for example in a data warehouse). | It turns raw stored data into actionable knowledge for decision making: customer buying patterns, trend prediction, customer segmentation, fraud detection and management planning. |
 
 *2 marks*
 
 ### Part c)
 
-A data mart is a small, subject-oriented subset of a data warehouse, built for the specific needs of a particular department, business unit or group of users (e.g. a Sales data mart, a Finance data mart, or a Marketing data mart). It contains only the data relevant to that group, so it is smaller, cheaper and faster to build and query than the full enterprise data warehouse. Example: Desa Coffee Sdn. Bhd. could have a 'Coffee Sales data mart' containing only the sales facts (year, coffee type, customer, amount, staff) needed by the sales/marketing department for its reporting, while the HR department uses a separate HR data mart; both are fed from the corporate data warehouse.
+| Aspect | Explanation |
+|---|---|
+| Data mart | A small, subject-oriented subset of a data warehouse built for a particular department, business unit or group of users (for example Sales, Finance or Marketing). |
+| Benefits | It contains only relevant data, so it is smaller, cheaper and faster to build and query than the full enterprise warehouse. |
+| Example | Desa Coffee could have a Coffee Sales data mart containing only the sales facts needed by sales/marketing, while HR uses a separate HR data mart; both are fed from the corporate warehouse. |
 
 *4 marks*
 
 ### Part d)
 
-i) Data cube for amount of coffee sales by customer in 2018 (only YEAR = 2018 rows are used).
+### i) Data cube for 2018 coffee sales by customer
 
-2018 rows from Table 1.0:
-Arabica – Moonbucks – 250 (Siti)
-Robusta – Beanny – 360 (Aiman)
-Liberica – Moonbucks – 720 (Haqiem)
-Robusta – Beanny – 650 (Haqiem)
-Excelsa – DoiChong – 370 (Siti)
-Arabica – Moonbucks – 900 (Aiman)
-Excelsa – Moonbucks – 580 (Fara)
-Liberica – DoiChong – 730 (Fara)
-Arabica – Beanny – 820 (Eza)
-Liberica – DoiChong – 600 (Siti)
+| Coffee | Moonbucks | Beanny | DoiChong | TOTAL |
+|---|---:|---:|---:|---:|
+| Arabica | 1150 | 820 | 0 | 1970 |
+| Robusta | 0 | 1010 | 0 | 1010 |
+| Liberica | 720 | 0 | 1330 | 2050 |
+| Excelsa | 580 | 0 | 370 | 950 |
+| TOTAL | 2450 | 1830 | 1700 | 5980 |
 
-Aggregated by COFFEE × CUSTOMER (2018):
+The cells are the 2018 sales amounts aggregated by COFFEE × CUSTOMER (for example Moonbucks Arabica = 250 + 900 = 1150; Beanny Robusta = 360 + 650 = 1010; DoiChong Liberica = 730 + 600 = 1330).
 
-                 Moonbucks   Beanny   DoiChong   TOTAL
-Arabica             1150      820        0        1970
-Robusta                0      1010        0        1010
-Liberica             720        0      1330        2050
-Excelsa              580        0       370         950
-TOTAL               2450     1830      1700        5980
+### ii) Dice for customer = Moonbucks
 
-ASCII data cube (axes: Coffee, Customer; cell = 2018 amount):
-
-            Customer →
-Coffee ↓     Moonbucks  Beanny  DoiChong
-Arabica        1150      820       0
-Robusta           0     1010       0
-Liberica        720        0    1330
-Excelsa         580        0     370
-
-ii) Dice for customer = "Moonbucks" (2018):
-
-Coffee      Customer    Amount
-Arabica     Moonbucks    1150   (250 + 900)
-Liberica    Moonbucks     720
-Excelsa     Moonbucks     580
-TOTAL                    2450
-
-(The dice is the Moonbucks slice of the cube: Arabica 1150, Liberica 720, Excelsa 580, Robusta 0; total 2450.)
+| Coffee | Customer | Amount |
+|---|---|---:|
+| Arabica | Moonbucks | 1150 (250 + 900) |
+| Liberica | Moonbucks | 720 |
+| Excelsa | Moonbucks | 580 |
+| Robusta | Moonbucks | 0 |
+| TOTAL | | 2450 |
 
 *8 marks*
 

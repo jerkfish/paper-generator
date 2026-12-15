@@ -9,56 +9,75 @@ Source: `ICT502-2024-JAN` · 20 marks · `model_unofficial`
 
 ### Part a)
 
-SQL:
+```sql
 SELECT PID, PNAME, PMANUFACTDATE, PEXPIRYDATE
 FROM PRODUCTS
 WHERE PEXPIRYDATE < PMANUFACTDATE + INTERVAL '1 year';
+```
 
-Relational algebra:
-π PID, PNAME, PMANUFACTDATE, PEXPIRYDATE (σ PEXPIRYDATE < PMANUFACTDATE + '1 year' (PRODUCTS))
+```text
+RA:
+π PID, PNAME, PMANUFACTDATE, PEXPIRYDATE
+  (σ PEXPIRYDATE < PMANUFACTDATE + '1 year' (PRODUCTS))
+```
 
 *3 marks*
 
 ### Part b)
 
-SQL:
+```sql
 SELECT S.SNAME
 FROM STAFFS S
 WHERE S.SSEX = 'Male'
   AND NOT EXISTS (SELECT * FROM SALES SL WHERE SL.SID = S.SID);
+```
 
-Relational algebra:
-π SNAME (σ SSEX = 'Male' (STAFFS)) − π SNAME (σ SSEX = 'Male' (STAFFS) ⋈ SALES)
+```text
+RA:
+π SNAME (σ SSEX = 'Male' (STAFFS))
+−
+π SNAME (σ SSEX = 'Male' (STAFFS) ⋈ SALES)
+```
 
 *5 marks*
 
 ### Part c)
 
-SQL:
+```sql
 SELECT C.CNAME, COUNT(SL.SLID) AS ORDER_COUNT
 FROM CUSTOMERS C
 JOIN SALES SL ON SL.CID = C.CID
 WHERE SL.SLDATE >= DATE '2023-01-01'
   AND SL.SLDATE < DATE '2024-01-01'
 GROUP BY C.CID, C.CNAME;
+```
 
-Relational algebra (using aggregation γ):
-CNAME γ COUNT(SLID) (σ SLDATE ≥ '2023-01-01' ∧ SLDATE < '2024-01-01' (CUSTOMERS ⋈ SALES))
+```text
+RA:
+CNAME γ COUNT(SLID) (
+  σ SLDATE ≥ '2023-01-01' ∧ SLDATE < '2024-01-01'
+    (CUSTOMERS ⋈ SALES)
+)
+```
 
 *5 marks*
 
 ### Part d)
 
-SQL:
+```sql
 SELECT S.SNAME, SUM(P.PPRICE * SP.SPQUANTITY) AS TOTAL_SALES
 FROM STAFFS S
 JOIN SALES SL ON SL.SID = S.SID
 JOIN SALES_PRODUCTS SP ON SP.SLID = SL.SLID
 JOIN PRODUCTS P ON P.PID = SP.PID
 GROUP BY S.SID, S.SNAME;
+```
 
-Relational algebra (using aggregation γ):
-SNAME γ SUM(PPRICE × SPQUANTITY) (STAFFS ⋈ SALES ⋈ SALES_PRODUCTS ⋈ PRODUCTS)
+```text
+RA:
+SNAME γ SUM(PPRICE × SPQUANTITY)
+  (STAFFS ⋈ SALES ⋈ SALES_PRODUCTS ⋈ PRODUCTS)
+```
 
 *7 marks*
 
@@ -91,66 +110,40 @@ Source: `ICT502-2025-FEB` · 20 marks · `model_unofficial`
 
 ### Part )
 
-ERD (entities, attributes, relationships with cardinality/modality):
+### Entities and attributes
 
-ENTITIES
-1. SWIMMER (SwimmerID PK, Name, DateOfBirth, Gender)
-2. COMPETITION (CompetitionID PK, CompetitionName, StartDate, EndDate)
-3. EVENT (EventID PK, EventName, Stroke, Distance, Gender)
-4. ROUND (RoundID PK, RoundType {Heats/Semi-finals/Finals})
-5. VENUE (VenueID PK, VenueName, Location, OwnershipType {Government/Private}, GovernmentAgencyName [nullable — only when government-owned])
-6. RESULT (ResultID PK, Time, Ranking) — associative entity resolving Swimmer–Event–Round participation.
+| Entity | Attributes and keys |
+|---|---|
+| SWIMMER | SwimmerID PK, Name, DateOfBirth, Gender, BuddyID FK → SWIMMER |
+| COMPETITION | CompetitionID PK, CompetitionName, StartDate, EndDate |
+| EVENT | EventID PK, EventName, Stroke, Distance, Gender, CompetitionID FK |
+| ROUND | RoundID PK, RoundType {Heats, Semi-finals, Finals} |
+| VENUE | VenueID PK, VenueName, Location, OwnershipType {Government, Private}, GovernmentAgencyName (nullable, government-owned only) |
+| RESULT | ResultID PK, Time, Ranking, SwimmerID FK, EventID FK, RoundID FK |
 
-RELATIONSHIPS
-R1 COMPETITION —(1)— contains —(M)— EVENT
-   One competition consists of one or more events; each event belongs to exactly one competition.
-   Cardinality: 1:M (Competition:Event). Modality: Competition optional (0) toward Event? No — a competition must have events: Event side mandatory (1); Event must belong to a competition: Competition side mandatory (1).
-   Notation: COMPETITION |—< contains >—| EVENT  (1..M on Event side, 1..1 on Competition side).
+### Relationships, cardinality and modality
 
-R2 SWIMMER —(M)— participates in —(M)— EVENT, resolved by RESULT
-   A swimmer may participate in many events; an event has many swimmers. M:N, resolved through RESULT.
-   SWIMMER 1 —< RESULT >— 1 EVENT. Swimmer side: a result must have exactly one swimmer (mandatory 1); a swimmer may have zero or many results (optional 0..M). Event side: a result must reference exactly one event (mandatory 1); an event has one or more results (mandatory 1..M).
+| Relationship | Cardinality / modality | Rule |
+|---|---|---|
+| R1 COMPETITION — contains — EVENT | 1 : M; both mandatory | One competition consists of one or more events; each event belongs to exactly one competition. |
+| R2 SWIMMER — participates in — EVENT via RESULT | M : N; result mandatory, swimmer/event optional on participation | A swimmer may participate in many events; an event has many swimmers. RESULT resolves the M:N: each result has exactly one swimmer and one event; a swimmer may have zero or many results; an event has one or more results. |
+| R3 ROUND — recorded in — RESULT | 1 : M; result mandatory, round optional | Each result is recorded for exactly one round (heats/semi-final/final); a round has many results. |
+| R4 SWIMMER — paired with — SWIMMER | Recursive 1 : 1; optional (0..1) on both ends | Each swimmer is paired with exactly one other swimmer (training buddy); a swimmer may be buddy to at most one swimmer. Implemented as BuddyID FK in SWIMMER. |
+| R5 COMPETITION — held at — VENUE | M : 1; competition mandatory, venue optional | A competition is held at exactly one venue; a venue may host zero or many competitions. |
 
-R3 ROUND —(1)— is recorded in —(M)— RESULT
-   Each result is recorded for exactly one round (heats/semi-final/final); a round has many results.
-   RESULT mandatory (1) toward ROUND; ROUND optional (0..M) toward RESULT.
+```mermaid
+%%{init: {'themeVariables': {'primaryColor': '#EAF2FB', 'primaryBorderColor': '#1F4E79', 'lineColor': '#1F4E79'}}}%%
+%% caption: Swimming competition ERD
+erDiagram
+  COMPETITION ||--|{ EVENT : "1 contains 1..M"
+  SWIMMER ||--o{ RESULT : "0..M has 1..1"
+  EVENT ||--|{ RESULT : "1 has 1..M"
+  ROUND ||--o{ RESULT : "0..M records 1..1"
+  SWIMMER ||--o| SWIMMER : "0..1 buddy 0..1"
+  VENUE ||--o{ COMPETITION : "0..M hosts 1..1"
+```
 
-R4 SWIMMER —(1)— is paired with —(1)— SWIMMER (training buddy, recursive/unary)
-   Each swimmer is paired with exactly one other swimmer who is also a swimmer; a swimmer may be buddy to at most one swimmer.
-   Cardinality 1:1 recursive. Modality: optional (0..1) on both ends (a swimmer may not yet have a buddy). Implemented as BuddyID FK in SWIMMER referencing SwimmerID.
-
-R5 COMPETITION —(M)— is held at —(1)— VENUE
-   A competition is held at exactly one venue; a venue may host zero or many competitions.
-   COMPETITION mandatory (1) toward VENUE; VENUE optional (0..M) toward COMPETITION.
-
-ASCII DIAGRAM
-
-  SWIMMER (SwimmerID, Name, DOB, Gender, BuddyID FK)
-     | 1            \ 1 (recursive buddy: 0..1 — 0..1)
-     |               \
-     | 0..M           SWIMMER (buddy)
-     |
-  RESULT (ResultID, Time, Ranking, SwimmerID FK, EventID FK, RoundID FK)
-     | 1..M                    | 1..M
-     |                         |
-  EVENT (EventID, ...)     ROUND (RoundID, RoundType)
-     | M
-     |
-     | 1
-  COMPETITION (CompetitionID, ...)
-     | M
-     |
-     | 1
-  VENUE (VenueID, VenueName, Location, OwnershipType, GovernmentAgencyName)
-
-Cardinality/modality summary:
-- COMPETITION 1..1 —— 1..M EVENT
-- SWIMMER 0..M —— 1..1 RESULT —— 1..M EVENT
-- ROUND 0..M —— 1..1 RESULT
-- SWIMMER 0..1 —— 0..1 SWIMMER (buddy)
-- VENUE 0..M —— 1..1 COMPETITION
-
-Note on venue: GovernmentAgencyName is a nullable attribute of VENUE, populated only when OwnershipType = 'Government' (a conditional/optional attribute).
+GovernmentAgencyName is a nullable attribute of VENUE, populated only when OwnershipType = 'Government' (conditional/optional attribute). The M:N Swimmer–Event participation is resolved through RESULT.
 
 *20 marks*
 
@@ -173,54 +166,62 @@ Source: `ICT502-2018-JUN` · 20 marks · `model_unofficial`
 
 ### Part a)
 
-i) Serial execution T1, T3, T2 starting from initial balance X = 200:
+### i) Serial execution T1, T3, T2 from X = 200
 
-T1: Read X (200); X = X - 50 = 150; Write X (150); Commit. Balance = 150.
-T3: Read X (150); X = X + 100 = 250; Write X (250); Commit. Balance = 250.
-T2: Read X (250); X = X * 2 = 500; Write X (500); Commit. Balance = 500.
+| Step | Transaction | Operation | Balance X |
+|---:|---|---|---:|
+| 1 | T1 | Read X (200); X = X − 50 = 150; Write X; Commit | 150 |
+| 2 | T3 | Read X (150); X = X + 100 = 250; Write X; Commit | 250 |
+| 3 | T2 | Read X (250); X = X × 2 = 500; Write X; Commit | 500 |
 
-New balance of X = 500.
+New balance of X = **500**.
 
-ii) The balance in Schedule 1.0 is 400, whereas the serial result is 500, so they differ. The problem is the lost update problem (a concurrency anomaly caused by uncontrolled interleaving; T2 reads X before T1's update is committed and overwrites T1's update). Solution: enforce serializability using concurrency control, e.g. two-phase locking (2PL) — each transaction must acquire a shared lock before reading X and an exclusive lock before writing X, holding locks until commit (or use timestamp ordering / optimistic concurrency control).
+```mermaid
+%% caption: Serial order T1 then T3 then T2
+flowchart LR
+  T1["T1: X = 150"] --> T3["T3: X = 250"] --> T2["T2: X = 500"]
+  classDef txn fill:#EAF2FB,stroke:#1F4E79,stroke-width:2px,color:#102A43
+  class T1,T3,T2 txn
+```
 
-iii) Rewritten schedule using two-phase locking (S = shared lock, X = exclusive lock):
+### ii) Lost update
 
-Time | T1 | T2 | T3 | Balance X
-1 | Start | | | 200
-2 | S-lock(X); Read X (200) | Start | | 200
-3 | | | Start; S-lock(X) waits (T1 holds lock) | 200
-4 | X = X - 50 = 150; upgrade to X-lock(X); Write X | | waits | 150
-5 | Commit; release locks | | acquires S-lock(X); Read X (150) | 150
-6 | | S-lock(X) waits | X = X + 100 = 250; upgrade to X-lock; Write X | 250
-7 | | waits | Commit; release locks | 250
-8 | | acquires S-lock(X); Read X (250) | | 250
-9 | | X = X * 2 = 500; upgrade to X-lock; Write X | | 500
-10 | | Commit; release locks | | 500
+| Aspect | Detail |
+|---|---|
+| Problem | Schedule 1.0 gives X = 400 instead of the serial result 500. |
+| Cause | Lost update — T2 reads X before T1's update is committed and overwrites T1's update. |
+| Solution | Enforce serializability with concurrency control, for example strict two-phase locking (2PL), timestamp ordering or optimistic concurrency control. |
 
-Final balance = 500, matching the serial result; no lost update occurs.
+### iii) Rewritten schedule using 2PL
+
+| Time | T1 | T2 | T3 | Balance X |
+|---:|---|---|---|---:|
+| 1 | Start |  |  | 200 |
+| 2 | S-lock(X); Read X (200) | Start |  | 200 |
+| 3 |  |  | Start; S-lock(X) waits (T1 holds lock) | 200 |
+| 4 | X = X − 50 = 150; upgrade to X-lock(X); Write X |  | waits | 150 |
+| 5 | Commit; release locks |  | acquires S-lock(X); Read X (150) | 150 |
+| 6 |  | S-lock(X) waits | X = X + 100 = 250; upgrade to X-lock; Write X | 250 |
+| 7 |  | waits | Commit; release locks | 250 |
+| 8 |  | acquires S-lock(X); Read X (250) |  | 250 |
+| 9 |  | X = X × 2 = 500; upgrade to X-lock; Write X |  | 500 |
+| 10 |  | Commit; release locks |  | 500 |
+
+Final balance = **500**, matching the serial result; no lost update occurs.
 
 *12 marks*
 
 ### Part b)
 
-Completed Table 1 (based on Figure 1 timeline: T1 starts before checkpoint and finishes before failure; T2 starts before checkpoint and finishes before failure; T3 ends before checkpoint; T4 starts after checkpoint and finishes before failure; T5 starts before checkpoint and does not finish):
+| Transaction | Situation | Immediate Update | Deferred Update |
+|---|---|---|---|
+| T1 | Starts before checkpoint, finished before failure | Do nothing | Do nothing |
+| T2 | Starts before checkpoint, finished before failure | Do nothing | Do nothing |
+| T3 | Ends before checkpoint | Do nothing | Do nothing |
+| T4 | Starts after checkpoint, finished before failure | Do nothing | Do nothing |
+| T5 | Starts before checkpoint, did not finish | Undo (rollback) T5 using before-images | Do nothing (T5 never committed, so no redo needed) |
 
-Transaction | Situation | Immediate Update | Deferred Update
-T1 | Starts before checkpoint, finished before failure | Do nothing | Do nothing
-T2 | Starts before checkpoint, finished before failure | Do nothing | Do nothing
-T3 | Ends before checkpoint | Do nothing | Do nothing
-T4 | Starts after checkpoint, finished before failure | Do nothing | Do nothing
-T5 | Starts before checkpoint, did not finish | Undo (rollback) T5 using before-images | Do nothing (T5 never committed, so no redo needed)
-
-So the missing cells are:
-(i) Starts before checkpoint, finished before failure
-(ii) Starts after checkpoint, finished before failure
-(iii) Do nothing
-(iv) Do nothing
-(v) Do nothing
-(vi) Undo (rollback) T5
-(vii) Do nothing
-(viii) Do nothing
+Missing cells: (i) starts before checkpoint, finished before failure; (ii) starts after checkpoint, finished before failure; (iii)–(v) do nothing; (vi) undo (rollback) T5; (vii)–(viii) do nothing.
 
 *8 marks*
 
@@ -253,56 +254,90 @@ Source: `ICT502-2023-JUL` · 20 marks · `model_unofficial`
 
 ### Part a)
 
-The query decomposition stage of a distributed query processor consists of four successive steps: (i) Analysis (lexical/syntactic analysis and semantic analysis of the query, producing a query tree), (ii) Normalization (rewriting the query into a normalized form, e.g. converting to conjunctive normal form and eliminating redundant predicates), (iii) Simplification (detecting and removing redundant/contradictory predicates and simplifying the query tree), and (iv) Restructuring (rewriting the query tree into an equivalent but more efficient form, e.g. pushing selections/projections down, converting to relational algebra). So the figure is completed as: (i) Analysis, (ii) Normalization, (iii) Simplification, (iv) Restructuring.
+The query decomposition stage of a distributed query processor consists of four successive steps:
+
+| Step | Stage | Purpose |
+|---:|---|---|
+| (i) | Analysis | Lexical/syntactic and semantic analysis of the query, producing a query tree. |
+| (ii) | Normalization | Rewrite the query into a normalized form, e.g. conjunctive normal form and eliminate redundant predicates. |
+| (iii) | Simplification | Detect and remove redundant/contradictory predicates and simplify the query tree. |
+| (iv) | Restructuring | Rewrite the query tree into an equivalent but more efficient form, e.g. push selections/projections down, convert to relational algebra. |
+
+```mermaid
+%% caption: Distributed query decomposition
+flowchart LR
+  Q[Query] --> A[Analysis]
+  A --> N[Normalization]
+  N --> S[Simplification]
+  S --> R[Restructuring]
+  R --> E[Optimized plan]
+  classDef input fill:#FFF4D6,stroke:#B7791F,color:#5C3D00
+  classDef stage fill:#EAF2FB,stroke:#1F4E79,color:#102A43
+  classDef output fill:#E8F5E9,stroke:#2F855A,color:#1C4532
+  class Q input
+  class A,N,S,R stage
+  class E output
+```
 
 *4 marks*
 
 ### Part b)
 
-Shared nothing is a parallel DBMS architecture in which each processing node (processor) has its own private memory and its own private disk; nodes do not share memory or disk. Nodes communicate only by exchanging messages over an interconnection network. Each node runs its own copy of the DBMS and owns a disjoint portion (fragment) of the database; data is partitioned across nodes. Because there is no contention for shared memory or shared disk, the architecture scales well (near-linear speedup and scaleup) and is the basis of most modern parallel/distributed DBMSs. The trade-off is that query processing requires data redistribution and message passing, and the partitioning/placement of data is critical. ASCII illustration:
+Shared nothing is a parallel DBMS architecture in which each processing node has its own private memory and private disk; nodes do not share memory or disk. Nodes communicate only by exchanging messages over an interconnection network. Each node runs its own DBMS and owns a disjoint portion (fragment) of the database; data is partitioned across nodes. With no contention for shared memory or disk, the architecture scales well (near-linear speedup and scaleup). The trade-off is that query processing requires data redistribution and message passing, and partitioning/placement is critical.
 
-  +--------+   +--------+   +--------+
-  | CPU1   |   | CPU2   |   | CPU3   |
-  | MEM1   |   | MEM2   |   | MEM3   |
-  | DISK1  |   | DISK2  |   | DISK3  |
-  +---+----+   +---+----+   +---+----+
-      |            |            |
-      +----- interconnection network -----+
+```mermaid
+%% caption: Shared-nothing parallel DBMS architecture
+flowchart TB
+  N1["Node 1<br/>CPU1 · MEM1 · DISK1<br/>fragment 1"] --- NET((Interconnection network))
+  N2["Node 2<br/>CPU2 · MEM2 · DISK2<br/>fragment 2"] --- NET
+  N3["Node 3<br/>CPU3 · MEM3 · DISK3<br/>fragment 3"] --- NET
+  classDef node fill:#EAF2FB,stroke:#1F4E79,color:#102A43
+  classDef net fill:#FFF4D6,stroke:#B7791F,color:#5C3D00
+  class N1,N2,N3 node
+  class NET net
+```
 
-Each node: private CPU + private memory + private disk; only messages cross the network.
+Each node has a private CPU, private memory and private disk; only messages cross the network.
 
 *4 marks*
 
 ### Part c)
 
-In the reference architecture of a DDBMS, the Global Conceptual Schema (GCS) is the single, integrated, logical description of the entire distributed database — it is the union/integration of all local conceptual schemas and is defined once by the DDBMS administrator. It provides location and fragmentation transparency: users/applications see one global schema, and the GCS is mapped down through fragmentation and allocation schemas to the local conceptual schemas. In a federated multi-database system (FMDBS), there is no single global conceptual schema imposed on all participants; each component database retains its own local schema and autonomy. Instead, a federated schema (or a set of export/import schemas) is constructed by integrating only the portions of the local schemas that the participating databases agree to share. Thus the GCS in a DDBMS is global, centrally defined and covers the whole database, whereas in an FMDBS the equivalent schema is a partial, negotiated integration of autonomous local schemas, and local schemas may differ and evolve independently.
+| Aspect | DDBMS Global Conceptual Schema | FMDBS |
+|---|---|---|
+| Definition | Single, integrated logical description of the entire distributed database; the union/integration of all local conceptual schemas, defined once by the DDBMS administrator. | Each component database retains its own local schema and autonomy; no single global schema is imposed on all participants. |
+| Integration | GCS is mapped down through fragmentation and allocation schemas to local conceptual schemas and provides location/fragmentation transparency. | A federated schema (or export/import schemas) is constructed by integrating only the portions of local schemas that participants agree to share. |
+| Scope and change | Global, centrally defined, covers the whole database. | Partial, negotiated integration of autonomous local schemas; local schemas may differ and evolve independently. |
 
 *4 marks*
 
 ### Part d)
 
-i) Horizontal fragmentation of HOUSES by HOUSEPRICE into three fragments:
+### i) Horizontal fragmentation of HOUSES by HOUSEPRICE
 
-  HOUSES1 = σ(HOUSEPRICE ≥ 1000000)(HOUSES)
-  HOUSES2 = σ(HOUSEPRICE ≥ 500000 ∧ HOUSEPRICE < 1000000)(HOUSES)
-  HOUSES3 = σ(HOUSEPRICE < 500000)(HOUSES)
+| Fragment | Predicate |
+|---|---|
+| HOUSES1 | σ(HOUSEPRICE ≥ 1000000)(HOUSES) |
+| HOUSES2 | σ(HOUSEPRICE ≥ 500000 ∧ HOUSEPRICE < 1000000)(HOUSES) |
+| HOUSES3 | σ(HOUSEPRICE < 500000)(HOUSES) |
 
-(Reconstruction: HOUSES = HOUSES1 ∪ HOUSES2 ∪ HOUSES3; the fragments are disjoint and complete.)
+Reconstruction: HOUSES = HOUSES1 ∪ HOUSES2 ∪ HOUSES3; the fragments are disjoint and complete.
 
-ii) Number of customers who bought houses priced RM1,000,000 and above:
+### ii) Number of customers who bought houses priced RM1,000,000 and above
 
-  T1 = HOUSES1 ⋈ HOUSES.HOUSEID = SALES.HOUSEID SALES
-  T2 = π(CUSTID)(T1)
-  Result = ℱ COUNT(CUSTID)(T2)   [i.e. γ COUNT(CUSTID)(T2)]
+```text
+T1     = HOUSES1 ⋈ HOUSES.HOUSEID = SALES.HOUSEID SALES
+T2     = π(CUSTID)(T1)
+Result = ℱ COUNT(CUSTID)(T2)   [γ COUNT(CUSTID)(T2)]
+```
 
-Equivalently: Result = COUNT(π(CUSTID)(σ(HOUSEPRICE ≥ 1000000)(HOUSES) ⋈ SALES)).
+Equivalently: `COUNT(π(CUSTID)(σ(HOUSEPRICE ≥ 1000000)(HOUSES) ⋈ SALES))`.
 
-Example data of the fragment HOUSES1 (illustrative values):
-
-  HOUSEID | HOUSETYPE      | HOUSEAREA | HOUSEPRICE
-  H001    | Studio Apartment | 650      | 1200000
-  H002    | Studio Apartment | 700      | 1500000
-  H003    | Penthouse        | 1200     | 2000000
+| HOUSEID | HOUSETYPE | HOUSEAREA | HOUSEPRICE |
+|---|---|---:|---:|
+| H001 | Studio Apartment | 650 | 1200000 |
+| H002 | Studio Apartment | 700 | 1500000 |
+| H003 | Penthouse | 1200 | 2000000 |
 
 Joining HOUSES1 with SALES on HOUSEID and projecting CUSTID gives the set of customers who bought houses ≥ RM1,000,000; counting that set gives the required number.
 
@@ -337,58 +372,68 @@ Source: `ICT502-2019-DEC` · 20 marks · `model_unofficial`
 
 ### Part a)
 
-Two components of the database environment: (1) The DBMS (Database Management System) — the software that creates, processes and administers the database, providing data definition (DDL), data manipulation (DML), security, concurrency control, backup and recovery. (2) The database itself plus its users/application programs — the stored, integrated and shared collection of data together with the people who use it (end users, application programmers, DBA) and the application programs that access it. (Other acceptable components: data, procedures, hardware, people, DBA.)
+| Component | Description |
+|---|---|
+| DBMS | Software that creates, processes and administers the database: DDL, DML, security, concurrency control, backup and recovery. |
+| Database, users and applications | The stored, integrated, shared collection of data together with the people who use it (end users, application programmers, DBA) and the application programs that access it. |
+
+Other acceptable components: data, procedures, hardware, people, DBA.
 
 *4 marks*
 
 ### Part b)
 
-The 'E' in ETL stands for Extract. Extraction is the process of reading/collecting the relevant data from the source systems (operational databases, flat files, legacy systems, external sources) and pulling it into the data warehouse staging area. During extraction the data is identified, selected and copied from the sources, and basic checks are made (e.g. source identification, format, completeness) so that it can be passed on to the Transform and Load stages. It is important because the warehouse must gather data from many heterogeneous sources before it can be cleaned and integrated.
+| Aspect | Extract (E in ETL) |
+|---|---|
+| Definition | Reading/collecting relevant data from source systems (operational databases, flat files, legacy systems, external sources) and pulling it into the data warehouse staging area. |
+| What happens | Data is identified, selected and copied from the sources; basic checks are made (source identification, format, completeness). |
+| Why important | The warehouse must gather data from many heterogeneous sources before it can be cleaned, integrated and loaded. |
 
 *3 marks*
 
 ### Part c)
 
-i) A STAR SCHEMA (relational OLAP / ROLAP star model) is the most suitable model. Justification: the schema has clear transactional/event tables (SALES and DELIVERY) that record measures (SALESQUANTITY, DELQUANTITY) and are surrounded by descriptive dimension tables (BRANCH, PRODUCT, STATE, and date). A star schema places one central fact table linked by foreign keys to denormalized dimension tables, giving simple joins, fast query performance and easy summarization/aggregation for OLAP — exactly what Flipper Holdings needs to analyse sales and deliveries by branch, product, state and time. (A snowflake is also acceptable if STATE is kept as a separate dimension linked to BRANCH, but the star is simpler and preferred.)
+### i) Suitable model
 
-ii) Star schema (ROLAP) for Flipper Holdings:
+A **star schema** (ROLAP star model) is most suitable. The schema has clear transactional/event tables (SALES and DELIVERY) recording measures (SALESQUANTITY, DELQUANTITY) surrounded by descriptive dimension tables (BRANCH, PRODUCT, STATE, DATE). A star schema places one central fact table linked by foreign keys to denormalized dimension tables, giving simple joins, fast query performance and easy summarization for OLAP. A snowflake is also acceptable if STATE is kept as a separate dimension linked to BRANCH, but the star is simpler and preferred.
 
-                 DIM_STATE
-              (SID, SNAME, COUNTRY)
-                     | 1
-                     |
-                     | M
-   DIM_BRANCH ----< FACT_SALES >---- DIM_PRODUCT
-(BRID, BRNAME,     (SALESID, BRID,     (PRID, PRNAME,
- BRADDRESS,        PRID, SID,          PRPRICE,
- BRPHONE,          SALESQUANTITY,      PRMANUFACTUREDDATE,
- BREMAIL, SID)     SALESDATE)          PREXPIRYDATE)
-                          |
-                          |
-                    DIM_DATE
-              (DATEKEY, DAY, MONTH, YEAR)
+### ii) Star schema for Flipper Holdings
 
-   DIM_BRANCH ----< FACT_DELIVERY >---- DIM_PRODUCT
-                    (DELID, BRID, PRID,
-                     SID, DELDATE,
-                     DELQUANTITY)
-                          |
-                    DIM_DATE (DELDATE)
+| Table | Type | Key | Measures / attributes |
+|---|---|---|---|
+| FACT_SALES | Fact | SALESID PK | SALESQUANTITY; FKs BRID, PRID, SID, SALESDATE |
+| FACT_DELIVERY | Fact | DELID PK | DELQUANTITY; FKs BRID, PRID, SID, DELDATE |
+| DIM_BRANCH | Dimension | BRID PK | BRNAME, BRADDRESS, BRPHONE, BREMAIL, SID |
+| DIM_PRODUCT | Dimension | PRID PK | PRNAME, PRPRICE, PRMANUFACTUREDDATE, PREXPIRYDATE |
+| DIM_STATE | Dimension | SID PK | SNAME, COUNTRY |
+| DIM_DATE | Dimension | DATEKEY PK | day, month, year (derived from SALESDATE/DELDATE) |
 
-Description of the model:
-- FACT_SALES: grain = one sales line; measures SALESQUANTITY; foreign keys BRID, PRID, SID, SALESDATE (date key).
-- FACT_DELIVERY: grain = one delivery line; measures DELQUANTITY; foreign keys BRID, PRID, SID, DELDATE (date key).
-- DIM_BRANCH (BRID): BRNAME, BRADDRESS, BRPHONE, BREMAIL, SID.
-- DIM_PRODUCT (PRID): PRNAME, PRPRICE, PRMANUFACTUREDDATE, PREXPIRYDATE.
-- DIM_STATE (SID): SNAME, COUNTRY.
-- DIM_DATE (DATEKEY): day, month, year (derived from SALESDATE/DELDATE).
-Cardinality: each dimension row relates to many fact rows (1:M from dimension to fact); each fact row relates to exactly one row in each dimension (M:1).
+```mermaid
+%%{init: {'themeVariables': {'primaryColor': '#EAF2FB', 'primaryBorderColor': '#1F4E79', 'lineColor': '#1F4E79'}}}%%
+%% caption: Flipper Holdings star schema
+erDiagram
+  DIM_BRANCH ||--o{ FACT_SALES : "1:N"
+  DIM_PRODUCT ||--o{ FACT_SALES : "1:N"
+  DIM_STATE ||--o{ FACT_SALES : "1:N"
+  DIM_DATE ||--o{ FACT_SALES : "1:N"
+  DIM_BRANCH ||--o{ FACT_DELIVERY : "1:N"
+  DIM_PRODUCT ||--o{ FACT_DELIVERY : "1:N"
+  DIM_STATE ||--o{ FACT_DELIVERY : "1:N"
+  DIM_DATE ||--o{ FACT_DELIVERY : "1:N"
+```
+
+Each dimension row relates to many fact rows (1:M from dimension to fact); each fact row relates to exactly one row in each dimension (M:1).
 
 *9 marks*
 
 ### Part d)
 
-Data mining application — Market basket analysis in retail. Example: a supermarket chain analyses millions of customer transaction records (items bought together on each receipt) using association rule mining. It discovers rules such as 'customers who buy bread and butter also buy milk 70% of the time'. The retailer uses these rules for product placement (put related items together), cross-selling/promotions, store layout and targeted coupons, increasing sales. This is a genuine data mining application because it automatically finds hidden patterns (associations) in large volumes of data that would not be obvious manually.
+| Aspect | Market basket analysis |
+|---|---|
+| Technique | Association rule mining on millions of customer transaction records (items bought together on each receipt). |
+| Example rule | Customers who buy bread and butter also buy milk 70% of the time. |
+| Use | Product placement, cross-selling/promotions, store layout and targeted coupons to increase sales. |
+| Why data mining | Automatically finds hidden associations in large volumes of data that would not be obvious manually. |
 
 *4 marks*
 

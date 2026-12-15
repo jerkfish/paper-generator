@@ -92,62 +92,68 @@ Source: `ICT502-2024-JUL` · 20 marks · `model_unofficial`
 
 ### Part a)
 
-ERD (entities, attributes, relationships, cardinalities, modalities):
+### Entities and attributes
 
-Entities and attributes (PK underlined with *, FK marked):
-1. STAFF (StaffID*, StaffName, StaffEmail, StaffPhone, Department, Position)
-2. COURSE (CourseID*, CourseTitle, CourseType {Technical, Non-Technical}, DurationHours, CourseFee)
-3. TRAINING_APPLICATION (ApplicationID*, ApplicationDate, ApprovalStatus {Approved, Rejected, Pending}, ApprovalDate, Remarks; FK StaffID, CourseID, ManagerID)
-4. EXTERNAL_COMPANY (CompanyID*, CompanyName, CompanyAddress, ContactPerson, ContactPhone)
+| Entity | Attributes and keys |
+|---|---|
+| STAFF | StaffID PK, StaffName, StaffEmail, StaffPhone, Department, Position |
+| COURSE | CourseID PK, CourseTitle, CourseType {Technical, Non-Technical}, DurationHours, CourseFee |
+| TRAINING_APPLICATION | ApplicationID PK, ApplicationDate, ApprovalStatus {Approved, Rejected, Pending}, ApprovalDate, Remarks, StaffID FK, CourseID FK, ManagerID FK |
+| EXTERNAL_COMPANY | CompanyID PK, CompanyName, CompanyAddress, ContactPerson, ContactPhone |
+| TECHNICAL_COURSE | CourseID PK/FK → COURSE (subtype) |
+| NON_TECHNICAL_COURSE | CourseID PK/FK → COURSE (subtype) |
 
-Relationships:
-- APPLIES (STAFF — TRAINING_APPLICATION): binary 1:N. One staff can make many applications; each application is made by exactly one staff. Staff side: cardinality 1, modality partial (a staff may have zero applications). Application side: cardinality N, modality total (every application must belong to a staff).
-- FOR (TRAINING_APPLICATION — COURSE): binary M:N resolved through the application entity; effectively one course can appear in many applications and each application is for exactly one course. Course side: cardinality 1, modality partial (a course may have no applications yet). Application side: cardinality N, modality total.
-- APPROVES (STAFF as Manager — TRAINING_APPLICATION): binary 1:N. One manager (who is a staff) can approve/reject many applications; each application is approved/rejected by exactly one manager. Manager side: cardinality 1, modality partial (a staff member who is not a manager approves none). Application side: cardinality N, modality total.
-- MANAGES (STAFF as Manager — STAFF as Subordinate): unary 1:N. One manager supervises many staff; each staff has exactly one manager. Manager side: cardinality 1, modality partial (top manager has no manager). Subordinate side: cardinality N, modality total.
-- COOPERATES_WITH (COURSE — EXTERNAL_COMPANY): binary 1:N for technical courses only. One external company can cooperate on many technical courses; each technical course is linked to exactly one external company. Company side: cardinality 1, modality partial (a company may have no course yet). Course side: cardinality N, modality partial overall because non-technical courses have no company (total only within the Technical subtype).
+### Relationships, cardinality and modality
 
-Supertype/subtype:
-- COURSE is a supertype with subtypes TECHNICAL_COURSE and NON_TECHNICAL_COURSE (disjoint, total specialization). TECHNICAL_COURSE inherits CourseID and has relationship COOPERATES_WITH to EXTERNAL_COMPANY. NON_TECHNICAL_COURSE has no extra relationship.
+| Relationship | Cardinality / modality | Rule |
+|---|---|---|
+| APPLIES (STAFF — TRAINING_APPLICATION) | 1 : N; staff partial, application total | One staff can make many applications; each application is made by exactly one staff. |
+| FOR (TRAINING_APPLICATION — COURSE) | M : N resolved through the application entity; course partial, application total | One course can appear in many applications; each application is for exactly one course. |
+| APPROVES (STAFF as Manager — TRAINING_APPLICATION) | 1 : N; manager partial, application total | One manager can approve/reject many applications; each application is approved/rejected by exactly one manager. |
+| MANAGES (STAFF as Manager — STAFF as Subordinate) | Unary 1 : N; manager partial, subordinate total | One manager supervises many staff; each staff has exactly one manager; the top manager has no manager. |
+| COOPERATES_WITH (COURSE — EXTERNAL_COMPANY) | 1 : N for technical courses only; company partial, course partial overall | One external company can cooperate on many technical courses; each technical course links to exactly one company. Non-technical courses have no company. |
 
-ASCII diagram:
+COURSE is a supertype with disjoint, total subtypes TECHNICAL_COURSE and NON_TECHNICAL_COURSE. TECHNICAL_COURSE inherits CourseID and has COOPERATES_WITH to EXTERNAL_COMPANY; NON_TECHNICAL_COURSE has no extra relationship.
 
-STAFF (StaffID*, StaffName, ...)
-  |1            |1 (manager)
-  |             |
-  |N            |N
-TRAINING_APPLICATION (ApplicationID*, ApplicationDate, ApprovalStatus, ...)
-  |N
-  |
-  |1
-COURSE (CourseID*, CourseTitle, CourseType, DurationHours)
-  |
-  +-- TECHNICAL_COURSE --N-- COOPERATES_WITH --1-- EXTERNAL_COMPANY (CompanyID*, CompanyName, ...)
-  +-- NON_TECHNICAL_COURSE
-
-Unary MANAGES: STAFF (manager 1) ---- manages ---- (N subordinate) STAFF
-
-Legend: 1 = one, N = many; total participation shown by double line in a full diagram (application side of APPLIES, FOR, APPROVES and subordinate side of MANAGES are total; staff/manager/course/company sides are partial).
+```mermaid
+%%{init: {'themeVariables': {'primaryColor': '#EAF2FB', 'primaryBorderColor': '#1F4E79', 'lineColor': '#1F4E79'}}}%%
+%% caption: Training application ERD
+erDiagram
+  STAFF ||--o{ TRAINING_APPLICATION : "1 applies 0..N"
+  STAFF ||--o{ TRAINING_APPLICATION : "1 manager approves 0..N"
+  TRAINING_APPLICATION }o--|| COURSE : "N for 1"
+  STAFF ||--o{ STAFF : "1 manages 0..N"
+  COURSE ||--o| TECHNICAL_COURSE : "ISA disjoint total"
+  COURSE ||--o| NON_TECHNICAL_COURSE : "ISA disjoint total"
+  TECHNICAL_COURSE ||--o{ EXTERNAL_COMPANY : "N cooperates with 1"
+```
 
 *12 marks*
 
 ### Part b)
 
-Example aggregated report for the manager: a Training Application Summary report that, for each course (or for each staff member the manager supervises), shows the total number of training applications, the number approved, the number rejected and the number still pending, together with the total training hours requested. For example: 'For each course, list CourseID, CourseTitle, COUNT(ApplicationID) AS TotalApplications, SUM(CASE WHEN ApprovalStatus='Approved' THEN 1 ELSE 0 END) AS Approved, SUM(CASE WHEN ApprovalStatus='Rejected' THEN 1 ELSE 0 END) AS Rejected, SUM(CASE WHEN ApprovalStatus='Pending' THEN 1 ELSE 0 END) AS Pending, and SUM(DurationHours) AS TotalHours.' This is an aggregated (GROUP BY) report that helps the manager monitor training progress against the 40-hour annual requirement.
+| Report field | Aggregation |
+|---|---|
+| CourseID, CourseTitle | Grouping key |
+| TotalApplications | COUNT(ApplicationID) |
+| Approved | SUM(CASE WHEN ApprovalStatus='Approved' THEN 1 ELSE 0 END) |
+| Rejected | SUM(CASE WHEN ApprovalStatus='Rejected' THEN 1 ELSE 0 END) |
+| Pending | SUM(CASE WHEN ApprovalStatus='Pending' THEN 1 ELSE 0 END) |
+| TotalHours | SUM(DurationHours) |
+
+This is an aggregated (GROUP BY) Training Application Summary report that helps the manager monitor training progress against the 40-hour annual requirement.
 
 *2 marks*
 
 ### Part c)
 
-Chosen binary relationship: APPLIES between STAFF and TRAINING_APPLICATION.
-
-Cardinality: 1:N (one-to-many). One STAFF member can submit many TRAINING_APPLICATION records, but each TRAINING_APPLICATION is submitted by exactly one STAFF member.
-
-Participation (modality):
-- STAFF side: partial participation. A staff member may exist in the database without having submitted any training application (e.g., a newly hired staff member).
-- TRAINING_APPLICATION side: total participation. Every training application must be linked to exactly one staff member; an application cannot exist without an applicant.
-
-In ERD notation: the STAFF entity is connected to APPLIES with cardinality 1 and a single line (partial); the TRAINING_APPLICATION entity is connected with cardinality N and a double line (total).
+| Aspect | APPLIES relationship |
+|---|---|
+| Entities | STAFF and TRAINING_APPLICATION |
+| Cardinality | 1:N (one-to-many). One STAFF member can submit many TRAINING_APPLICATION records, but each application is submitted by exactly one STAFF member. |
+| STAFF participation | Partial: a staff member may exist without having submitted any training application (e.g. a newly hired staff member). |
+| TRAINING_APPLICATION participation | Total: every training application must be linked to exactly one staff member; an application cannot exist without an applicant. |
+| ERD notation | STAFF connects to APPLIES with cardinality 1 and a single line (partial); TRAINING_APPLICATION connects with cardinality N and a double line (total). |
 
 *6 marks*
 
@@ -346,54 +352,61 @@ Source: `ICT502-2019-JUN` · 20 marks · `model_unofficial`
 
 ### Part a)
 
-Four benefits of views: (1) Security/access control — a view can expose only selected rows/columns, hiding sensitive data. (2) Data independence/logical independence — changes to base-table structure can be hidden behind a view so applications need not change. (3) Simplicity/convenience — a view can present a simplified, pre-joined or pre-aggregated subset for users. (4) Reusability/consistency — a commonly used query can be stored once as a view and shared, ensuring consistent results.
+| Benefit of views | Explanation |
+|---|---|
+| Security / access control | A view can expose only selected rows or columns, hiding sensitive data. |
+| Data independence | Changes to base-table structure can be hidden behind a view so applications need not change. |
+| Simplicity / convenience | A view can present a simplified, pre-joined or pre-aggregated subset for users. |
+| Reusability / consistency | A commonly used query can be stored once as a view and shared, ensuring consistent results. |
 
 *4 marks*
 
 ### Part b)
 
-Yes, network can be considered part of the database environment. Justification: in modern distributed/client–server and cloud database systems, the database is accessed over a network; the network (communication hardware and protocols) is the medium that connects users, application software and the DBMS to the data. Without it, multi-user and distributed access would be impossible, so it functions as an extension of the hardware/software components of the environment.
+Yes, the network can be considered part of the database environment. In distributed/client–server and cloud database systems, the database is accessed over a network; the network (communication hardware and protocols) connects users, application software and the DBMS to the data. Without it, multi-user and distributed access would be impossible, so it functions as an extension of the hardware/software components of the environment.
 
 *2 marks*
 
 ### Part c)
 
-i) Data cube for BRAND and STAFF (February 2019). Aggregating QUANTITY by BRAND (rows) and STAFF (columns):
+### i) Data cube for February 2019: BRAND × STAFF
 
-                 Rusli   Bahar   Hasrita   TOTAL
-Apples             75     310       339       724
-SumSang           385     120       336       841
-WeiHua             20     800       165       985
-TOTAL             480    1230       840      2550
+| Brand | Rusli | Bahar | Hasrita | TOTAL |
+|---|---:|---:|---:|---:|
+| Apples | 131 | 240 | 339 | 710 |
+| SumSang | 385 | 120 | 476 | 981 |
+| WeiHua | 20 | 780 | 165 | 965 |
+| TOTAL | 536 | 1140 | 980 | 2656 |
 
-(Check: Apples = 75+56+250+60+180+89 = 710? Recompute: Rusli Apples = 75+56 = 131; Bahar Apples = 60+180 = 240; Hasrita Apples = 250+89 = 339; total Apples = 131+240+339 = 710. SumSang: Rusli 385; Bahar 120; Hasrita 140+336 = 476; total 981. WeiHua: Rusli 20; Bahar 720+60 = 780; Hasrita 165; total 965. Grand total = 710+981+965 = 2656.)
+This is the corrected aggregation (the first draft had incorrect subtotals; for example Rusli Apples = 75 + 56 = 131; Hasrita SumSang = 140 + 336 = 476; Bahar WeiHua = 720 + 60 = 780).
 
-Corrected cube:
-                 Rusli   Bahar   Hasrita   TOTAL
-Apples            131     240       339       710
-SumSang           385     120       476       981
-WeiHua             20     780       165       965
-TOTAL             536    1140       980      2656
+### ii) Pivot operation
 
-ii) Pivot (rotate) operation: it rotates the data cube to change the axes of presentation, i.e. it re-orients the cross-tabulation so that a different dimension becomes the rows (or columns), allowing the same aggregated data to be viewed from another perspective. Example: rotating the cube above so that STAFF becomes the rows and BRAND becomes the columns:
+A pivot rotates the data cube to change the axes of presentation: it re-orients the cross-tabulation so a different dimension becomes the rows (or columns), allowing the same aggregated data to be viewed from another perspective.
 
-            Apples  SumSang  WeiHua  TOTAL
-Rusli         131     385      20     536
-Bahar         240     120     780    1140
-Hasrita       339     476     165     980
-TOTAL         710     981     965    2656
+| Staff | Apples | SumSang | WeiHua | TOTAL |
+|---|---:|---:|---:|---:|
+| Rusli | 131 | 385 | 20 | 536 |
+| Bahar | 240 | 120 | 780 | 1140 |
+| Hasrita | 339 | 476 | 165 | 980 |
+| TOTAL | 710 | 981 | 965 | 2656 |
 
 *8 marks*
 
 ### Part d)
 
-The data access layer is the component of the data warehouse architecture through which end users and applications retrieve data from the warehouse. It provides the query, reporting, OLAP and analysis tools (e.g. query tools, reporting tools, OLAP/analysis tools, data mining tools) that sit on top of the warehouse and present data to users. It acts as the interface between the stored, integrated warehouse data and the users, supporting ad hoc queries, reports and analytical processing.
+The data access layer is the component of the data warehouse architecture through which end users and applications retrieve data from the warehouse. It provides the query, reporting, OLAP and analysis tools (query tools, reporting tools, OLAP/analysis tools, data mining tools) that sit on top of the warehouse. It acts as the interface between the stored, integrated warehouse data and the users, supporting ad hoc queries, reports and analytical processing.
 
 *2 marks*
 
 ### Part e)
 
-OLTP vs DW design focus: OLTP is designed for day-to-day transaction processing — it focuses on fast, concurrent insert/update/delete of current, detailed, operational data, with normalized schemas to minimise redundancy and ensure integrity. DW is designed for analysis and decision support — it focuses on querying and summarising large volumes of historical, integrated, subject-oriented data, typically using a denormalized (star/snowflake) schema, with few updates and complex read-only analytical queries.
+| Aspect | OLTP | Data warehouse |
+|---|---|---|
+| Design focus | Day-to-day transaction processing: fast, concurrent insert/update/delete. | Analysis and decision support: querying and summarising large volumes of historical data. |
+| Data | Current, detailed, operational data. | Historical, integrated, subject-oriented data. |
+| Schema | Normalized to minimise redundancy and ensure integrity. | Typically denormalized star/snowflake schema. |
+| Workload | Frequent short updates. | Few updates; complex read-only analytical queries. |
 
 *4 marks*
 
