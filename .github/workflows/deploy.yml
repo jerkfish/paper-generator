@@ -1,0 +1,56 @@
+name: Deploy live
+
+on:
+  push:
+    branches: [live]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: live-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+      - uses: oven-sh/setup-bun@v2
+      - name: Install Python dependencies
+        run: uv sync --frozen
+      - name: Build and validate public bundle
+        run: uv run python -m scripts.build_public_bundle --out outputs/public_bundle
+      - name: Upload changed objects to R2
+        env:
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID || secrets.CLOUDFLARE_ACCOUNT_ID }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET || 'exampapers' }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
+        run: uv run --with boto3 python -m scripts.r2_sync --bundle outputs/public_bundle --upload
+      - name: Deploy Worker
+        working-directory: cloudflare/worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+          WRANGLER_HIDE_BANNER: "true"
+        run: bun x wrangler deploy
+      - name: Smoke test live site
+        run: |
+          set -euo pipefail
+          curl -fsS https://uitmpapergen.download/ > /dev/null
+          curl -fsS https://uitmpapergen.download/library/manifest.json -o /tmp/library.json
+          python3 - <<'PY'
+          import json
+          data = json.load(open('/tmp/library.json', encoding='utf-8'))
+          subjects = data.get('subjects') or []
+          assert subjects, 'library manifest has no subjects'
+          assert all(int(subject.get('papers', 0)) > 0 for subject in subjects)
+          print(f'live smoke ok: {len(subjects)} subjects')
+          PY

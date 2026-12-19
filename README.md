@@ -417,6 +417,7 @@ actual LLM cost so far.
 | `docs/V2_REPORT.md` | Phase 2 shared bank/assembler/gate reports, CSC429 regression and test evidence |
 | `docs/archive/SUBJECT_PLAYBOOK_v1.md` | Archived v1 playbook, verbatim |
 | `docs/LIFECYCLE.md` | Local generation, public bundle, R2 and Worker operations |
+| `docs/CI_CD.md` | GitHub Actions: CI on `main`, deploy from protected `live` |
 | `docs/<CODE>.md` | Per-subject decisions, commands, deviations and caveats |
 | `docs/CSC429.md` | Reference Type-D recycle implementation |
 | `docs/archive/ict450_v1/ICT450.md` | Archived v1 type-C report; not approved |

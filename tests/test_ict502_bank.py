@@ -1,6 +1,10 @@
 """Unit tests for the ICT502 V2 bank text and mark parser."""
 from __future__ import annotations
 
+from pathlib import Path
+
+import pytest
+
 from src.subjects.ict502.bank_build import (
     _build_parts,
     _clean_md,
@@ -183,6 +187,9 @@ def test_markdown_table_and_mermaid_detection():
     blocks = list(_iter_mermaid_blocks(
         "Text\n\n```mermaid\nflowchart LR\n  A --> B\n```\n"))
     assert blocks == ["flowchart LR\n  A --> B"]
+    root = Path(__file__).resolve().parents[1] / "data" / "tracking" / "ict502"
+    if not (root / "scheme_markdown").is_dir():
+        pytest.skip("private ICT502 tracking data is not present")
     markdown = _scheme_markdown("ICT502-2025-JUL-Q4", "a")
     assert "| Entity | Attributes and keys |" in markdown
     assert "```mermaid" in markdown
@@ -190,10 +197,12 @@ def test_markdown_table_and_mermaid_detection():
 
 def test_every_bank_answer_has_formatted_markdown():
     import json
-    from pathlib import Path
 
+    root = Path(__file__).resolve().parents[1] / "data" / "tracking" / "ict502"
+    if not (root / "bank" / "answers.json").is_file():
+        pytest.skip("private ICT502 tracking data is not present")
     answers = json.loads(
-        Path("data/tracking/ict502/bank/answers.json").read_text(
+        (root / "bank" / "answers.json").read_text(
             encoding="utf-8"))["by_qid"]
     for qid, answer in answers.items():
         for subpart in answer.get("subparts") or []:
