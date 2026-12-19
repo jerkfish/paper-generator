@@ -1,0 +1,1170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ICT502 Library</title>
+  <script src="/assets/htmx.min.js?v=1794139258" defer></script>
+  <script src="/assets/library.js?v=1794139258" defer></script>
+  
+  <link rel="stylesheet" href="/assets/style.css?v=1794139258">
+</head>
+<body>
+<h1>Mock Paper Generator</h1>
+<div class="nav">
+  <a href="/">Subjects</a>
+  
+    
+    <a href="/csc402">CSC402</a>
+    <!--  -->
+    
+  
+    
+    <a href="/csc413">CSC413</a>
+    <!--  -->
+    
+  
+    
+    <a href="/csc429">CSC429</a>
+    <!--  -->
+    
+  
+    
+    <a href="/ict450">ICT450</a>
+    <!--  -->
+    
+  
+    
+    <a href="/mat406">MAT406</a>
+    <!--  -->
+    
+  
+    
+    <a href="/csc404">CSC404</a>
+    <!--  -->
+    
+  
+    
+    <a href="/ict502">ICT502</a>
+    <!--  -->
+    
+  
+    
+    <a href="/csc662">CSC662</a>
+    <!--  -->
+    
+  
+    
+    <a href="/mat133">MAT133</a>
+    <!--  -->
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+  <a href="/gallery">Gallery</a>
+</div>
+<hr>
+
+
+<div class="notice">Public bundle: papers keep the original local-build cover;
+public schemes omit verbatim slide quotes. The Library contains PUBLIC_BUILD
+files only.</div>
+
+
+
+<p class="small"><a href="/">Subjects</a> &gt;
+  <a href="/ict502">ICT502</a> &gt; Library</p>
+<h2>ICT502 Library</h2>
+<p>20 prebuilt papers. Cached; no API key and no LLM call.
+  Downloads are paper and scheme in DOCX/PDF.</p>
+
+
+
+<form id="library-filter" action="/ict502/library" method="get">
+  <fieldset>
+    <legend>Filter</legend>
+    <label for="q">Text:</label>
+    <input type="text" id="q" name="q" size="24" value="">
+    <label for="computed">Total marks:</label>
+    <select id="computed" name="computed">
+      <option value="any">any</option>
+      
+      <option value="100" >100</option>
+      
+    </select>
+    <label for="topic">Topic:</label>
+    <select id="topic" name="topic">
+      <option value="any">any</option>
+      
+      <option value="concurrency_control" >concurrency_control</option>
+      
+      <option value="data_warehouse" >data_warehouse</option>
+      
+      <option value="database_concepts" >database_concepts</option>
+      
+      <option value="database_development" >database_development</option>
+      
+      <option value="distributed_db" >distributed_db</option>
+      
+      <option value="erd" >erd</option>
+      
+      <option value="file_system" >file_system</option>
+      
+      <option value="normalization" >normalization</option>
+      
+      <option value="query_processing" >query_processing</option>
+      
+      <option value="recovery" >recovery</option>
+      
+      <option value="relational_model" >relational_model</option>
+      
+      <option value="security" >security</option>
+      
+      <option value="sql" >sql</option>
+      
+      <option value="transaction" >transaction</option>
+      
+    </select>
+    
+    <input type="submit" value="Apply">
+    <a href="/ict502/library">Reset</a>
+  </fieldset>
+</form>
+
+
+<div id="library-results">
+
+  
+  
+  
+  <p class="small" id="library-count">Showing 20 of 20.</p>
+  <p class="small">Document versions: <strong>v1</strong> is the legacy build; <strong>v2</strong> is the playbook-v2 build. Each version has its own Docs (paper) and Scheme downloads.</p>
+  <p class="small">Topic abbreviations: CC concurrency_control, DW data_warehouse, CON database_concepts, DEV database_development, DDB distributed_db, ERD erd, FS file_system, NOR normalization, QP query_processing, REC recovery, REL relational_model, SEC security, SQL sql, TXN transaction. Numbers are marks. Click a column title to sort ascending/descending.</p>
+  <div class="table-scroll">
+  <table id="library-table">
+    <thead>
+    <tr>
+      <th data-sort="seed" aria-sort="none"><button type="button" class="sort" data-sort="seed" data-type="number">Seed<span class="sort-mark"></span></button></th>
+      <th data-sort="mode" aria-sort="none"><button type="button" class="sort" data-sort="mode">Mode<span class="sort-mark"></span></button></th>
+      <th data-sort="computed" aria-sort="none"><button type="button" class="sort" data-sort="computed" data-type="number">Total<br>marks<span class="sort-mark"></span></button></th>
+      <th data-sort="topics" aria-sort="none"><button type="button" class="sort" data-sort="topics">Topic mix (marks)<span class="sort-mark"></span></button></th>
+      <th data-sort="placeholders" aria-sort="none"><button type="button" class="sort" data-sort="placeholders" data-type="number">Place-<br>holders<span class="sort-mark"></span></button></th>
+      
+      
+      <th data-sort="paper" aria-sort="none"><button type="button" class="sort" data-sort="paper">Docs v2<span class="sort-mark"></span></button></th>
+      <th data-sort="scheme" aria-sort="none"><button type="button" class="sort" data-sort="scheme">Scheme v2<span class="sort-mark"></span></button></th>
+      
+      
+      <th>Share</th>
+    </tr>
+    </thead>
+    <tbody>
+    
+    <tr data-seed="1"
+        data-mode="recycle"
+        data-computed="100"
+        data-topics="relational_model|sql|database_concepts|erd|security|database_development|transaction|recovery|concurrency_control|distributed_db|query_processing|data_warehouse|normalization"
+        data-placeholders="0"
+        data-paper=""
+        data-scheme=""
+        data-text="1 recycle 2026 100 CON 60 CC 20 DW 20 DEV 20 DDB 20 ERD 20 NOR 20 QP 20 REC 20 REL 20 SEC 20 SQL 20 TXN 20 relational_model sql database_concepts erd security database_development transaction recovery concurrency_control distributed_db query_processing data_warehouse normalization">
+      <td class="nowrap">01</td>
+      <td>recycle</td>
+      <td>100</td>
+      <td class="mono nowrap">CON 60 CC 20 DW 20 DEV 20 DDB 20 ERD 20 NOR 20 QP 20 REC 20 REL 20 SEC 20 SQL 20 TXN 20</td>
+      <td>0</td>
+      
+      
+      
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/ICT502/papers/ICT502%20Seed%2001%202026%20%28v2%29.docx?v=1797658462" title="ICT502 Seed 01 2026 (v2).docx">DOCX</a>
+         / 
+        <a href="/library/ICT502/papers/ICT502%20Seed%2001%202026%20%28v2%29.pdf?v=1797658462" title="ICT502 Seed 01 2026 (v2).pdf">PDF</a>
+        
+      </td>
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/ICT502/schemes/ICT502%20Seed%2001%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1797658463" title="ICT502 Seed 01 2026 - Marking Scheme (v2).docx">DOCX</a>
+         / 
+        <a href="/library/ICT502/schemes/ICT502%20Seed%2001%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1797658463" title="ICT502 Seed 01 2026 - Marking Scheme (v2).pdf">PDF</a>
+        
+      </td>
+      
+      
+      
+      <td class="nowrap">
+        <button type="button" class="share" data-subject="ICT502" data-seed="1" data-mode="recycle">Share</button>
+        <span class="share-status small"></span>
+      </td>
+      
+    </tr>
+    
+    <tr data-seed="2"
+        data-mode="recycle"
+        data-computed="100"
+        data-topics="data_warehouse|file_system|distributed_db|relational_model|query_processing|transaction|recovery|security|database_concepts|normalization|erd|sql|database_development"
+        data-placeholders="0"
+        data-paper=""
+        data-scheme=""
+        data-text="2 recycle 2026 100 DDB 40 DW 20 CON 20 DEV 20 ERD 20 FS 20 NOR 20 QP 20 REC 20 REL 20 SEC 20 SQL 20 TXN 20 data_warehouse file_system distributed_db relational_model query_processing transaction recovery security database_concepts normalization erd sql database_development">
+      <td class="nowrap">02</td>
+      <td>recycle</td>
+      <td>100</td>
+      <td class="mono nowrap">DDB 40 DW 20 CON 20 DEV 20 ERD 20 FS 20 NOR 20 QP 20 REC 20 REL 20 SEC 20 SQL 20 TXN 20</td>
+      <td>0</td>
+      
+      
+      
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/ICT502/papers/ICT502%20Seed%2002%202026%20%28v2%29.docx?v=1797658462" title="ICT502 Seed 02 2026 (v2).docx">DOCX</a>
+         / 
+        <a href="/library/ICT502/papers/ICT502%20Seed%2002%202026%20%28v2%29.pdf?v=1797658462" title="ICT502 Seed 02 2026 (v2).pdf">PDF</a>
+        
+      </td>
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/ICT502/schemes/ICT502%20Seed%2002%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1797658463" title="ICT502 Seed 02 2026 - Marking Scheme (v2).docx">DOCX</a>
+         / 
+        <a href="/library/ICT502/schemes/ICT502%20Seed%2002%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1797658463" title="ICT502 Seed 02 2026 - Marking Scheme (v2).pdf">PDF</a>
+        
+      </td>
+      
+      
+      
+      <td class="nowrap">
+        <button type="button" class="share" data-subject="ICT502" data-seed="2" data-mode="recycle">Share</button>
+        <span class="share-status small"></span>
+      </td>
+      
+    </tr>
+    
+    <tr data-seed="3"
+        data-mode="recycle"
+        data-computed="100"
+        data-topics="relational_model|sql|database_concepts|erd|database_development|transaction|concurrency_control|recovery|distributed_db|query_processing|data_warehouse|file_system"
+        data-placeholders="0"
+        data-paper=""
+        data-scheme=""
+        data-text="3 recycle 2026 100 CON 40 DEV 40 CC 20 DW 20 DDB 20 ERD 20 FS 20 QP 20 REC 20 REL 20 SQL 20 TXN 20 relational_model sql database_concepts erd database_development transaction concurrency_control recovery distributed_db query_processing data_warehouse file_system">
+      <td class="nowrap">03</td>
+      <td>recycle</td>
+      <td>100</td>
+      <td class="mono nowrap">CON 40 DEV 40 CC 20 DW 20 DDB 20 ERD 20 FS 20 QP 20 REC 20 REL 20 SQL 20 TXN 20</td>
+      <td>0</td>
+      
+      
+      
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/ICT502/papers/ICT502%20Seed%2003%202026%20%28v2%29.docx?v=1797658462" title="ICT502 Seed 03 2026 (v2).docx">DOCX</a>
+         / 
+        <a href="/library/ICT502/papers/ICT502%20Seed%2003%202026%20%28v2%29.pdf?v=1797658462" title="ICT502 Seed 03 2026 (v2).pdf">PDF</a>
+        
+      </td>
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/ICT502/schemes/ICT502%20Seed%2003%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1797658463" title="ICT502 Seed 03 2026 - Marking Scheme (v2).docx">DOCX</a>
+         / 
+        <a href="/library/ICT502/schemes/ICT502%20Seed%2003%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1797658463" title="ICT502 Seed 03 2026 - Marking Scheme (v2).pdf">PDF</a>
+        
+      </td>
+      
+      
+      
+      <td class="nowrap">
+        <button type="button" class="share" data-subject="ICT502" data-seed="3" data-mode="recycle">Share</button>
+        <span class="share-status small"></span>
+      </td>
+      
+    </tr>
+    
+    <tr data-seed="4"
+        data-mode="recycle"
+        data-computed="100"
+        data-topics="relational_model|database_concepts|sql|erd|security|database_development|transaction|concurrency_control|recovery|distributed_db|query_processing|data_warehouse|normalization"
+        data-placeholders="0"
+        data-paper=""
+        data-scheme=""
+        data-text="4 recycle 2026 100 CON 40 REL 40 CC 20 DW 20 DEV 20 DDB 20 ERD 20 NOR 20 QP 20 REC 20 SEC 20 SQL 20 TXN 20 relational_model database_concepts sql erd security database_development transaction concurrency_control recovery distributed_db query_processing data_warehouse normalization">
+      <td class="nowrap">04</td>
+      <td>recycle</td>
+      <td>100</td>
+      <td class="mono nowrap">CON 40 REL 40 CC 20 DW 20 DEV 20 DDB 20 ERD 20 NOR 20 QP 20 REC 20 SEC 20 SQL 20 TXN 20</td>
+      <td>0</td>
+      
+      
+      
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/ICT502/papers/ICT502%20Seed%2004%202026%20%28v2%29.docx?v=1797658462" title="ICT502 Seed 04 2026 (v2).docx">DOCX</a>
+         / 
+        <a href="/library/ICT502/papers/ICT502%20Seed%2004%202026%20%28v2%29.pdf?v=1797658462" title="ICT502 Seed 04 2026 (v2).pdf">PDF</a>
+        
+      </td>
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/ICT502/schemes/ICT502%20Seed%2004%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1797658463" title="ICT502 Seed 04 2026 - Marking Scheme (v2).docx">DOCX</a>
+         / 
+        <a href="/library/ICT502/schemes/ICT502%20Seed%2004%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1797658463" title="ICT502 Seed 04 2026 - Marking Scheme (v2).pdf">PDF</a>
+        
+      </td>
+      
+      
+      
+      <td class="nowrap">
+        <button type="button" class="share" data-subject="ICT502" data-seed="4" data-mode="recycle">Share</button>
+        <span class="share-status small"></span>
+      </td>
+      
+    </tr>
+    
+    <tr data-seed="5"
+        data-mode="recycle"
+        data-computed="100"
+        data-topics="data_warehouse|file_system|distributed_db|relational_model|query_processing|transaction|recovery|security|database_concepts|normalization|erd|sql|database_development"
+        data-placeholders="0"
+        data-paper=""
+        data-scheme=""
+        data-text="5 recycle 2026 100 DDB 40 DW 20 CON 20 DEV 20 ERD 20 FS 20 NOR 20 QP 20 REC 20 REL 20 SEC 20 SQL 20 TXN 20 data_warehouse file_system distributed_db relational_model query_processing transaction recovery security database_concepts normalization erd sql database_development">
+      <td class="nowrap">05</td>
+      <td>recycle</td>
+      <td>100</td>
+      <td class="mono nowrap">DDB 40 DW 20 CON 20 DEV 20 ERD 20 FS 20 NOR 20 QP 20 REC 20 REL 20 SEC 20 SQL 20 TXN 20</td>
+      <td>0</td>
+      
+      
+      
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/ICT502/papers/ICT502%20Seed%2005%202026%20%28v2%29.docx?v=1797658462" title="ICT502 Seed 05 2026 (v2).docx">DOCX</a>
+         / 
+        <a href="/library/ICT502/papers/ICT502%20Seed%2005%202026%20%28v2%29.pdf?v=1797658462" title="ICT502 Seed 05 2026 (v2).pdf">PDF</a>
+        
+      </td>
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/ICT502/schemes/ICT502%20Seed%2005%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1797658463" title="ICT502 Seed 05 2026 - Marking Scheme (v2).docx">DOCX</a>
+         / 
+        <a href="/library/ICT502/schemes/ICT502%20Seed%2005%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1797658463" title="ICT502 Seed 05 2026 - Marking Scheme (v2).pdf">PDF</a>
+        
+      </td>
+      
+      
+      
+      <td class="nowrap">
+        <button type="button" class="share" data-subject="ICT502" data-seed="5" data-mode="recycle">Share</button>
+        <span class="share-status small"></span>
+      </td>
+      
+    </tr>
+    
+    <tr data-seed="6"
+        data-mode="recycle"
+        data-computed="100"
+        data-topics="sql|database_concepts|relational_model|erd|security|database_development|transaction|recovery|concurrency_control|distributed_db|query_processing|data_warehouse|file_system"
+        data-placeholders="0"
+        data-paper=""
+        data-scheme=""
+        data-text="6 recycle 2026 100 CON 40 DEV 40 CC 20 DW 20 DDB 20 ERD 20 FS 20 QP 20 REC 20 REL 20 SEC 20 SQL 20 TXN 20 sql database_concepts relational_model erd security database_development transaction recovery concurrency_control distributed_db query_processing data_warehouse file_system">
+      <td class="nowrap">06</td>
+      <td>recycle</td>
+      <td>100</td>
+      <td class="mono nowrap">CON 40 DEV 40 CC 20 DW 20 DDB 20 ERD 20 FS 20 QP 20 REC 20 REL 20 SEC 20 SQL 20 TXN 20</td>
+      <td>0</td>
+      
+      
+      
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/ICT502/papers/ICT502%20Seed%2006%202026%20%28v2%29.docx?v=1797658462" title="ICT502 Seed 06 2026 (v2).docx">DOCX</a>
+         / 
+        <a href="/library/ICT502/papers/ICT502%20Seed%2006%202026%20%28v2%29.pdf?v=1797658463" title="ICT502 Seed 06 2026 (v2).pdf">PDF</a>
+        
+      </td>
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/ICT502/schemes/ICT502%20Seed%2006%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1797658463" title="ICT502 Seed 06 2026 - Marking Scheme (v2).docx">DOCX</a>
+         / 
+        <a href="/library/ICT502/schemes/ICT502%20Seed%2006%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1797658463" title="ICT502 Seed 06 2026 - Marking Scheme (v2).pdf">PDF</a>
+        
+      </td>
+      
+      
+      
+      <td class="nowrap">
+        <button type="button" class="share" data-subject="ICT502" data-seed="6" data-mode="recycle">Share</button>
+        <span class="share-status small"></span>
+      </td>
+      
+    </tr>
+    
+    <tr data-seed="7"
+        data-mode="recycle"
+        data-computed="100"
+        data-topics="data_warehouse|file_system|sql|relational_model|transaction|concurrency_control|recovery|distributed_db|database_concepts|query_processing|erd|security|database_development"
+        data-placeholders="0"
+        data-paper=""
+        data-scheme=""
+        data-text="7 recycle 2026 100 CC 20 DW 20 CON 20 DEV 20 DDB 20 ERD 20 FS 20 QP 20 REC 20 REL 20 SEC 20 SQL 20 TXN 20 data_warehouse file_system sql relational_model transaction concurrency_control recovery distributed_db database_concepts query_processing erd security database_development">
+      <td class="nowrap">07</td>
+      <td>recycle</td>
+      <td>100</td>
+      <td class="mono nowrap">CC 20 DW 20 CON 20 DEV 20 DDB 20 ERD 20 FS 20 QP 20 REC 20 REL 20 SEC 20 SQL 20 TXN 20</td>
+      <td>0</td>
+      
+      
+      
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/ICT502/papers/ICT502%20Seed%2007%202026%20%28v2%29.docx?v=1797658463" title="ICT502 Seed 07 2026 (v2).docx">DOCX</a>
+         / 
+        <a href="/library/ICT502/papers/ICT502%20Seed%2007%202026%20%28v2%29.pdf?v=1797658463" title="ICT502 Seed 07 2026 (v2).pdf">PDF</a>
+        
+      </td>
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/ICT502/schemes/ICT502%20Seed%2007%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1797658463" title="ICT502 Seed 07 2026 - Marking Scheme (v2).docx">DOCX</a>
+         / 
+        <a href="/library/ICT502/schemes/ICT502%20Seed%2007%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1797658463" title="ICT502 Seed 07 2026 - Marking Scheme (v2).pdf">PDF</a>
+        
+      </td>
+      
+      
+      
+      <td class="nowrap">
+        <button type="button" class="share" data-subject="ICT502" data-seed="7" data-mode="recycle">Share</button>
+        <span class="share-status small"></span>
+      </td>
+      
+    </tr>
+    
+    <tr data-seed="8"
+        data-mode="recycle"
+        data-computed="100"
+        data-topics="data_warehouse|database_development|file_system|distributed_db|relational_model|query_processing|transaction|recovery|security|database_concepts|normalization|erd|sql"
+        data-placeholders="0"
+        data-paper=""
+        data-scheme=""
+        data-text="8 recycle 2026 100 DEV 40 DDB 40 DW 20 CON 20 ERD 20 FS 20 NOR 20 QP 20 REC 20 REL 20 SEC 20 SQL 20 TXN 20 data_warehouse database_development file_system distributed_db relational_model query_processing transaction recovery security database_concepts normalization erd sql">
+      <td class="nowrap">08</td>
+      <td>recycle</td>
+      <td>100</td>
+      <td class="mono nowrap">DEV 40 DDB 40 DW 20 CON 20 ERD 20 FS 20 NOR 20 QP 20 REC 20 REL 20 SEC 20 SQL 20 TXN 20</td>
+      <td>0</td>
+      
+      
+      
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/ICT502/papers/ICT502%20Seed%2008%202026%20%28v2%29.docx?v=1797658463" title="ICT502 Seed 08 2026 (v2).docx">DOCX</a>
+         / 
+        <a href="/library/ICT502/papers/ICT502%20Seed%2008%202026%20%28v2%29.pdf?v=1797658463" title="ICT502 Seed 08 2026 (v2).pdf">PDF</a>
+        
+      </td>
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/ICT502/schemes/ICT502%20Seed%2008%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1797658463" title="ICT502 Seed 08 2026 - Marking Scheme (v2).docx">DOCX</a>
+         / 
+        <a href="/library/ICT502/schemes/ICT502%20Seed%2008%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1797658463" title="ICT502 Seed 08 2026 - Marking Scheme (v2).pdf">PDF</a>
+        
+      </td>
+      
+      
+      
+      <td class="nowrap">
+        <button type="button" class="share" data-subject="ICT502" data-seed="8" data-mode="recycle">Share</button>
+        <span class="share-status small"></span>
+      </td>
+      
+    </tr>
+    
+    <tr data-seed="9"
+        data-mode="recycle"
+        data-computed="100"
+        data-topics="data_warehouse|database_development|file_system|erd|sql|transaction|recovery|concurrency_control|distributed_db|relational_model|query_processing|database_concepts|normalization"
+        data-placeholders="0"
+        data-paper=""
+        data-scheme=""
+        data-text="9 recycle 2026 100 DW 40 DEV 40 CC 20 CON 20 DDB 20 ERD 20 FS 20 NOR 20 QP 20 REC 20 REL 20 SQL 20 TXN 20 data_warehouse database_development file_system erd sql transaction recovery concurrency_control distributed_db relational_model query_processing database_concepts normalization">
+      <td class="nowrap">09</td>
+      <td>recycle</td>
+      <td>100</td>
+      <td class="mono nowrap">DW 40 DEV 40 CC 20 CON 20 DDB 20 ERD 20 FS 20 NOR 20 QP 20 REC 20 REL 20 SQL 20 TXN 20</td>
+      <td>0</td>
+      
+      
+      
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/ICT502/papers/ICT502%20Seed%2009%202026%20%28v2%29.docx?v=1797658463" title="ICT502 Seed 09 2026 (v2).docx">DOCX</a>
+         / 
+        <a href="/library/ICT502/papers/ICT502%20Seed%2009%202026%20%28v2%29.pdf?v=1797658463" title="ICT502 Seed 09 2026 (v2).pdf">PDF</a>
+        
+      </td>
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/ICT502/schemes/ICT502%20Seed%2009%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1797658463" title="ICT502 Seed 09 2026 - Marking Scheme (v2).docx">DOCX</a>
+         / 
+        <a href="/library/ICT502/schemes/ICT502%20Seed%2009%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1797658463" title="ICT502 Seed 09 2026 - Marking Scheme (v2).pdf">PDF</a>
+        
+      </td>
+      
+      
+      
+      <td class="nowrap">
+        <button type="button" class="share" data-subject="ICT502" data-seed="9" data-mode="recycle">Share</button>
+        <span class="share-status small"></span>
+      </td>
+      
+    </tr>
+    
+    <tr data-seed="10"
+        data-mode="recycle"
+        data-computed="100"
+        data-topics="distributed_db|query_processing|database_concepts|erd|database_development|relational_model|transaction|concurrency_control|recovery|normalization|data_warehouse|sql"
+        data-placeholders="0"
+        data-paper=""
+        data-scheme=""
+        data-text="10 recycle 2026 100 CON 40 DDB 40 TXN 40 CC 20 DW 20 DEV 20 ERD 20 NOR 20 QP 20 REC 20 REL 20 SQL 20 distributed_db query_processing database_concepts erd database_development relational_model transaction concurrency_control recovery normalization data_warehouse sql">
+      <td class="nowrap">10</td>
+      <td>recycle</td>
+      <td>100</td>
+      <td class="mono nowrap">CON 40 DDB 40 TXN 40 CC 20 DW 20 DEV 20 ERD 20 NOR 20 QP 20 REC 20 REL 20 SQL 20</td>
+      <td>0</td>
+      
+      
+      
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/ICT502/papers/ICT502%20Seed%2010%202026%20%28v2%29.docx?v=1797658463" title="ICT502 Seed 10 2026 (v2).docx">DOCX</a>
+         / 
+        <a href="/library/ICT502/papers/ICT502%20Seed%2010%202026%20%28v2%29.pdf?v=1797658463" title="ICT502 Seed 10 2026 (v2).pdf">PDF</a>
+        
+      </td>
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/ICT502/schemes/ICT502%20Seed%2010%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1797658463" title="ICT502 Seed 10 2026 - Marking Scheme (v2).docx">DOCX</a>
+         / 
+        <a href="/library/ICT502/schemes/ICT502%20Seed%2010%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1797658463" title="ICT502 Seed 10 2026 - Marking Scheme (v2).pdf">PDF</a>
+        
+      </td>
+      
+      
+      
+      <td class="nowrap">
+        <button type="button" class="share" data-subject="ICT502" data-seed="10" data-mode="recycle">Share</button>
+        <span class="share-status small"></span>
+      </td>
+      
+    </tr>
+    
+    <tr data-seed="11"
+        data-mode="recycle"
+        data-computed="100"
+        data-topics="data_warehouse|file_system|relational_model|sql|database_development|transaction|recovery|security|distributed_db|database_concepts|query_processing|erd"
+        data-placeholders="0"
+        data-paper=""
+        data-scheme=""
+        data-text="11 recycle 2026 100 DEV 40 REL 40 DW 20 CON 20 DDB 20 ERD 20 FS 20 QP 20 REC 20 SEC 20 SQL 20 TXN 20 data_warehouse file_system relational_model sql database_development transaction recovery security distributed_db database_concepts query_processing erd">
+      <td class="nowrap">11</td>
+      <td>recycle</td>
+      <td>100</td>
+      <td class="mono nowrap">DEV 40 REL 40 DW 20 CON 20 DDB 20 ERD 20 FS 20 QP 20 REC 20 SEC 20 SQL 20 TXN 20</td>
+      <td>0</td>
+      
+      
+      
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/ICT502/papers/ICT502%20Seed%2011%202026%20%28v2%29.docx?v=1797658463" title="ICT502 Seed 11 2026 (v2).docx">DOCX</a>
+         / 
+        <a href="/library/ICT502/papers/ICT502%20Seed%2011%202026%20%28v2%29.pdf?v=1797658463" title="ICT502 Seed 11 2026 (v2).pdf">PDF</a>
+        
+      </td>
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/ICT502/schemes/ICT502%20Seed%2011%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1797658463" title="ICT502 Seed 11 2026 - Marking Scheme (v2).docx">DOCX</a>
+         / 
+        <a href="/library/ICT502/schemes/ICT502%20Seed%2011%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1797658463" title="ICT502 Seed 11 2026 - Marking Scheme (v2).pdf">PDF</a>
+        
+      </td>
+      
+      
+      
+      <td class="nowrap">
+        <button type="button" class="share" data-subject="ICT502" data-seed="11" data-mode="recycle">Share</button>
+        <span class="share-status small"></span>
+      </td>
+      
+    </tr>
+    
+    <tr data-seed="12"
+        data-mode="recycle"
+        data-computed="100"
+        data-topics="erd|database_development|database_concepts|relational_model|sql|transaction|recovery|concurrency_control|distributed_db|query_processing|data_warehouse|normalization"
+        data-placeholders="0"
+        data-paper=""
+        data-scheme=""
+        data-text="12 recycle 2026 100 CON 60 REL 40 CC 20 DW 20 DEV 20 DDB 20 ERD 20 NOR 20 QP 20 REC 20 SQL 20 TXN 20 erd database_development database_concepts relational_model sql transaction recovery concurrency_control distributed_db query_processing data_warehouse normalization">
+      <td class="nowrap">12</td>
+      <td>recycle</td>
+      <td>100</td>
+      <td class="mono nowrap">CON 60 REL 40 CC 20 DW 20 DEV 20 DDB 20 ERD 20 NOR 20 QP 20 REC 20 SQL 20 TXN 20</td>
+      <td>0</td>
+      
+      
+      
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/ICT502/papers/ICT502%20Seed%2012%202026%20%28v2%29.docx?v=1797658463" title="ICT502 Seed 12 2026 (v2).docx">DOCX</a>
+         / 
+        <a href="/library/ICT502/papers/ICT502%20Seed%2012%202026%20%28v2%29.pdf?v=1797658463" title="ICT502 Seed 12 2026 (v2).pdf">PDF</a>
+        
+      </td>
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/ICT502/schemes/ICT502%20Seed%2012%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1797658463" title="ICT502 Seed 12 2026 - Marking Scheme (v2).docx">DOCX</a>
+         / 
+        <a href="/library/ICT502/schemes/ICT502%20Seed%2012%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1797658463" title="ICT502 Seed 12 2026 - Marking Scheme (v2).pdf">PDF</a>
+        
+      </td>
+      
+      
+      
+      <td class="nowrap">
+        <button type="button" class="share" data-subject="ICT502" data-seed="12" data-mode="recycle">Share</button>
+        <span class="share-status small"></span>
+      </td>
+      
+    </tr>
+    
+    <tr data-seed="13"
+        data-mode="recycle"
+        data-computed="100"
+        data-topics="data_warehouse|relational_model|database_concepts|sql|transaction|recovery|distributed_db|query_processing|erd|database_development"
+        data-placeholders="0"
+        data-paper=""
+        data-scheme=""
+        data-text="13 recycle 2026 100 REL 40 DW 20 CON 20 DEV 20 DDB 20 ERD 20 QP 20 REC 20 SQL 20 TXN 20 data_warehouse relational_model database_concepts sql transaction recovery distributed_db query_processing erd database_development">
+      <td class="nowrap">13</td>
+      <td>recycle</td>
+      <td>100</td>
+      <td class="mono nowrap">REL 40 DW 20 CON 20 DEV 20 DDB 20 ERD 20 QP 20 REC 20 SQL 20 TXN 20</td>
+      <td>0</td>
+      
+      
+      
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/ICT502/papers/ICT502%20Seed%2013%202026%20%28v2%29.docx?v=1797658463" title="ICT502 Seed 13 2026 (v2).docx">DOCX</a>
+         / 
+        <a href="/library/ICT502/papers/ICT502%20Seed%2013%202026%20%28v2%29.pdf?v=1797658463" title="ICT502 Seed 13 2026 (v2).pdf">PDF</a>
+        
+      </td>
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/ICT502/schemes/ICT502%20Seed%2013%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1797658463" title="ICT502 Seed 13 2026 - Marking Scheme (v2).docx">DOCX</a>
+         / 
+        <a href="/library/ICT502/schemes/ICT502%20Seed%2013%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1797658463" title="ICT502 Seed 13 2026 - Marking Scheme (v2).pdf">PDF</a>
+        
+      </td>
+      
+      
+      
+      <td class="nowrap">
+        <button type="button" class="share" data-subject="ICT502" data-seed="13" data-mode="recycle">Share</button>
+        <span class="share-status small"></span>
+      </td>
+      
+    </tr>
+    
+    <tr data-seed="14"
+        data-mode="recycle"
+        data-computed="100"
+        data-topics="database_concepts|data_warehouse|relational_model|sql|transaction|recovery|distributed_db|query_processing|erd|database_development"
+        data-placeholders="0"
+        data-paper=""
+        data-scheme=""
+        data-text="14 recycle 2026 100 CON 80 DW 20 DEV 20 DDB 20 ERD 20 QP 20 REC 20 REL 20 SQL 20 TXN 20 database_concepts data_warehouse relational_model sql transaction recovery distributed_db query_processing erd database_development">
+      <td class="nowrap">14</td>
+      <td>recycle</td>
+      <td>100</td>
+      <td class="mono nowrap">CON 80 DW 20 DEV 20 DDB 20 ERD 20 QP 20 REC 20 REL 20 SQL 20 TXN 20</td>
+      <td>0</td>
+      
+      
+      
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/ICT502/papers/ICT502%20Seed%2014%202026%20%28v2%29.docx?v=1797658463" title="ICT502 Seed 14 2026 (v2).docx">DOCX</a>
+         / 
+        <a href="/library/ICT502/papers/ICT502%20Seed%2014%202026%20%28v2%29.pdf?v=1797658463" title="ICT502 Seed 14 2026 (v2).pdf">PDF</a>
+        
+      </td>
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/ICT502/schemes/ICT502%20Seed%2014%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1797658463" title="ICT502 Seed 14 2026 - Marking Scheme (v2).docx">DOCX</a>
+         / 
+        <a href="/library/ICT502/schemes/ICT502%20Seed%2014%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1797658463" title="ICT502 Seed 14 2026 - Marking Scheme (v2).pdf">PDF</a>
+        
+      </td>
+      
+      
+      
+      <td class="nowrap">
+        <button type="button" class="share" data-subject="ICT502" data-seed="14" data-mode="recycle">Share</button>
+        <span class="share-status small"></span>
+      </td>
+      
+    </tr>
+    
+    <tr data-seed="15"
+        data-mode="recycle"
+        data-computed="100"
+        data-topics="data_warehouse|database_concepts|relational_model|sql|transaction|recovery|distributed_db|query_processing|erd|database_development"
+        data-placeholders="0"
+        data-paper=""
+        data-scheme=""
+        data-text="15 recycle 2026 100 CON 60 REL 60 DW 20 DEV 20 DDB 20 ERD 20 QP 20 REC 20 SQL 20 TXN 20 data_warehouse database_concepts relational_model sql transaction recovery distributed_db query_processing erd database_development">
+      <td class="nowrap">15</td>
+      <td>recycle</td>
+      <td>100</td>
+      <td class="mono nowrap">CON 60 REL 60 DW 20 DEV 20 DDB 20 ERD 20 QP 20 REC 20 SQL 20 TXN 20</td>
+      <td>0</td>
+      
+      
+      
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/ICT502/papers/ICT502%20Seed%2015%202026%20%28v2%29.docx?v=1797658463" title="ICT502 Seed 15 2026 (v2).docx">DOCX</a>
+         / 
+        <a href="/library/ICT502/papers/ICT502%20Seed%2015%202026%20%28v2%29.pdf?v=1797658463" title="ICT502 Seed 15 2026 (v2).pdf">PDF</a>
+        
+      </td>
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/ICT502/schemes/ICT502%20Seed%2015%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1797658463" title="ICT502 Seed 15 2026 - Marking Scheme (v2).docx">DOCX</a>
+         / 
+        <a href="/library/ICT502/schemes/ICT502%20Seed%2015%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1797658463" title="ICT502 Seed 15 2026 - Marking Scheme (v2).pdf">PDF</a>
+        
+      </td>
+      
+      
+      
+      <td class="nowrap">
+        <button type="button" class="share" data-subject="ICT502" data-seed="15" data-mode="recycle">Share</button>
+        <span class="share-status small"></span>
+      </td>
+      
+    </tr>
+    
+    <tr data-seed="16"
+        data-mode="recycle"
+        data-computed="100"
+        data-topics="data_warehouse|database_concepts|relational_model|sql|transaction|recovery|distributed_db|query_processing|erd|database_development"
+        data-placeholders="0"
+        data-paper=""
+        data-scheme=""
+        data-text="16 recycle 2026 100 CON 60 REL 40 TXN 40 DW 20 DEV 20 DDB 20 ERD 20 QP 20 REC 20 SQL 20 data_warehouse database_concepts relational_model sql transaction recovery distributed_db query_processing erd database_development">
+      <td class="nowrap">16</td>
+      <td>recycle</td>
+      <td>100</td>
+      <td class="mono nowrap">CON 60 REL 40 TXN 40 DW 20 DEV 20 DDB 20 ERD 20 QP 20 REC 20 SQL 20</td>
+      <td>0</td>
+      
+      
+      
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/ICT502/papers/ICT502%20Seed%2016%202026%20%28v2%29.docx?v=1797658463" title="ICT502 Seed 16 2026 (v2).docx">DOCX</a>
+         / 
+        <a href="/library/ICT502/papers/ICT502%20Seed%2016%202026%20%28v2%29.pdf?v=1797658463" title="ICT502 Seed 16 2026 (v2).pdf">PDF</a>
+        
+      </td>
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/ICT502/schemes/ICT502%20Seed%2016%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1797658463" title="ICT502 Seed 16 2026 - Marking Scheme (v2).docx">DOCX</a>
+         / 
+        <a href="/library/ICT502/schemes/ICT502%20Seed%2016%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1797658463" title="ICT502 Seed 16 2026 - Marking Scheme (v2).pdf">PDF</a>
+        
+      </td>
+      
+      
+      
+      <td class="nowrap">
+        <button type="button" class="share" data-subject="ICT502" data-seed="16" data-mode="recycle">Share</button>
+        <span class="share-status small"></span>
+      </td>
+      
+    </tr>
+    
+    <tr data-seed="17"
+        data-mode="recycle"
+        data-computed="100"
+        data-topics="relational_model|sql|database_concepts|erd|recovery|transaction|distributed_db|data_warehouse|database_development"
+        data-placeholders="0"
+        data-paper=""
+        data-scheme=""
+        data-text="17 recycle 2026 100 CON 100 REL 60 DW 20 DEV 20 DDB 20 ERD 20 REC 20 SQL 20 TXN 20 relational_model sql database_concepts erd recovery transaction distributed_db data_warehouse database_development">
+      <td class="nowrap">17</td>
+      <td>recycle</td>
+      <td>100</td>
+      <td class="mono nowrap">CON 100 REL 60 DW 20 DEV 20 DDB 20 ERD 20 REC 20 SQL 20 TXN 20</td>
+      <td>0</td>
+      
+      
+      
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/ICT502/papers/ICT502%20Seed%2017%202026%20%28v2%29.docx?v=1797658463" title="ICT502 Seed 17 2026 (v2).docx">DOCX</a>
+         / 
+        <a href="/library/ICT502/papers/ICT502%20Seed%2017%202026%20%28v2%29.pdf?v=1797658463" title="ICT502 Seed 17 2026 (v2).pdf">PDF</a>
+        
+      </td>
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/ICT502/schemes/ICT502%20Seed%2017%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1797658463" title="ICT502 Seed 17 2026 - Marking Scheme (v2).docx">DOCX</a>
+         / 
+        <a href="/library/ICT502/schemes/ICT502%20Seed%2017%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1797658463" title="ICT502 Seed 17 2026 - Marking Scheme (v2).pdf">PDF</a>
+        
+      </td>
+      
+      
+      
+      <td class="nowrap">
+        <button type="button" class="share" data-subject="ICT502" data-seed="17" data-mode="recycle">Share</button>
+        <span class="share-status small"></span>
+      </td>
+      
+    </tr>
+    
+    <tr data-seed="18"
+        data-mode="recycle"
+        data-computed="100"
+        data-topics="relational_model|sql|database_concepts|erd|database_development|transaction|recovery|distributed_db|data_warehouse"
+        data-placeholders="0"
+        data-paper=""
+        data-scheme=""
+        data-text="18 recycle 2026 100 CON 80 REL 40 DW 20 DEV 20 DDB 20 ERD 20 REC 20 SQL 20 TXN 20 relational_model sql database_concepts erd database_development transaction recovery distributed_db data_warehouse">
+      <td class="nowrap">18</td>
+      <td>recycle</td>
+      <td>100</td>
+      <td class="mono nowrap">CON 80 REL 40 DW 20 DEV 20 DDB 20 ERD 20 REC 20 SQL 20 TXN 20</td>
+      <td>0</td>
+      
+      
+      
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/ICT502/papers/ICT502%20Seed%2018%202026%20%28v2%29.docx?v=1797658463" title="ICT502 Seed 18 2026 (v2).docx">DOCX</a>
+         / 
+        <a href="/library/ICT502/papers/ICT502%20Seed%2018%202026%20%28v2%29.pdf?v=1797658463" title="ICT502 Seed 18 2026 (v2).pdf">PDF</a>
+        
+      </td>
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/ICT502/schemes/ICT502%20Seed%2018%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1797658463" title="ICT502 Seed 18 2026 - Marking Scheme (v2).docx">DOCX</a>
+         / 
+        <a href="/library/ICT502/schemes/ICT502%20Seed%2018%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1797658463" title="ICT502 Seed 18 2026 - Marking Scheme (v2).pdf">PDF</a>
+        
+      </td>
+      
+      
+      
+      <td class="nowrap">
+        <button type="button" class="share" data-subject="ICT502" data-seed="18" data-mode="recycle">Share</button>
+        <span class="share-status small"></span>
+      </td>
+      
+    </tr>
+    
+    <tr data-seed="19"
+        data-mode="recycle"
+        data-computed="100"
+        data-topics="relational_model|database_concepts|sql|erd|database_development|transaction|recovery|distributed_db|data_warehouse"
+        data-placeholders="0"
+        data-paper=""
+        data-scheme=""
+        data-text="19 recycle 2026 100 CON 80 REL 60 DW 20 DEV 20 DDB 20 ERD 20 REC 20 SQL 20 TXN 20 relational_model database_concepts sql erd database_development transaction recovery distributed_db data_warehouse">
+      <td class="nowrap">19</td>
+      <td>recycle</td>
+      <td>100</td>
+      <td class="mono nowrap">CON 80 REL 60 DW 20 DEV 20 DDB 20 ERD 20 REC 20 SQL 20 TXN 20</td>
+      <td>0</td>
+      
+      
+      
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/ICT502/papers/ICT502%20Seed%2019%202026%20%28v2%29.docx?v=1797658463" title="ICT502 Seed 19 2026 (v2).docx">DOCX</a>
+         / 
+        <a href="/library/ICT502/papers/ICT502%20Seed%2019%202026%20%28v2%29.pdf?v=1797658463" title="ICT502 Seed 19 2026 (v2).pdf">PDF</a>
+        
+      </td>
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/ICT502/schemes/ICT502%20Seed%2019%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1797658463" title="ICT502 Seed 19 2026 - Marking Scheme (v2).docx">DOCX</a>
+         / 
+        <a href="/library/ICT502/schemes/ICT502%20Seed%2019%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1797658463" title="ICT502 Seed 19 2026 - Marking Scheme (v2).pdf">PDF</a>
+        
+      </td>
+      
+      
+      
+      <td class="nowrap">
+        <button type="button" class="share" data-subject="ICT502" data-seed="19" data-mode="recycle">Share</button>
+        <span class="share-status small"></span>
+      </td>
+      
+    </tr>
+    
+    <tr data-seed="20"
+        data-mode="recycle"
+        data-computed="100"
+        data-topics="data_warehouse|relational_model|sql|database_development|transaction|recovery|distributed_db|database_concepts|erd"
+        data-placeholders="0"
+        data-paper=""
+        data-scheme=""
+        data-text="20 recycle 2026 100 REL 60 DEV 40 DW 20 CON 20 DDB 20 ERD 20 REC 20 SQL 20 TXN 20 data_warehouse relational_model sql database_development transaction recovery distributed_db database_concepts erd">
+      <td class="nowrap">20</td>
+      <td>recycle</td>
+      <td>100</td>
+      <td class="mono nowrap">REL 60 DEV 40 DW 20 CON 20 DDB 20 ERD 20 REC 20 SQL 20 TXN 20</td>
+      <td>0</td>
+      
+      
+      
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/ICT502/papers/ICT502%20Seed%2020%202026%20%28v2%29.docx?v=1797658463" title="ICT502 Seed 20 2026 (v2).docx">DOCX</a>
+         / 
+        <a href="/library/ICT502/papers/ICT502%20Seed%2020%202026%20%28v2%29.pdf?v=1797658463" title="ICT502 Seed 20 2026 (v2).pdf">PDF</a>
+        
+      </td>
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/ICT502/schemes/ICT502%20Seed%2020%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1797658463" title="ICT502 Seed 20 2026 - Marking Scheme (v2).docx">DOCX</a>
+         / 
+        <a href="/library/ICT502/schemes/ICT502%20Seed%2020%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1797658463" title="ICT502 Seed 20 2026 - Marking Scheme (v2).pdf">PDF</a>
+        
+      </td>
+      
+      
+      
+      <td class="nowrap">
+        <button type="button" class="share" data-subject="ICT502" data-seed="20" data-mode="recycle">Share</button>
+        <span class="share-status small"></span>
+      </td>
+      
+    </tr>
+    
+    </tbody>
+  </table>
+  </div>
+
+</div>
+
+
+<div class="footer">
+  <hr>
+  <p class="small">Study aid, not an official paper. Theory answers are
+  supported by lecture slides where a subject supplies them; deterministic
+  subjects use paper-derived generators. Not lecturer-marked.
+  <a href="/gallery#takedown">Takedown contact</a>.</p>
+  <p class="small">Contact:
+  <a href="mailto:auzair1990@gmail.com">auzair1990@gmail.com</a><br>
+  Git repository:
+  <a href="https://github.com/jerkfish/paper-generator">https://github.com/jerkfish/paper-generator</a></p>
+</div>
+</body>
+</html>
