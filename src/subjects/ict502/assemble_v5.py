@@ -1232,6 +1232,11 @@ def build_seed(seed: int, out_dir: Path | None = None,
         scheme_pages = len(pymupdf.open(str(scheme_pdf)))
     qa = qa_seed(plan, target)
     save_json(target / "qa.json", qa)
+    topic_marks: dict[str, int] = {}
+    for slot in plan.get("slots") or []:
+        for topic in slot.get("topic_tags") or ["other"]:
+            topic_marks[topic] = topic_marks.get(topic, 0) + int(
+                slot.get("marks") or 0)
     meta = {
         "subject": SUBJECT,
         "seed": seed,
@@ -1243,10 +1248,10 @@ def build_seed(seed: int, out_dir: Path | None = None,
         "total_slots": len(plan["slots"]),
         "total_marks": plan["total_marks"],
         "has_practice_mode": False,
-        "has_placeholders": False,
+        "has_placeholders": True,
         "created": _now(),
         "year": 2026,
-        "topic_marks": {},
+        "topic_marks": topic_marks,
         "summary": {"total_marks": plan["total_marks"]},
         "files": {
             "paper_docx": str(paper),

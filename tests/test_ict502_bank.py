@@ -204,6 +204,16 @@ def test_every_bank_answer_has_formatted_markdown():
     assert _scheme_markdown("ICT502-2025-FEB-Q4", "")
 
 
+def test_ict502_topic_labels_cover_bank_tags():
+    from src.subjects.ict502.plugin import topic_labels
+
+    labels = topic_labels()
+    for tag in ("database_concepts", "relational_model", "sql",
+                "transaction", "data_warehouse", "erd", "distributed_db"):
+        assert tag in labels
+        assert labels[tag]
+
+
 def test_library_plans_hit_20_seeds_within_reuse_cap():
     plans = build_plans(20)
     assert len(plans) == 20
