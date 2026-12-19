@@ -1,0 +1,105 @@
+{
+  "plan": {
+    "schema_version": 3,
+    "subject": "ICT502",
+    "seed": 12,
+    "slots": [
+      {
+        "slot": "Q1",
+        "question_id": "ICT502-2023-JUL-Q5",
+        "marks": 20,
+        "source_paper": "ICT502-2023-JUL",
+        "topic_tags": [
+          "erd",
+          "database_development",
+          "database_concepts"
+        ]
+      },
+      {
+        "slot": "Q2",
+        "question_id": "ICT502-2023-FEB-Q2",
+        "marks": 20,
+        "source_paper": "ICT502-2023-FEB",
+        "topic_tags": [
+          "relational_model",
+          "sql",
+          "database_concepts"
+        ]
+      },
+      {
+        "slot": "Q3",
+        "question_id": "ICT502-2024-JUL-Q2",
+        "marks": 20,
+        "source_paper": "ICT502-2024-JUL",
+        "topic_tags": [
+          "transaction",
+          "recovery",
+          "concurrency_control"
+        ]
+      },
+      {
+        "slot": "Q4",
+        "question_id": "ICT502-2025-JUL-Q3",
+        "marks": 20,
+        "source_paper": "ICT502-2025-JUL",
+        "topic_tags": [
+          "distributed_db",
+          "relational_model",
+          "query_processing"
+        ]
+      },
+      {
+        "slot": "Q5",
+        "question_id": "ICT502-2018-JUN-Q5",
+        "marks": 20,
+        "source_paper": "ICT502-2018-JUN",
+        "topic_tags": [
+          "data_warehouse",
+          "database_concepts",
+          "normalization"
+        ]
+      }
+    ],
+    "total_marks": 100,
+    "distinct_papers": 5,
+    "topic_coverage": [
+      "concurrency_control",
+      "data_warehouse",
+      "database_concepts",
+      "database_development",
+      "distributed_db",
+      "erd",
+      "normalization",
+      "query_processing",
+      "recovery",
+      "relational_model",
+      "sql",
+      "transaction"
+    ],
+    "reuse_cap": 4
+  },
+  "qa": {
+    "seed": 12,
+    "slots": 5,
+    "total_marks": 100,
+    "distinct_papers": 5,
+    "topic_coverage": [
+      "concurrency_control",
+      "data_warehouse",
+      "database_concepts",
+      "database_development",
+      "distributed_db",
+      "erd",
+      "normalization",
+      "query_processing",
+      "recovery",
+      "relational_model",
+      "sql",
+      "transaction"
+    ],
+    "problems": []
+  },
+  "paper_pages": 5,
+  "scheme_pages": 10,
+  "scheme_md": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\outputs\\web_cache\\ICT502\\seed_12\\scheme.md"
+}
