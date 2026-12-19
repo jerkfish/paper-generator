@@ -10,6 +10,11 @@ The repository uses two GitHub Actions workflows:
 `main` is the integration branch. `live` is the deployment pointer and should
 only move forward from `main` after CI is green.
 
+Both workflows build the bundle with `scripts.ci_bundle_check`, which reads each
+published subject's existing Library manifest and rebuilds that subject with its
+own seed count (for example MAT406 has 12 seeds, ICT502 has 20). This avoids a
+hard-coded subject list and avoids requesting seeds a subject does not publish.
+
 ## One-time GitHub setup
 
 1. **Repository secrets** (Settings → Secrets and variables → Actions):

@@ -25,7 +25,7 @@ jobs:
       - name: Install Python dependencies
         run: uv sync --frozen
       - name: Build and validate public bundle
-        run: uv run python -m scripts.build_public_bundle --out outputs/public_bundle
+        run: uv run python -m scripts.ci_bundle_check --out outputs/public_bundle
       - name: Upload changed objects to R2
         env:
           R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID || secrets.CLOUDFLARE_ACCOUNT_ID }}

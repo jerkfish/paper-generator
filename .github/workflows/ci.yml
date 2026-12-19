@@ -50,6 +50,6 @@ jobs:
       - name: Install Python dependencies
         run: uv sync --frozen
       - name: Build and validate public bundle
-        run: uv run python -m scripts.build_public_bundle --out outputs/public_bundle
+        run: uv run python -m scripts.ci_bundle_check --out outputs/public_bundle
       - name: Show changed bundle files
         run: git status --short outputs/public_bundle | head -50

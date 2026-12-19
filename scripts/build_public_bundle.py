@@ -600,7 +600,8 @@ def _seeds(value: str) -> list[int]:
 
 def build(out: Path, seeds: list[int], force: bool = False,
           pages_only: bool = False, subjects: list[str] | None = None,
-          local_only: bool = False) -> dict:
+          local_only: bool = False,
+          seeds_by_subject: dict[str, list[int]] | None = None) -> dict:
     out = out.resolve()
     if config.PUBLIC_BUILD:
         raise SystemExit("run the builder without PUBLIC_BUILD=1")
@@ -611,10 +612,16 @@ def build(out: Path, seeds: list[int], force: bool = False,
     if unknown:
         raise SystemExit(
             f"subject not available for publication: {', '.join(unknown)}")
+    per_subject = {
+        code.upper(): list(values)
+        for code, values in (seeds_by_subject or {}).items()
+    }
     subject_items: dict[str, list[dict]] = {}
     for code in codes:
-        items = [library_item(seed, code) for seed in seeds]
-        missing = [seed for seed, item in zip(seeds, items) if item is None]
+        code_seeds = per_subject.get(code, seeds)
+        items = [library_item(seed, code) for seed in code_seeds]
+        missing = [seed for seed, item in zip(code_seeds, items)
+                   if item is None]
         if missing:
             raise SystemExit(
                 f"missing {code} Library cache for seeds: {missing}")
@@ -624,8 +631,8 @@ def build(out: Path, seeds: list[int], force: bool = False,
     doc_info = {}
     if not pages_only:
         for code in codes:
-            doc_info[code] = build_documents(out, seeds, force=force,
-                                             subject=code)
+            doc_info[code] = build_documents(
+                out, per_subject.get(code, seeds), force=force, subject=code)
             print(f"{code} documents: {doc_info[code]}", flush=True)
     page_info = _render_pages(out, subject_items, local_only=local_only)
     print(f"pages: {page_info}", flush=True)
