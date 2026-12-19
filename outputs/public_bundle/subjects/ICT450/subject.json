@@ -2,6 +2,7 @@
   "code": "ICT450",
   "title": "Database Design and Development",
   "status": "available",
+  "status_note": "",
   "type": "D",
   "header_text": "ICT450 DATABASE DESIGN AND DEVELOPMENT",
   "enabled_computed_generators": [],
@@ -44,5 +45,11 @@
       "1"
     ]
   },
-  "paper_count": 0
+  "paper_count": 20,
+  "library_manifest": "/library/ICT450/manifest.json",
+  "routes": {
+    "home": "/ict450",
+    "library": "/ict450/library",
+    "generate": "/ict450/generate"
+  }
 }

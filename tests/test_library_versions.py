@@ -109,6 +109,8 @@ def test_library_table_renders_version_columns():
     assert "/mat133/library/1/paper_v2_docx" in html
     assert "/mat133/library/1/scheme_v2_pdf" in html
     assert "/mat133/library/1/paper_docx" in html
+    assert 'class="share"' not in html
+    assert "Share" not in html
 
 
 def test_public_bundle_can_restrict_document_versions():

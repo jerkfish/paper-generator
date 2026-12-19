@@ -2,6 +2,7 @@
   "code": "CSC402",
   "title": "Programming I",
   "status": "available",
+  "status_note": "",
   "type": "B",
   "header_text": "CSC402 PROGRAMMING I",
   "enabled_computed_generators": [],
@@ -41,5 +42,11 @@
       "1"
     ]
   },
-  "paper_count": 0
+  "paper_count": 20,
+  "library_manifest": "/library/CSC402/manifest.json",
+  "routes": {
+    "home": "/csc402",
+    "library": "/csc402/library",
+    "generate": "/csc402/generate"
+  }
 }

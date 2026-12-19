@@ -2,6 +2,7 @@
   "code": "CSC429",
   "title": "Computer Organization and Architecture",
   "status": "available",
+  "status_note": "",
   "type": "D",
   "header_text": "CSC429 COMPUTER ORGANIZATION AND ARCHITECTURE",
   "enabled_computed_generators": [],
@@ -41,5 +42,11 @@
       "1"
     ]
   },
-  "paper_count": 0
+  "paper_count": 20,
+  "library_manifest": "/library/CSC429/manifest.json",
+  "routes": {
+    "home": "/csc429",
+    "library": "/csc429/library",
+    "generate": "/csc429/generate"
+  }
 }
