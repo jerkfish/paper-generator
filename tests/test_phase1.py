@@ -418,6 +418,18 @@ def test_gallery_page_uses_worker_api():
     assert "auto-delete" in html or "deleted automatically" in html
 
 
+def test_pages_include_logo_and_unofficial_disclaimer():
+    from fastapi.testclient import TestClient
+    client = TestClient(main.app)
+    html = client.get("/").text
+    assert 'rel="icon"' in html
+    assert "/static/logo.svg" in html
+    lower = html.lower()
+    assert "unofficial paper generator" in lower
+    assert "not affiliated with" in lower
+    assert "universiti teknologi mara" in lower
+
+
 def test_subject_input_folders_are_per_subject():
     from src import config
     from src.subjects.registry import get_subject

@@ -183,7 +183,7 @@ def llm_key_ready(model: str | None = None) -> bool:
 # MOCKGEN_PUBLIC_STRIP_BRANDING=1 to restore the old generic-cover behaviour.
 PUBLIC_STRIP_BRANDING = os.environ.get(
     "MOCKGEN_PUBLIC_STRIP_BRANDING", "0") == "1"
-SITE_NAME = os.environ.get("MOCKGEN_SITE_NAME", "Mock Paper Generator")
+SITE_NAME = os.environ.get("MOCKGEN_SITE_NAME", "PastPapr")
 # Public deployment used by the local app's gallery-share proxy.
 PUBLIC_SITE_URL = os.environ.get(
     "MOCKGEN_PUBLIC_SITE_URL", "https://uitmpapergen.download").rstrip("/")

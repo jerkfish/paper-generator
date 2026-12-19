@@ -1,8 +1,17 @@
-# Mock Paper Generator
+<img src="design/pastpapr/refract/logo.svg" alt="PastPapr logo" width="420">
 
-A local-first study tool that recycles real past-paper questions into new mock
-papers and marking schemes. Generation runs on your machine; the public site is
-a **library-only** deployment that serves pre-built papers through Cloudflare.
+# PastPapr
+
+> **Unofficial project:** PastPapr is an unofficial study aid. It is **not
+> affiliated with, endorsed by, or connected to Universiti Teknologi MARA
+> (UiTM)** or any other institution. Generated papers and marking schemes are
+> unofficial study aids, not official exam materials, and are not
+> lecturer-marked. See [LICENSE.md](LICENSE.md).
+
+**Past papers, reassembled.** A local-first study tool that recycles real
+past-paper questions into new mock papers and marking schemes. Generation runs
+on your machine; the public site is a **library-only** deployment that serves
+pre-built papers through Cloudflare.
 
 The project follows one rule: **recycle, don’t invent.** A generated paper is
 assembled from approved real past-paper questions, laid out in the current exam
@@ -21,6 +30,8 @@ format, with answers whose provenance is recorded.
 - [Repository map](#repository-map)
 - [Common commands](#common-commands)
 - [Public deployment](#public-deployment)
+- [CI/CD](#cicd)
+- [License and disclaimer](#license-and-disclaimer)
 - [Safety and contribution rules](#safety-and-contribution-rules)
 - [Documentation index](#documentation-index)
 - [Tests](#tests)
@@ -32,11 +43,12 @@ format, with answers whose provenance is recorded.
 | Purpose | Recycle past papers into new mock papers and marking schemes |
 | Core model | Question bank + current format profile + deterministic assembler |
 | Local runtime | Python 3.12+, FastAPI, `uv` |
-| Subjects | 44 registry entries: 8 `available`, 32 `coming_soon`, 4 `not_available` |
-| Available locally | CSC402, CSC404, CSC413, CSC429, ICT450, MAT406, CSC662, MAT133 |
-| Published | CSC404, CSC413, CSC429, CSC662, MAT133, MAT406 |
+| Subjects | 44 registry entries: 9 `available`, 31 `coming_soon`, 4 `not_available` |
+| Available locally | CSC402, CSC404, CSC413, CSC429, ICT450, ICT502, MAT406, CSC662, MAT133 |
+| Published | CSC402, CSC404, CSC413, CSC429, ICT450, ICT502, MAT406, CSC662, MAT133 |
 | Public site | <https://uitmpapergen.download> |
 | Public runtime | Cloudflare Worker + R2 + D1; no Python and no LLM |
+| CI/CD | GitHub Actions: tests on `main`, deploy from `live` |
 | Local UI | <http://127.0.0.1:8000> |
 | Worker | `cloudflare/worker/` |
 | Contact | jerkfish123@gmail.com |
@@ -246,10 +258,9 @@ uv run python -m src.app.main
 # open http://127.0.0.1:8000
 ```
 
-Type-B and Type-D subjects (CSC402, CSC413, MAT133, CSC429, MAT406) work
-without an API key. CSC662 live
-generation needs a key in `.env`; the file is gitignored. Keys are read from
-the environment only:
+Type-B and Type-D subjects (CSC402, CSC404, CSC413, CSC429, ICT450, ICT502,
+MAT133, MAT406) work without an API key. CSC662 live generation needs a key in
+`.env`; the file is gitignored. Keys are read from the environment only:
 
 ```text
 DEEPSEEK_API_KEY=...
@@ -274,14 +285,14 @@ Public builds fail closed if the real key is missing.
 
 | Subject | Title | Type | Local | Public | v3 state |
 |---|---|---|---|---|---|
-| CSC402 | Programming I | B | Available | Not published | Stages 0–8 done; Gate/publish pending |
+| CSC402 | Programming I | B | Available | Published | Stages 0–8 done; 20-seed v1 Library live |
 | CSC404 | Programming II | D | Available | Published | **Pre-V0 skipped (owner papers); V0–V8 complete; Gate C 2026-11-22; 20 seeds** |
 | CSC413 | Introduction to Interactive Multimedia | B | Available | Published | Complete; open MinerU owner-choice `unsure` |
 | CSC429 | Computer Organization and Architecture | D | Available | Published | **Reference recycle implementation** |
 | CSC662 | Computer Security | A | Available | Published | Stage 10 cost backfill in progress |
 | MAT133 | Pre-Calculus | B | Available | Published | Complete |
 | MAT406 | Foundation Mathematics | D | Available | Published | **Complete V0–V8; Gate C 2026-11-22; 12 seeds** |
-| ICT450 | Database Design and Development | D | V0 reset | Not published | **v1 archived; V0 permission re-check; pilot stops at Gate A** |
+| ICT450 | Database Design and Development | D | Available | Published | **v2 complete; Gate A/B/C approved (C 2026-11-14); 20 seeds** |
 | ICT502 | Database Engineering | D | Available | Published | **v3 pilot complete: Pre-V0–V8 done; Gate A/B/C approved; 20 seeds, v2 only; published 2026-12-15** |
 
 The remaining 35 registry entries are empty `coming_soon` or `not_available`
@@ -308,6 +319,7 @@ src/theory/                        Optional lecture retrieval and grounded theor
 src/assemble/                      Shared DOCX/PDF assembly
 src/app/                           FastAPI local UI and job runner
 scripts/                           Onboarding, bundle, R2 and lifecycle tools
+.github/workflows/                 CI validation and live-branch deployment
 cloudflare/worker/                 Library-only Worker and gallery
 data/papers/<CODE>/                Read-only working copies of past papers
 data/reference/<CODE>/             Templates, crests and cover assets
@@ -316,6 +328,7 @@ data/tracking/<code>/              Extraction, bank, answers and planner artifac
 outputs/web_cache/<CODE>/          Private pre-built Library
 outputs/public_bundle/             Public static bundle
 docs/                              Playbook, audit and per-subject reports
+design/pastpapr/refract/           PastPapr selected on-light logo, icon and banner
 ```
 
 ## Common commands
@@ -334,6 +347,7 @@ docs/                              Playbook, audit and per-subject reports
 | Build review seeds | `uv run python -m src.app.prebuild_library --seeds 1-3 --subject <CODE>` |
 | Build the Library | `uv run python -m src.app.prebuild_library --seeds 1-20 --subject <CODE>` |
 | Build the public bundle | `uv run python -m scripts.build_public_bundle --out outputs/public_bundle` |
+| Validate the bundle (per-subject seeds) | `uv run python -m scripts.ci_bundle_check --out outputs/public_bundle` |
 | R2 dry run | `uv run python -m scripts.r2_sync --bundle outputs/public_bundle` |
 
 The v2 bank/assembler CLI is `uv run python -m src.bank.cli status|review|plans`.
@@ -347,25 +361,75 @@ approval, and keep publication scoped to the subject under work.
 | Public site | <https://uitmpapergen.download> |
 | `www` | <https://www.uitmpapergen.download> → 301 → apex |
 | Worker fallback | <https://papergen.jerkfish123.workers.dev> |
-| Public subjects | CSC413, CSC429, CSC662, MAT133, MAT406 |
-| R2 snapshot | 742 objects, 204,942,899 bytes (including legacy MAT406 v1); v2-only bundle: 694 objects / 183.02 MiB |
-| R2 quota used | 935 Class A, 0 Class B (November 2026) |
+| Public subjects | CSC402, CSC404, CSC413, CSC429, ICT450, ICT502, MAT406, CSC662, MAT133 |
+| R2 snapshot | 862 objects, 259,799,957 bytes (247.76 MiB) |
+| R2 quota used | 169 Class A, 0 Class B (December 2026 sync ledger; 10,000 / 100,000 limits) |
 | D1 database | `papergen` |
 | R2 bucket | `exampapers` |
-| Worker version | `31d985ce-7b4c-4f7d-99ff-a9abf4b87f5c` |
+| Worker version | `959039e5-1638-4b91-89ab-ce77969cd814` |
 | Worker source | `cloudflare/worker/` |
 
 The Worker serves static pages and documents from R2, resolves subject routes
 from the generated `subjects.json`, and exposes a D1-backed gallery with 7-day
 share expiry. It has no Python runtime, no API key and no live generation.
 
-The public bundle is built locally, validated on forbidden paths and missing
-manifests, then uploaded only after Gate C approval. Gate C publication is
-scoped to the subject under work: `--subject <CODE>` must not rebuild or
-re-upload unrelated subjects. v1 documents are legacy only; new subjects
-publish v2 only. The live container mode is
-scaffolded in `cloudflare/container-worker/` but **not deployed**; it requires
-Cloudflare Workers Paid and Docker. See `docs/DEPLOY_LIVE.md`.
+The public bundle is built locally or by the `Deploy live` workflow, validated
+on forbidden paths and missing manifests, then uploaded only after Gate C
+approval. Gate C publication is scoped to the subject under work:
+`--subject <CODE>` must not rebuild or re-upload unrelated subjects. v1
+documents are legacy only; new subjects publish v2 only. The live container mode
+is scaffolded in `cloudflare/container-worker/` but **not deployed**; it
+requires Cloudflare Workers Paid and Docker. See `docs/DEPLOY_LIVE.md` and
+`docs/CI_CD.md`.
+
+## CI/CD
+
+Two GitHub Actions workflows automate testing and deployment:
+
+| Workflow | Trigger | What it does |
+|---|---|---|
+| `CI` (`.github/workflows/ci.yml`) | Push or PR to `main` or `live` | Secret scan, Python tests, Worker tests, public bundle validation |
+| `Deploy live` (`.github/workflows/deploy.yml`) | Push to `live`, or manual dispatch on `live` | Secret scan, Python tests, Worker tests, bundle validation, R2 sync, Worker deploy and live smoke test |
+
+`main` is the integration branch. `live` is the deployment pointer and moves
+only by fast-forwarding a green `main` into it:
+
+```bash
+git checkout main && git pull --ff-only
+git checkout live && git merge --ff-only main
+git push origin live
+```
+
+The bundle validation command reads each published subject's manifest and
+rebuilds with its own seed count (`scripts/ci_bundle_check.py`), so subjects
+with different Library sizes such as MAT406 (12 seeds) and ICT502 (20 seeds)
+validate without a hard-coded subject list.
+
+The deploy workflow runs the test suite before touching Cloudflare, uploads only
+changed objects to R2 with the quota guard, deploys `cloudflare/worker/`, and
+smoke-tests the homepage and `/library/manifest.json`. Required repository
+secrets are `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `R2_ACCOUNT_ID`,
+`R2_BUCKET`, `R2_ACCESS_KEY_ID` and `R2_SECRET_ACCESS_KEY`. Protect `live` and
+require approval on the `production` environment as described in
+`docs/CI_CD.md`.
+
+## License and disclaimer
+
+PastPapr is an unofficial study aid and is not affiliated with, endorsed by, or
+connected to Universiti Teknologi MARA (UiTM) or any other institution.
+Generated papers and marking schemes are unofficial, not official exam
+materials, and are not lecturer-marked.
+
+The original source code, templates, styles, scripts, and original
+documentation are licensed under the MIT License. Third-party examination
+papers, questions, marking schemes, lecture materials, university names,
+crests, logos, and trademarks remain the property of their respective owners
+and are not covered by that licence. The original project logo is the Refract
+glass-prism mark at `design/pastpapr/refract/logo.svg` (site icon:
+`src/app/static/logo.svg`).
+
+Read [LICENSE.md](LICENSE.md) for the full license, scope, third-party content
+notice, and takedown information.
 
 ## Safety and contribution rules
 
@@ -391,9 +455,10 @@ These rules apply to every contributor and every automated agent.
   `<CODE>/exp-<topic>` or `<CODE>/backup-<date>` for
   experiments and backups; sub-branches never merge directly into `main`.
 - **Git commits follow the repository identity.** Commit as
-  `konata1998 <jerkfish123@gmail.com>`. Do not push or pull; a human operator
-  handles remotes. Commit messages must not add `Co-Authored-By`,
-  `Generated with`, or any agent/tool attribution.
+  `konata1998 <jerkfish123@gmail.com>`. Remote operations and promotion from
+  `main` to `live` remain owner actions unless explicitly requested. Commit
+  messages must not add `Co-Authored-By`, `Generated with`, or any
+  agent/tool attribution.
 
 ### Gate checklist
 
@@ -425,6 +490,8 @@ actual LLM cost so far.
 | `docs/MAT406.md`, `docs/MAT406_PUBLICATION_REPORT.md` | MAT406 Type-D recycle completion, Gate C and live publication |
 | `docs/DEPLOY_LIVE.md` | Optional live container mode, cost and secrets |
 | `AGENTS.md` | Repository rules for automated agents |
+| `LICENSE.md` | MIT license scope, unofficial/non-affiliation disclaimer, third-party content notice and takedown |
+| `design/pastpapr/README.md` | Selected PastPapr Refract identity kit: on-light logo, icon, banner, palette and typography |
 | `design/` | Public page design and public-bundle allowlist |
 
 ## Tests
@@ -445,3 +512,7 @@ Coverage includes the planner/verifier, job lifecycle, cost-cap abort, cache
 hits, subject discovery, Library rendering, public-bundle validation, secret
 scanning, private-path guards, R2 quota guards, MinerU normalization, the
 deterministic MAT133 generators, the ICT450 builders and the Worker API.
+
+The public GitHub Actions checkout omits private `data/` inputs; tests that
+require them skip automatically. CI and `Deploy live` run the public-safe test
+suite on Linux and validate the complete public bundle before deployment.

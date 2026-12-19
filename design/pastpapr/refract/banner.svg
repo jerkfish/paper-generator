@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 500" width="1500" height="500" role="img">
+<title>PastPapr banner</title>
+<desc>PastPapr logo and banner: past papers, reassembled.</desc>
+<defs>
+  <radialGradient id="rfbBg" cx="72%" cy="50%" r="72%">
+    <stop offset="0%" stop-color="#0C2234"/>
+    <stop offset="48%" stop-color="#060D18"/>
+    <stop offset="100%" stop-color="#03070D"/>
+  </radialGradient>
+  <linearGradient id="rfbGlass" x1="12%" y1="5%" x2="86%" y2="96%">
+    <stop offset="0%" stop-color="#E7FAFF" stop-opacity="0.86"/>
+    <stop offset="15%" stop-color="#3B7390" stop-opacity="0.76"/>
+    <stop offset="42%" stop-color="#07131F" stop-opacity="0.96"/>
+    <stop offset="74%" stop-color="#0B2031" stop-opacity="0.96"/>
+    <stop offset="100%" stop-color="#B6ECF9" stop-opacity="0.8"/>
+  </linearGradient>
+  <linearGradient id="rfbEdge" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" stop-color="#FFFFFF"/>
+    <stop offset="42%" stop-color="#8FD2E8"/>
+    <stop offset="72%" stop-color="#2A657E"/>
+    <stop offset="100%" stop-color="#E4F9FF"/>
+  </linearGradient>
+  <linearGradient id="rfbHighlight" x1="0%" y1="0%" x2="65%" y2="100%">
+    <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.36"/>
+    <stop offset="55%" stop-color="#B9ECFF" stop-opacity="0.06"/>
+    <stop offset="100%" stop-color="#B9ECFF" stop-opacity="0"/>
+  </linearGradient>
+  <filter id="rfbGlow" x="-30%" y="-30%" width="160%" height="160%">
+    <feGaussianBlur stdDeviation="3.2" result="blur"/>
+    <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <filter id="rfbSpecBlur" x="-15%" y="-20%" width="130%" height="140%">
+    <feGaussianBlur stdDeviation="8"/>
+  </filter>
+  <filter id="rfbFlare" x="-140%" y="-140%" width="380%" height="380%">
+    <feGaussianBlur stdDeviation="5"/>
+  </filter>
+</defs>
+<rect width="1500" height="500" fill="url(#rfbBg)"/>
+<rect x="26" y="26" width="1448" height="448" fill="none"
+      stroke="#EEF3F8" stroke-width="1.5" opacity="0.18"/>
+<g>
+  <rect x="0" y="0" width="215" height="7" fill="#FF3B30"/>
+  <rect x="215" y="0" width="215" height="7" fill="#FF8A1F"/>
+  <rect x="430" y="0" width="215" height="7" fill="#FFE135"/>
+  <rect x="645" y="0" width="215" height="7" fill="#35D05A"/>
+  <rect x="860" y="0" width="215" height="7" fill="#2C8CFF"/>
+  <rect x="1075" y="0" width="215" height="7" fill="#5B4BFF"/>
+  <rect x="1290" y="0" width="210" height="7" fill="#A23DFF"/>
+</g>
+<ellipse cx="1100" cy="250" rx="300" ry="220" fill="#16435C" opacity="0.16"/>
+<g filter="url(#rfbSpecBlur)" opacity="0.7">
+  <polygon points="1195,300 1500,105 1500,455"/>
+</g>
+<g filter="url(#rfbGlow)">
+  <polygon points="1195,300 1500,105 1500,155" fill="#FF3B30"/>
+  <polygon points="1195,300 1500,155 1500,205" fill="#FF8A1F"/>
+  <polygon points="1195,300 1500,205 1500,255" fill="#FFE135"/>
+  <polygon points="1195,300 1500,255 1500,305" fill="#35D05A"/>
+  <polygon points="1195,300 1500,305 1500,355" fill="#2C8CFF"/>
+  <polygon points="1195,300 1500,355 1500,405" fill="#5B4BFF"/>
+  <polygon points="1195,300 1500,405 1500,455" fill="#A23DFF"/>
+</g>
+<line x1="716" y1="398" x2="984" y2="270" stroke="#FFFFFF" stroke-width="3.4"
+      stroke-linecap="round" filter="url(#rfbGlow)"/>
+<line x1="716" y1="398" x2="984" y2="270" stroke="#FFFFFF" stroke-width="1.5"
+      stroke-linecap="round"/>
+<polygon points="1080,64 1260,434 900,434" fill="url(#rfbGlass)"/>
+<polygon points="1080,64 900,434 938,434 1085,86" fill="url(#rfbHighlight)"/>
+<line x1="980" y1="270" x2="1195" y2="300" stroke="#FFFFFF" stroke-width="10"
+      stroke-linecap="round" opacity="0.2" filter="url(#rfbGlow)"/>
+<line x1="980" y1="270" x2="1195" y2="300" stroke="#F4FDFF" stroke-width="2.7"
+      stroke-linecap="round"/>
+<polygon points="1080,64 1260,434 900,434" fill="none" stroke="url(#rfbEdge)"
+         stroke-width="4.2" stroke-linejoin="round" filter="url(#rfbGlow)"/>
+<line x1="1080" y1="64" x2="900" y2="434" stroke="#FFFFFF" stroke-width="1.6"
+      opacity="0.62"/>
+<line x1="1080" y1="64" x2="1260" y2="434" stroke="#C7F2FF" stroke-width="1.4"
+      opacity="0.52"/>
+<line x1="900" y1="434" x2="1260" y2="434" stroke="#E2F9FF" stroke-width="2"
+      opacity="0.48"/>
+<circle cx="980" cy="270" r="5.2" fill="#FFFFFF" filter="url(#rfbFlare)"/>
+<circle cx="1195" cy="300" r="6" fill="#FFFFFF" filter="url(#rfbFlare)"/>
+<rect x="108" y="132" width="6" height="236" fill="#5FE0D2"/>
+<text x="148" y="153" font-family="Consolas, 'Courier New', monospace"
+      font-size="16" font-weight="700" letter-spacing="2.8"
+      fill="#9FB0C8">UNOFFICIAL STUDY AID · EXAM PRACTICE</text>
+<text x="144" y="278" font-family="'Trebuchet MS', 'Segoe UI', Arial, sans-serif"
+      font-size="112" font-weight="700" letter-spacing="-1.5"><tspan fill="#EEF3F8">Past</tspan><tspan fill="#5FE0D2">Papr</tspan></text>
+<text x="148" y="345" font-family="Georgia, 'Times New Roman', serif"
+      font-size="34" font-style="italic" fill="#D5E0EC">Past papers, reassembled.</text>
+<rect x="148" y="369" width="88" height="4" fill="#5FE0D2"/>
+<text x="148" y="421" font-family="Verdana, Arial, sans-serif"
+      font-size="14" fill="#9FB0C8">Independent and unofficial — not affiliated with UiTM or any institution.</text>
+<text x="148" y="452" font-family="Consolas, 'Courier New', monospace"
+      font-size="14" font-weight="700" fill="#5FE0D2">uitmpapergen.download</text>
+<text x="1420" y="452" text-anchor="end" font-family="Consolas, 'Courier New', monospace"
+      font-size="12" letter-spacing="1.5" fill="#8A9CB4">PAST PAPERS · REASSEMBLED</text>
+</svg>

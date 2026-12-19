@@ -8,6 +8,10 @@ body {
   background: #fff;
   font: 12px Verdana, Arial, Helvetica, sans-serif;
 }
+.brand { display: flex; align-items: center; gap: 10px; }
+.brand a { display: inline-flex; }
+.brand .logo { width: 48px; height: 48px; display: block; }
+.brand h1 { margin: 0; }
 h1 { font-size: 18px; margin: 4px 0 8px; }
 h2 { font-size: 14px; margin: 16px 0 6px; border-bottom: 1px solid #999; }
 h3 { font-size: 13px; margin: 10px 0 4px; }

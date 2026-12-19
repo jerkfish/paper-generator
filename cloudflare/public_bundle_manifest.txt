@@ -6,6 +6,7 @@ present    assets/style.css  <- copied from src/app/static
 present    assets/htmx.min.js  <- copied from src/app/static
 present    assets/library.js  <- copied from src/app/static
 present    assets/gallery.js  <- copied from src/app/static
+present    assets/logo.svg  <- copied from src/app/static
 present    library/manifest.json  <- copied from src/app/static
 present    subjects.json  <- copied from src/app/static
 present    subjects/CSC402/subject.json  <- generated from registry; public-safe fields only
@@ -263,6 +264,346 @@ present    library/CSC429/papers/CSC429 Seed 20 2026.docx  <- PUBLIC_BUILD outpu
 present    library/CSC429/papers/CSC429 Seed 20 2026.pdf  <- PUBLIC_BUILD output
 present    library/CSC429/schemes/CSC429 Seed 20 2026 - Marking Scheme.docx  <- PUBLIC_BUILD output; quote-free scheme
 present    library/CSC429/schemes/CSC429 Seed 20 2026 - Marking Scheme.pdf  <- PUBLIC_BUILD output; quote-free scheme
+present    subjects/ICT450/subject.json  <- generated from registry; public-safe fields only
+present    ict450/index.html  <- generated from app templates
+present    ict450/library/index.html  <- generated from app templates
+present    ict450/generate/index.html  <- generated from app templates
+present    library/ICT450/manifest.json  <- generated from public Library metadata
+present    library/ICT450/papers/ICT450 Seed 01 2026.docx  <- PUBLIC_BUILD output
+present    library/ICT450/papers/ICT450 Seed 01 2026.pdf  <- PUBLIC_BUILD output
+present    library/ICT450/schemes/ICT450 Seed 01 2026 - Marking Scheme.docx  <- PUBLIC_BUILD output; quote-free scheme
+present    library/ICT450/schemes/ICT450 Seed 01 2026 - Marking Scheme.pdf  <- PUBLIC_BUILD output; quote-free scheme
+present    library/ICT450/papers/ICT450 Seed 02 2026.docx  <- PUBLIC_BUILD output
+present    library/ICT450/papers/ICT450 Seed 02 2026.pdf  <- PUBLIC_BUILD output
+present    library/ICT450/schemes/ICT450 Seed 02 2026 - Marking Scheme.docx  <- PUBLIC_BUILD output; quote-free scheme
+present    library/ICT450/schemes/ICT450 Seed 02 2026 - Marking Scheme.pdf  <- PUBLIC_BUILD output; quote-free scheme
+present    library/ICT450/papers/ICT450 Seed 03 2026.docx  <- PUBLIC_BUILD output
+present    library/ICT450/papers/ICT450 Seed 03 2026.pdf  <- PUBLIC_BUILD output
+present    library/ICT450/schemes/ICT450 Seed 03 2026 - Marking Scheme.docx  <- PUBLIC_BUILD output; quote-free scheme
+present    library/ICT450/schemes/ICT450 Seed 03 2026 - Marking Scheme.pdf  <- PUBLIC_BUILD output; quote-free scheme
+present    library/ICT450/papers/ICT450 Seed 04 2026.docx  <- PUBLIC_BUILD output
+present    library/ICT450/papers/ICT450 Seed 04 2026.pdf  <- PUBLIC_BUILD output
+present    library/ICT450/schemes/ICT450 Seed 04 2026 - Marking Scheme.docx  <- PUBLIC_BUILD output; quote-free scheme
+present    library/ICT450/schemes/ICT450 Seed 04 2026 - Marking Scheme.pdf  <- PUBLIC_BUILD output; quote-free scheme
+present    library/ICT450/papers/ICT450 Seed 05 2026.docx  <- PUBLIC_BUILD output
+present    library/ICT450/papers/ICT450 Seed 05 2026.pdf  <- PUBLIC_BUILD output
+present    library/ICT450/schemes/ICT450 Seed 05 2026 - Marking Scheme.docx  <- PUBLIC_BUILD output; quote-free scheme
+present    library/ICT450/schemes/ICT450 Seed 05 2026 - Marking Scheme.pdf  <- PUBLIC_BUILD output; quote-free scheme
+present    library/ICT450/papers/ICT450 Seed 06 2026.docx  <- PUBLIC_BUILD output
+present    library/ICT450/papers/ICT450 Seed 06 2026.pdf  <- PUBLIC_BUILD output
+present    library/ICT450/schemes/ICT450 Seed 06 2026 - Marking Scheme.docx  <- PUBLIC_BUILD output; quote-free scheme
+present    library/ICT450/schemes/ICT450 Seed 06 2026 - Marking Scheme.pdf  <- PUBLIC_BUILD output; quote-free scheme
+present    library/ICT450/papers/ICT450 Seed 07 2026.docx  <- PUBLIC_BUILD output
+present    library/ICT450/papers/ICT450 Seed 07 2026.pdf  <- PUBLIC_BUILD output
+present    library/ICT450/schemes/ICT450 Seed 07 2026 - Marking Scheme.docx  <- PUBLIC_BUILD output; quote-free scheme
+present    library/ICT450/schemes/ICT450 Seed 07 2026 - Marking Scheme.pdf  <- PUBLIC_BUILD output; quote-free scheme
+present    library/ICT450/papers/ICT450 Seed 08 2026.docx  <- PUBLIC_BUILD output
+present    library/ICT450/papers/ICT450 Seed 08 2026.pdf  <- PUBLIC_BUILD output
+present    library/ICT450/schemes/ICT450 Seed 08 2026 - Marking Scheme.docx  <- PUBLIC_BUILD output; quote-free scheme
+present    library/ICT450/schemes/ICT450 Seed 08 2026 - Marking Scheme.pdf  <- PUBLIC_BUILD output; quote-free scheme
+present    library/ICT450/papers/ICT450 Seed 09 2026.docx  <- PUBLIC_BUILD output
+present    library/ICT450/papers/ICT450 Seed 09 2026.pdf  <- PUBLIC_BUILD output
+present    library/ICT450/schemes/ICT450 Seed 09 2026 - Marking Scheme.docx  <- PUBLIC_BUILD output; quote-free scheme
+present    library/ICT450/schemes/ICT450 Seed 09 2026 - Marking Scheme.pdf  <- PUBLIC_BUILD output; quote-free scheme
+present    library/ICT450/papers/ICT450 Seed 10 2026.docx  <- PUBLIC_BUILD output
+present    library/ICT450/papers/ICT450 Seed 10 2026.pdf  <- PUBLIC_BUILD output
+present    library/ICT450/schemes/ICT450 Seed 10 2026 - Marking Scheme.docx  <- PUBLIC_BUILD output; quote-free scheme
+present    library/ICT450/schemes/ICT450 Seed 10 2026 - Marking Scheme.pdf  <- PUBLIC_BUILD output; quote-free scheme
+present    library/ICT450/papers/ICT450 Seed 11 2026.docx  <- PUBLIC_BUILD output
+present    library/ICT450/papers/ICT450 Seed 11 2026.pdf  <- PUBLIC_BUILD output
+present    library/ICT450/schemes/ICT450 Seed 11 2026 - Marking Scheme.docx  <- PUBLIC_BUILD output; quote-free scheme
+present    library/ICT450/schemes/ICT450 Seed 11 2026 - Marking Scheme.pdf  <- PUBLIC_BUILD output; quote-free scheme
+present    library/ICT450/papers/ICT450 Seed 12 2026.docx  <- PUBLIC_BUILD output
+present    library/ICT450/papers/ICT450 Seed 12 2026.pdf  <- PUBLIC_BUILD output
+present    library/ICT450/schemes/ICT450 Seed 12 2026 - Marking Scheme.docx  <- PUBLIC_BUILD output; quote-free scheme
+present    library/ICT450/schemes/ICT450 Seed 12 2026 - Marking Scheme.pdf  <- PUBLIC_BUILD output; quote-free scheme
+present    library/ICT450/papers/ICT450 Seed 13 2026.docx  <- PUBLIC_BUILD output
+present    library/ICT450/papers/ICT450 Seed 13 2026.pdf  <- PUBLIC_BUILD output
+present    library/ICT450/schemes/ICT450 Seed 13 2026 - Marking Scheme.docx  <- PUBLIC_BUILD output; quote-free scheme
+present    library/ICT450/schemes/ICT450 Seed 13 2026 - Marking Scheme.pdf  <- PUBLIC_BUILD output; quote-free scheme
+present    library/ICT450/papers/ICT450 Seed 14 2026.docx  <- PUBLIC_BUILD output
+present    library/ICT450/papers/ICT450 Seed 14 2026.pdf  <- PUBLIC_BUILD output
+present    library/ICT450/schemes/ICT450 Seed 14 2026 - Marking Scheme.docx  <- PUBLIC_BUILD output; quote-free scheme
+present    library/ICT450/schemes/ICT450 Seed 14 2026 - Marking Scheme.pdf  <- PUBLIC_BUILD output; quote-free scheme
+present    library/ICT450/papers/ICT450 Seed 15 2026.docx  <- PUBLIC_BUILD output
+present    library/ICT450/papers/ICT450 Seed 15 2026.pdf  <- PUBLIC_BUILD output
+present    library/ICT450/schemes/ICT450 Seed 15 2026 - Marking Scheme.docx  <- PUBLIC_BUILD output; quote-free scheme
+present    library/ICT450/schemes/ICT450 Seed 15 2026 - Marking Scheme.pdf  <- PUBLIC_BUILD output; quote-free scheme
+present    library/ICT450/papers/ICT450 Seed 16 2026.docx  <- PUBLIC_BUILD output
+present    library/ICT450/papers/ICT450 Seed 16 2026.pdf  <- PUBLIC_BUILD output
+present    library/ICT450/schemes/ICT450 Seed 16 2026 - Marking Scheme.docx  <- PUBLIC_BUILD output; quote-free scheme
+present    library/ICT450/schemes/ICT450 Seed 16 2026 - Marking Scheme.pdf  <- PUBLIC_BUILD output; quote-free scheme
+present    library/ICT450/papers/ICT450 Seed 17 2026.docx  <- PUBLIC_BUILD output
+present    library/ICT450/papers/ICT450 Seed 17 2026.pdf  <- PUBLIC_BUILD output
+present    library/ICT450/schemes/ICT450 Seed 17 2026 - Marking Scheme.docx  <- PUBLIC_BUILD output; quote-free scheme
+present    library/ICT450/schemes/ICT450 Seed 17 2026 - Marking Scheme.pdf  <- PUBLIC_BUILD output; quote-free scheme
+present    library/ICT450/papers/ICT450 Seed 18 2026.docx  <- PUBLIC_BUILD output
+present    library/ICT450/papers/ICT450 Seed 18 2026.pdf  <- PUBLIC_BUILD output
+present    library/ICT450/schemes/ICT450 Seed 18 2026 - Marking Scheme.docx  <- PUBLIC_BUILD output; quote-free scheme
+present    library/ICT450/schemes/ICT450 Seed 18 2026 - Marking Scheme.pdf  <- PUBLIC_BUILD output; quote-free scheme
+present    library/ICT450/papers/ICT450 Seed 19 2026.docx  <- PUBLIC_BUILD output
+present    library/ICT450/papers/ICT450 Seed 19 2026.pdf  <- PUBLIC_BUILD output
+present    library/ICT450/schemes/ICT450 Seed 19 2026 - Marking Scheme.docx  <- PUBLIC_BUILD output; quote-free scheme
+present    library/ICT450/schemes/ICT450 Seed 19 2026 - Marking Scheme.pdf  <- PUBLIC_BUILD output; quote-free scheme
+present    library/ICT450/papers/ICT450 Seed 20 2026.docx  <- PUBLIC_BUILD output
+present    library/ICT450/papers/ICT450 Seed 20 2026.pdf  <- PUBLIC_BUILD output
+present    library/ICT450/schemes/ICT450 Seed 20 2026 - Marking Scheme.docx  <- PUBLIC_BUILD output; quote-free scheme
+present    library/ICT450/schemes/ICT450 Seed 20 2026 - Marking Scheme.pdf  <- PUBLIC_BUILD output; quote-free scheme
+present    subjects/MAT406/subject.json  <- generated from registry; public-safe fields only
+present    mat406/index.html  <- generated from app templates
+present    mat406/library/index.html  <- generated from app templates
+present    mat406/generate/index.html  <- generated from app templates
+present    library/MAT406/manifest.json  <- generated from public Library metadata
+generated  library/MAT406/papers/MAT406 Seed 01 2026.docx  <- PUBLIC_BUILD output
+generated  library/MAT406/papers/MAT406 Seed 01 2026.pdf  <- PUBLIC_BUILD output
+generated  library/MAT406/schemes/MAT406 Seed 01 2026 - Marking Scheme.docx  <- PUBLIC_BUILD output; quote-free scheme
+generated  library/MAT406/schemes/MAT406 Seed 01 2026 - Marking Scheme.pdf  <- PUBLIC_BUILD output; quote-free scheme
+generated  library/MAT406/papers/MAT406 Seed 02 2026.docx  <- PUBLIC_BUILD output
+generated  library/MAT406/papers/MAT406 Seed 02 2026.pdf  <- PUBLIC_BUILD output
+generated  library/MAT406/schemes/MAT406 Seed 02 2026 - Marking Scheme.docx  <- PUBLIC_BUILD output; quote-free scheme
+generated  library/MAT406/schemes/MAT406 Seed 02 2026 - Marking Scheme.pdf  <- PUBLIC_BUILD output; quote-free scheme
+generated  library/MAT406/papers/MAT406 Seed 03 2026.docx  <- PUBLIC_BUILD output
+generated  library/MAT406/papers/MAT406 Seed 03 2026.pdf  <- PUBLIC_BUILD output
+generated  library/MAT406/schemes/MAT406 Seed 03 2026 - Marking Scheme.docx  <- PUBLIC_BUILD output; quote-free scheme
+generated  library/MAT406/schemes/MAT406 Seed 03 2026 - Marking Scheme.pdf  <- PUBLIC_BUILD output; quote-free scheme
+generated  library/MAT406/papers/MAT406 Seed 04 2026.docx  <- PUBLIC_BUILD output
+generated  library/MAT406/papers/MAT406 Seed 04 2026.pdf  <- PUBLIC_BUILD output
+generated  library/MAT406/schemes/MAT406 Seed 04 2026 - Marking Scheme.docx  <- PUBLIC_BUILD output; quote-free scheme
+generated  library/MAT406/schemes/MAT406 Seed 04 2026 - Marking Scheme.pdf  <- PUBLIC_BUILD output; quote-free scheme
+generated  library/MAT406/papers/MAT406 Seed 05 2026.docx  <- PUBLIC_BUILD output
+generated  library/MAT406/papers/MAT406 Seed 05 2026.pdf  <- PUBLIC_BUILD output
+generated  library/MAT406/schemes/MAT406 Seed 05 2026 - Marking Scheme.docx  <- PUBLIC_BUILD output; quote-free scheme
+generated  library/MAT406/schemes/MAT406 Seed 05 2026 - Marking Scheme.pdf  <- PUBLIC_BUILD output; quote-free scheme
+generated  library/MAT406/papers/MAT406 Seed 06 2026.docx  <- PUBLIC_BUILD output
+generated  library/MAT406/papers/MAT406 Seed 06 2026.pdf  <- PUBLIC_BUILD output
+generated  library/MAT406/schemes/MAT406 Seed 06 2026 - Marking Scheme.docx  <- PUBLIC_BUILD output; quote-free scheme
+generated  library/MAT406/schemes/MAT406 Seed 06 2026 - Marking Scheme.pdf  <- PUBLIC_BUILD output; quote-free scheme
+generated  library/MAT406/papers/MAT406 Seed 07 2026.docx  <- PUBLIC_BUILD output
+generated  library/MAT406/papers/MAT406 Seed 07 2026.pdf  <- PUBLIC_BUILD output
+generated  library/MAT406/schemes/MAT406 Seed 07 2026 - Marking Scheme.docx  <- PUBLIC_BUILD output; quote-free scheme
+generated  library/MAT406/schemes/MAT406 Seed 07 2026 - Marking Scheme.pdf  <- PUBLIC_BUILD output; quote-free scheme
+generated  library/MAT406/papers/MAT406 Seed 08 2026.docx  <- PUBLIC_BUILD output
+generated  library/MAT406/papers/MAT406 Seed 08 2026.pdf  <- PUBLIC_BUILD output
+generated  library/MAT406/schemes/MAT406 Seed 08 2026 - Marking Scheme.docx  <- PUBLIC_BUILD output; quote-free scheme
+generated  library/MAT406/schemes/MAT406 Seed 08 2026 - Marking Scheme.pdf  <- PUBLIC_BUILD output; quote-free scheme
+generated  library/MAT406/papers/MAT406 Seed 09 2026.docx  <- PUBLIC_BUILD output
+generated  library/MAT406/papers/MAT406 Seed 09 2026.pdf  <- PUBLIC_BUILD output
+generated  library/MAT406/schemes/MAT406 Seed 09 2026 - Marking Scheme.docx  <- PUBLIC_BUILD output; quote-free scheme
+generated  library/MAT406/schemes/MAT406 Seed 09 2026 - Marking Scheme.pdf  <- PUBLIC_BUILD output; quote-free scheme
+generated  library/MAT406/papers/MAT406 Seed 10 2026.docx  <- PUBLIC_BUILD output
+generated  library/MAT406/papers/MAT406 Seed 10 2026.pdf  <- PUBLIC_BUILD output
+generated  library/MAT406/schemes/MAT406 Seed 10 2026 - Marking Scheme.docx  <- PUBLIC_BUILD output; quote-free scheme
+generated  library/MAT406/schemes/MAT406 Seed 10 2026 - Marking Scheme.pdf  <- PUBLIC_BUILD output; quote-free scheme
+generated  library/MAT406/papers/MAT406 Seed 11 2026.docx  <- PUBLIC_BUILD output
+generated  library/MAT406/papers/MAT406 Seed 11 2026.pdf  <- PUBLIC_BUILD output
+generated  library/MAT406/schemes/MAT406 Seed 11 2026 - Marking Scheme.docx  <- PUBLIC_BUILD output; quote-free scheme
+generated  library/MAT406/schemes/MAT406 Seed 11 2026 - Marking Scheme.pdf  <- PUBLIC_BUILD output; quote-free scheme
+generated  library/MAT406/papers/MAT406 Seed 12 2026.docx  <- PUBLIC_BUILD output
+generated  library/MAT406/papers/MAT406 Seed 12 2026.pdf  <- PUBLIC_BUILD output
+generated  library/MAT406/schemes/MAT406 Seed 12 2026 - Marking Scheme.docx  <- PUBLIC_BUILD output; quote-free scheme
+generated  library/MAT406/schemes/MAT406 Seed 12 2026 - Marking Scheme.pdf  <- PUBLIC_BUILD output; quote-free scheme
+generated  library/MAT406/papers/MAT406 Seed 13 2026.docx  <- PUBLIC_BUILD output
+generated  library/MAT406/papers/MAT406 Seed 13 2026.pdf  <- PUBLIC_BUILD output
+generated  library/MAT406/schemes/MAT406 Seed 13 2026 - Marking Scheme.docx  <- PUBLIC_BUILD output; quote-free scheme
+generated  library/MAT406/schemes/MAT406 Seed 13 2026 - Marking Scheme.pdf  <- PUBLIC_BUILD output; quote-free scheme
+generated  library/MAT406/papers/MAT406 Seed 14 2026.docx  <- PUBLIC_BUILD output
+generated  library/MAT406/papers/MAT406 Seed 14 2026.pdf  <- PUBLIC_BUILD output
+generated  library/MAT406/schemes/MAT406 Seed 14 2026 - Marking Scheme.docx  <- PUBLIC_BUILD output; quote-free scheme
+generated  library/MAT406/schemes/MAT406 Seed 14 2026 - Marking Scheme.pdf  <- PUBLIC_BUILD output; quote-free scheme
+generated  library/MAT406/papers/MAT406 Seed 15 2026.docx  <- PUBLIC_BUILD output
+generated  library/MAT406/papers/MAT406 Seed 15 2026.pdf  <- PUBLIC_BUILD output
+generated  library/MAT406/schemes/MAT406 Seed 15 2026 - Marking Scheme.docx  <- PUBLIC_BUILD output; quote-free scheme
+generated  library/MAT406/schemes/MAT406 Seed 15 2026 - Marking Scheme.pdf  <- PUBLIC_BUILD output; quote-free scheme
+generated  library/MAT406/papers/MAT406 Seed 16 2026.docx  <- PUBLIC_BUILD output
+generated  library/MAT406/papers/MAT406 Seed 16 2026.pdf  <- PUBLIC_BUILD output
+generated  library/MAT406/schemes/MAT406 Seed 16 2026 - Marking Scheme.docx  <- PUBLIC_BUILD output; quote-free scheme
+generated  library/MAT406/schemes/MAT406 Seed 16 2026 - Marking Scheme.pdf  <- PUBLIC_BUILD output; quote-free scheme
+generated  library/MAT406/papers/MAT406 Seed 17 2026.docx  <- PUBLIC_BUILD output
+generated  library/MAT406/papers/MAT406 Seed 17 2026.pdf  <- PUBLIC_BUILD output
+generated  library/MAT406/schemes/MAT406 Seed 17 2026 - Marking Scheme.docx  <- PUBLIC_BUILD output; quote-free scheme
+generated  library/MAT406/schemes/MAT406 Seed 17 2026 - Marking Scheme.pdf  <- PUBLIC_BUILD output; quote-free scheme
+generated  library/MAT406/papers/MAT406 Seed 18 2026.docx  <- PUBLIC_BUILD output
+generated  library/MAT406/papers/MAT406 Seed 18 2026.pdf  <- PUBLIC_BUILD output
+generated  library/MAT406/schemes/MAT406 Seed 18 2026 - Marking Scheme.docx  <- PUBLIC_BUILD output; quote-free scheme
+generated  library/MAT406/schemes/MAT406 Seed 18 2026 - Marking Scheme.pdf  <- PUBLIC_BUILD output; quote-free scheme
+generated  library/MAT406/papers/MAT406 Seed 19 2026.docx  <- PUBLIC_BUILD output
+generated  library/MAT406/papers/MAT406 Seed 19 2026.pdf  <- PUBLIC_BUILD output
+generated  library/MAT406/schemes/MAT406 Seed 19 2026 - Marking Scheme.docx  <- PUBLIC_BUILD output; quote-free scheme
+generated  library/MAT406/schemes/MAT406 Seed 19 2026 - Marking Scheme.pdf  <- PUBLIC_BUILD output; quote-free scheme
+generated  library/MAT406/papers/MAT406 Seed 20 2026.docx  <- PUBLIC_BUILD output
+generated  library/MAT406/papers/MAT406 Seed 20 2026.pdf  <- PUBLIC_BUILD output
+generated  library/MAT406/schemes/MAT406 Seed 20 2026 - Marking Scheme.docx  <- PUBLIC_BUILD output; quote-free scheme
+generated  library/MAT406/schemes/MAT406 Seed 20 2026 - Marking Scheme.pdf  <- PUBLIC_BUILD output; quote-free scheme
+present    subjects/CSC404/subject.json  <- generated from registry; public-safe fields only
+present    csc404/index.html  <- generated from app templates
+present    csc404/library/index.html  <- generated from app templates
+present    csc404/generate/index.html  <- generated from app templates
+present    library/CSC404/manifest.json  <- generated from public Library metadata
+generated  library/CSC404/papers/CSC404 Seed 01 2026.docx  <- PUBLIC_BUILD output
+generated  library/CSC404/papers/CSC404 Seed 01 2026.pdf  <- PUBLIC_BUILD output
+generated  library/CSC404/schemes/CSC404 Seed 01 2026 - Marking Scheme.docx  <- PUBLIC_BUILD output; quote-free scheme
+generated  library/CSC404/schemes/CSC404 Seed 01 2026 - Marking Scheme.pdf  <- PUBLIC_BUILD output; quote-free scheme
+generated  library/CSC404/papers/CSC404 Seed 02 2026.docx  <- PUBLIC_BUILD output
+generated  library/CSC404/papers/CSC404 Seed 02 2026.pdf  <- PUBLIC_BUILD output
+generated  library/CSC404/schemes/CSC404 Seed 02 2026 - Marking Scheme.docx  <- PUBLIC_BUILD output; quote-free scheme
+generated  library/CSC404/schemes/CSC404 Seed 02 2026 - Marking Scheme.pdf  <- PUBLIC_BUILD output; quote-free scheme
+generated  library/CSC404/papers/CSC404 Seed 03 2026.docx  <- PUBLIC_BUILD output
+generated  library/CSC404/papers/CSC404 Seed 03 2026.pdf  <- PUBLIC_BUILD output
+generated  library/CSC404/schemes/CSC404 Seed 03 2026 - Marking Scheme.docx  <- PUBLIC_BUILD output; quote-free scheme
+generated  library/CSC404/schemes/CSC404 Seed 03 2026 - Marking Scheme.pdf  <- PUBLIC_BUILD output; quote-free scheme
+generated  library/CSC404/papers/CSC404 Seed 04 2026.docx  <- PUBLIC_BUILD output
+generated  library/CSC404/papers/CSC404 Seed 04 2026.pdf  <- PUBLIC_BUILD output
+generated  library/CSC404/schemes/CSC404 Seed 04 2026 - Marking Scheme.docx  <- PUBLIC_BUILD output; quote-free scheme
+generated  library/CSC404/schemes/CSC404 Seed 04 2026 - Marking Scheme.pdf  <- PUBLIC_BUILD output; quote-free scheme
+generated  library/CSC404/papers/CSC404 Seed 05 2026.docx  <- PUBLIC_BUILD output
+generated  library/CSC404/papers/CSC404 Seed 05 2026.pdf  <- PUBLIC_BUILD output
+generated  library/CSC404/schemes/CSC404 Seed 05 2026 - Marking Scheme.docx  <- PUBLIC_BUILD output; quote-free scheme
+generated  library/CSC404/schemes/CSC404 Seed 05 2026 - Marking Scheme.pdf  <- PUBLIC_BUILD output; quote-free scheme
+generated  library/CSC404/papers/CSC404 Seed 06 2026.docx  <- PUBLIC_BUILD output
+generated  library/CSC404/papers/CSC404 Seed 06 2026.pdf  <- PUBLIC_BUILD output
+generated  library/CSC404/schemes/CSC404 Seed 06 2026 - Marking Scheme.docx  <- PUBLIC_BUILD output; quote-free scheme
+generated  library/CSC404/schemes/CSC404 Seed 06 2026 - Marking Scheme.pdf  <- PUBLIC_BUILD output; quote-free scheme
+generated  library/CSC404/papers/CSC404 Seed 07 2026.docx  <- PUBLIC_BUILD output
+generated  library/CSC404/papers/CSC404 Seed 07 2026.pdf  <- PUBLIC_BUILD output
+generated  library/CSC404/schemes/CSC404 Seed 07 2026 - Marking Scheme.docx  <- PUBLIC_BUILD output; quote-free scheme
+generated  library/CSC404/schemes/CSC404 Seed 07 2026 - Marking Scheme.pdf  <- PUBLIC_BUILD output; quote-free scheme
+generated  library/CSC404/papers/CSC404 Seed 08 2026.docx  <- PUBLIC_BUILD output
+generated  library/CSC404/papers/CSC404 Seed 08 2026.pdf  <- PUBLIC_BUILD output
+generated  library/CSC404/schemes/CSC404 Seed 08 2026 - Marking Scheme.docx  <- PUBLIC_BUILD output; quote-free scheme
+generated  library/CSC404/schemes/CSC404 Seed 08 2026 - Marking Scheme.pdf  <- PUBLIC_BUILD output; quote-free scheme
+generated  library/CSC404/papers/CSC404 Seed 09 2026.docx  <- PUBLIC_BUILD output
+generated  library/CSC404/papers/CSC404 Seed 09 2026.pdf  <- PUBLIC_BUILD output
+generated  library/CSC404/schemes/CSC404 Seed 09 2026 - Marking Scheme.docx  <- PUBLIC_BUILD output; quote-free scheme
+generated  library/CSC404/schemes/CSC404 Seed 09 2026 - Marking Scheme.pdf  <- PUBLIC_BUILD output; quote-free scheme
+generated  library/CSC404/papers/CSC404 Seed 10 2026.docx  <- PUBLIC_BUILD output
+generated  library/CSC404/papers/CSC404 Seed 10 2026.pdf  <- PUBLIC_BUILD output
+generated  library/CSC404/schemes/CSC404 Seed 10 2026 - Marking Scheme.docx  <- PUBLIC_BUILD output; quote-free scheme
+generated  library/CSC404/schemes/CSC404 Seed 10 2026 - Marking Scheme.pdf  <- PUBLIC_BUILD output; quote-free scheme
+generated  library/CSC404/papers/CSC404 Seed 11 2026.docx  <- PUBLIC_BUILD output
+generated  library/CSC404/papers/CSC404 Seed 11 2026.pdf  <- PUBLIC_BUILD output
+generated  library/CSC404/schemes/CSC404 Seed 11 2026 - Marking Scheme.docx  <- PUBLIC_BUILD output; quote-free scheme
+generated  library/CSC404/schemes/CSC404 Seed 11 2026 - Marking Scheme.pdf  <- PUBLIC_BUILD output; quote-free scheme
+generated  library/CSC404/papers/CSC404 Seed 12 2026.docx  <- PUBLIC_BUILD output
+generated  library/CSC404/papers/CSC404 Seed 12 2026.pdf  <- PUBLIC_BUILD output
+generated  library/CSC404/schemes/CSC404 Seed 12 2026 - Marking Scheme.docx  <- PUBLIC_BUILD output; quote-free scheme
+generated  library/CSC404/schemes/CSC404 Seed 12 2026 - Marking Scheme.pdf  <- PUBLIC_BUILD output; quote-free scheme
+generated  library/CSC404/papers/CSC404 Seed 13 2026.docx  <- PUBLIC_BUILD output
+generated  library/CSC404/papers/CSC404 Seed 13 2026.pdf  <- PUBLIC_BUILD output
+generated  library/CSC404/schemes/CSC404 Seed 13 2026 - Marking Scheme.docx  <- PUBLIC_BUILD output; quote-free scheme
+generated  library/CSC404/schemes/CSC404 Seed 13 2026 - Marking Scheme.pdf  <- PUBLIC_BUILD output; quote-free scheme
+generated  library/CSC404/papers/CSC404 Seed 14 2026.docx  <- PUBLIC_BUILD output
+generated  library/CSC404/papers/CSC404 Seed 14 2026.pdf  <- PUBLIC_BUILD output
+generated  library/CSC404/schemes/CSC404 Seed 14 2026 - Marking Scheme.docx  <- PUBLIC_BUILD output; quote-free scheme
+generated  library/CSC404/schemes/CSC404 Seed 14 2026 - Marking Scheme.pdf  <- PUBLIC_BUILD output; quote-free scheme
+generated  library/CSC404/papers/CSC404 Seed 15 2026.docx  <- PUBLIC_BUILD output
+generated  library/CSC404/papers/CSC404 Seed 15 2026.pdf  <- PUBLIC_BUILD output
+generated  library/CSC404/schemes/CSC404 Seed 15 2026 - Marking Scheme.docx  <- PUBLIC_BUILD output; quote-free scheme
+generated  library/CSC404/schemes/CSC404 Seed 15 2026 - Marking Scheme.pdf  <- PUBLIC_BUILD output; quote-free scheme
+generated  library/CSC404/papers/CSC404 Seed 16 2026.docx  <- PUBLIC_BUILD output
+generated  library/CSC404/papers/CSC404 Seed 16 2026.pdf  <- PUBLIC_BUILD output
+generated  library/CSC404/schemes/CSC404 Seed 16 2026 - Marking Scheme.docx  <- PUBLIC_BUILD output; quote-free scheme
+generated  library/CSC404/schemes/CSC404 Seed 16 2026 - Marking Scheme.pdf  <- PUBLIC_BUILD output; quote-free scheme
+generated  library/CSC404/papers/CSC404 Seed 17 2026.docx  <- PUBLIC_BUILD output
+generated  library/CSC404/papers/CSC404 Seed 17 2026.pdf  <- PUBLIC_BUILD output
+generated  library/CSC404/schemes/CSC404 Seed 17 2026 - Marking Scheme.docx  <- PUBLIC_BUILD output; quote-free scheme
+generated  library/CSC404/schemes/CSC404 Seed 17 2026 - Marking Scheme.pdf  <- PUBLIC_BUILD output; quote-free scheme
+generated  library/CSC404/papers/CSC404 Seed 18 2026.docx  <- PUBLIC_BUILD output
+generated  library/CSC404/papers/CSC404 Seed 18 2026.pdf  <- PUBLIC_BUILD output
+generated  library/CSC404/schemes/CSC404 Seed 18 2026 - Marking Scheme.docx  <- PUBLIC_BUILD output; quote-free scheme
+generated  library/CSC404/schemes/CSC404 Seed 18 2026 - Marking Scheme.pdf  <- PUBLIC_BUILD output; quote-free scheme
+generated  library/CSC404/papers/CSC404 Seed 19 2026.docx  <- PUBLIC_BUILD output
+generated  library/CSC404/papers/CSC404 Seed 19 2026.pdf  <- PUBLIC_BUILD output
+generated  library/CSC404/schemes/CSC404 Seed 19 2026 - Marking Scheme.docx  <- PUBLIC_BUILD output; quote-free scheme
+generated  library/CSC404/schemes/CSC404 Seed 19 2026 - Marking Scheme.pdf  <- PUBLIC_BUILD output; quote-free scheme
+generated  library/CSC404/papers/CSC404 Seed 20 2026.docx  <- PUBLIC_BUILD output
+generated  library/CSC404/papers/CSC404 Seed 20 2026.pdf  <- PUBLIC_BUILD output
+generated  library/CSC404/schemes/CSC404 Seed 20 2026 - Marking Scheme.docx  <- PUBLIC_BUILD output; quote-free scheme
+generated  library/CSC404/schemes/CSC404 Seed 20 2026 - Marking Scheme.pdf  <- PUBLIC_BUILD output; quote-free scheme
+present    subjects/ICT502/subject.json  <- generated from registry; public-safe fields only
+present    ict502/index.html  <- generated from app templates
+present    ict502/library/index.html  <- generated from app templates
+present    ict502/generate/index.html  <- generated from app templates
+present    library/ICT502/manifest.json  <- generated from public Library metadata
+generated  library/ICT502/papers/ICT502 Seed 01 2026.docx  <- PUBLIC_BUILD output
+generated  library/ICT502/papers/ICT502 Seed 01 2026.pdf  <- PUBLIC_BUILD output
+generated  library/ICT502/schemes/ICT502 Seed 01 2026 - Marking Scheme.docx  <- PUBLIC_BUILD output; quote-free scheme
+generated  library/ICT502/schemes/ICT502 Seed 01 2026 - Marking Scheme.pdf  <- PUBLIC_BUILD output; quote-free scheme
+generated  library/ICT502/papers/ICT502 Seed 02 2026.docx  <- PUBLIC_BUILD output
+generated  library/ICT502/papers/ICT502 Seed 02 2026.pdf  <- PUBLIC_BUILD output
+generated  library/ICT502/schemes/ICT502 Seed 02 2026 - Marking Scheme.docx  <- PUBLIC_BUILD output; quote-free scheme
+generated  library/ICT502/schemes/ICT502 Seed 02 2026 - Marking Scheme.pdf  <- PUBLIC_BUILD output; quote-free scheme
+generated  library/ICT502/papers/ICT502 Seed 03 2026.docx  <- PUBLIC_BUILD output
+generated  library/ICT502/papers/ICT502 Seed 03 2026.pdf  <- PUBLIC_BUILD output
+generated  library/ICT502/schemes/ICT502 Seed 03 2026 - Marking Scheme.docx  <- PUBLIC_BUILD output; quote-free scheme
+generated  library/ICT502/schemes/ICT502 Seed 03 2026 - Marking Scheme.pdf  <- PUBLIC_BUILD output; quote-free scheme
+generated  library/ICT502/papers/ICT502 Seed 04 2026.docx  <- PUBLIC_BUILD output
+generated  library/ICT502/papers/ICT502 Seed 04 2026.pdf  <- PUBLIC_BUILD output
+generated  library/ICT502/schemes/ICT502 Seed 04 2026 - Marking Scheme.docx  <- PUBLIC_BUILD output; quote-free scheme
+generated  library/ICT502/schemes/ICT502 Seed 04 2026 - Marking Scheme.pdf  <- PUBLIC_BUILD output; quote-free scheme
+generated  library/ICT502/papers/ICT502 Seed 05 2026.docx  <- PUBLIC_BUILD output
+generated  library/ICT502/papers/ICT502 Seed 05 2026.pdf  <- PUBLIC_BUILD output
+generated  library/ICT502/schemes/ICT502 Seed 05 2026 - Marking Scheme.docx  <- PUBLIC_BUILD output; quote-free scheme
+generated  library/ICT502/schemes/ICT502 Seed 05 2026 - Marking Scheme.pdf  <- PUBLIC_BUILD output; quote-free scheme
+generated  library/ICT502/papers/ICT502 Seed 06 2026.docx  <- PUBLIC_BUILD output
+generated  library/ICT502/papers/ICT502 Seed 06 2026.pdf  <- PUBLIC_BUILD output
+generated  library/ICT502/schemes/ICT502 Seed 06 2026 - Marking Scheme.docx  <- PUBLIC_BUILD output; quote-free scheme
+generated  library/ICT502/schemes/ICT502 Seed 06 2026 - Marking Scheme.pdf  <- PUBLIC_BUILD output; quote-free scheme
+generated  library/ICT502/papers/ICT502 Seed 07 2026.docx  <- PUBLIC_BUILD output
+generated  library/ICT502/papers/ICT502 Seed 07 2026.pdf  <- PUBLIC_BUILD output
+generated  library/ICT502/schemes/ICT502 Seed 07 2026 - Marking Scheme.docx  <- PUBLIC_BUILD output; quote-free scheme
+generated  library/ICT502/schemes/ICT502 Seed 07 2026 - Marking Scheme.pdf  <- PUBLIC_BUILD output; quote-free scheme
+generated  library/ICT502/papers/ICT502 Seed 08 2026.docx  <- PUBLIC_BUILD output
+generated  library/ICT502/papers/ICT502 Seed 08 2026.pdf  <- PUBLIC_BUILD output
+generated  library/ICT502/schemes/ICT502 Seed 08 2026 - Marking Scheme.docx  <- PUBLIC_BUILD output; quote-free scheme
+generated  library/ICT502/schemes/ICT502 Seed 08 2026 - Marking Scheme.pdf  <- PUBLIC_BUILD output; quote-free scheme
+generated  library/ICT502/papers/ICT502 Seed 09 2026.docx  <- PUBLIC_BUILD output
+generated  library/ICT502/papers/ICT502 Seed 09 2026.pdf  <- PUBLIC_BUILD output
+generated  library/ICT502/schemes/ICT502 Seed 09 2026 - Marking Scheme.docx  <- PUBLIC_BUILD output; quote-free scheme
+generated  library/ICT502/schemes/ICT502 Seed 09 2026 - Marking Scheme.pdf  <- PUBLIC_BUILD output; quote-free scheme
+generated  library/ICT502/papers/ICT502 Seed 10 2026.docx  <- PUBLIC_BUILD output
+generated  library/ICT502/papers/ICT502 Seed 10 2026.pdf  <- PUBLIC_BUILD output
+generated  library/ICT502/schemes/ICT502 Seed 10 2026 - Marking Scheme.docx  <- PUBLIC_BUILD output; quote-free scheme
+generated  library/ICT502/schemes/ICT502 Seed 10 2026 - Marking Scheme.pdf  <- PUBLIC_BUILD output; quote-free scheme
+generated  library/ICT502/papers/ICT502 Seed 11 2026.docx  <- PUBLIC_BUILD output
+generated  library/ICT502/papers/ICT502 Seed 11 2026.pdf  <- PUBLIC_BUILD output
+generated  library/ICT502/schemes/ICT502 Seed 11 2026 - Marking Scheme.docx  <- PUBLIC_BUILD output; quote-free scheme
+generated  library/ICT502/schemes/ICT502 Seed 11 2026 - Marking Scheme.pdf  <- PUBLIC_BUILD output; quote-free scheme
+generated  library/ICT502/papers/ICT502 Seed 12 2026.docx  <- PUBLIC_BUILD output
+generated  library/ICT502/papers/ICT502 Seed 12 2026.pdf  <- PUBLIC_BUILD output
+generated  library/ICT502/schemes/ICT502 Seed 12 2026 - Marking Scheme.docx  <- PUBLIC_BUILD output; quote-free scheme
+generated  library/ICT502/schemes/ICT502 Seed 12 2026 - Marking Scheme.pdf  <- PUBLIC_BUILD output; quote-free scheme
+generated  library/ICT502/papers/ICT502 Seed 13 2026.docx  <- PUBLIC_BUILD output
+generated  library/ICT502/papers/ICT502 Seed 13 2026.pdf  <- PUBLIC_BUILD output
+generated  library/ICT502/schemes/ICT502 Seed 13 2026 - Marking Scheme.docx  <- PUBLIC_BUILD output; quote-free scheme
+generated  library/ICT502/schemes/ICT502 Seed 13 2026 - Marking Scheme.pdf  <- PUBLIC_BUILD output; quote-free scheme
+generated  library/ICT502/papers/ICT502 Seed 14 2026.docx  <- PUBLIC_BUILD output
+generated  library/ICT502/papers/ICT502 Seed 14 2026.pdf  <- PUBLIC_BUILD output
+generated  library/ICT502/schemes/ICT502 Seed 14 2026 - Marking Scheme.docx  <- PUBLIC_BUILD output; quote-free scheme
+generated  library/ICT502/schemes/ICT502 Seed 14 2026 - Marking Scheme.pdf  <- PUBLIC_BUILD output; quote-free scheme
+generated  library/ICT502/papers/ICT502 Seed 15 2026.docx  <- PUBLIC_BUILD output
+generated  library/ICT502/papers/ICT502 Seed 15 2026.pdf  <- PUBLIC_BUILD output
+generated  library/ICT502/schemes/ICT502 Seed 15 2026 - Marking Scheme.docx  <- PUBLIC_BUILD output; quote-free scheme
+generated  library/ICT502/schemes/ICT502 Seed 15 2026 - Marking Scheme.pdf  <- PUBLIC_BUILD output; quote-free scheme
+generated  library/ICT502/papers/ICT502 Seed 16 2026.docx  <- PUBLIC_BUILD output
+generated  library/ICT502/papers/ICT502 Seed 16 2026.pdf  <- PUBLIC_BUILD output
+generated  library/ICT502/schemes/ICT502 Seed 16 2026 - Marking Scheme.docx  <- PUBLIC_BUILD output; quote-free scheme
+generated  library/ICT502/schemes/ICT502 Seed 16 2026 - Marking Scheme.pdf  <- PUBLIC_BUILD output; quote-free scheme
+generated  library/ICT502/papers/ICT502 Seed 17 2026.docx  <- PUBLIC_BUILD output
+generated  library/ICT502/papers/ICT502 Seed 17 2026.pdf  <- PUBLIC_BUILD output
+generated  library/ICT502/schemes/ICT502 Seed 17 2026 - Marking Scheme.docx  <- PUBLIC_BUILD output; quote-free scheme
+generated  library/ICT502/schemes/ICT502 Seed 17 2026 - Marking Scheme.pdf  <- PUBLIC_BUILD output; quote-free scheme
+generated  library/ICT502/papers/ICT502 Seed 18 2026.docx  <- PUBLIC_BUILD output
+generated  library/ICT502/papers/ICT502 Seed 18 2026.pdf  <- PUBLIC_BUILD output
+generated  library/ICT502/schemes/ICT502 Seed 18 2026 - Marking Scheme.docx  <- PUBLIC_BUILD output; quote-free scheme
+generated  library/ICT502/schemes/ICT502 Seed 18 2026 - Marking Scheme.pdf  <- PUBLIC_BUILD output; quote-free scheme
+generated  library/ICT502/papers/ICT502 Seed 19 2026.docx  <- PUBLIC_BUILD output
+generated  library/ICT502/papers/ICT502 Seed 19 2026.pdf  <- PUBLIC_BUILD output
+generated  library/ICT502/schemes/ICT502 Seed 19 2026 - Marking Scheme.docx  <- PUBLIC_BUILD output; quote-free scheme
+generated  library/ICT502/schemes/ICT502 Seed 19 2026 - Marking Scheme.pdf  <- PUBLIC_BUILD output; quote-free scheme
+generated  library/ICT502/papers/ICT502 Seed 20 2026.docx  <- PUBLIC_BUILD output
+generated  library/ICT502/papers/ICT502 Seed 20 2026.pdf  <- PUBLIC_BUILD output
+generated  library/ICT502/schemes/ICT502 Seed 20 2026 - Marking Scheme.docx  <- PUBLIC_BUILD output; quote-free scheme
+generated  library/ICT502/schemes/ICT502 Seed 20 2026 - Marking Scheme.pdf  <- PUBLIC_BUILD output; quote-free scheme
 present    subjects/CSC662/subject.json  <- generated from registry; public-safe fields only
 present    csc662/index.html  <- generated from app templates
 present    csc662/library/index.html  <- generated from app templates
@@ -435,12 +776,8 @@ present    library/MAT133/schemes/MAT133 Seed 20 2026 - Marking Scheme.docx  <- 
 present    library/MAT133/schemes/MAT133 Seed 20 2026 - Marking Scheme.pdf  <- PUBLIC_BUILD output; quote-free scheme
 present    subjects/CTU552/subject.json  <- generated from registry coming_soon stub
 present    subjects/HBU111/subject.json  <- generated from registry coming_soon stub
-present    subjects/ICT450/subject.json  <- generated from registry coming_soon stub
-present    subjects/MAT406/subject.json  <- generated from registry coming_soon stub
-present    subjects/CSC404/subject.json  <- generated from registry coming_soon stub
 present    subjects/CTU554/subject.json  <- generated from registry coming_soon stub
 present    subjects/HBU121/subject.json  <- generated from registry coming_soon stub
-present    subjects/ICT502/subject.json  <- generated from registry coming_soon stub
 present    subjects/ITT400/subject.json  <- generated from registry coming_soon stub
 present    subjects/MAT421/subject.json  <- generated from registry coming_soon stub
 present    subjects/STA416/subject.json  <- generated from registry coming_soon stub

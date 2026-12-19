@@ -29,6 +29,7 @@ BASE_STATIC_PATHS = (
     "assets/htmx.min.js",
     "assets/library.js",
     "assets/gallery.js",
+    "assets/logo.svg",
     "library/manifest.json",
     "subjects.json",
 )

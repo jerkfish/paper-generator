@@ -395,9 +395,10 @@ def _render_pages(out: Path, subject_items: dict[str, list[dict]],
     shutil.copy2(out / "gallery/index.html", out / "static/gallery-shell.html")
     assets = out / "assets"
     assets.mkdir(parents=True, exist_ok=True)
-    for name in ("style.css", "htmx.min.js", "library.js", "gallery.js"):
+    for name in ("style.css", "htmx.min.js", "library.js", "gallery.js",
+                 "logo.svg"):
         shutil.copy2(STATIC / name, assets / name)
-    return {"pages": len(pages) + 1, "assets": 4}
+    return {"pages": len(pages) + 1, "assets": 5}
 
 
 def _write_manifests(out: Path, subject_items: dict[str, list[dict]],

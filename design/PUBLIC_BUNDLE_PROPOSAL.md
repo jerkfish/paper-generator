@@ -17,6 +17,7 @@ public/
   assets/style.css
   assets/htmx.min.js
   assets/library.js                     # filter + column sort
+  assets/logo.svg                       # project logo + favicon
   subjects/CSC662/subject.json          # public-safe fields only
   subjects/CSC580/subject.json          # coming_soon stub
   subjects/CSC645/subject.json          # coming_soon stub

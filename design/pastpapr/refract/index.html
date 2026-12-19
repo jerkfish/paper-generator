@@ -1,0 +1,561 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PastPapr — Refract on-light logo &amp; banner</title>
+<style>
+  :root {
+    --page: #eef1f5; --card: #ffffff; --ink: #111c2b; --muted: #5c6877;
+    --line: #d9dee4; --accent: #17968c;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--page); color: var(--ink);
+    font-family: Verdana, Arial, Helvetica, sans-serif; font-size: 14px;
+    line-height: 1.55;
+  }
+  a { color: inherit; }
+  .wrap { width: min(1180px, 94vw); margin: 0 auto; padding: 34px 0 56px; }
+  .page-head { background: #ffffff; border: 1px solid var(--line); border-radius: 18px; padding: 30px 34px; margin-bottom: 20px; }
+  .page-head .eyebrow { color: var(--accent); margin: 0 0 8px; }
+  .page-head h1 { margin: 0 0 8px; font: 700 36px/1.1 'Trebuchet MS', 'Segoe UI', Arial, sans-serif; letter-spacing: -0.4px; }
+  .page-head p { margin: 0; color: var(--muted); max-width: 820px; }
+  .eyebrow { font: 700 11px/1.4 Verdana, Arial, sans-serif; letter-spacing: 1.4px; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 26px 28px; margin: 18px 0; }
+  .card h2 { margin: 0 0 16px; font: 700 24px/1.2 Georgia, 'Times New Roman', serif; }
+  .label { font: 700 10px/1.4 Verdana, Arial, sans-serif; letter-spacing: 1.2px; text-transform: uppercase; color: var(--muted); margin: 0 0 10px; }
+  .logo-well { background: #f5f7fa; border-radius: 12px; padding: 26px 22px; }
+  .logo-well svg { display: block; width: 100%; max-width: 590px; height: auto; margin: 0 auto; }
+  .icon-row { display: flex; align-items: flex-end; gap: 22px; flex-wrap: wrap; background: #f5f7fa; border-radius: 12px; padding: 22px; margin-top: 16px; }
+  .icon-box svg { display: block; width: 100%; height: 100%; }
+  .icon-box.big { width: 128px; height: 128px; }
+  .icon-box.mid { width: 64px; height: 64px; }
+  .icon-box.small { width: 32px; height: 32px; }
+  .icon-box.tiny { width: 20px; height: 20px; }
+  .banner-box { margin-top: 16px; }
+  .banner-box svg { display: block; width: 100%; height: auto; border-radius: 10px; }
+  .specs { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 28px; }
+  .swatches { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 14px; }
+  .swatch { display: flex; align-items: center; gap: 10px; }
+  .swatch .chip { width: 34px; height: 34px; border-radius: 8px; border: 1px solid rgba(0, 0, 0, .15); flex: 0 0 auto; }
+  .swatch strong { font-size: 12px; }
+  code { font-family: Consolas, 'Courier New', monospace; font-size: 12px; }
+  .font-row { display: flex; flex-wrap: wrap; gap: 6px 10px; padding: 6px 0; border-bottom: 1px dashed var(--line); }
+  .font-role { font-weight: 700; min-width: 112px; }
+  .file-links { display: flex; flex-wrap: wrap; gap: 8px 12px; font-size: 13px; margin-top: 4px; }
+  .note { margin-top: 18px; padding: 14px 18px; border-radius: 12px; background: #eef7f5; border: 1px solid #cbe5df; color: #2d4e48; font-size: 12px; }
+  @media (max-width: 820px) { .specs { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="page-head">
+    <p class="eyebrow">PastPapr · selected identity · on-light</p>
+    <h1>Refract</h1>
+    <p>A realistic glass prism lit from the side: one white beam enters through the left face and
+    leaves as a seven-band spectrum. Approved past questions enter the bank; the deterministic
+    assembler separates and recombines them into distinct papers and marking schemes. This page
+    uses only the on-light logo, icon and banner.</p>
+  </header>
+  <section class="card">
+    <h2>Primary lockup</h2>
+    <div class="logo-well"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 590 160" width="590" height="160" role="img">
+<title>PastPapr banner</title>
+<desc>PastPapr logo and banner: past papers, reassembled.</desc>
+<g transform="translate(16 16)">
+<defs>
+  <radialGradient id="p1-rfIconBg" cx="52%" cy="50%" r="66%">
+    <stop offset="0%" stop-color="#0D2235"/>
+    <stop offset="55%" stop-color="#050C16"/>
+    <stop offset="100%" stop-color="#03060C"/>
+  </radialGradient>
+  <linearGradient id="p1-rfIconGlass" x1="10%" y1="6%" x2="86%" y2="96%">
+    <stop offset="0%" stop-color="#E1F9FF" stop-opacity="0.88"/>
+    <stop offset="17%" stop-color="#356983" stop-opacity="0.84"/>
+    <stop offset="45%" stop-color="#081521" stop-opacity="0.97"/>
+    <stop offset="76%" stop-color="#0B2233" stop-opacity="0.96"/>
+    <stop offset="100%" stop-color="#A8E8F7" stop-opacity="0.82"/>
+  </linearGradient>
+  <linearGradient id="p1-rfIconEdge" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" stop-color="#FFFFFF"/>
+    <stop offset="40%" stop-color="#8FD2E8"/>
+    <stop offset="72%" stop-color="#2A657E"/>
+    <stop offset="100%" stop-color="#DDF7FF"/>
+  </linearGradient>
+  <linearGradient id="p1-rfIconHighlight" x1="0%" y1="0%" x2="60%" y2="100%">
+    <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.38"/>
+    <stop offset="55%" stop-color="#B9ECFF" stop-opacity="0.07"/>
+    <stop offset="100%" stop-color="#B9ECFF" stop-opacity="0"/>
+  </linearGradient>
+  <filter id="p1-rfIconGlow" x="-40%" y="-40%" width="180%" height="180%">
+    <feGaussianBlur stdDeviation="2.1" result="blur"/>
+    <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <filter id="p1-rfIconSpecBlur" x="-20%" y="-30%" width="140%" height="160%">
+    <feGaussianBlur stdDeviation="2.4"/>
+  </filter>
+  <clipPath id="p1-rfIconClip"><rect width="128" height="128" rx="26"/></clipPath>
+</defs>
+<g clip-path="url(#p1-rfIconClip)">
+  <rect width="128" height="128" fill="url(#p1-rfIconBg)"/>
+  <ellipse cx="64" cy="66" rx="48" ry="45" fill="#1A4A61" opacity="0.2"/>
+  <g filter="url(#p1-rfIconSpecBlur)" opacity="0.75">
+    <polygon points="80,67 126,42 126,91"/>
+  </g>
+  <g filter="url(#p1-rfIconGlow)">
+    <polygon points="80,67 126,42 126,49" fill="#FF3B30"/>
+    <polygon points="80,67 126,49 126,56" fill="#FF8A1F"/>
+    <polygon points="80,67 126,56 126,63" fill="#FFE135"/>
+    <polygon points="80,67 126,63 126,70" fill="#35D05A"/>
+    <polygon points="80,67 126,70 126,77" fill="#2C8CFF"/>
+    <polygon points="80,67 126,77 126,84" fill="#5B4BFF"/>
+    <polygon points="80,67 126,84 126,91" fill="#A23DFF"/>
+  </g>
+  <line x1="3" y1="79" x2="41" y2="58" stroke="#FFFFFF" stroke-width="3.2"
+        stroke-linecap="round" filter="url(#p1-rfIconGlow)"/>
+  <polygon points="58,18 97,102 20,102" fill="url(#p1-rfIconGlass)"/>
+  <polygon points="58,18 20,102 33,102 59,28" fill="url(#p1-rfIconHighlight)"/>
+  <line x1="40" y1="58" x2="80" y2="67" stroke="#FFFFFF" stroke-width="6"
+        stroke-linecap="round" opacity="0.22" filter="url(#p1-rfIconGlow)"/>
+  <line x1="40" y1="58" x2="80" y2="67" stroke="#F2FDFF" stroke-width="2.2"
+        stroke-linecap="round"/>
+  <polygon points="58,18 97,102 20,102" fill="none" stroke="url(#p1-rfIconEdge)"
+           stroke-width="2.4" stroke-linejoin="round" filter="url(#p1-rfIconGlow)"/>
+  <line x1="58" y1="18" x2="20" y2="102" stroke="#FFFFFF" stroke-width="1"
+        opacity="0.58"/>
+  <line x1="58" y1="18" x2="97" y2="102" stroke="#BFEFFF" stroke-width="0.9"
+        opacity="0.58"/>
+  <line x1="20" y1="102" x2="97" y2="102" stroke="#DFF8FF" stroke-width="1.2"
+        opacity="0.5"/>
+  <circle cx="40" cy="58" r="2.6" fill="#FFFFFF" filter="url(#p1-rfIconGlow)"/>
+  <circle cx="80" cy="67" r="2.9" fill="#FFFFFF" filter="url(#p1-rfIconGlow)"/>
+</g>
+<rect x="0.75" y="0.75" width="126.5" height="126.5" rx="25.5" fill="none"
+      stroke="#1D3247" stroke-width="1.5"/>
+</g>
+<text x="184" y="82" font-family="'Trebuchet MS', 'Segoe UI', Arial, sans-serif" font-size="76"
+      font-weight="700" letter-spacing="-1"><tspan fill="#0B1628">Past</tspan><tspan fill="#17968C">Papr</tspan></text>
+<rect x="184" y="94" width="46" height="3" rx="1.5" fill="#17968C"/>
+<text x="184" y="119" font-family="Consolas, 'Courier New', monospace" font-size="11.5"
+      font-style="normal" font-weight="700" letter-spacing="1.8"
+      fill="#5C708A">PAST PAPERS, REASSEMBLED</text>
+</svg></div>
+    <div class="icon-row">
+      <div class="icon-box big"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img">
+<title>PastPapr logo</title>
+<desc>A realistic glass prism splitting a white beam into a spectrum.</desc>
+<defs>
+  <radialGradient id="p2-rfIconBg" cx="52%" cy="50%" r="66%">
+    <stop offset="0%" stop-color="#0D2235"/>
+    <stop offset="55%" stop-color="#050C16"/>
+    <stop offset="100%" stop-color="#03060C"/>
+  </radialGradient>
+  <linearGradient id="p2-rfIconGlass" x1="10%" y1="6%" x2="86%" y2="96%">
+    <stop offset="0%" stop-color="#E1F9FF" stop-opacity="0.88"/>
+    <stop offset="17%" stop-color="#356983" stop-opacity="0.84"/>
+    <stop offset="45%" stop-color="#081521" stop-opacity="0.97"/>
+    <stop offset="76%" stop-color="#0B2233" stop-opacity="0.96"/>
+    <stop offset="100%" stop-color="#A8E8F7" stop-opacity="0.82"/>
+  </linearGradient>
+  <linearGradient id="p2-rfIconEdge" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" stop-color="#FFFFFF"/>
+    <stop offset="40%" stop-color="#8FD2E8"/>
+    <stop offset="72%" stop-color="#2A657E"/>
+    <stop offset="100%" stop-color="#DDF7FF"/>
+  </linearGradient>
+  <linearGradient id="p2-rfIconHighlight" x1="0%" y1="0%" x2="60%" y2="100%">
+    <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.38"/>
+    <stop offset="55%" stop-color="#B9ECFF" stop-opacity="0.07"/>
+    <stop offset="100%" stop-color="#B9ECFF" stop-opacity="0"/>
+  </linearGradient>
+  <filter id="p2-rfIconGlow" x="-40%" y="-40%" width="180%" height="180%">
+    <feGaussianBlur stdDeviation="2.1" result="blur"/>
+    <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <filter id="p2-rfIconSpecBlur" x="-20%" y="-30%" width="140%" height="160%">
+    <feGaussianBlur stdDeviation="2.4"/>
+  </filter>
+  <clipPath id="p2-rfIconClip"><rect width="128" height="128" rx="26"/></clipPath>
+</defs>
+<g clip-path="url(#p2-rfIconClip)">
+  <rect width="128" height="128" fill="url(#p2-rfIconBg)"/>
+  <ellipse cx="64" cy="66" rx="48" ry="45" fill="#1A4A61" opacity="0.2"/>
+  <g filter="url(#p2-rfIconSpecBlur)" opacity="0.75">
+    <polygon points="80,67 126,42 126,91"/>
+  </g>
+  <g filter="url(#p2-rfIconGlow)">
+    <polygon points="80,67 126,42 126,49" fill="#FF3B30"/>
+    <polygon points="80,67 126,49 126,56" fill="#FF8A1F"/>
+    <polygon points="80,67 126,56 126,63" fill="#FFE135"/>
+    <polygon points="80,67 126,63 126,70" fill="#35D05A"/>
+    <polygon points="80,67 126,70 126,77" fill="#2C8CFF"/>
+    <polygon points="80,67 126,77 126,84" fill="#5B4BFF"/>
+    <polygon points="80,67 126,84 126,91" fill="#A23DFF"/>
+  </g>
+  <line x1="3" y1="79" x2="41" y2="58" stroke="#FFFFFF" stroke-width="3.2"
+        stroke-linecap="round" filter="url(#p2-rfIconGlow)"/>
+  <polygon points="58,18 97,102 20,102" fill="url(#p2-rfIconGlass)"/>
+  <polygon points="58,18 20,102 33,102 59,28" fill="url(#p2-rfIconHighlight)"/>
+  <line x1="40" y1="58" x2="80" y2="67" stroke="#FFFFFF" stroke-width="6"
+        stroke-linecap="round" opacity="0.22" filter="url(#p2-rfIconGlow)"/>
+  <line x1="40" y1="58" x2="80" y2="67" stroke="#F2FDFF" stroke-width="2.2"
+        stroke-linecap="round"/>
+  <polygon points="58,18 97,102 20,102" fill="none" stroke="url(#p2-rfIconEdge)"
+           stroke-width="2.4" stroke-linejoin="round" filter="url(#p2-rfIconGlow)"/>
+  <line x1="58" y1="18" x2="20" y2="102" stroke="#FFFFFF" stroke-width="1"
+        opacity="0.58"/>
+  <line x1="58" y1="18" x2="97" y2="102" stroke="#BFEFFF" stroke-width="0.9"
+        opacity="0.58"/>
+  <line x1="20" y1="102" x2="97" y2="102" stroke="#DFF8FF" stroke-width="1.2"
+        opacity="0.5"/>
+  <circle cx="40" cy="58" r="2.6" fill="#FFFFFF" filter="url(#p2-rfIconGlow)"/>
+  <circle cx="80" cy="67" r="2.9" fill="#FFFFFF" filter="url(#p2-rfIconGlow)"/>
+</g>
+<rect x="0.75" y="0.75" width="126.5" height="126.5" rx="25.5" fill="none"
+      stroke="#1D3247" stroke-width="1.5"/>
+</svg></div>
+      <div class="icon-box mid"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img">
+<title>PastPapr logo</title>
+<desc>A realistic glass prism splitting a white beam into a spectrum.</desc>
+<defs>
+  <radialGradient id="p3-rfIconBg" cx="52%" cy="50%" r="66%">
+    <stop offset="0%" stop-color="#0D2235"/>
+    <stop offset="55%" stop-color="#050C16"/>
+    <stop offset="100%" stop-color="#03060C"/>
+  </radialGradient>
+  <linearGradient id="p3-rfIconGlass" x1="10%" y1="6%" x2="86%" y2="96%">
+    <stop offset="0%" stop-color="#E1F9FF" stop-opacity="0.88"/>
+    <stop offset="17%" stop-color="#356983" stop-opacity="0.84"/>
+    <stop offset="45%" stop-color="#081521" stop-opacity="0.97"/>
+    <stop offset="76%" stop-color="#0B2233" stop-opacity="0.96"/>
+    <stop offset="100%" stop-color="#A8E8F7" stop-opacity="0.82"/>
+  </linearGradient>
+  <linearGradient id="p3-rfIconEdge" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" stop-color="#FFFFFF"/>
+    <stop offset="40%" stop-color="#8FD2E8"/>
+    <stop offset="72%" stop-color="#2A657E"/>
+    <stop offset="100%" stop-color="#DDF7FF"/>
+  </linearGradient>
+  <linearGradient id="p3-rfIconHighlight" x1="0%" y1="0%" x2="60%" y2="100%">
+    <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.38"/>
+    <stop offset="55%" stop-color="#B9ECFF" stop-opacity="0.07"/>
+    <stop offset="100%" stop-color="#B9ECFF" stop-opacity="0"/>
+  </linearGradient>
+  <filter id="p3-rfIconGlow" x="-40%" y="-40%" width="180%" height="180%">
+    <feGaussianBlur stdDeviation="2.1" result="blur"/>
+    <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <filter id="p3-rfIconSpecBlur" x="-20%" y="-30%" width="140%" height="160%">
+    <feGaussianBlur stdDeviation="2.4"/>
+  </filter>
+  <clipPath id="p3-rfIconClip"><rect width="128" height="128" rx="26"/></clipPath>
+</defs>
+<g clip-path="url(#p3-rfIconClip)">
+  <rect width="128" height="128" fill="url(#p3-rfIconBg)"/>
+  <ellipse cx="64" cy="66" rx="48" ry="45" fill="#1A4A61" opacity="0.2"/>
+  <g filter="url(#p3-rfIconSpecBlur)" opacity="0.75">
+    <polygon points="80,67 126,42 126,91"/>
+  </g>
+  <g filter="url(#p3-rfIconGlow)">
+    <polygon points="80,67 126,42 126,49" fill="#FF3B30"/>
+    <polygon points="80,67 126,49 126,56" fill="#FF8A1F"/>
+    <polygon points="80,67 126,56 126,63" fill="#FFE135"/>
+    <polygon points="80,67 126,63 126,70" fill="#35D05A"/>
+    <polygon points="80,67 126,70 126,77" fill="#2C8CFF"/>
+    <polygon points="80,67 126,77 126,84" fill="#5B4BFF"/>
+    <polygon points="80,67 126,84 126,91" fill="#A23DFF"/>
+  </g>
+  <line x1="3" y1="79" x2="41" y2="58" stroke="#FFFFFF" stroke-width="3.2"
+        stroke-linecap="round" filter="url(#p3-rfIconGlow)"/>
+  <polygon points="58,18 97,102 20,102" fill="url(#p3-rfIconGlass)"/>
+  <polygon points="58,18 20,102 33,102 59,28" fill="url(#p3-rfIconHighlight)"/>
+  <line x1="40" y1="58" x2="80" y2="67" stroke="#FFFFFF" stroke-width="6"
+        stroke-linecap="round" opacity="0.22" filter="url(#p3-rfIconGlow)"/>
+  <line x1="40" y1="58" x2="80" y2="67" stroke="#F2FDFF" stroke-width="2.2"
+        stroke-linecap="round"/>
+  <polygon points="58,18 97,102 20,102" fill="none" stroke="url(#p3-rfIconEdge)"
+           stroke-width="2.4" stroke-linejoin="round" filter="url(#p3-rfIconGlow)"/>
+  <line x1="58" y1="18" x2="20" y2="102" stroke="#FFFFFF" stroke-width="1"
+        opacity="0.58"/>
+  <line x1="58" y1="18" x2="97" y2="102" stroke="#BFEFFF" stroke-width="0.9"
+        opacity="0.58"/>
+  <line x1="20" y1="102" x2="97" y2="102" stroke="#DFF8FF" stroke-width="1.2"
+        opacity="0.5"/>
+  <circle cx="40" cy="58" r="2.6" fill="#FFFFFF" filter="url(#p3-rfIconGlow)"/>
+  <circle cx="80" cy="67" r="2.9" fill="#FFFFFF" filter="url(#p3-rfIconGlow)"/>
+</g>
+<rect x="0.75" y="0.75" width="126.5" height="126.5" rx="25.5" fill="none"
+      stroke="#1D3247" stroke-width="1.5"/>
+</svg></div>
+      <div class="icon-box small"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img">
+<title>PastPapr logo</title>
+<desc>A realistic glass prism splitting a white beam into a spectrum.</desc>
+<defs>
+  <radialGradient id="p4-rfIconBg" cx="52%" cy="50%" r="66%">
+    <stop offset="0%" stop-color="#0D2235"/>
+    <stop offset="55%" stop-color="#050C16"/>
+    <stop offset="100%" stop-color="#03060C"/>
+  </radialGradient>
+  <linearGradient id="p4-rfIconGlass" x1="10%" y1="6%" x2="86%" y2="96%">
+    <stop offset="0%" stop-color="#E1F9FF" stop-opacity="0.88"/>
+    <stop offset="17%" stop-color="#356983" stop-opacity="0.84"/>
+    <stop offset="45%" stop-color="#081521" stop-opacity="0.97"/>
+    <stop offset="76%" stop-color="#0B2233" stop-opacity="0.96"/>
+    <stop offset="100%" stop-color="#A8E8F7" stop-opacity="0.82"/>
+  </linearGradient>
+  <linearGradient id="p4-rfIconEdge" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" stop-color="#FFFFFF"/>
+    <stop offset="40%" stop-color="#8FD2E8"/>
+    <stop offset="72%" stop-color="#2A657E"/>
+    <stop offset="100%" stop-color="#DDF7FF"/>
+  </linearGradient>
+  <linearGradient id="p4-rfIconHighlight" x1="0%" y1="0%" x2="60%" y2="100%">
+    <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.38"/>
+    <stop offset="55%" stop-color="#B9ECFF" stop-opacity="0.07"/>
+    <stop offset="100%" stop-color="#B9ECFF" stop-opacity="0"/>
+  </linearGradient>
+  <filter id="p4-rfIconGlow" x="-40%" y="-40%" width="180%" height="180%">
+    <feGaussianBlur stdDeviation="2.1" result="blur"/>
+    <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <filter id="p4-rfIconSpecBlur" x="-20%" y="-30%" width="140%" height="160%">
+    <feGaussianBlur stdDeviation="2.4"/>
+  </filter>
+  <clipPath id="p4-rfIconClip"><rect width="128" height="128" rx="26"/></clipPath>
+</defs>
+<g clip-path="url(#p4-rfIconClip)">
+  <rect width="128" height="128" fill="url(#p4-rfIconBg)"/>
+  <ellipse cx="64" cy="66" rx="48" ry="45" fill="#1A4A61" opacity="0.2"/>
+  <g filter="url(#p4-rfIconSpecBlur)" opacity="0.75">
+    <polygon points="80,67 126,42 126,91"/>
+  </g>
+  <g filter="url(#p4-rfIconGlow)">
+    <polygon points="80,67 126,42 126,49" fill="#FF3B30"/>
+    <polygon points="80,67 126,49 126,56" fill="#FF8A1F"/>
+    <polygon points="80,67 126,56 126,63" fill="#FFE135"/>
+    <polygon points="80,67 126,63 126,70" fill="#35D05A"/>
+    <polygon points="80,67 126,70 126,77" fill="#2C8CFF"/>
+    <polygon points="80,67 126,77 126,84" fill="#5B4BFF"/>
+    <polygon points="80,67 126,84 126,91" fill="#A23DFF"/>
+  </g>
+  <line x1="3" y1="79" x2="41" y2="58" stroke="#FFFFFF" stroke-width="3.2"
+        stroke-linecap="round" filter="url(#p4-rfIconGlow)"/>
+  <polygon points="58,18 97,102 20,102" fill="url(#p4-rfIconGlass)"/>
+  <polygon points="58,18 20,102 33,102 59,28" fill="url(#p4-rfIconHighlight)"/>
+  <line x1="40" y1="58" x2="80" y2="67" stroke="#FFFFFF" stroke-width="6"
+        stroke-linecap="round" opacity="0.22" filter="url(#p4-rfIconGlow)"/>
+  <line x1="40" y1="58" x2="80" y2="67" stroke="#F2FDFF" stroke-width="2.2"
+        stroke-linecap="round"/>
+  <polygon points="58,18 97,102 20,102" fill="none" stroke="url(#p4-rfIconEdge)"
+           stroke-width="2.4" stroke-linejoin="round" filter="url(#p4-rfIconGlow)"/>
+  <line x1="58" y1="18" x2="20" y2="102" stroke="#FFFFFF" stroke-width="1"
+        opacity="0.58"/>
+  <line x1="58" y1="18" x2="97" y2="102" stroke="#BFEFFF" stroke-width="0.9"
+        opacity="0.58"/>
+  <line x1="20" y1="102" x2="97" y2="102" stroke="#DFF8FF" stroke-width="1.2"
+        opacity="0.5"/>
+  <circle cx="40" cy="58" r="2.6" fill="#FFFFFF" filter="url(#p4-rfIconGlow)"/>
+  <circle cx="80" cy="67" r="2.9" fill="#FFFFFF" filter="url(#p4-rfIconGlow)"/>
+</g>
+<rect x="0.75" y="0.75" width="126.5" height="126.5" rx="25.5" fill="none"
+      stroke="#1D3247" stroke-width="1.5"/>
+</svg></div>
+      <div class="icon-box tiny"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img">
+<title>PastPapr logo</title>
+<desc>A realistic glass prism splitting a white beam into a spectrum.</desc>
+<defs>
+  <radialGradient id="p5-rfIconBg" cx="52%" cy="50%" r="66%">
+    <stop offset="0%" stop-color="#0D2235"/>
+    <stop offset="55%" stop-color="#050C16"/>
+    <stop offset="100%" stop-color="#03060C"/>
+  </radialGradient>
+  <linearGradient id="p5-rfIconGlass" x1="10%" y1="6%" x2="86%" y2="96%">
+    <stop offset="0%" stop-color="#E1F9FF" stop-opacity="0.88"/>
+    <stop offset="17%" stop-color="#356983" stop-opacity="0.84"/>
+    <stop offset="45%" stop-color="#081521" stop-opacity="0.97"/>
+    <stop offset="76%" stop-color="#0B2233" stop-opacity="0.96"/>
+    <stop offset="100%" stop-color="#A8E8F7" stop-opacity="0.82"/>
+  </linearGradient>
+  <linearGradient id="p5-rfIconEdge" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" stop-color="#FFFFFF"/>
+    <stop offset="40%" stop-color="#8FD2E8"/>
+    <stop offset="72%" stop-color="#2A657E"/>
+    <stop offset="100%" stop-color="#DDF7FF"/>
+  </linearGradient>
+  <linearGradient id="p5-rfIconHighlight" x1="0%" y1="0%" x2="60%" y2="100%">
+    <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.38"/>
+    <stop offset="55%" stop-color="#B9ECFF" stop-opacity="0.07"/>
+    <stop offset="100%" stop-color="#B9ECFF" stop-opacity="0"/>
+  </linearGradient>
+  <filter id="p5-rfIconGlow" x="-40%" y="-40%" width="180%" height="180%">
+    <feGaussianBlur stdDeviation="2.1" result="blur"/>
+    <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <filter id="p5-rfIconSpecBlur" x="-20%" y="-30%" width="140%" height="160%">
+    <feGaussianBlur stdDeviation="2.4"/>
+  </filter>
+  <clipPath id="p5-rfIconClip"><rect width="128" height="128" rx="26"/></clipPath>
+</defs>
+<g clip-path="url(#p5-rfIconClip)">
+  <rect width="128" height="128" fill="url(#p5-rfIconBg)"/>
+  <ellipse cx="64" cy="66" rx="48" ry="45" fill="#1A4A61" opacity="0.2"/>
+  <g filter="url(#p5-rfIconSpecBlur)" opacity="0.75">
+    <polygon points="80,67 126,42 126,91"/>
+  </g>
+  <g filter="url(#p5-rfIconGlow)">
+    <polygon points="80,67 126,42 126,49" fill="#FF3B30"/>
+    <polygon points="80,67 126,49 126,56" fill="#FF8A1F"/>
+    <polygon points="80,67 126,56 126,63" fill="#FFE135"/>
+    <polygon points="80,67 126,63 126,70" fill="#35D05A"/>
+    <polygon points="80,67 126,70 126,77" fill="#2C8CFF"/>
+    <polygon points="80,67 126,77 126,84" fill="#5B4BFF"/>
+    <polygon points="80,67 126,84 126,91" fill="#A23DFF"/>
+  </g>
+  <line x1="3" y1="79" x2="41" y2="58" stroke="#FFFFFF" stroke-width="3.2"
+        stroke-linecap="round" filter="url(#p5-rfIconGlow)"/>
+  <polygon points="58,18 97,102 20,102" fill="url(#p5-rfIconGlass)"/>
+  <polygon points="58,18 20,102 33,102 59,28" fill="url(#p5-rfIconHighlight)"/>
+  <line x1="40" y1="58" x2="80" y2="67" stroke="#FFFFFF" stroke-width="6"
+        stroke-linecap="round" opacity="0.22" filter="url(#p5-rfIconGlow)"/>
+  <line x1="40" y1="58" x2="80" y2="67" stroke="#F2FDFF" stroke-width="2.2"
+        stroke-linecap="round"/>
+  <polygon points="58,18 97,102 20,102" fill="none" stroke="url(#p5-rfIconEdge)"
+           stroke-width="2.4" stroke-linejoin="round" filter="url(#p5-rfIconGlow)"/>
+  <line x1="58" y1="18" x2="20" y2="102" stroke="#FFFFFF" stroke-width="1"
+        opacity="0.58"/>
+  <line x1="58" y1="18" x2="97" y2="102" stroke="#BFEFFF" stroke-width="0.9"
+        opacity="0.58"/>
+  <line x1="20" y1="102" x2="97" y2="102" stroke="#DFF8FF" stroke-width="1.2"
+        opacity="0.5"/>
+  <circle cx="40" cy="58" r="2.6" fill="#FFFFFF" filter="url(#p5-rfIconGlow)"/>
+  <circle cx="80" cy="67" r="2.9" fill="#FFFFFF" filter="url(#p5-rfIconGlow)"/>
+</g>
+<rect x="0.75" y="0.75" width="126.5" height="126.5" rx="25.5" fill="none"
+      stroke="#1D3247" stroke-width="1.5"/>
+</svg></div>
+    </div>
+  </section>
+  <section class="card">
+    <h2>Banner</h2>
+    <div class="banner-box"><svg class="banner-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 500" width="1500" height="500" role="img">
+<title>PastPapr banner</title>
+<desc>PastPapr logo and banner: past papers, reassembled.</desc>
+<defs>
+  <radialGradient id="p6-rfbBg" cx="72%" cy="50%" r="72%">
+    <stop offset="0%" stop-color="#0C2234"/>
+    <stop offset="48%" stop-color="#060D18"/>
+    <stop offset="100%" stop-color="#03070D"/>
+  </radialGradient>
+  <linearGradient id="p6-rfbGlass" x1="12%" y1="5%" x2="86%" y2="96%">
+    <stop offset="0%" stop-color="#E7FAFF" stop-opacity="0.86"/>
+    <stop offset="15%" stop-color="#3B7390" stop-opacity="0.76"/>
+    <stop offset="42%" stop-color="#07131F" stop-opacity="0.96"/>
+    <stop offset="74%" stop-color="#0B2031" stop-opacity="0.96"/>
+    <stop offset="100%" stop-color="#B6ECF9" stop-opacity="0.8"/>
+  </linearGradient>
+  <linearGradient id="p6-rfbEdge" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" stop-color="#FFFFFF"/>
+    <stop offset="42%" stop-color="#8FD2E8"/>
+    <stop offset="72%" stop-color="#2A657E"/>
+    <stop offset="100%" stop-color="#E4F9FF"/>
+  </linearGradient>
+  <linearGradient id="p6-rfbHighlight" x1="0%" y1="0%" x2="65%" y2="100%">
+    <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.36"/>
+    <stop offset="55%" stop-color="#B9ECFF" stop-opacity="0.06"/>
+    <stop offset="100%" stop-color="#B9ECFF" stop-opacity="0"/>
+  </linearGradient>
+  <filter id="p6-rfbGlow" x="-30%" y="-30%" width="160%" height="160%">
+    <feGaussianBlur stdDeviation="3.2" result="blur"/>
+    <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <filter id="p6-rfbSpecBlur" x="-15%" y="-20%" width="130%" height="140%">
+    <feGaussianBlur stdDeviation="8"/>
+  </filter>
+  <filter id="p6-rfbFlare" x="-140%" y="-140%" width="380%" height="380%">
+    <feGaussianBlur stdDeviation="5"/>
+  </filter>
+</defs>
+<rect width="1500" height="500" fill="url(#p6-rfbBg)"/>
+<rect x="26" y="26" width="1448" height="448" fill="none"
+      stroke="#EEF3F8" stroke-width="1.5" opacity="0.18"/>
+<g>
+  <rect x="0" y="0" width="215" height="7" fill="#FF3B30"/>
+  <rect x="215" y="0" width="215" height="7" fill="#FF8A1F"/>
+  <rect x="430" y="0" width="215" height="7" fill="#FFE135"/>
+  <rect x="645" y="0" width="215" height="7" fill="#35D05A"/>
+  <rect x="860" y="0" width="215" height="7" fill="#2C8CFF"/>
+  <rect x="1075" y="0" width="215" height="7" fill="#5B4BFF"/>
+  <rect x="1290" y="0" width="210" height="7" fill="#A23DFF"/>
+</g>
+<ellipse cx="1100" cy="250" rx="300" ry="220" fill="#16435C" opacity="0.16"/>
+<g filter="url(#p6-rfbSpecBlur)" opacity="0.7">
+  <polygon points="1195,300 1500,105 1500,455"/>
+</g>
+<g filter="url(#p6-rfbGlow)">
+  <polygon points="1195,300 1500,105 1500,155" fill="#FF3B30"/>
+  <polygon points="1195,300 1500,155 1500,205" fill="#FF8A1F"/>
+  <polygon points="1195,300 1500,205 1500,255" fill="#FFE135"/>
+  <polygon points="1195,300 1500,255 1500,305" fill="#35D05A"/>
+  <polygon points="1195,300 1500,305 1500,355" fill="#2C8CFF"/>
+  <polygon points="1195,300 1500,355 1500,405" fill="#5B4BFF"/>
+  <polygon points="1195,300 1500,405 1500,455" fill="#A23DFF"/>
+</g>
+<line x1="716" y1="398" x2="984" y2="270" stroke="#FFFFFF" stroke-width="3.4"
+      stroke-linecap="round" filter="url(#p6-rfbGlow)"/>
+<line x1="716" y1="398" x2="984" y2="270" stroke="#FFFFFF" stroke-width="1.5"
+      stroke-linecap="round"/>
+<polygon points="1080,64 1260,434 900,434" fill="url(#p6-rfbGlass)"/>
+<polygon points="1080,64 900,434 938,434 1085,86" fill="url(#p6-rfbHighlight)"/>
+<line x1="980" y1="270" x2="1195" y2="300" stroke="#FFFFFF" stroke-width="10"
+      stroke-linecap="round" opacity="0.2" filter="url(#p6-rfbGlow)"/>
+<line x1="980" y1="270" x2="1195" y2="300" stroke="#F4FDFF" stroke-width="2.7"
+      stroke-linecap="round"/>
+<polygon points="1080,64 1260,434 900,434" fill="none" stroke="url(#p6-rfbEdge)"
+         stroke-width="4.2" stroke-linejoin="round" filter="url(#p6-rfbGlow)"/>
+<line x1="1080" y1="64" x2="900" y2="434" stroke="#FFFFFF" stroke-width="1.6"
+      opacity="0.62"/>
+<line x1="1080" y1="64" x2="1260" y2="434" stroke="#C7F2FF" stroke-width="1.4"
+      opacity="0.52"/>
+<line x1="900" y1="434" x2="1260" y2="434" stroke="#E2F9FF" stroke-width="2"
+      opacity="0.48"/>
+<circle cx="980" cy="270" r="5.2" fill="#FFFFFF" filter="url(#p6-rfbFlare)"/>
+<circle cx="1195" cy="300" r="6" fill="#FFFFFF" filter="url(#p6-rfbFlare)"/>
+<rect x="108" y="132" width="6" height="236" fill="#5FE0D2"/>
+<text x="148" y="153" font-family="Consolas, 'Courier New', monospace"
+      font-size="16" font-weight="700" letter-spacing="2.8"
+      fill="#9FB0C8">UNOFFICIAL STUDY AID · EXAM PRACTICE</text>
+<text x="144" y="278" font-family="'Trebuchet MS', 'Segoe UI', Arial, sans-serif"
+      font-size="112" font-weight="700" letter-spacing="-1.5"><tspan fill="#EEF3F8">Past</tspan><tspan fill="#5FE0D2">Papr</tspan></text>
+<text x="148" y="345" font-family="Georgia, 'Times New Roman', serif"
+      font-size="34" font-style="italic" fill="#D5E0EC">Past papers, reassembled.</text>
+<rect x="148" y="369" width="88" height="4" fill="#5FE0D2"/>
+<text x="148" y="421" font-family="Verdana, Arial, sans-serif"
+      font-size="14" fill="#9FB0C8">Independent and unofficial — not affiliated with UiTM or any institution.</text>
+<text x="148" y="452" font-family="Consolas, 'Courier New', monospace"
+      font-size="14" font-weight="700" fill="#5FE0D2">uitmpapergen.download</text>
+<text x="1420" y="452" text-anchor="end" font-family="Consolas, 'Courier New', monospace"
+      font-size="12" letter-spacing="1.5" fill="#8A9CB4">PAST PAPERS · REASSEMBLED</text>
+</svg></div>
+  </section>
+  <section class="card specs">
+    <div>
+      <h2>Palette</h2>
+      <div class="swatches"><div class="swatch"><span class="chip" style="background:#040A13"></span><div><strong>Night</strong><br><code>#040A13</code></div></div><div class="swatch"><span class="chip" style="background:#0B1628"></span><div><strong>Ink</strong><br><code>#0B1628</code></div></div><div class="swatch"><span class="chip" style="background:#EEF3F8"></span><div><strong>Cloud</strong><br><code>#EEF3F8</code></div></div><div class="swatch"><span class="chip" style="background:#17968C"></span><div><strong>Teal</strong><br><code>#17968C</code></div></div><div class="swatch"><span class="chip" style="background:#5FE0D2"></span><div><strong>Teal Light</strong><br><code>#5FE0D2</code></div></div><div class="swatch"><span class="chip" style="background:#5C708A"></span><div><strong>Slate</strong><br><code>#5C708A</code></div></div><div class="swatch"><span class="chip" style="background:#FF3B30"></span><div><strong>Spectrum Red</strong><br><code>#FF3B30</code></div></div><div class="swatch"><span class="chip" style="background:#FF8A1F"></span><div><strong>Spectrum Orange</strong><br><code>#FF8A1F</code></div></div><div class="swatch"><span class="chip" style="background:#FFE135"></span><div><strong>Spectrum Yellow</strong><br><code>#FFE135</code></div></div><div class="swatch"><span class="chip" style="background:#35D05A"></span><div><strong>Spectrum Green</strong><br><code>#35D05A</code></div></div><div class="swatch"><span class="chip" style="background:#2C8CFF"></span><div><strong>Spectrum Blue</strong><br><code>#2C8CFF</code></div></div><div class="swatch"><span class="chip" style="background:#5B4BFF"></span><div><strong>Spectrum Indigo</strong><br><code>#5B4BFF</code></div></div><div class="swatch"><span class="chip" style="background:#A23DFF"></span><div><strong>Spectrum Violet</strong><br><code>#A23DFF</code></div></div></div>
+    </div>
+    <div>
+      <h2>Typography</h2>
+      <div class="font-row"><span class="font-role">Wordmark</span><code>'Trebuchet MS', 'Segoe UI', Arial, sans-serif</code></div><div class="font-row"><span class="font-role">Descriptor</span><code>Consolas, 'Courier New', monospace</code></div><div class="font-row"><span class="font-role">Tagline</span><code>Georgia, 'Times New Roman', serif (italic)</code></div>
+      <h2 style="margin-top:20px">Files</h2>
+      <div class="file-links">
+        <a href="logo.svg">logo.svg</a>
+        <a href="icon.svg">icon.svg</a>
+        <a href="banner.svg">banner.svg</a>
+      </div>
+    </div>
+  </section>
+  <div class="note"><strong>Note:</strong> PastPapr is an unofficial study aid and is not affiliated
+  with UiTM or any institution. The mark uses vector shapes, gradients and SVG text only.</div>
+</div>
+</body>
+</html>

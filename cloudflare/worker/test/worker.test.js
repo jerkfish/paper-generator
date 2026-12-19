@@ -53,6 +53,7 @@ test("content types cover the bundle", () => {
   expect(contentType("index.html")).toContain("text/html");
   expect(contentType("paper.pdf")).toBe("application/pdf");
   expect(contentType("paper.docx")).toContain("wordprocessingml");
+  expect(contentType("assets/logo.svg")).toBe("image/svg+xml");
 });
 
 describe("share request", () => {

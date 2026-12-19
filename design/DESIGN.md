@@ -33,7 +33,8 @@ Screenshots: `design/mockups/*.png` and `*-top.png` (desktop), `*-mobile.png`
 
 ## Rules
 
-- No icons, logos or decorative images in the interface.
+- One project logo in the header and as the favicon; no other icons or
+  decorative images in the interface.
 - No card grid. Library is a details table.
 - No typewriter or fake timer. Generation progress is a table updated from
   real job events, plus a Windows XP-style process bar and an indeterminate

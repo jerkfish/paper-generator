@@ -274,6 +274,7 @@ def _content_type(key: str) -> str:
         ".html": "text/html; charset=utf-8",
         ".css": "text/css; charset=utf-8",
         ".js": "application/javascript; charset=utf-8",
+        ".svg": "image/svg+xml",
         ".json": "application/json",
         ".pdf": "application/pdf",
         ".docx": "application/vnd.openxmlformats-officedocument."
