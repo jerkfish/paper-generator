@@ -92,9 +92,27 @@ def _cache_meta(path: Path) -> dict | None:
     except Exception:
         return None
     # Require at least a paper or scheme docx to consider it usable.
+    # Cache metadata generated on another OS can contain absolute paths from
+    # that OS; fall back to the matching filename in this cache directory.
     files = data.get("files", {})
-    if not any(str(v) and Path(v).exists() for v in files.values()):
+    resolved: dict[str, str] = {}
+    usable = False
+    for key, raw in files.items():
+        if not raw:
+            resolved[key] = ""
+            continue
+        candidate = Path(str(raw))
+        if not candidate.exists():
+            name = Path(str(raw).replace("\\", "/")).name
+            local = path / name
+            if local.exists():
+                candidate = local
+        resolved[key] = str(candidate) if candidate.exists() else str(raw)
+        if candidate.exists():
+            usable = True
+    if not usable:
         return None
+    data["files"] = resolved
     return data
 
 

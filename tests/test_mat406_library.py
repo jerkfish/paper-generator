@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 import json
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 
 import pytest
 
@@ -15,6 +15,18 @@ def _load(path: Path):
     if not path.is_file():
         return None
     return json.loads(path.read_text(encoding="utf-8"))
+
+
+def _local(raw: str) -> Path:
+    """Resolve a cache path recorded on another OS to this checkout."""
+    path = Path(raw)
+    if path.is_file() or path.is_dir():
+        return path
+    parts = PureWindowsPath(raw).parts
+    if "web_cache" in parts:
+        index = parts.index("web_cache") + 1
+        return ROOT / "outputs" / "web_cache" / Path(*parts[index:])
+    return path
 
 
 def test_library_manifest_has_twelve_complete_seeds():
@@ -32,7 +44,7 @@ def test_library_manifest_has_twelve_complete_seeds():
         assert 6 <= row["distinct_papers"] <= 8
         assert row["paper_pages"] > 0 and row["scheme_pages"] > 0
         for key in ("paper_pdf", "scheme_pdf"):
-            assert Path(row[key]).is_file()
+            assert _local(row[key]).is_file()
 
 
 def test_library_meta_uses_numeric_creation_time():
@@ -40,7 +52,7 @@ def test_library_meta_uses_numeric_creation_time():
     if not manifest:
         pytest.skip("MAT406 Library is not built")
     for row in manifest["seeds"]:
-        meta = _load(Path(row["path"]) / "meta.json")
+        meta = _load(_local(row["path"]) / "meta.json")
         assert meta["subject"] == "MAT406"
         assert isinstance(meta["created"], (int, float))
         assert meta["year"] == 2026

@@ -29,6 +29,7 @@ PRIVATE_DATA_FILES = {
     "test_mat406_gate_b.py",
     "test_mat406_v5.py",
     "test_register_papers.py",
+    "test_theory.py",
 }
 
 

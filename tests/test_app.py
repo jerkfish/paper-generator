@@ -5,6 +5,9 @@ import json
 import time
 from pathlib import Path
 
+import pytest
+
+from src import config
 from src.app import jobs
 from src.theory.generate import CostCapExceeded, GenerationCancelled
 
@@ -138,6 +141,8 @@ def test_cache_hit_needs_no_key(monkeypatch, tmp_path):
 
 
 def test_generate_cost_cap_stops_after_call(monkeypatch):
+    if not config.LECTURE_DECKS_DIR.is_dir():
+        pytest.skip("private lecture decks are not present")
     from src.llm import LLMResult
     from src.theory import generate as gen_mod
     plan = Path("outputs/eval_final_deepseek/seed_12_planner.json")
