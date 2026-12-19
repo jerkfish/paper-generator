@@ -5,7 +5,7 @@ The repository uses two GitHub Actions workflows:
 | Workflow | Trigger | What it does |
 |---|---|---|
 | `CI` (`.github/workflows/ci.yml`) | Push/PR to `main` or `live` | Secret scan, Python tests, Worker tests, public bundle build and validation |
-| `Deploy live` (`.github/workflows/deploy.yml`) | Push to `live` or manual dispatch | Builds the validated bundle, uploads changed R2 objects, deploys the Worker, runs live smoke checks |
+| `Deploy live` (`.github/workflows/deploy.yml`) | Push to `live` or manual dispatch on `live` | Runs secret scan, Python and Worker tests, builds the validated bundle, uploads changed R2 objects, deploys the Worker, runs live smoke checks |
 
 `main` is the integration branch. `live` is the deployment pointer and should
 only move forward from `main` after CI is green.

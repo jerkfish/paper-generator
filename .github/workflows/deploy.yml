@@ -14,6 +14,7 @@ concurrency:
 
 jobs:
   deploy:
+    if: github.ref == 'refs/heads/live'
     runs-on: ubuntu-latest
     environment: production
     steps:
@@ -24,6 +25,13 @@ jobs:
       - uses: oven-sh/setup-bun@v2
       - name: Install Python dependencies
         run: uv sync --frozen
+      - name: Secret scan
+        run: uv run python -m src.app.safety --check
+      - name: Python tests
+        run: uv run pytest -q
+      - name: Worker tests
+        working-directory: cloudflare/worker
+        run: bun test
       - name: Build and validate public bundle
         run: uv run python -m scripts.ci_bundle_check --out outputs/public_bundle
       - name: Upload changed objects to R2
