@@ -224,6 +224,9 @@ def test_ict502_topic_labels_cover_bank_tags():
 
 
 def test_library_plans_hit_20_seeds_within_reuse_cap():
+    root = Path(__file__).resolve().parents[1] / "data" / "tracking" / "ict502"
+    if not (root / "bank" / "answers.json").is_file():
+        pytest.skip("private ICT502 tracking data is not present")
     plans = build_plans(20)
     assert len(plans) == 20
     uses = Counter()

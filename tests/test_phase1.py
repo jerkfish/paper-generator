@@ -421,6 +421,9 @@ def test_gallery_page_uses_worker_api():
 def test_subject_input_folders_are_per_subject():
     from src import config
     from src.subjects.registry import get_subject
+    if not (config.PROJECT_ROOT / "data" / "papers").is_dir():
+        import pytest
+        pytest.skip("private past-paper inputs are not present")
     subject = get_subject("CSC662")
     template = config.PROJECT_ROOT / subject.template_path
     assert template.exists()
