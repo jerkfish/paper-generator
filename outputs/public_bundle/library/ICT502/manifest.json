@@ -13,12 +13,26 @@
       "total_marks": 100,
       "marks_value": 100,
       "has_practice_mode": false,
-      "has_placeholders": false,
+      "has_placeholders": true,
       "year": 2026,
       "accepted": 5,
       "placeholders": 0,
-      "topic_marks": {},
-      "topic_mix": "",
+      "topic_marks": {
+        "relational_model": 20,
+        "sql": 20,
+        "database_concepts": 60,
+        "erd": 20,
+        "security": 20,
+        "database_development": 20,
+        "transaction": 20,
+        "recovery": 20,
+        "concurrency_control": 20,
+        "distributed_db": 20,
+        "query_processing": 20,
+        "data_warehouse": 20,
+        "normalization": 20
+      },
+      "topic_mix": "CON 60 CC 20 DW 20 DEV 20 DDB 20 ERD 20 NOR 20 QP 20 REC 20 REL 20 SEC 20 SQL 20 TXN 20",
       "documents": [
         {
           "version": 2,
@@ -38,10 +52,10 @@
         "scheme_v2_pdf": "library/ICT502/schemes/ICT502 Seed 01 2026 - Marking Scheme (v2).pdf"
       },
       "urls": {
-        "paper_v2_docx": "/library/ICT502/papers/ICT502%20Seed%2001%202026%20%28v2%29.docx?v=1797262052",
-        "paper_v2_pdf": "/library/ICT502/papers/ICT502%20Seed%2001%202026%20%28v2%29.pdf?v=1797262056",
-        "scheme_v2_docx": "/library/ICT502/schemes/ICT502%20Seed%2001%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1797262068",
-        "scheme_v2_pdf": "/library/ICT502/schemes/ICT502%20Seed%2001%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1797262075"
+        "paper_v2_docx": "/library/ICT502/papers/ICT502%20Seed%2001%202026%20%28v2%29.docx?v=1797658462",
+        "paper_v2_pdf": "/library/ICT502/papers/ICT502%20Seed%2001%202026%20%28v2%29.pdf?v=1797658462",
+        "scheme_v2_docx": "/library/ICT502/schemes/ICT502%20Seed%2001%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1797658463",
+        "scheme_v2_pdf": "/library/ICT502/schemes/ICT502%20Seed%2001%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1797658463"
       }
     },
     {
@@ -51,12 +65,26 @@
       "total_marks": 100,
       "marks_value": 100,
       "has_practice_mode": false,
-      "has_placeholders": false,
+      "has_placeholders": true,
       "year": 2026,
       "accepted": 5,
       "placeholders": 0,
-      "topic_marks": {},
-      "topic_mix": "",
+      "topic_marks": {
+        "data_warehouse": 20,
+        "file_system": 20,
+        "distributed_db": 40,
+        "relational_model": 20,
+        "query_processing": 20,
+        "transaction": 20,
+        "recovery": 20,
+        "security": 20,
+        "database_concepts": 20,
+        "normalization": 20,
+        "erd": 20,
+        "sql": 20,
+        "database_development": 20
+      },
+      "topic_mix": "DDB 40 DW 20 CON 20 DEV 20 ERD 20 FS 20 NOR 20 QP 20 REC 20 REL 20 SEC 20 SQL 20 TXN 20",
       "documents": [
         {
           "version": 2,
@@ -76,10 +104,10 @@
         "scheme_v2_pdf": "library/ICT502/schemes/ICT502 Seed 02 2026 - Marking Scheme (v2).pdf"
       },
       "urls": {
-        "paper_v2_docx": "/library/ICT502/papers/ICT502%20Seed%2002%202026%20%28v2%29.docx?v=1797262086",
-        "paper_v2_pdf": "/library/ICT502/papers/ICT502%20Seed%2002%202026%20%28v2%29.pdf?v=1797262092",
-        "scheme_v2_docx": "/library/ICT502/schemes/ICT502%20Seed%2002%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1797262105",
-        "scheme_v2_pdf": "/library/ICT502/schemes/ICT502%20Seed%2002%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1797262111"
+        "paper_v2_docx": "/library/ICT502/papers/ICT502%20Seed%2002%202026%20%28v2%29.docx?v=1797658462",
+        "paper_v2_pdf": "/library/ICT502/papers/ICT502%20Seed%2002%202026%20%28v2%29.pdf?v=1797658462",
+        "scheme_v2_docx": "/library/ICT502/schemes/ICT502%20Seed%2002%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1797658463",
+        "scheme_v2_pdf": "/library/ICT502/schemes/ICT502%20Seed%2002%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1797658463"
       }
     },
     {
@@ -89,12 +117,25 @@
       "total_marks": 100,
       "marks_value": 100,
       "has_practice_mode": false,
-      "has_placeholders": false,
+      "has_placeholders": true,
       "year": 2026,
       "accepted": 5,
       "placeholders": 0,
-      "topic_marks": {},
-      "topic_mix": "",
+      "topic_marks": {
+        "relational_model": 20,
+        "sql": 20,
+        "database_concepts": 40,
+        "erd": 20,
+        "database_development": 40,
+        "transaction": 20,
+        "concurrency_control": 20,
+        "recovery": 20,
+        "distributed_db": 20,
+        "query_processing": 20,
+        "data_warehouse": 20,
+        "file_system": 20
+      },
+      "topic_mix": "CON 40 DEV 40 CC 20 DW 20 DDB 20 ERD 20 FS 20 QP 20 REC 20 REL 20 SQL 20 TXN 20",
       "documents": [
         {
           "version": 2,
@@ -114,10 +155,10 @@
         "scheme_v2_pdf": "library/ICT502/schemes/ICT502 Seed 03 2026 - Marking Scheme (v2).pdf"
       },
       "urls": {
-        "paper_v2_docx": "/library/ICT502/papers/ICT502%20Seed%2003%202026%20%28v2%29.docx?v=1797262123",
-        "paper_v2_pdf": "/library/ICT502/papers/ICT502%20Seed%2003%202026%20%28v2%29.pdf?v=1797262127",
-        "scheme_v2_docx": "/library/ICT502/schemes/ICT502%20Seed%2003%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1797262139",
-        "scheme_v2_pdf": "/library/ICT502/schemes/ICT502%20Seed%2003%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1797262145"
+        "paper_v2_docx": "/library/ICT502/papers/ICT502%20Seed%2003%202026%20%28v2%29.docx?v=1797658462",
+        "paper_v2_pdf": "/library/ICT502/papers/ICT502%20Seed%2003%202026%20%28v2%29.pdf?v=1797658462",
+        "scheme_v2_docx": "/library/ICT502/schemes/ICT502%20Seed%2003%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1797658463",
+        "scheme_v2_pdf": "/library/ICT502/schemes/ICT502%20Seed%2003%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1797658463"
       }
     },
     {
@@ -127,12 +168,26 @@
       "total_marks": 100,
       "marks_value": 100,
       "has_practice_mode": false,
-      "has_placeholders": false,
+      "has_placeholders": true,
       "year": 2026,
       "accepted": 5,
       "placeholders": 0,
-      "topic_marks": {},
-      "topic_mix": "",
+      "topic_marks": {
+        "relational_model": 40,
+        "database_concepts": 40,
+        "sql": 20,
+        "erd": 20,
+        "security": 20,
+        "database_development": 20,
+        "transaction": 20,
+        "concurrency_control": 20,
+        "recovery": 20,
+        "distributed_db": 20,
+        "query_processing": 20,
+        "data_warehouse": 20,
+        "normalization": 20
+      },
+      "topic_mix": "CON 40 REL 40 CC 20 DW 20 DEV 20 DDB 20 ERD 20 NOR 20 QP 20 REC 20 SEC 20 SQL 20 TXN 20",
       "documents": [
         {
           "version": 2,
@@ -152,10 +207,10 @@
         "scheme_v2_pdf": "library/ICT502/schemes/ICT502 Seed 04 2026 - Marking Scheme (v2).pdf"
       },
       "urls": {
-        "paper_v2_docx": "/library/ICT502/papers/ICT502%20Seed%2004%202026%20%28v2%29.docx?v=1797262155",
-        "paper_v2_pdf": "/library/ICT502/papers/ICT502%20Seed%2004%202026%20%28v2%29.pdf?v=1797262159",
-        "scheme_v2_docx": "/library/ICT502/schemes/ICT502%20Seed%2004%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1797262171",
-        "scheme_v2_pdf": "/library/ICT502/schemes/ICT502%20Seed%2004%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1797262177"
+        "paper_v2_docx": "/library/ICT502/papers/ICT502%20Seed%2004%202026%20%28v2%29.docx?v=1797658462",
+        "paper_v2_pdf": "/library/ICT502/papers/ICT502%20Seed%2004%202026%20%28v2%29.pdf?v=1797658462",
+        "scheme_v2_docx": "/library/ICT502/schemes/ICT502%20Seed%2004%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1797658463",
+        "scheme_v2_pdf": "/library/ICT502/schemes/ICT502%20Seed%2004%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1797658463"
       }
     },
     {
@@ -165,12 +220,26 @@
       "total_marks": 100,
       "marks_value": 100,
       "has_practice_mode": false,
-      "has_placeholders": false,
+      "has_placeholders": true,
       "year": 2026,
       "accepted": 5,
       "placeholders": 0,
-      "topic_marks": {},
-      "topic_mix": "",
+      "topic_marks": {
+        "data_warehouse": 20,
+        "file_system": 20,
+        "distributed_db": 40,
+        "relational_model": 20,
+        "query_processing": 20,
+        "transaction": 20,
+        "recovery": 20,
+        "security": 20,
+        "database_concepts": 20,
+        "normalization": 20,
+        "erd": 20,
+        "sql": 20,
+        "database_development": 20
+      },
+      "topic_mix": "DDB 40 DW 20 CON 20 DEV 20 ERD 20 FS 20 NOR 20 QP 20 REC 20 REL 20 SEC 20 SQL 20 TXN 20",
       "documents": [
         {
           "version": 2,
@@ -190,10 +259,10 @@
         "scheme_v2_pdf": "library/ICT502/schemes/ICT502 Seed 05 2026 - Marking Scheme (v2).pdf"
       },
       "urls": {
-        "paper_v2_docx": "/library/ICT502/papers/ICT502%20Seed%2005%202026%20%28v2%29.docx?v=1797262188",
-        "paper_v2_pdf": "/library/ICT502/papers/ICT502%20Seed%2005%202026%20%28v2%29.pdf?v=1797262192",
-        "scheme_v2_docx": "/library/ICT502/schemes/ICT502%20Seed%2005%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1797262204",
-        "scheme_v2_pdf": "/library/ICT502/schemes/ICT502%20Seed%2005%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1797262210"
+        "paper_v2_docx": "/library/ICT502/papers/ICT502%20Seed%2005%202026%20%28v2%29.docx?v=1797658462",
+        "paper_v2_pdf": "/library/ICT502/papers/ICT502%20Seed%2005%202026%20%28v2%29.pdf?v=1797658462",
+        "scheme_v2_docx": "/library/ICT502/schemes/ICT502%20Seed%2005%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1797658463",
+        "scheme_v2_pdf": "/library/ICT502/schemes/ICT502%20Seed%2005%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1797658463"
       }
     },
     {
@@ -203,12 +272,26 @@
       "total_marks": 100,
       "marks_value": 100,
       "has_practice_mode": false,
-      "has_placeholders": false,
+      "has_placeholders": true,
       "year": 2026,
       "accepted": 5,
       "placeholders": 0,
-      "topic_marks": {},
-      "topic_mix": "",
+      "topic_marks": {
+        "sql": 20,
+        "database_concepts": 40,
+        "relational_model": 20,
+        "erd": 20,
+        "security": 20,
+        "database_development": 40,
+        "transaction": 20,
+        "recovery": 20,
+        "concurrency_control": 20,
+        "distributed_db": 20,
+        "query_processing": 20,
+        "data_warehouse": 20,
+        "file_system": 20
+      },
+      "topic_mix": "CON 40 DEV 40 CC 20 DW 20 DDB 20 ERD 20 FS 20 QP 20 REC 20 REL 20 SEC 20 SQL 20 TXN 20",
       "documents": [
         {
           "version": 2,
@@ -228,10 +311,10 @@
         "scheme_v2_pdf": "library/ICT502/schemes/ICT502 Seed 06 2026 - Marking Scheme (v2).pdf"
       },
       "urls": {
-        "paper_v2_docx": "/library/ICT502/papers/ICT502%20Seed%2006%202026%20%28v2%29.docx?v=1797262221",
-        "paper_v2_pdf": "/library/ICT502/papers/ICT502%20Seed%2006%202026%20%28v2%29.pdf?v=1797262226",
-        "scheme_v2_docx": "/library/ICT502/schemes/ICT502%20Seed%2006%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1797262237",
-        "scheme_v2_pdf": "/library/ICT502/schemes/ICT502%20Seed%2006%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1797262242"
+        "paper_v2_docx": "/library/ICT502/papers/ICT502%20Seed%2006%202026%20%28v2%29.docx?v=1797658462",
+        "paper_v2_pdf": "/library/ICT502/papers/ICT502%20Seed%2006%202026%20%28v2%29.pdf?v=1797658463",
+        "scheme_v2_docx": "/library/ICT502/schemes/ICT502%20Seed%2006%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1797658463",
+        "scheme_v2_pdf": "/library/ICT502/schemes/ICT502%20Seed%2006%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1797658463"
       }
     },
     {
@@ -241,12 +324,26 @@
       "total_marks": 100,
       "marks_value": 100,
       "has_practice_mode": false,
-      "has_placeholders": false,
+      "has_placeholders": true,
       "year": 2026,
       "accepted": 5,
       "placeholders": 0,
-      "topic_marks": {},
-      "topic_mix": "",
+      "topic_marks": {
+        "data_warehouse": 20,
+        "file_system": 20,
+        "sql": 20,
+        "relational_model": 20,
+        "transaction": 20,
+        "concurrency_control": 20,
+        "recovery": 20,
+        "distributed_db": 20,
+        "database_concepts": 20,
+        "query_processing": 20,
+        "erd": 20,
+        "security": 20,
+        "database_development": 20
+      },
+      "topic_mix": "CC 20 DW 20 CON 20 DEV 20 DDB 20 ERD 20 FS 20 QP 20 REC 20 REL 20 SEC 20 SQL 20 TXN 20",
       "documents": [
         {
           "version": 2,
@@ -266,10 +363,10 @@
         "scheme_v2_pdf": "library/ICT502/schemes/ICT502 Seed 07 2026 - Marking Scheme (v2).pdf"
       },
       "urls": {
-        "paper_v2_docx": "/library/ICT502/papers/ICT502%20Seed%2007%202026%20%28v2%29.docx?v=1797262253",
-        "paper_v2_pdf": "/library/ICT502/papers/ICT502%20Seed%2007%202026%20%28v2%29.pdf?v=1797262257",
-        "scheme_v2_docx": "/library/ICT502/schemes/ICT502%20Seed%2007%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1797262268",
-        "scheme_v2_pdf": "/library/ICT502/schemes/ICT502%20Seed%2007%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1797262274"
+        "paper_v2_docx": "/library/ICT502/papers/ICT502%20Seed%2007%202026%20%28v2%29.docx?v=1797658463",
+        "paper_v2_pdf": "/library/ICT502/papers/ICT502%20Seed%2007%202026%20%28v2%29.pdf?v=1797658463",
+        "scheme_v2_docx": "/library/ICT502/schemes/ICT502%20Seed%2007%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1797658463",
+        "scheme_v2_pdf": "/library/ICT502/schemes/ICT502%20Seed%2007%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1797658463"
       }
     },
     {
@@ -279,12 +376,26 @@
       "total_marks": 100,
       "marks_value": 100,
       "has_practice_mode": false,
-      "has_placeholders": false,
+      "has_placeholders": true,
       "year": 2026,
       "accepted": 5,
       "placeholders": 0,
-      "topic_marks": {},
-      "topic_mix": "",
+      "topic_marks": {
+        "data_warehouse": 20,
+        "database_development": 40,
+        "file_system": 20,
+        "distributed_db": 40,
+        "relational_model": 20,
+        "query_processing": 20,
+        "transaction": 20,
+        "recovery": 20,
+        "security": 20,
+        "database_concepts": 20,
+        "normalization": 20,
+        "erd": 20,
+        "sql": 20
+      },
+      "topic_mix": "DEV 40 DDB 40 DW 20 CON 20 ERD 20 FS 20 NOR 20 QP 20 REC 20 REL 20 SEC 20 SQL 20 TXN 20",
       "documents": [
         {
           "version": 2,
@@ -304,10 +415,10 @@
         "scheme_v2_pdf": "library/ICT502/schemes/ICT502 Seed 08 2026 - Marking Scheme (v2).pdf"
       },
       "urls": {
-        "paper_v2_docx": "/library/ICT502/papers/ICT502%20Seed%2008%202026%20%28v2%29.docx?v=1797262285",
-        "paper_v2_pdf": "/library/ICT502/papers/ICT502%20Seed%2008%202026%20%28v2%29.pdf?v=1797262289",
-        "scheme_v2_docx": "/library/ICT502/schemes/ICT502%20Seed%2008%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1797262315",
-        "scheme_v2_pdf": "/library/ICT502/schemes/ICT502%20Seed%2008%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1797262322"
+        "paper_v2_docx": "/library/ICT502/papers/ICT502%20Seed%2008%202026%20%28v2%29.docx?v=1797658463",
+        "paper_v2_pdf": "/library/ICT502/papers/ICT502%20Seed%2008%202026%20%28v2%29.pdf?v=1797658463",
+        "scheme_v2_docx": "/library/ICT502/schemes/ICT502%20Seed%2008%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1797658463",
+        "scheme_v2_pdf": "/library/ICT502/schemes/ICT502%20Seed%2008%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1797658463"
       }
     },
     {
@@ -317,12 +428,26 @@
       "total_marks": 100,
       "marks_value": 100,
       "has_practice_mode": false,
-      "has_placeholders": false,
+      "has_placeholders": true,
       "year": 2026,
       "accepted": 5,
       "placeholders": 0,
-      "topic_marks": {},
-      "topic_mix": "",
+      "topic_marks": {
+        "data_warehouse": 40,
+        "database_development": 40,
+        "file_system": 20,
+        "erd": 20,
+        "sql": 20,
+        "transaction": 20,
+        "recovery": 20,
+        "concurrency_control": 20,
+        "distributed_db": 20,
+        "relational_model": 20,
+        "query_processing": 20,
+        "database_concepts": 20,
+        "normalization": 20
+      },
+      "topic_mix": "DW 40 DEV 40 CC 20 CON 20 DDB 20 ERD 20 FS 20 NOR 20 QP 20 REC 20 REL 20 SQL 20 TXN 20",
       "documents": [
         {
           "version": 2,
@@ -342,10 +467,10 @@
         "scheme_v2_pdf": "library/ICT502/schemes/ICT502 Seed 09 2026 - Marking Scheme (v2).pdf"
       },
       "urls": {
-        "paper_v2_docx": "/library/ICT502/papers/ICT502%20Seed%2009%202026%20%28v2%29.docx?v=1797262333",
-        "paper_v2_pdf": "/library/ICT502/papers/ICT502%20Seed%2009%202026%20%28v2%29.pdf?v=1797262338",
-        "scheme_v2_docx": "/library/ICT502/schemes/ICT502%20Seed%2009%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1797262350",
-        "scheme_v2_pdf": "/library/ICT502/schemes/ICT502%20Seed%2009%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1797262356"
+        "paper_v2_docx": "/library/ICT502/papers/ICT502%20Seed%2009%202026%20%28v2%29.docx?v=1797658463",
+        "paper_v2_pdf": "/library/ICT502/papers/ICT502%20Seed%2009%202026%20%28v2%29.pdf?v=1797658463",
+        "scheme_v2_docx": "/library/ICT502/schemes/ICT502%20Seed%2009%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1797658463",
+        "scheme_v2_pdf": "/library/ICT502/schemes/ICT502%20Seed%2009%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1797658463"
       }
     },
     {
@@ -355,12 +480,25 @@
       "total_marks": 100,
       "marks_value": 100,
       "has_practice_mode": false,
-      "has_placeholders": false,
+      "has_placeholders": true,
       "year": 2026,
       "accepted": 5,
       "placeholders": 0,
-      "topic_marks": {},
-      "topic_mix": "",
+      "topic_marks": {
+        "distributed_db": 40,
+        "query_processing": 20,
+        "database_concepts": 40,
+        "erd": 20,
+        "database_development": 20,
+        "relational_model": 20,
+        "transaction": 40,
+        "concurrency_control": 20,
+        "recovery": 20,
+        "normalization": 20,
+        "data_warehouse": 20,
+        "sql": 20
+      },
+      "topic_mix": "CON 40 DDB 40 TXN 40 CC 20 DW 20 DEV 20 ERD 20 NOR 20 QP 20 REC 20 REL 20 SQL 20",
       "documents": [
         {
           "version": 2,
@@ -380,10 +518,10 @@
         "scheme_v2_pdf": "library/ICT502/schemes/ICT502 Seed 10 2026 - Marking Scheme (v2).pdf"
       },
       "urls": {
-        "paper_v2_docx": "/library/ICT502/papers/ICT502%20Seed%2010%202026%20%28v2%29.docx?v=1797262367",
-        "paper_v2_pdf": "/library/ICT502/papers/ICT502%20Seed%2010%202026%20%28v2%29.pdf?v=1797262372",
-        "scheme_v2_docx": "/library/ICT502/schemes/ICT502%20Seed%2010%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1797262383",
-        "scheme_v2_pdf": "/library/ICT502/schemes/ICT502%20Seed%2010%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1797262388"
+        "paper_v2_docx": "/library/ICT502/papers/ICT502%20Seed%2010%202026%20%28v2%29.docx?v=1797658463",
+        "paper_v2_pdf": "/library/ICT502/papers/ICT502%20Seed%2010%202026%20%28v2%29.pdf?v=1797658463",
+        "scheme_v2_docx": "/library/ICT502/schemes/ICT502%20Seed%2010%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1797658463",
+        "scheme_v2_pdf": "/library/ICT502/schemes/ICT502%20Seed%2010%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1797658463"
       }
     },
     {
@@ -393,12 +531,25 @@
       "total_marks": 100,
       "marks_value": 100,
       "has_practice_mode": false,
-      "has_placeholders": false,
+      "has_placeholders": true,
       "year": 2026,
       "accepted": 5,
       "placeholders": 0,
-      "topic_marks": {},
-      "topic_mix": "",
+      "topic_marks": {
+        "data_warehouse": 20,
+        "file_system": 20,
+        "relational_model": 40,
+        "sql": 20,
+        "database_development": 40,
+        "transaction": 20,
+        "recovery": 20,
+        "security": 20,
+        "distributed_db": 20,
+        "database_concepts": 20,
+        "query_processing": 20,
+        "erd": 20
+      },
+      "topic_mix": "DEV 40 REL 40 DW 20 CON 20 DDB 20 ERD 20 FS 20 QP 20 REC 20 SEC 20 SQL 20 TXN 20",
       "documents": [
         {
           "version": 2,
@@ -418,10 +569,10 @@
         "scheme_v2_pdf": "library/ICT502/schemes/ICT502 Seed 11 2026 - Marking Scheme (v2).pdf"
       },
       "urls": {
-        "paper_v2_docx": "/library/ICT502/papers/ICT502%20Seed%2011%202026%20%28v2%29.docx?v=1797262399",
-        "paper_v2_pdf": "/library/ICT502/papers/ICT502%20Seed%2011%202026%20%28v2%29.pdf?v=1797262404",
-        "scheme_v2_docx": "/library/ICT502/schemes/ICT502%20Seed%2011%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1797262416",
-        "scheme_v2_pdf": "/library/ICT502/schemes/ICT502%20Seed%2011%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1797262422"
+        "paper_v2_docx": "/library/ICT502/papers/ICT502%20Seed%2011%202026%20%28v2%29.docx?v=1797658463",
+        "paper_v2_pdf": "/library/ICT502/papers/ICT502%20Seed%2011%202026%20%28v2%29.pdf?v=1797658463",
+        "scheme_v2_docx": "/library/ICT502/schemes/ICT502%20Seed%2011%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1797658463",
+        "scheme_v2_pdf": "/library/ICT502/schemes/ICT502%20Seed%2011%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1797658463"
       }
     },
     {
@@ -431,12 +582,25 @@
       "total_marks": 100,
       "marks_value": 100,
       "has_practice_mode": false,
-      "has_placeholders": false,
+      "has_placeholders": true,
       "year": 2026,
       "accepted": 5,
       "placeholders": 0,
-      "topic_marks": {},
-      "topic_mix": "",
+      "topic_marks": {
+        "erd": 20,
+        "database_development": 20,
+        "database_concepts": 60,
+        "relational_model": 40,
+        "sql": 20,
+        "transaction": 20,
+        "recovery": 20,
+        "concurrency_control": 20,
+        "distributed_db": 20,
+        "query_processing": 20,
+        "data_warehouse": 20,
+        "normalization": 20
+      },
+      "topic_mix": "CON 60 REL 40 CC 20 DW 20 DEV 20 DDB 20 ERD 20 NOR 20 QP 20 REC 20 SQL 20 TXN 20",
       "documents": [
         {
           "version": 2,
@@ -456,10 +620,10 @@
         "scheme_v2_pdf": "library/ICT502/schemes/ICT502 Seed 12 2026 - Marking Scheme (v2).pdf"
       },
       "urls": {
-        "paper_v2_docx": "/library/ICT502/papers/ICT502%20Seed%2012%202026%20%28v2%29.docx?v=1797262434",
-        "paper_v2_pdf": "/library/ICT502/papers/ICT502%20Seed%2012%202026%20%28v2%29.pdf?v=1797262438",
-        "scheme_v2_docx": "/library/ICT502/schemes/ICT502%20Seed%2012%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1797262450",
-        "scheme_v2_pdf": "/library/ICT502/schemes/ICT502%20Seed%2012%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1797262456"
+        "paper_v2_docx": "/library/ICT502/papers/ICT502%20Seed%2012%202026%20%28v2%29.docx?v=1797658463",
+        "paper_v2_pdf": "/library/ICT502/papers/ICT502%20Seed%2012%202026%20%28v2%29.pdf?v=1797658463",
+        "scheme_v2_docx": "/library/ICT502/schemes/ICT502%20Seed%2012%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1797658463",
+        "scheme_v2_pdf": "/library/ICT502/schemes/ICT502%20Seed%2012%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1797658463"
       }
     },
     {
@@ -469,12 +633,23 @@
       "total_marks": 100,
       "marks_value": 100,
       "has_practice_mode": false,
-      "has_placeholders": false,
+      "has_placeholders": true,
       "year": 2026,
       "accepted": 5,
       "placeholders": 0,
-      "topic_marks": {},
-      "topic_mix": "",
+      "topic_marks": {
+        "data_warehouse": 20,
+        "relational_model": 40,
+        "database_concepts": 20,
+        "sql": 20,
+        "transaction": 20,
+        "recovery": 20,
+        "distributed_db": 20,
+        "query_processing": 20,
+        "erd": 20,
+        "database_development": 20
+      },
+      "topic_mix": "REL 40 DW 20 CON 20 DEV 20 DDB 20 ERD 20 QP 20 REC 20 SQL 20 TXN 20",
       "documents": [
         {
           "version": 2,
@@ -494,10 +669,10 @@
         "scheme_v2_pdf": "library/ICT502/schemes/ICT502 Seed 13 2026 - Marking Scheme (v2).pdf"
       },
       "urls": {
-        "paper_v2_docx": "/library/ICT502/papers/ICT502%20Seed%2013%202026%20%28v2%29.docx?v=1797262467",
-        "paper_v2_pdf": "/library/ICT502/papers/ICT502%20Seed%2013%202026%20%28v2%29.pdf?v=1797262471",
-        "scheme_v2_docx": "/library/ICT502/schemes/ICT502%20Seed%2013%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1797262482",
-        "scheme_v2_pdf": "/library/ICT502/schemes/ICT502%20Seed%2013%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1797262488"
+        "paper_v2_docx": "/library/ICT502/papers/ICT502%20Seed%2013%202026%20%28v2%29.docx?v=1797658463",
+        "paper_v2_pdf": "/library/ICT502/papers/ICT502%20Seed%2013%202026%20%28v2%29.pdf?v=1797658463",
+        "scheme_v2_docx": "/library/ICT502/schemes/ICT502%20Seed%2013%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1797658463",
+        "scheme_v2_pdf": "/library/ICT502/schemes/ICT502%20Seed%2013%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1797658463"
       }
     },
     {
@@ -507,12 +682,23 @@
       "total_marks": 100,
       "marks_value": 100,
       "has_practice_mode": false,
-      "has_placeholders": false,
+      "has_placeholders": true,
       "year": 2026,
       "accepted": 5,
       "placeholders": 0,
-      "topic_marks": {},
-      "topic_mix": "",
+      "topic_marks": {
+        "database_concepts": 80,
+        "data_warehouse": 20,
+        "relational_model": 20,
+        "sql": 20,
+        "transaction": 20,
+        "recovery": 20,
+        "distributed_db": 20,
+        "query_processing": 20,
+        "erd": 20,
+        "database_development": 20
+      },
+      "topic_mix": "CON 80 DW 20 DEV 20 DDB 20 ERD 20 QP 20 REC 20 REL 20 SQL 20 TXN 20",
       "documents": [
         {
           "version": 2,
@@ -532,10 +718,10 @@
         "scheme_v2_pdf": "library/ICT502/schemes/ICT502 Seed 14 2026 - Marking Scheme (v2).pdf"
       },
       "urls": {
-        "paper_v2_docx": "/library/ICT502/papers/ICT502%20Seed%2014%202026%20%28v2%29.docx?v=1797262498",
-        "paper_v2_pdf": "/library/ICT502/papers/ICT502%20Seed%2014%202026%20%28v2%29.pdf?v=1797262503",
-        "scheme_v2_docx": "/library/ICT502/schemes/ICT502%20Seed%2014%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1797262513",
-        "scheme_v2_pdf": "/library/ICT502/schemes/ICT502%20Seed%2014%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1797262518"
+        "paper_v2_docx": "/library/ICT502/papers/ICT502%20Seed%2014%202026%20%28v2%29.docx?v=1797658463",
+        "paper_v2_pdf": "/library/ICT502/papers/ICT502%20Seed%2014%202026%20%28v2%29.pdf?v=1797658463",
+        "scheme_v2_docx": "/library/ICT502/schemes/ICT502%20Seed%2014%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1797658463",
+        "scheme_v2_pdf": "/library/ICT502/schemes/ICT502%20Seed%2014%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1797658463"
       }
     },
     {
@@ -545,12 +731,23 @@
       "total_marks": 100,
       "marks_value": 100,
       "has_practice_mode": false,
-      "has_placeholders": false,
+      "has_placeholders": true,
       "year": 2026,
       "accepted": 5,
       "placeholders": 0,
-      "topic_marks": {},
-      "topic_mix": "",
+      "topic_marks": {
+        "data_warehouse": 20,
+        "database_concepts": 60,
+        "relational_model": 60,
+        "sql": 20,
+        "transaction": 20,
+        "recovery": 20,
+        "distributed_db": 20,
+        "query_processing": 20,
+        "erd": 20,
+        "database_development": 20
+      },
+      "topic_mix": "CON 60 REL 60 DW 20 DEV 20 DDB 20 ERD 20 QP 20 REC 20 SQL 20 TXN 20",
       "documents": [
         {
           "version": 2,
@@ -570,10 +767,10 @@
         "scheme_v2_pdf": "library/ICT502/schemes/ICT502 Seed 15 2026 - Marking Scheme (v2).pdf"
       },
       "urls": {
-        "paper_v2_docx": "/library/ICT502/papers/ICT502%20Seed%2015%202026%20%28v2%29.docx?v=1797262529",
-        "paper_v2_pdf": "/library/ICT502/papers/ICT502%20Seed%2015%202026%20%28v2%29.pdf?v=1797262533",
-        "scheme_v2_docx": "/library/ICT502/schemes/ICT502%20Seed%2015%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1797262544",
-        "scheme_v2_pdf": "/library/ICT502/schemes/ICT502%20Seed%2015%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1797262550"
+        "paper_v2_docx": "/library/ICT502/papers/ICT502%20Seed%2015%202026%20%28v2%29.docx?v=1797658463",
+        "paper_v2_pdf": "/library/ICT502/papers/ICT502%20Seed%2015%202026%20%28v2%29.pdf?v=1797658463",
+        "scheme_v2_docx": "/library/ICT502/schemes/ICT502%20Seed%2015%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1797658463",
+        "scheme_v2_pdf": "/library/ICT502/schemes/ICT502%20Seed%2015%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1797658463"
       }
     },
     {
@@ -583,12 +780,23 @@
       "total_marks": 100,
       "marks_value": 100,
       "has_practice_mode": false,
-      "has_placeholders": false,
+      "has_placeholders": true,
       "year": 2026,
       "accepted": 5,
       "placeholders": 0,
-      "topic_marks": {},
-      "topic_mix": "",
+      "topic_marks": {
+        "data_warehouse": 20,
+        "database_concepts": 60,
+        "relational_model": 40,
+        "sql": 20,
+        "transaction": 40,
+        "recovery": 20,
+        "distributed_db": 20,
+        "query_processing": 20,
+        "erd": 20,
+        "database_development": 20
+      },
+      "topic_mix": "CON 60 REL 40 TXN 40 DW 20 DEV 20 DDB 20 ERD 20 QP 20 REC 20 SQL 20",
       "documents": [
         {
           "version": 2,
@@ -608,10 +816,10 @@
         "scheme_v2_pdf": "library/ICT502/schemes/ICT502 Seed 16 2026 - Marking Scheme (v2).pdf"
       },
       "urls": {
-        "paper_v2_docx": "/library/ICT502/papers/ICT502%20Seed%2016%202026%20%28v2%29.docx?v=1797262560",
-        "paper_v2_pdf": "/library/ICT502/papers/ICT502%20Seed%2016%202026%20%28v2%29.pdf?v=1797262565",
-        "scheme_v2_docx": "/library/ICT502/schemes/ICT502%20Seed%2016%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1797262575",
-        "scheme_v2_pdf": "/library/ICT502/schemes/ICT502%20Seed%2016%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1797262581"
+        "paper_v2_docx": "/library/ICT502/papers/ICT502%20Seed%2016%202026%20%28v2%29.docx?v=1797658463",
+        "paper_v2_pdf": "/library/ICT502/papers/ICT502%20Seed%2016%202026%20%28v2%29.pdf?v=1797658463",
+        "scheme_v2_docx": "/library/ICT502/schemes/ICT502%20Seed%2016%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1797658463",
+        "scheme_v2_pdf": "/library/ICT502/schemes/ICT502%20Seed%2016%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1797658463"
       }
     },
     {
@@ -621,12 +829,22 @@
       "total_marks": 100,
       "marks_value": 100,
       "has_practice_mode": false,
-      "has_placeholders": false,
+      "has_placeholders": true,
       "year": 2026,
       "accepted": 5,
       "placeholders": 0,
-      "topic_marks": {},
-      "topic_mix": "",
+      "topic_marks": {
+        "relational_model": 60,
+        "sql": 20,
+        "database_concepts": 100,
+        "erd": 20,
+        "recovery": 20,
+        "transaction": 20,
+        "distributed_db": 20,
+        "data_warehouse": 20,
+        "database_development": 20
+      },
+      "topic_mix": "CON 100 REL 60 DW 20 DEV 20 DDB 20 ERD 20 REC 20 SQL 20 TXN 20",
       "documents": [
         {
           "version": 2,
@@ -646,10 +864,10 @@
         "scheme_v2_pdf": "library/ICT502/schemes/ICT502 Seed 17 2026 - Marking Scheme (v2).pdf"
       },
       "urls": {
-        "paper_v2_docx": "/library/ICT502/papers/ICT502%20Seed%2017%202026%20%28v2%29.docx?v=1797262960",
-        "paper_v2_pdf": "/library/ICT502/papers/ICT502%20Seed%2017%202026%20%28v2%29.pdf?v=1797262965",
-        "scheme_v2_docx": "/library/ICT502/schemes/ICT502%20Seed%2017%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1797262977",
-        "scheme_v2_pdf": "/library/ICT502/schemes/ICT502%20Seed%2017%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1797262983"
+        "paper_v2_docx": "/library/ICT502/papers/ICT502%20Seed%2017%202026%20%28v2%29.docx?v=1797658463",
+        "paper_v2_pdf": "/library/ICT502/papers/ICT502%20Seed%2017%202026%20%28v2%29.pdf?v=1797658463",
+        "scheme_v2_docx": "/library/ICT502/schemes/ICT502%20Seed%2017%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1797658463",
+        "scheme_v2_pdf": "/library/ICT502/schemes/ICT502%20Seed%2017%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1797658463"
       }
     },
     {
@@ -659,12 +877,22 @@
       "total_marks": 100,
       "marks_value": 100,
       "has_practice_mode": false,
-      "has_placeholders": false,
+      "has_placeholders": true,
       "year": 2026,
       "accepted": 5,
       "placeholders": 0,
-      "topic_marks": {},
-      "topic_mix": "",
+      "topic_marks": {
+        "relational_model": 40,
+        "sql": 20,
+        "database_concepts": 80,
+        "erd": 20,
+        "database_development": 20,
+        "transaction": 20,
+        "recovery": 20,
+        "distributed_db": 20,
+        "data_warehouse": 20
+      },
+      "topic_mix": "CON 80 REL 40 DW 20 DEV 20 DDB 20 ERD 20 REC 20 SQL 20 TXN 20",
       "documents": [
         {
           "version": 2,
@@ -684,10 +912,10 @@
         "scheme_v2_pdf": "library/ICT502/schemes/ICT502 Seed 18 2026 - Marking Scheme (v2).pdf"
       },
       "urls": {
-        "paper_v2_docx": "/library/ICT502/papers/ICT502%20Seed%2018%202026%20%28v2%29.docx?v=1797262994",
-        "paper_v2_pdf": "/library/ICT502/papers/ICT502%20Seed%2018%202026%20%28v2%29.pdf?v=1797262998",
-        "scheme_v2_docx": "/library/ICT502/schemes/ICT502%20Seed%2018%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1797263010",
-        "scheme_v2_pdf": "/library/ICT502/schemes/ICT502%20Seed%2018%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1797263017"
+        "paper_v2_docx": "/library/ICT502/papers/ICT502%20Seed%2018%202026%20%28v2%29.docx?v=1797658463",
+        "paper_v2_pdf": "/library/ICT502/papers/ICT502%20Seed%2018%202026%20%28v2%29.pdf?v=1797658463",
+        "scheme_v2_docx": "/library/ICT502/schemes/ICT502%20Seed%2018%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1797658463",
+        "scheme_v2_pdf": "/library/ICT502/schemes/ICT502%20Seed%2018%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1797658463"
       }
     },
     {
@@ -697,12 +925,22 @@
       "total_marks": 100,
       "marks_value": 100,
       "has_practice_mode": false,
-      "has_placeholders": false,
+      "has_placeholders": true,
       "year": 2026,
       "accepted": 5,
       "placeholders": 0,
-      "topic_marks": {},
-      "topic_mix": "",
+      "topic_marks": {
+        "relational_model": 60,
+        "database_concepts": 80,
+        "sql": 20,
+        "erd": 20,
+        "database_development": 20,
+        "transaction": 20,
+        "recovery": 20,
+        "distributed_db": 20,
+        "data_warehouse": 20
+      },
+      "topic_mix": "CON 80 REL 60 DW 20 DEV 20 DDB 20 ERD 20 REC 20 SQL 20 TXN 20",
       "documents": [
         {
           "version": 2,
@@ -722,10 +960,10 @@
         "scheme_v2_pdf": "library/ICT502/schemes/ICT502 Seed 19 2026 - Marking Scheme (v2).pdf"
       },
       "urls": {
-        "paper_v2_docx": "/library/ICT502/papers/ICT502%20Seed%2019%202026%20%28v2%29.docx?v=1797263028",
-        "paper_v2_pdf": "/library/ICT502/papers/ICT502%20Seed%2019%202026%20%28v2%29.pdf?v=1797263033",
-        "scheme_v2_docx": "/library/ICT502/schemes/ICT502%20Seed%2019%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1797263045",
-        "scheme_v2_pdf": "/library/ICT502/schemes/ICT502%20Seed%2019%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1797263051"
+        "paper_v2_docx": "/library/ICT502/papers/ICT502%20Seed%2019%202026%20%28v2%29.docx?v=1797658463",
+        "paper_v2_pdf": "/library/ICT502/papers/ICT502%20Seed%2019%202026%20%28v2%29.pdf?v=1797658463",
+        "scheme_v2_docx": "/library/ICT502/schemes/ICT502%20Seed%2019%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1797658463",
+        "scheme_v2_pdf": "/library/ICT502/schemes/ICT502%20Seed%2019%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1797658463"
       }
     },
     {
@@ -735,12 +973,22 @@
       "total_marks": 100,
       "marks_value": 100,
       "has_practice_mode": false,
-      "has_placeholders": false,
+      "has_placeholders": true,
       "year": 2026,
       "accepted": 5,
       "placeholders": 0,
-      "topic_marks": {},
-      "topic_mix": "",
+      "topic_marks": {
+        "data_warehouse": 20,
+        "relational_model": 60,
+        "sql": 20,
+        "database_development": 40,
+        "transaction": 20,
+        "recovery": 20,
+        "distributed_db": 20,
+        "database_concepts": 20,
+        "erd": 20
+      },
+      "topic_mix": "REL 60 DEV 40 DW 20 CON 20 DDB 20 ERD 20 REC 20 SQL 20 TXN 20",
       "documents": [
         {
           "version": 2,
@@ -760,10 +1008,10 @@
         "scheme_v2_pdf": "library/ICT502/schemes/ICT502 Seed 20 2026 - Marking Scheme (v2).pdf"
       },
       "urls": {
-        "paper_v2_docx": "/library/ICT502/papers/ICT502%20Seed%2020%202026%20%28v2%29.docx?v=1797263337",
-        "paper_v2_pdf": "/library/ICT502/papers/ICT502%20Seed%2020%202026%20%28v2%29.pdf?v=1797263342",
-        "scheme_v2_docx": "/library/ICT502/schemes/ICT502%20Seed%2020%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1797263353",
-        "scheme_v2_pdf": "/library/ICT502/schemes/ICT502%20Seed%2020%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1797263359"
+        "paper_v2_docx": "/library/ICT502/papers/ICT502%20Seed%2020%202026%20%28v2%29.docx?v=1797658463",
+        "paper_v2_pdf": "/library/ICT502/papers/ICT502%20Seed%2020%202026%20%28v2%29.pdf?v=1797658463",
+        "scheme_v2_docx": "/library/ICT502/schemes/ICT502%20Seed%2020%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1797658463",
+        "scheme_v2_pdf": "/library/ICT502/schemes/ICT502%20Seed%2020%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1797658463"
       }
     }
   ]

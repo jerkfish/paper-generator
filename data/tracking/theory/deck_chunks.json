@@ -142,9 +142,24 @@
       "mtime_ns": 1795159652046365600
     },
     {
+      "name": "CSC662_LAB033_LAB4.pdf",
+      "size": 109444,
+      "mtime_ns": 1796698557204821600
+    },
+    {
       "name": "CSC662_LAB03_done.pdf",
       "size": 304803,
       "mtime_ns": 1795159724879390600
+    },
+    {
+      "name": "CSC662_LAB05.pdf",
+      "size": 198785,
+      "mtime_ns": 1796698712015738300
+    },
+    {
+      "name": "CSC662_LAB07_jawapan.pdf",
+      "size": 202842,
+      "mtime_ns": 1796698636812508900
     }
   ],
   "chunks": [
@@ -4453,6 +4468,54 @@
       "chars": 775
     },
     {
+      "chunk_id": "CSC662_LAB033_LAB4::s01::1",
+      "deck": "CSC662_LAB033_LAB4",
+      "slide": 1,
+      "part": 1,
+      "text": "QUESTION 8, APR 2011 Explain the usage of the following functions concerning electronic documents system. a) Digital Signature Used to proved who produce or approve documents. Sender hash document encrypt with that hash and a private key and attaches it. Receiver decrypts with sender public key and compare hash. b) Hash Function A one-way, collision resistant function that condenses a document of any length into a short fixed length digest. Used to verify integrity. QUESTION 7, APR 2011 Cryptanalysis is the study of methods for obtaining the meaning of encrypted information, without access to the secret information that is normally required to do so. Typically, there are three types of approaches: a) Cipher-text Cipher-text only Attacker has only the cipher-text. He uses frequency analysis, pattern and repetition guessing, or exhaustive key search. Hardest case, most common in practice b) Known plain-text Attacker has some cipher-text together with its matching plain-text, so he can deduce the key or the substitution mapping. Example: a standard header or greeting always present in messages. c) Chosen text",
+      "chars": 1123
+    },
+    {
+      "chunk_id": "CSC662_LAB033_LAB4::s01::2",
+      "deck": "CSC662_LAB033_LAB4",
+      "slide": 1,
+      "part": 2,
+      "text": "Attacker can pick plain-text (chosen plain-text) or pick cipher-text and get it decrypted (chosen cipher-text), then studies the results to recover the key. Strongest attacker. Example in the notes: differential cryptanalysis on DES uses two chosen plain-texts with a specific difference QUESTION 9, APRIL 2011 Consider a secret key system, in which Alice and Bob share a secret key. Bob has a message that he claims came from Alice and to prove it he shows both the plain-text messages and the cipher- text message. The cipher-text corresponds to the plain-text enciphered under the secret key that Alice and Bob share. Explain why this does not satisfy the requirements of non-repudiation of origin?",
+      "chars": 701
+    },
+    {
+      "chunk_id": "CSC662_LAB033_LAB4::s02::1",
+      "deck": "CSC662_LAB033_LAB4",
+      "slide": 2,
+      "part": 1,
+      "text": "Because Bob also holds the same key, so Bob is capable of producing exactly that cipher-text himself. Showing plain-text plus cipher-text only proves that someone who knows the key encrypted it, and both parties know the key. A judge or third party therefore cannot tell whether Alice or Bob created it, so Alice can deny it and Bob cannot disprove the denial. Non-repudiation of origin needs evidence that only the claimed originator could have produced, which is why it requires asymmetric cryptography: a signature made with Alice's private key can be verified by anyone with her public key, and Bob cannot forge it QUESTION 8, JUNE 2012 In classical substitution ciphers cryptanalysis, frequency analysis is the method that always be used as a tool. a) What is frequency analysis? The study of how often each letter or symbol occurs in a cipher-text, compared with the known letter frequencies of the plain-text language b) Explain how frequency analysis being used in cryptanalysis. 1. Count occurrences of each cipher letter. 2. Match the ranking against English frequencies: most frequent cipher letter is probably E, then T, then A. 3.",
+      "chars": 1143
+    },
+    {
+      "chunk_id": "CSC662_LAB033_LAB4::s02::2",
+      "deck": "CSC662_LAB033_LAB4",
+      "slide": 2,
+      "part": 2,
+      "text": "Guess words from repeated patterns, digraphs (TH, HE, IN), double letters and single let ter words (A, I). 4. Test the guesses; nonsense means a wrong guess, so swap and repeat until the whole m essage reads correctly. QUESTION 9, JUN 2012 a) Describe how asymmetric cryptographic works? 1. Each user generates a key pair: a public key that is published, and a private key kept secr et. There is no shared secret. 2. Encryption: sender encrypts with the recipient's public key; only the recipient's private k ey can decrypt it. Gives confidentiality. 3. Signature: sender encrypts (signs) a message digest with his own private key; anyone de crypts it with the sender's public key. Gives authentication, integrity and non- repudiation. 4. Key exchange: it also solves the key distribution problem of symmetric systems, since o nly public keys travel.",
+      "chars": 850
+    },
+    {
+      "chunk_id": "CSC662_LAB033_LAB4::s03::1",
+      "deck": "CSC662_LAB033_LAB4",
+      "slide": 3,
+      "part": 1,
+      "text": "5. Security rests on hard mathematical problems (factorisation, discrete logarithms), so ke ys must be large, and it is much slower than symmetric, so in practice it is used to excha nge a symmetric session key. QUESTION 4, FEB 2026 An e-commerce website stored passwords in plaintext, and during a data breach, all customer credentials were leaked. a) Explain why this storage method is insecure. \u2022 Anyone who gains access to the database, including an insider or an attacker who exploits an SQL injection, reads every password directly, no cracking needed. \u2022 Passwords are reused. A leaked password here compromises the victim's email, banking and social accounts (credential stuffing). \u2022 There is no integrity check: a tampered value cannot be detected, and support staff can see and misuse user passwords. \u2022 It also breaks legal and compliance duties to protect personal data b) Propose how hash functions with salting could have been applied to securely store passwords. Support with an example. 1. On registration, generate a unique random salt per user. 2. Compute stored = H(salt + password) with a strong hash or KDF (SHA- 256 in the course notes; bcrypt, scrypt or Argon2 in practice). 3.",
+      "chars": 1198
+    },
+    {
+      "chunk_id": "CSC662_LAB033_LAB4::s03::2",
+      "deck": "CSC662_LAB033_LAB4",
+      "slide": 3,
+      "part": 2,
+      "text": "Store only the salt and the hash in the record. Never store the password, plain or encrypt ed reversibly. 4. On login, fetch that user's salt, recompute H(salt + entered password) and compare with the stored hash. 5. Use slow hashing with several rounds and re-hash on password change. Example; User 101  password = P@ssw0rd   salt = a8F3kQ   stored = H(a8F3kQ + P@ssw0rd) User 102  password = P@ssw0rd   salt = Zt91pL   stored = H(Zt91pL + P@ssw0rd)",
+      "chars": 450
+    },
+    {
       "chunk_id": "CSC662_LAB03_done::s01::1",
       "deck": "CSC662_LAB03_done",
       "slide": 1,
@@ -4523,6 +4586,102 @@
       "part": 1,
       "text": "LAB03/CSC662/NFM \n \n5 \n \nScalability \nfor this \nsystem \nPoor with many \nusers and objects \nPoor for fine business \noperations \nGood, matches four \nuser groups \nMain risk \nAccidental or \nmalicious over \nsharing \nOver restriction, label \nerrors \nRole explosion if \nroles are not \ndesigned well \nFit for \ninsurance \nsystem \nWeak, employees \ncould grant rights to \nothers \nPartly suitable for payroll, \ntoo rigid overall \nBest fit overall",
       "chars": 434
+    },
+    {
+      "chunk_id": "CSC662_LAB05::s01::1",
+      "deck": "CSC662_LAB05",
+      "slide": 1,
+      "part": 1,
+      "text": "LAB05/CSC662/NFM \n \n1 \n \n \nQUESTION 7 APR 2011 \n \nDecrypt the following cipher-text using columnar transposition once with character \u2018Z\u2019 as a \npadding character. \nACRYS RASEY PTCPH EUTIM ROCZE GSZ \n          (8 Marks) \ni) Create a columnar of 4 - (4 Marks) \n \n  \nC1 \nC2 \nC3 \nC4 \n1 A \nC \nR \nY \n2 S \nR \nA \nS \n3 E \nY \nP \nT \n4 C \nP \nH \nE \n5 U \nT \nI \nM \n6 R \nO \nC \nZ \n7 E \nG \nS \nZ \n \nDecryption is the reverse of encryption: cipher-text goes into rows, plain-text is read out of \ncolumn \n \nii) Read from each column -  \n \n \n \n \n \n \n          (2 Marks) \n \nC1 = ASECURE, C2 = CRYPTOG, C3 = RAPHICS, C4 = YSTEMZZ \nASECURECRYPTOGRAPHICSYSTEMZZ \n \n \niii) Remove character \u2018Z\u2019 and insert space at appropriate places -  \n \n          (2 Marks) \n \nA SECURE CRYPTOGRAPHY SYSTEM \n \nQUESTION 7 JUNE 2012 \n \n \nIn cryptography, a transposition cipher is a method of encryption by which the positions \nheld by units of plaintext are shifted according to a system. \n \na) Encrypt the following plain-text using rail-fence transposition cipher with size of 4. \nFAKULTI SAINS KOMPUTER DAN MATEMATIK \n \nRail 1 (6 letters): F I K E A I \u2192 FIKEAI",
+      "chars": 1118
+    },
+    {
+      "chunk_id": "CSC662_LAB05::s02::1",
+      "deck": "CSC662_LAB05",
+      "slide": 2,
+      "part": 1,
+      "text": "LAB05/CSC662/NFM 2 Rail 2 (11): A T S S O T R M T T K \u2192 ATSSOTRMTTK Rail 3 (10): K L A N M U D N E A \u2192 KLANMUDNEA Rail 4 (5): U I P A M \u2192 UIPAM CIPHER : FIKEAI ATSSOTRMTTK KLANMUDNEA UIPAM (6 marks) b) Describe with example ONE (1) technique that can be used to improve the above encryption (a). Technique to improve: double transposition. Run a second transposition on the output so the rail pattern is destroyed. Example: take the cipher-text above and run a keyword columnar transposition with keyword MATH (order 2,1,4,3). The key-space becomes much larger and anagramming attacks fail (2 marks) QUESTION 8 JUNE 2012 In classical substitution ciphers cryptanalysis, frequency analysis is the method that always be used as a tool. a) What is frequency analysis? (2 marks) Frequency analysis is the study of how often each letter or symbol appears in a cipher-text, then comparing that pattern with the known letter frequencies of the language b) Explain how frequency analysis being used in cryptanalysis. (4 marks) 1. Count how many times each cipher letter occurs. 2. Compare the ranking with the standard English frequency table; the most frequent cipher letter is probably E, next T, then A 1",
+      "chars": 1199
+    },
+    {
+      "chunk_id": "CSC662_LAB05::s02::2",
+      "deck": "CSC662_LAB05",
+      "slide": 2,
+      "part": 2,
+      "text": "3. Replace those letters and look for readable fragments, common digraphs (TH, HE, IN) and repeated patterns.",
+      "chars": 109
+    },
+    {
+      "chunk_id": "CSC662_LAB05::s03::1",
+      "deck": "CSC662_LAB05",
+      "slide": 3,
+      "part": 1,
+      "text": "LAB05/CSC662/NFM \n \n3 \n \n4. Use known words, single letter words (A, I) and double letters (SS, EE) to confirm \nguesses. \n5. Wrong guesses show up as nonsense, so swap letters and repeat until the whole \nmessage reads correctly. \n \nQUESTION 14, JAN 2014 \nIn cryptography, the one- time pad (OTP) is a type of encryption, which has been proven to \nbe impossible to crack if it is used correctly. \nGiven the randomize key sequence: \n \n \na) Encrypt plain-text \"COMPUTER\" using key \"SOVIET\".  \n \n(8 marks) \n \n# \nP \nval \nK \nval \nsum \nmod 26 \nresult \n1 \nC \n19 \nS \n24 \n43 \n17 \nQ \n2 \nO \n16 \nO \n16 \n32 \n6 \nG \n3 \nM \n21 \nV \n12 \n33 \n7 \nA \n4 \nP \n8 \nI \n9 \n17 \n17 \nQ \n5 \nU \n11 \nE \n0 \n11 \n11 \nU \n6 \nT \n3 \nT \n3 \n6 \n6 \nG \n7 \nE \n0 \nS \n24 \n24 \n24 \nS \n8 \nR \n5 \nO \n16 \n21 \n21 \nM \n \nQ G A Q U G S M \n \nb) If one-time pads are provably secure, why are they so rarely used in practise? \n \nThe key must be truly random, exactly as long as the message, used only once, and \ndelivered securely in advance to both parties. That is heavy logistical effort and \ncoordination, so it is impractical for bulk data \n(2 marks) \nQUESTION 13, June 2013",
+      "chars": 1114
+    },
+    {
+      "chunk_id": "CSC662_LAB05::s04::1",
+      "deck": "CSC662_LAB05",
+      "slide": 4,
+      "part": 1,
+      "text": "LAB05/CSC662/NFM \n \n4 \n \nIn cryptography, one-time pad (OTP) encryption has been proven to be impossible to crack \nif it is used correctly. Assuming A is represented by 0, answer the following questions based \non the information below: \nPlain-text THE BRITISH ARE COMING \nKey : DKJFOISJOGIJPAPDIGN \na) Write a pseudo-code to encrypt the above plain-text using OTP encryption. (4 \nmarks) \n \nINPUT plaintext P, key K (same length, spaces removed) \nC = \"\" \nFOR i = 0 TO length(P) - 1 \n    p = ASCII(P[i]) - ASCII('A')      // A=0, B=1 ... Z=25 \n    k = ASCII(K[i]) - ASCII('A') \n    c = (p + k) MOD 26 \n    C[i] = ASCII('A') + c \nEND FOR \nOUTPUT C \n \nb) Encrypt the plain-text using the key given. (6 marks) \n \nP \nT1\n9 \nH\n7 \nE\n4 \nB\n1 \nR\n1\n7 \nI8 \nT\n1\n9 \nI8 \nS\n1\n8 \nH\n7 \nA\n0 \nR\n1\n7 \nE\n4 \nC\n2 \nO\n1\n4 \nM\n1\n2 \nI8 \nN\n1\n3 \nG\n6 \nK \nD\n3 \nK\n1\n0 \nJ\n9 \nF\n5 \nO\n1\n4 \nI8 \nS\n1\n8 \nJ\n9 \nO\n1\n4 \nG\n6 \nI\n8 \nJ\n9 \nP\n1\n5 \nA\n0 \nP\n1\n5 \nD\n3 \nI8 \nG\n6 \nN\n1\n3 \nC \nW\n22 \nR\n1\n7 \nN\n1\n3 \nG\n6 \nF\n5 \nQ\n1\n6 \nL\n1\n1 \nR\n1\n7 \nG\n6 \nN\n1\n3 \nI\n8 \nA\n0 \nT\n1\n9 \nC\n2 \nD\n3 \nP\n1\n5 \nQ\n1\n6 \nT\n1\n9 \nT\n1\n9 \n \nWRN GFQLRGN IAT CDPQTT \n \nc) Decrypt the cipher-text in (b) in order to prove that your encryption is correct. (4 marks)",
+      "chars": 1171
+    },
+    {
+      "chunk_id": "CSC662_LAB05::s05::1",
+      "deck": "CSC662_LAB05",
+      "slide": 5,
+      "part": 1,
+      "text": "LAB05/CSC662/NFM \n \n5 \n \nDecryption (subtract key mod 26, D = (C \u2212 K) mod 26) W\u2212D=19 T, R\u2212K=7 H, N\u2212J=4 E, \nG\u2212F=1 B, F\u2212O=17 R, Q\u2212I=8 I, L\u2212S=19 T, R\u2212J=8 I, G\u2212O=18 S, N\u2212G=7 H, I\u2212I=0 A, A\u2212J=17 R, \nT\u2212P=4 E, C\u2212A=2 C, D\u2212P=14 O, P\u2212D=12 M, Q\u2212I=8 I, T\u2212G=13 N, T\u2212N=6 G \n \nTHE BRITISH ARE COMING",
+      "chars": 283
+    },
+    {
+      "chunk_id": "CSC662_LAB07_jawapan::s01::1",
+      "deck": "CSC662_LAB07_jawapan",
+      "slide": 1,
+      "part": 1,
+      "text": "LAB07/CSC662/NFM 1 QUESTION 2 ( JULY 2022 ) a) There are TWO (2) files provided in UNIX to store information about user. Name the file to store: i. user information /etc/passwd (UID, group, home dir, shell, password field shows x) ii. encrypted user information /etc/shadow (hashed password, e.g. $1$... = MD5) b) Assume the following file permission and access mode in Unix. -rwxrwxr-- 1 alan users 1024 Nov 2 2021 00:10 finaltest i. What are the access mode given to a group and normal used? Group: rwx (read, write, execute) Normal user/other: r-- (read only) ii. Write the Unix command (in number) to change the access mode in the above file from (-rwxrwxr--) into (-rwxr-xr-x) chmod 755 finaltest  (rwx=7, r-x=5, r-x=5) QUESTION 3 ( FEB 2022 ) The UNIX operating system (OS) design uses a \"small or simple is good\" approach. As a result, every program is performing one task in a very well manner. Therefore, the OS has become a more flexible and adaptive OS. a) List TWO (2) the most basic security mechanisms in UNIX. Password File Permission (access control / authorization) b) Using your answer in a), explain how UNIX grants access to any computing resources. 1.",
+      "chars": 1172
+    },
+    {
+      "chunk_id": "CSC662_LAB07_jawapan::s01::2",
+      "deck": "CSC662_LAB07_jawapan",
+      "slide": 1,
+      "part": 2,
+      "text": "User login and authenticated by a password, password is kept one way hashed in shadow. 2. Authenticated user bounded by principal UID, subject a processe each has its own UID 3. Every Resource (file,dir, device) treated as object with mode field with r/w/x",
+      "chars": 256
+    },
+    {
+      "chunk_id": "CSC662_LAB07_jawapan::s02::1",
+      "deck": "CSC662_LAB07_jawapan",
+      "slide": 2,
+      "part": 1,
+      "text": "LAB07/CSC662/NFM 2 4. Root bypass all access controls. (superuser) QUESTION 1 ( JULY 2021) UNIX is a family of multitasking, multiuser computer operating systems that derive from the original AT&T UNIX, whose development started in the 1970s at the Bell Labs research center by Ken Thompson and Dennis Ritchie. a) Explain TWO (2) basic security mechanisms implemented in UNIX. Password File Permission b) As security was not a primary design goal of UNIX, to date the security implementations on UNIX are based on the open-source operating system, Linux. From a computer security perspective, discuss TWO (2) disadvantages of integrating the open-source security mechanisms. 1. Less professional code. Main weakness unix is opensource implementation result in less development of a professional code writer. 2. No security by obscurity meaning all weaknesses are public since the source code is openly available for anyone to study and find vulnerabilities that they can hide and read published patches which result in exploit produced quickly. QUESTION 1 (JULY 2020) a) Why the operating system security is important in the implementation of grading application system in education? \u2022",
+      "chars": 1185
+    },
+    {
+      "chunk_id": "CSC662_LAB07_jawapan::s02::2",
+      "deck": "CSC662_LAB07_jawapan",
+      "slide": 2,
+      "part": 2,
+      "text": "Confidentiality, mark should not be disclosed to unauthorized personnel \u2022 Integrity, grades must not be maliciously altered. \u2022 Availablity, result must be accessible when needed \u2022 Authentication, only authorized personnel can edit/update/delete marks and every change should be traceable trough a audit log. b) Identify THREE (3) security components in Windows and Linux Operating System.",
+      "chars": 388
+    },
+    {
+      "chunk_id": "CSC662_LAB07_jawapan::s03::1",
+      "deck": "CSC662_LAB07_jawapan",
+      "slide": 3,
+      "part": 1,
+      "text": "LAB07/CSC662/NFM 3 Windows Linux Security Reference Monitor (kernel mode \u2013 ACL verification) /etc/passwd (UID / user account file) Local Security Authority (LSA) \u2013 password verification & change, access tokens, audit logs /etc/shadow \u2013 hashed passwords (MD5 $1$, DES) Security Accounts Manager (SAM) \u2013 accounts database & password encryption File permission mode bits (rwx for owner/group/other, plus SUID/SGID/sticky) QUESTION 7 (JULY 2020) a) Identify where the user credential is being stored and verified in the Windows Operating System. - Password is stored in Security Account Manager database and Local Security Authority Subsystem Service responsible for verifying and creating user credentials - SAM (Security Account Manager) in HKEY_LOCAL_MACHINE\\SAM. - Verified by LSA (Local Security Authority), perform password verification/change and token issue and logs. b) Write an access control matrix (ACM) for the for following files listed in a Linux operating system in Table1. user@bash: ~$ ls -l -rwxr---wx 1 home home 0 2020-06-06 19:06 test1 -r--rwxr-- 2 home home 1 2020-06-06 21:23 assign2 Subject test1 assign2 subject test1 assign2 User read, write, execute read Group read",
+      "chars": 1189
+    },
+    {
+      "chunk_id": "CSC662_LAB07_jawapan::s03::2",
+      "deck": "CSC662_LAB07_jawapan",
+      "slide": 3,
+      "part": 2,
+      "text": "read, write, execute Other write, execute read",
+      "chars": 46
     }
   ]
 }
