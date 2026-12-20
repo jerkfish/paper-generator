@@ -1,18 +1,213 @@
 {
-  "schema_version": 1,
+  "schema_version": 3,
+  "playbook_version": "3.0",
   "subject": "ITT400",
-  "type": "C",
-  "template_path": "",
-  "created": "2026-11-04T06:27:42Z",
-  "updated": "2026-11-04T06:27:42Z",
+  "title": "Introduction to Data Communication and Networking",
+  "type": "D",
+  "strategy": "recycle",
+  "lifecycle_status": "in_progress",
+  "created": "2026-12-19T13:20:38Z",
+  "updated": "2026-12-20T03:32:22Z",
   "stages": {
-    "0_intake": {
+    "pre_v0": {
+      "status": "done",
+      "evidence": [
+        "data/tracking/itt400/pre_v0_report.md",
+        "data/tracking/itt400/pre_v0_summary.json",
+        "data/tracking/itt400/papers_manifest.csv",
+        "data/papers/ITT400/"
+      ],
+      "llm_cost_usd": 0.0,
+      "blockers": [],
+      "human_approval": {
+        "required": false,
+        "approved": false,
+        "by": "",
+        "on": "",
+        "note": ""
+      },
+      "notes": "PERMATA scrape complete: 13 records, 12 unique PDFs, 1 duplicate record, 0 failures, 110 pages. Credentials not logged."
+    },
+    "V0_intake": {
+      "status": "done",
+      "evidence": [
+        "subjects/ITT400/subject.json",
+        "subjects/ITT400/lifecycle_state.json",
+        "docs/ITT400.md",
+        "docs/archive/itt400_v1/",
+        "data/tracking/itt400/intake_inventory.json",
+        "data/tracking/itt400/papers_register.json",
+        "data/tracking/itt400/papers_summary.json",
+        "data/tracking/itt400/cover_text.json",
+        "data/tracking/itt400/paper_text/"
+      ],
+      "llm_cost_usd": 0.0,
+      "blockers": [],
+      "human_approval": {
+        "required": false,
+        "approved": false,
+        "by": "",
+        "on": "",
+        "note": ""
+      },
+      "notes": "V0 intake complete 2026-12-19: 12 unique PDFs from Pre-V0 PERMATA scrape, 12 sessions (June 2014-December 2019), 110 pages. Papers and cloud processing allowed; scheme, slides and publication not allowed."
+    },
+    "V1_extract": {
+      "status": "done",
+      "evidence": [
+        "data/tracking/itt400/V1_REPORT.md",
+        "data/tracking/itt400/extraction_status.json",
+        "data/tracking/itt400/mineru/",
+        "data/tracking/itt400/papers_summary.json"
+      ],
+      "llm_cost_usd": 0.0,
+      "blockers": [],
+      "human_approval": {
+        "required": false,
+        "approved": false,
+        "by": "",
+        "on": "",
+        "note": ""
+      },
+      "notes": "MinerU vlm: 12/12 papers, 110 pages, 97 structured question headings, 7 assets (1 page-crop fallback), 4 references (3 resolved), 0 failures, $0.00."
+    },
+    "V2_bank": {
+      "status": "done",
+      "evidence": [
+        "data/tracking/itt400/bank/index.json",
+        "data/tracking/itt400/bank/questions/",
+        "data/tracking/itt400/bank/assets/",
+        "data/tracking/itt400/bank/unsure.json",
+        "data/tracking/itt400/bank/duplicates.json",
+        "data/tracking/itt400/bank/approvals.json",
+        "data/tracking/itt400/bank/review/index.html",
+        "data/tracking/itt400/bank/review/marks.csv",
+        "data/tracking/itt400/bank/gate1_report.md",
+        "data/tracking/itt400/bank/gate1_report.json",
+        "docs/ITT400.md",
+        "data/tracking/itt400/bank/review/review_decisions.json",
+        "data/tracking/itt400/bank/review/review_apply_report.json",
+        "data/tracking/itt400/bank/review/review_apply_report.md",
+        "data/tracking/itt400/bank/review/ROUND2.md",
+        "data/tracking/itt400/bank/review/all.html",
+        "data/tracking/itt400/bank/review/owner_recreations/",
+        "data/tracking/itt400/bank/review/review_decisions_round2.json",
+        "data/tracking/itt400/bank/review/review_apply_report_round2.json",
+        "data/tracking/itt400/bank/review/review_apply_report_round2.md",
+        "data/tracking/itt400/bank/review/round2.html"
+      ],
+      "llm_cost_usd": 0.0,
+      "blockers": [],
+      "human_approval": {
+        "required": false,
+        "approved": false,
+        "by": "",
+        "on": "",
+        "note": ""
+      },
+      "notes": "V2 bank built 2026-12-19 from 12 MinerU dossiers: 427 questions (Part A 330, Part B 66, Part C 31); 1200 marks; 7 assets; 6 references (0 unresolved); 25 exact duplicate clusters; 166 near-duplicate pairs. Owner round 1 review applied: 425 approved, 2 needs_fix; round 2 owner approved the 2 recreated questions on 2026-12-19. Gate A approved: 427/427 questions approved, 0 needs_fix, 0 rejected."
+    },
+    "V3_format": {
+      "status": "done",
+      "evidence": [
+        "data/tracking/itt400/format_profile.json",
+        "data/tracking/itt400/template_check.json",
+        "data/tracking/itt400/feasibility.json",
+        "data/tracking/itt400/templates_preview/paper_template_page_1.png",
+        "data/tracking/itt400/templates_preview/scheme_template_page_1.png",
+        "data/reference/ITT400/ITT400 TEMPLATE.docx",
+        "data/reference/ITT400/ITT400 SCHEME.docx"
+      ],
+      "llm_cost_usd": 0.0,
+      "blockers": [],
+      "human_approval": {
+        "required": false,
+        "approved": false,
+        "by": "",
+        "on": "",
+        "note": ""
+      },
+      "notes": "V3 current format from ITT400-2019-DEC and ITT400-2019-JUN: Part A 30 x 1 mark (30), Part B 6 x [7,6,6,6,8,7] (40), Part C 3 x 10 marks (30) = 100 marks, 3 HOURS. Exact slot marks, no tolerance. Paper and scheme templates derived from the standard UTM cover and marking-scheme templates. Feasibility: 4 distinct seeds; 16 feasible with reuse cap 4."
+    },
+    "V4_answers": {
+      "status": "done",
+      "evidence": [
+        "data/tracking/itt400/bank/answers.json",
+        "data/tracking/itt400/bank/answers_report.json",
+        "data/tracking/itt400/V4_REPORT.md",
+        "data/tracking/itt400/answers/cost_ledger.json",
+        "data/tracking/itt400/answers/raw/",
+        "data/tracking/itt400/answer_sample_review.md"
+      ],
+      "llm_cost_usd": 0.273984,
+      "blockers": [],
+      "human_approval": {
+        "required": false,
+        "approved": false,
+        "by": "",
+        "on": "",
+        "note": ""
+      },
+      "notes": "V4 answers: 427/427 answered, 427 usable, all model_unofficial (no official ITT400 scheme); model deepseek-flash; cost $0.273984."
+    },
+    "V5_seeds_1_3": {
+      "status": "done",
+      "evidence": [
+        "outputs/review/itt400_v2/gate_b_approval.json",
+        "data/tracking/itt400/V5_REPORT.md",
+        "data/tracking/itt400/GATE_B_REPORT.md",
+        "data/tracking/itt400/feasibility.json",
+        "data/tracking/itt400/build_summary.json",
+        "data/tracking/itt400/answer_sample_review.md",
+        "outputs/review/itt400_v2/GATE_B.md",
+        "outputs/review/itt400_v2/index.html",
+        "outputs/review/itt400_v2/seeds/seed_01/",
+        "outputs/review/itt400_v2/seeds/seed_02/",
+        "outputs/review/itt400_v2/seeds/seed_03/",
+        "data/tracking/itt400/diagrams/scheme/"
+      ],
+      "llm_cost_usd": 0.0,
+      "blockers": [],
+      "human_approval": {
+        "required": true,
+        "approved": true,
+        "by": "owner",
+        "on": "2026-12-19",
+        "note": "Gate B approved after applying 1.5 line spacing to all questions in seeds 1-3."
+      },
+      "notes": "Seeds 1-3 built: 39 questions each (Part A 30, Part B 6, Part C 3), 100 marks, 12 distinct source papers; 117 distinct question IDs and 117 distinct duplicate clusters across the three seeds; QA 0 problems each. All answers are model_unofficial. Feasibility: 4 distinct seeds without reuse and 16 seeds under reuse cap 4. Owner Gate B approved; 1.5 line spacing applied to all questions in seeds 1-3."
+    },
+    "V6_library": {
+      "status": "done",
+      "evidence": [
+        "data/tracking/itt400/V6_REPORT.md",
+        "data/tracking/itt400/feasibility.json",
+        "outputs/web_cache/ITT400/manifest.json",
+        "outputs/web_cache/ITT400/library_manifest.json",
+        "outputs/web_cache/ITT400/library_manifest.md",
+        "outputs/web_cache/ITT400/reuse_report.json",
+        "outputs/web_cache/ITT400/qa_summary.json",
+        "outputs/web_cache/ITT400/seed_01/",
+        "outputs/web_cache/ITT400/seed_16/"
+      ],
+      "llm_cost_usd": 0.0,
+      "blockers": [],
+      "human_approval": {
+        "required": false,
+        "approved": false,
+        "by": "",
+        "on": "",
+        "note": ""
+      },
+      "notes": "V6 Library built: 16 seeds = min(20, feasible) under reuse cap 4; 16 papers, 1600 marks; 386 distinct questions used; max reuse 4; QA problems 0; cost $0.00. All seeds use 1.5 line spacing for question text and model_unofficial answers."
+    },
+    "V7_publish": {
       "status": "pending",
       "evidence": [],
       "llm_cost_usd": 0.0,
       "blockers": [],
       "human_approval": {
-        "required": true,
+        "required": false,
         "approved": false,
         "by": "",
         "on": "",
@@ -20,139 +215,13 @@
       },
       "notes": ""
     },
-    "1_preprocess": {
+    "V8_close_out": {
       "status": "pending",
       "evidence": [],
       "llm_cost_usd": 0.0,
       "blockers": [],
       "human_approval": {
-        "required": true,
-        "approved": false,
-        "by": "",
-        "on": "",
-        "note": ""
-      },
-      "notes": ""
-    },
-    "2_scheme_slides": {
-      "status": "pending",
-      "evidence": [],
-      "llm_cost_usd": 0.0,
-      "blockers": [],
-      "human_approval": {
-        "required": true,
-        "approved": false,
-        "by": "",
-        "on": "",
-        "note": ""
-      },
-      "notes": ""
-    },
-    "3_template": {
-      "status": "pending",
-      "evidence": [],
-      "llm_cost_usd": 0.0,
-      "blockers": [],
-      "human_approval": {
-        "required": true,
-        "approved": false,
-        "by": "",
-        "on": "",
-        "note": ""
-      },
-      "notes": ""
-    },
-    "4_taxonomy_question_log": {
-      "status": "pending",
-      "evidence": [],
-      "llm_cost_usd": 0.0,
-      "blockers": [],
-      "human_approval": {
-        "required": true,
-        "approved": false,
-        "by": "",
-        "on": "",
-        "note": ""
-      },
-      "notes": ""
-    },
-    "5_fingerprint_planner": {
-      "status": "pending",
-      "evidence": [],
-      "llm_cost_usd": 0.0,
-      "blockers": [],
-      "human_approval": {
-        "required": true,
-        "approved": false,
-        "by": "",
-        "on": "",
-        "note": ""
-      },
-      "notes": ""
-    },
-    "6_generators": {
-      "status": "pending",
-      "evidence": [],
-      "llm_cost_usd": 0.0,
-      "blockers": [],
-      "human_approval": {
-        "required": true,
-        "approved": false,
-        "by": "",
-        "on": "",
-        "note": ""
-      },
-      "notes": ""
-    },
-    "7_builders_qa": {
-      "status": "pending",
-      "evidence": [],
-      "llm_cost_usd": 0.0,
-      "blockers": [],
-      "human_approval": {
-        "required": true,
-        "approved": false,
-        "by": "",
-        "on": "",
-        "note": ""
-      },
-      "notes": ""
-    },
-    "8_library_prebuild": {
-      "status": "pending",
-      "evidence": [],
-      "llm_cost_usd": 0.0,
-      "blockers": [],
-      "human_approval": {
-        "required": true,
-        "approved": false,
-        "by": "",
-        "on": "",
-        "note": ""
-      },
-      "notes": ""
-    },
-    "9_publish": {
-      "status": "pending",
-      "evidence": [],
-      "llm_cost_usd": 0.0,
-      "blockers": [],
-      "human_approval": {
-        "required": true,
-        "approved": false,
-        "by": "",
-        "on": "",
-        "note": ""
-      },
-      "notes": ""
-    },
-    "10_close_out": {
-      "status": "pending",
-      "evidence": [],
-      "llm_cost_usd": 0.0,
-      "blockers": [],
-      "human_approval": {
-        "required": true,
+        "required": false,
         "approved": false,
         "by": "",
         "on": "",
@@ -161,53 +230,187 @@
       "notes": ""
     }
   },
-  "unsure": [
+  "gates": {
+    "A": {
+      "status": "approved",
+      "by": "owner",
+      "on": "2026-12-19",
+      "evidence": [
+        "data/tracking/itt400/bank/review/index.html",
+        "data/tracking/itt400/bank/gate1_report.md",
+        "data/tracking/itt400/bank/review/review_decisions.json",
+        "data/tracking/itt400/bank/review/review_apply_report.md",
+        "data/tracking/itt400/bank/review/ROUND2.md",
+        "data/tracking/itt400/bank/review/review_decisions_round2.json",
+        "data/tracking/itt400/bank/review/review_apply_report_round2.json",
+        "data/tracking/itt400/bank/review/review_apply_report_round2.md",
+        "data/tracking/itt400/bank/review/round2.html"
+      ]
+    },
+    "B": {
+      "status": "approved",
+      "by": "owner",
+      "on": "2026-12-19",
+      "evidence": [
+        "outputs/review/itt400_v2/gate_b_approval.json",
+        "data/tracking/itt400/GATE_B_REPORT.md",
+        "outputs/review/itt400_v2/GATE_B.md",
+        "outputs/review/itt400_v2/index.html",
+        "outputs/review/itt400_v2/seeds/seed_01/paper.pdf",
+        "outputs/review/itt400_v2/seeds/seed_01/scheme.pdf",
+        "outputs/review/itt400_v2/seeds/seed_02/paper.pdf",
+        "outputs/review/itt400_v2/seeds/seed_02/scheme.pdf",
+        "outputs/review/itt400_v2/seeds/seed_03/paper.pdf",
+        "outputs/review/itt400_v2/seeds/seed_03/scheme.pdf"
+      ]
+    },
+    "C": {
+      "status": "pending",
+      "by": "",
+      "on": "",
+      "evidence": []
+    }
+  },
+  "bank": {
+    "questions": 427,
+    "approved": 427,
+    "needs_fix": 0,
+    "rejected": 0,
+    "assets": 7,
+    "duplicate_clusters": 25
+  },
+  "answers": {
+    "official": 0,
+    "solver_verified": 0,
+    "model_unofficial": 427,
+    "human_checked": 0
+  },
+  "unsure": [],
+  "parser_provenance": [
     {
-      "stage": "0_intake",
-      "item": "Confirm ITT400 title, subject type (C) and curriculum order with the subject owner.",
-      "blocking": true,
-      "opened": "2026-11-04"
+      "paper_id": "ITT400-2014-DEC",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 11,
+      "task_id": "d598b54a-ba67-4dcf-b7ce-474595f010b4",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\itt400\\mineru\\ITT400-2014-DEC\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\itt400\\mineru\\ITT400-2014-DEC\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
     },
     {
-      "stage": "0_intake",
-      "item": "Record papers permission for ITT400.",
-      "blocking": true,
-      "opened": "2026-11-04"
+      "paper_id": "ITT400-2014-JUN",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 10,
+      "task_id": "0990f484-a32d-44b7-913a-eb05a9c0dbc7",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\itt400\\mineru\\ITT400-2014-JUN\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\itt400\\mineru\\ITT400-2014-JUN\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
     },
     {
-      "stage": "0_intake",
-      "item": "Record scheme permission for ITT400.",
-      "blocking": true,
-      "opened": "2026-11-04"
+      "paper_id": "ITT400-2015-DEC",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 10,
+      "task_id": "bac7b97e-7762-4bdd-ba5d-99955c0efe92",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\itt400\\mineru\\ITT400-2015-DEC\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\itt400\\mineru\\ITT400-2015-DEC\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
     },
     {
-      "stage": "0_intake",
-      "item": "Record lecture-slides permission for ITT400.",
-      "blocking": true,
-      "opened": "2026-11-04"
+      "paper_id": "ITT400-2015-JUN",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 10,
+      "task_id": "bda0cb56-35bb-423c-8623-f24f49811297",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\itt400\\mineru\\ITT400-2015-JUN\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\itt400\\mineru\\ITT400-2015-JUN\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
     },
     {
-      "stage": "9_publish",
-      "item": "Record publication permission for ITT400 before any upload or deploy.",
-      "blocking": true,
-      "opened": "2026-11-04"
+      "paper_id": "ITT400-2016-DEC",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 7,
+      "task_id": "e49239be-4cdb-47c8-a6e9-3167bfd2fe75",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\itt400\\mineru\\ITT400-2016-DEC\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\itt400\\mineru\\ITT400-2016-DEC\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
+    },
+    {
+      "paper_id": "ITT400-2016-JUN",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 10,
+      "task_id": "c73e42e0-067c-4e5c-bda5-1a29fc10065b",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\itt400\\mineru\\ITT400-2016-JUN\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\itt400\\mineru\\ITT400-2016-JUN\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
+    },
+    {
+      "paper_id": "ITT400-2017-JUL",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 8,
+      "task_id": "399905e3-4c27-412c-94d9-579e426b06e3",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\itt400\\mineru\\ITT400-2017-JUL\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\itt400\\mineru\\ITT400-2017-JUL\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
+    },
+    {
+      "paper_id": "ITT400-2018-DEC",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 8,
+      "task_id": "acf590d4-59c2-48e6-a0ea-bc4c974a992a",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\itt400\\mineru\\ITT400-2018-DEC\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\itt400\\mineru\\ITT400-2018-DEC\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
+    },
+    {
+      "paper_id": "ITT400-2018-JAN",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 8,
+      "task_id": "9855d4e4-6173-41c0-bd99-d2233e1421c0",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\itt400\\mineru\\ITT400-2018-JAN\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\itt400\\mineru\\ITT400-2018-JAN\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
+    },
+    {
+      "paper_id": "ITT400-2018-JUN",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 8,
+      "task_id": "43fa6dc2-46e0-4ffb-b743-9a097b0fcb28",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\itt400\\mineru\\ITT400-2018-JUN\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\itt400\\mineru\\ITT400-2018-JUN\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
+    },
+    {
+      "paper_id": "ITT400-2019-DEC",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 10,
+      "task_id": "43012ac7-c6fe-447b-afdc-85935e4d3e65",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\itt400\\mineru\\ITT400-2019-DEC\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\itt400\\mineru\\ITT400-2019-DEC\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
+    },
+    {
+      "paper_id": "ITT400-2019-JUN",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 10,
+      "task_id": "0b6d5a51-2d24-4676-9d48-bad3a35f99ba",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\itt400\\mineru\\ITT400-2019-JUN\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\itt400\\mineru\\ITT400-2019-JUN\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
     }
   ],
   "llm_cost": {
     "currency": "USD",
-    "total_usd": 0.0,
+    "total_usd": 0.273984,
     "by_stage": {
-      "0_intake": 0.0,
-      "1_preprocess": 0.0,
-      "2_scheme_slides": 0.0,
-      "3_template": 0.0,
-      "4_taxonomy_question_log": 0.0,
-      "5_fingerprint_planner": 0.0,
-      "6_generators": 0.0,
-      "7_builders_qa": 0.0,
-      "8_library_prebuild": 0.0,
-      "9_publish": 0.0,
-      "10_close_out": 0.0
+      "pre_v0": 0.0,
+      "V0_intake": 0.0,
+      "V1_extract": 0.0,
+      "V2_bank": 0.0,
+      "V3_format": 0.0,
+      "V4_answers": 0.273984,
+      "V5_seeds_1_3": 0.0,
+      "V6_library": 0.0,
+      "V7_publish": 0.0,
+      "V8_close_out": 0.0
     }
-  }
+  },
+  "stop_reason": "V6 Library done; Gate C publication approval pending."
 }
