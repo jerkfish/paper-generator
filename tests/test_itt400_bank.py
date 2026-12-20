@@ -17,24 +17,28 @@ def test_itt400_contract_and_lifecycle():
     subject = get_subject("ITT400")
     assert subject.subject_type == "D"
     assert subject.strategy == "recycle"
-    assert subject.status == "coming_soon"
+    assert subject.status == "available"
     assert subject.variants["enabled"] is False
     perms = subject.permissions
     assert perms["papers"]["allowed"] is True
     assert perms["cloud_processing"]["allowed"] is True
     assert perms["scheme"]["allowed"] is False
     assert perms["slides"]["allowed"] is False
-    assert perms["publication"]["allowed"] is False
+    assert perms["publication"]["allowed"] is True
+    assert perms["publication"]["confirmed_by"] == "owner"
     state = load_state(ROOT, "ITT400")
     assert state["schema_version"] == 3
+    assert state["lifecycle_status"] == "complete"
     assert state["stages"]["pre_v0"]["status"] == "done"
     assert state["stages"]["V0_intake"]["status"] == "done"
     assert state["stages"]["V2_bank"]["status"] == "done"
     assert state["stages"]["V5_seeds_1_3"]["status"] == "done"
     assert state["stages"]["V6_library"]["status"] == "done"
+    assert state["stages"]["V7_publish"]["status"] == "done"
+    assert state["stages"]["V8_close_out"]["status"] == "done"
     assert state["gates"]["A"]["status"] == "approved"
     assert state["gates"]["B"]["status"] == "approved"
-    assert state["gates"]["C"]["status"] == "pending"
+    assert state["gates"]["C"]["status"] == "approved"
 
 
 def test_part_a_inline_options_are_split():
@@ -358,3 +362,41 @@ def test_v6_library_manifest_and_plugin_when_present():
     assert subject["documents"]["public_versions"] == [2]
     assert subject["plugins"]["library_seeds"].endswith(":library_seeds")
     assert subject["plugins"]["prebuild"].endswith(":build_seed")
+
+
+def test_v7_public_bundle_is_v2_only_and_available():
+    root = ROOT / "outputs" / "public_bundle"
+    manifest_path = root / "library" / "ITT400" / "manifest.json"
+    if not manifest_path.is_file():
+        pytest.skip("private ITT400 public bundle is not present")
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    assert manifest["subject"] == "ITT400"
+    assert manifest["count"] == 16
+    assert len(manifest["papers"]) == 16
+    for paper in manifest["papers"]:
+        assert [doc["version"] for doc in paper["documents"]] == [2]
+        assert set(paper["files"]) == {
+            "paper_v2_docx", "paper_v2_pdf",
+            "scheme_v2_docx", "scheme_v2_pdf"}
+        for rel in paper["files"].values():
+            assert (root / rel).is_file()
+    papers = list((root / "library" / "ITT400" / "papers").glob("*"))
+    schemes = list((root / "library" / "ITT400" / "schemes").glob("*"))
+    assert len(papers) == 32
+    assert len(schemes) == 32
+    assert all("(v2)" in path.name for path in papers + schemes)
+    subject = json.loads(
+        (root / "subjects" / "ITT400" / "subject.json").read_text(
+            encoding="utf-8"))
+    assert subject["status"] == "available"
+    assert subject["paper_count"] == 16
+    subjects = json.loads(
+        (root / "subjects.json").read_text(encoding="utf-8"))["subjects"]
+    itt = next(row for row in subjects if row["code"] == "ITT400")
+    assert itt["available"] is True
+    assert itt["papers"] == 16
+    approval = ROOT / "outputs" / "review" / "itt400_v2" / "gate_c_approval.json"
+    assert approval.is_file()
+    state = load_state(ROOT, "ITT400")
+    assert state["gates"]["C"]["status"] == "approved"
+    assert state["stages"]["V7_publish"]["status"] == "done"

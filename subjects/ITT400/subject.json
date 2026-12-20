@@ -1,7 +1,7 @@
 {
   "code": "ITT400",
   "title": "Introduction to Data Communication and Networking",
-  "status": "coming_soon",
+  "status": "available",
   "type": "D",
   "order": 12,
   "has_practice_mode": false,
@@ -64,11 +64,11 @@
       "notes": "MinerU only; credentials stay in the environment."
     },
     "publication": {
-      "allowed": false,
-      "basis": "unsure",
-      "confirmed_by": "",
-      "confirmed_on": "",
-      "notes": "Record before stage 9. Do not publish without Gate C."
+      "allowed": true,
+      "basis": "Owner approved Gate C on 2026-12-20 (\"approved continue\") for library-only publication of ITT400 v2 seeds 1-16.",
+      "confirmed_by": "owner",
+      "confirmed_on": "2026-12-20",
+      "notes": "Library-only public bundle; v2 only; generation remains disabled."
     }
   },
   "plugins": {
@@ -111,7 +111,7 @@
       "2": "v2"
     },
     "v2_playbook_version": "3.0",
-    "v2_status": "V6 complete; Gate C pending",
+    "v2_status": "V8 complete; published library-only under Gate C",
     "v2_built_seeds": [
       1,
       2,
@@ -130,6 +130,6 @@
       15,
       16
     ],
-    "v2_publication": "not published; Gate C pending; v1 is legacy and not public"
+    "v2_publication": "published library-only on 2026-12-20 under Gate C; v1 is legacy and not public"
   }
 }

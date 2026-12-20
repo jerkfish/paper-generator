@@ -5,9 +5,9 @@
   "title": "Introduction to Data Communication and Networking",
   "type": "D",
   "strategy": "recycle",
-  "lifecycle_status": "in_progress",
+  "lifecycle_status": "complete",
   "created": "2026-12-19T13:20:38Z",
-  "updated": "2026-12-20T03:32:22Z",
+  "updated": "2026-12-20T05:45:20Z",
   "stages": {
     "pre_v0": {
       "status": "done",
@@ -202,22 +202,39 @@
       "notes": "V6 Library built: 16 seeds = min(20, feasible) under reuse cap 4; 16 papers, 1600 marks; 386 distinct questions used; max reuse 4; QA problems 0; cost $0.00. All seeds use 1.5 line spacing for question text and model_unofficial answers."
     },
     "V7_publish": {
-      "status": "pending",
-      "evidence": [],
+      "status": "done",
+      "evidence": [
+        "outputs/review/itt400_v2/gate_c_approval.json",
+        "outputs/review/itt400_v2/GATE_C_REVIEW.md",
+        "outputs/review/itt400_v2/GATE_C_REPORT.md",
+        "data/tracking/itt400/GATE_C_REPORT.md",
+        "outputs/public_bundle/library/ITT400/manifest.json",
+        "outputs/public_bundle/subjects/ITT400/subject.json",
+        "outputs/public_bundle/subjects.json",
+        "outputs/r2_sync_state.json",
+        "outputs/r2_quota_ledger.json"
+      ],
       "llm_cost_usd": 0.0,
       "blockers": [],
       "human_approval": {
-        "required": false,
-        "approved": false,
-        "by": "",
-        "on": "",
-        "note": ""
+        "required": true,
+        "approved": true,
+        "by": "owner",
+        "on": "2026-12-20",
+        "note": "Gate C approved (\"approved continue\") for library-only publication of ITT400 v2."
       },
-      "notes": ""
+      "notes": "Gate C publication done 2026-12-20: v2-only public bundle 16 seeds (64 documents); 162 changed R2 objects uploaded (931 objects, 292,101,916 bytes, Class A 332 in 2026-12); Worker papergen deployed version cea523dc-e948-4987-8930-8a6f22db9907; live routes, manifest and downloads verified."
     },
     "V8_close_out": {
-      "status": "pending",
-      "evidence": [],
+      "status": "done",
+      "evidence": [
+        "docs/ITT400.md",
+        "data/tracking/itt400/GATE_C_REPORT.md",
+        "subjects/ITT400/lifecycle_state.json",
+        "subjects/ITT400/subject.json",
+        "outputs/web_cache/ITT400/manifest.json",
+        "outputs/review/itt400_v2/GATE_C_REPORT.md"
+      ],
       "llm_cost_usd": 0.0,
       "blockers": [],
       "human_approval": {
@@ -227,7 +244,7 @@
         "on": "",
         "note": ""
       },
-      "notes": ""
+      "notes": "V8 close-out done: Pre-V0 through V8 complete; Gates A/B/C approved with evidence; all evidence paths exist; 427 answers model_unofficial; final cost $0.273984; secret scan, tests, Worker tests and lifecycle status pass; published library-only on 2026-12-20."
     }
   },
   "gates": {
@@ -265,10 +282,17 @@
       ]
     },
     "C": {
-      "status": "pending",
-      "by": "",
-      "on": "",
-      "evidence": []
+      "status": "approved",
+      "by": "owner",
+      "on": "2026-12-20",
+      "evidence": [
+        "outputs/review/itt400_v2/gate_c_approval.json",
+        "outputs/review/itt400_v2/GATE_C_REVIEW.md",
+        "outputs/review/itt400_v2/GATE_C_REPORT.md",
+        "data/tracking/itt400/GATE_C_REPORT.md",
+        "outputs/web_cache/ITT400/manifest.json",
+        "outputs/public_bundle/library/ITT400/manifest.json"
+      ]
     }
   },
   "bank": {
@@ -412,5 +436,5 @@
       "V8_close_out": 0.0
     }
   },
-  "stop_reason": "V6 Library done; Gate C publication approval pending."
+  "stop_reason": "ITT400 complete: V8 close-out done; published library-only on 2026-12-20 under Gate C."
 }

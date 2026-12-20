@@ -43,9 +43,9 @@ format, with answers whose provenance is recorded.
 | Purpose | Recycle past papers into new mock papers and marking schemes |
 | Core model | Question bank + current format profile + deterministic assembler |
 | Local runtime | Python 3.12+, FastAPI, `uv` |
-| Subjects | 44 registry entries: 9 `available`, 31 `coming_soon`, 4 `not_available` |
-| Available locally | CSC402, CSC404, CSC413, CSC429, ICT450, ICT502, MAT406, CSC662, MAT133 |
-| Published | CSC402, CSC404, CSC413, CSC429, ICT450, ICT502, MAT406, CSC662, MAT133 |
+| Subjects | 44 registry entries: 10 `available`, 30 `coming_soon`, 4 `not_available` |
+| Available locally | CSC402, CSC404, CSC413, CSC429, ICT450, ICT502, ITT400, MAT406, CSC662, MAT133 |
+| Published | CSC402, CSC404, CSC413, CSC429, ICT450, ICT502, ITT400, MAT406, CSC662, MAT133 |
 | Public site | <https://uitmpapergen.download> |
 | Public runtime | Cloudflare Worker + R2 + D1; no Python and no LLM |
 | CI/CD | GitHub Actions: tests on `main`, deploy from `live` |
@@ -63,10 +63,15 @@ v3 pilot: Pre-V0 through V8 are complete. Gate A was approved on 2026-11-28
 after two review rounds and 23 owner recreations. Gate B was approved on
 2026-11-29 after the schemes were rebuilt with GFM tables and coloured Mermaid
 diagrams; Gate C was approved on 2026-12-15. The 20-seed v2 Library is
-published at <https://uitmpapergen.download/ict502/>.
+published at <https://uitmpapergen.download/ict502/>. ITT400 is the newest v3
+Type D recycle subject: Pre-V0 through V8 complete, Gates A/B/C approved,
+16-seed v2 Library (427 approved questions, all `model_unofficial` answers),
+published library-only on 2026-12-20 at
+<https://uitmpapergen.download/itt400/>.
 ICT450 v1 remains archived. v1 documents are legacy only; new subjects
 publish v2. See
-`docs/SUBJECT_PLAYBOOK.md`, `docs/CSC404.md` and `docs/ICT502.md`.
+`docs/SUBJECT_PLAYBOOK.md`, `docs/CSC404.md`, `docs/ICT502.md` and
+`docs/ITT400.md`.
 
 ## How it fits together
 
@@ -294,8 +299,9 @@ Public builds fail closed if the real key is missing.
 | MAT406 | Foundation Mathematics | D | Available | Published | **Complete V0–V8; Gate C 2026-11-22; 12 seeds** |
 | ICT450 | Database Design and Development | D | Available | Published | **v2 complete; Gate A/B/C approved (C 2026-11-14); 20 seeds** |
 | ICT502 | Database Engineering | D | Available | Published | **v3 pilot complete: Pre-V0–V8 done; Gate A/B/C approved; 20 seeds, v2 only; published 2026-12-15** |
+| ITT400 | Introduction to Data Communication and Networking | D | Available | Published | **v3 complete: Pre-V0–V8 done; Gate A/B/C approved; 16 seeds, 1.5 question spacing, v2 only; published 2026-12-20** |
 
-The remaining 35 registry entries are empty `coming_soon` or `not_available`
+The remaining 34 registry entries are empty `coming_soon` or `not_available`
 stubs. Under v3 they
 default to recycle (type D) with Pre-V0 paper acquisition when onboarding
 starts. CTU552, CTU554, HBU111 and
@@ -361,12 +367,12 @@ approval, and keep publication scoped to the subject under work.
 | Public site | <https://uitmpapergen.download> |
 | `www` | <https://www.uitmpapergen.download> → 301 → apex |
 | Worker fallback | <https://papergen.jerkfish123.workers.dev> |
-| Public subjects | CSC402, CSC404, CSC413, CSC429, ICT450, ICT502, MAT406, CSC662, MAT133 |
-| R2 snapshot | 862 objects, 259,799,957 bytes (247.76 MiB) |
-| R2 quota used | 169 Class A, 0 Class B (December 2026 sync ledger; 10,000 / 100,000 limits) |
+| Public subjects | CSC402, CSC404, CSC413, CSC429, ICT450, ICT502, ITT400, MAT406, CSC662, MAT133 |
+| R2 snapshot | 931 objects, 292,101,916 bytes (278.57 MiB) |
+| R2 quota used | 332 Class A, 0 Class B (December 2026 sync ledger; 10,000 / 100,000 limits) |
 | D1 database | `papergen` |
 | R2 bucket | `exampapers` |
-| Worker version | `959039e5-1638-4b91-89ab-ce77969cd814` |
+| Worker version | `cea523dc-e948-4987-8930-8a6f22db9907` |
 | Worker source | `cloudflare/worker/` |
 
 The Worker serves static pages and documents from R2, resolves subject routes
@@ -478,6 +484,7 @@ actual LLM cost so far.
 |---|---|
 | `docs/SUBJECT_PLAYBOOK.md` | **Authoritative v3 stages Pre-V0–V8, gates A/B/C, bank/format/assembler rules** |
 | `docs/ICT502.md` | First v3 pilot: Pre-V0 through V8, 20-seed v2 Library published 2026-12-15 |
+| `docs/ITT400.md` | Newest v3 recycle subject: Pre-V0 through V8, 16-seed v2 Library published 2026-12-20 |
 | `docs/V2_AUDIT.md` | Phase 0 read-only audit of every subject, code reuse map and open decisions |
 | `docs/V2_REPORT.md` | Phase 2 shared bank/assembler/gate reports, CSC429 regression and test evidence |
 | `docs/archive/SUBJECT_PLAYBOOK_v1.md` | Archived v1 playbook, verbatim |
