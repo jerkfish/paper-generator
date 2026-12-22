@@ -95,6 +95,17 @@ def check_template(path: Path) -> dict:
     except Exception as error:
         result["problems"].append(f"invalid DOCX archive: {error}")
     cover = "\n".join(p.text for p in document.paragraphs[:25])
+    if not cover.strip():
+        try:
+            with zipfile.ZipFile(str(path)) as archive:
+                xml = archive.read("word/document.xml").decode(
+                    "utf-8", errors="replace")
+            cover = "\n".join(
+                html.unescape(text)
+                for text in re.findall(r"<w:t(?:\s[^>]*)?>(.*?)</w:t>",
+                                       xml, re.S))
+        except (KeyError, OSError, zipfile.BadZipFile):
+            cover = ""
     result["cover_text"] = " ".join(cover.split())[:500]
     if result["sections"] < 1:
         result["problems"].append("no document section")

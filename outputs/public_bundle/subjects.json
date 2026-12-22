@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-20T05:39:06Z",
+  "generated": "2026-12-22T15:39:06Z",
   "subjects": [
     {
       "code": "CSC402",
@@ -122,6 +122,21 @@
       }
     },
     {
+      "code": "MAT421",
+      "title": "Calculus I",
+      "status": "available",
+      "route": "mat421",
+      "available": true,
+      "type": "D",
+      "papers": 20,
+      "library_manifest": "/library/MAT421/manifest.json",
+      "routes": {
+        "home": "/mat421",
+        "library": "/mat421/library",
+        "generate": "/mat421/generate"
+      }
+    },
+    {
       "code": "CSC662",
       "title": "Computer Security",
       "status": "available",
@@ -189,17 +204,6 @@
       "title": "National Kesatria II",
       "status": "not_available",
       "route": "hbu121",
-      "available": false,
-      "type": "C",
-      "papers": 0,
-      "library_manifest": null,
-      "routes": null
-    },
-    {
-      "code": "MAT421",
-      "title": "Calculus I",
-      "status": "coming_soon",
-      "route": "mat421",
       "available": false,
       "type": "C",
       "papers": 0,
