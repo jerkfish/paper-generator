@@ -1,6 +1,6 @@
 # MAT421 — Gate B review (seeds 1–3)
 
-Status: **pending owner approval** (2026-12-22)
+Status: **approved by owner, 2026-12-22**
 
 Each seed has five real approved past-paper questions in the current printed role order Q1–Q5 (3 HOURS). Marks are printed from the source questions; totals are 95, 85 and 103 marks because the owner accepted papers that do not total 100 marks. Every seed uses five distinct source papers. All answers are **model_unofficial**.
 
@@ -27,4 +27,4 @@ Each seed has five real approved past-paper questions in the current printed rol
 
 ## Decision
 
-Gate B is **pending**. Seeds 4+ and V6 do not start until the owner reviews the three papers/schemes and records Gate B approval.
+Gate B is **approved** by the owner on 2026-12-22. Gate B approved after adopting the new standard HTML paper/scheme covers, applying 1.5 line spacing to paper questions and schemes, and removing marking points from schemes. Seeds 4+ and V6 may proceed.

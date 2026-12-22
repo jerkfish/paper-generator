@@ -35,7 +35,8 @@ def test_mat421_contract_and_lifecycle():
     assert state["stages"]["V2_bank"]["status"] == "done"
     assert state["gates"]["A"]["status"] == "approved"
     assert state["gates"]["A"]["by"] == "owner"
-    assert state["gates"]["B"]["status"] == "pending"
+    assert state["gates"]["B"]["status"] == "approved"
+    assert state["gates"]["B"]["by"] == "owner"
     assert state["gates"]["C"]["status"] == "pending"
     assert state["bank"]["questions"] == 136
     assert state["bank"]["approved"] == 136

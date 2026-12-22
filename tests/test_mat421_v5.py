@@ -149,15 +149,16 @@ def test_mat421_v5_seeds_and_gate_b_package():
     approval_path = review / "gate_b_approval.json"
     if approval_path.is_file():
         assert json.loads(approval_path.read_text(
-            encoding="utf-8")).get("status") == "pending"
+            encoding="utf-8")).get("status") == "approved"
     state = load_state(ROOT, "MAT421")
-    assert state["stages"]["V5_seeds_1_3"]["status"] == "in_progress"
+    assert state["stages"]["V5_seeds_1_3"]["status"] == "done"
     assert state["stages"]["V5_seeds_1_3"]["llm_cost_usd"] == 0.0
     assert state["stages"]["V5_seeds_1_3"]["human_approval"]["required"] is True
-    assert state["stages"]["V5_seeds_1_3"]["human_approval"]["approved"] is False
-    assert state["gates"]["B"]["status"] == "pending"
+    assert state["stages"]["V5_seeds_1_3"]["human_approval"]["approved"] is True
+    assert state["gates"]["B"]["status"] == "approved"
+    assert state["gates"]["B"]["by"] == "owner"
     assert state["gates"]["C"]["status"] == "pending"
-    assert "Gate B" in state["stop_reason"]
+    assert "V6" in state["stop_reason"] or "Gate C" in state["stop_reason"]
     assert state["llm_cost"]["total_usd"] == 0.422211
     assert plugin.topic_labels()["applied_integration"] == "APPINT"
     assert plugin.seed_cap() == 20

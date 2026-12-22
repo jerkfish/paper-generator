@@ -7,7 +7,7 @@
   "strategy": "recycle",
   "lifecycle_status": "in_progress",
   "created": "2026-12-21T14:02:44Z",
-  "updated": "2026-12-22T14:40:06Z",
+  "updated": "2026-12-22T15:02:49Z",
   "stages": {
     "pre_v0": {
       "status": "done",
@@ -156,8 +156,9 @@
       "notes": "V4 answers: 136/136 answered, 136 usable, all model_unofficial (no official MAT421 scheme); model deepseek-flash; cost $0.422211."
     },
     "V5_seeds_1_3": {
-      "status": "in_progress",
+      "status": "done",
       "evidence": [
+        "outputs/review/mat421_v2/gate_b_approval.json",
         "data/tracking/mat421/V4_REPORT.md",
         "data/tracking/mat421/V5_REPORT.md",
         "data/tracking/mat421/GATE_B_REPORT.md",
@@ -176,17 +177,15 @@
         "outputs/review/mat421_v2/seeds/seed_03/"
       ],
       "llm_cost_usd": 0.0,
-      "blockers": [
-        "Gate B owner approval pending for seeds 1-3."
-      ],
+      "blockers": [],
       "human_approval": {
         "required": true,
-        "approved": false,
-        "by": "",
-        "on": "",
-        "note": ""
+        "approved": true,
+        "by": "owner",
+        "on": "2026-12-22",
+        "note": "Gate B approved after adopting the new standard HTML paper/scheme covers, applying 1.5 line spacing to paper questions and schemes, and removing marking points from schemes."
       },
-      "notes": "Seeds 1-3 built: five recycled questions per seed in printed role order Q1-Q5 (Q1 functions/limits/continuity; Q2 differentiation; Q3 applications of differentiation; Q4 integration/FTC; Q5 applications of integration). Marks are printed from the source questions: seed 1 = 95, seed 2 = 85, seed 3 = 103; the owner accepted papers not totaling 100 marks on 2026-12-22. Each seed uses five distinct source papers; 15 unique questions across seeds 1-3 (no question or cluster reused in seeds 1-3). QA 0 problems each. Scheme marking points omitted and 1.5 line spacing applied to question papers and schemes; covers use the new standard HTML designs (coverpage_paper_v3.html / coverpage_scheme_v3.html). All answers are model_unofficial; V4 cost $0.422211. Feasibility: 17 distinct seeds without reuse and 20 seeds under reuse cap 4. Awaiting Gate B owner review."
+      "notes": "Seeds 1-3 built: five recycled questions per seed in printed role order Q1-Q5 (Q1 functions/limits/continuity; Q2 differentiation; Q3 applications of differentiation; Q4 integration/FTC; Q5 applications of integration). Marks are printed from the source questions: seed 1 = 95, seed 2 = 85, seed 3 = 103; the owner accepted papers not totaling 100 marks on 2026-12-22. Each seed uses five distinct source papers; 15 unique questions across seeds 1-3 (no question or cluster reused in seeds 1-3). QA 0 problems each. Scheme marking points omitted and 1.5 line spacing applied to question papers and schemes; covers use the new standard HTML designs (coverpage_paper_v3.html / coverpage_scheme_v3.html). All answers are model_unofficial; V4 cost $0.422211. Feasibility: 17 distinct seeds without reuse and 20 seeds under reuse cap 4. Owner Gate B approved; seeds 4+ and V6 may proceed."
     },
     "V6_library": {
       "status": "pending",
@@ -253,10 +252,11 @@
       ]
     },
     "B": {
-      "status": "pending",
-      "by": "",
-      "on": "",
+      "status": "approved",
+      "by": "owner",
+      "on": "2026-12-22",
       "evidence": [
+        "outputs/review/mat421_v2/gate_b_approval.json",
         "data/tracking/mat421/GATE_B_REPORT.md",
         "outputs/review/mat421_v2/GATE_B.md",
         "outputs/review/mat421_v2/index.html",
@@ -519,5 +519,5 @@
       "V8_close_out": 0.0
     }
   },
-  "stop_reason": "Gate B owner approval pending for seeds 1-3."
+  "stop_reason": "Gate B approved; V6 library next."
 }
