@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "subject": "ITT400",
+  "source_papers": [
+    "ITT400-2019-DEC",
+    "ITT400-2019-JUN"
+  ],
+  "sections": [
+    {
+      "key": "A",
+      "questions": 30,
+      "marks_per_slot": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "key": "B",
+      "questions": 6,
+      "marks_per_slot": [
+        7,
+        6,
+        6,
+        6,
+        8,
+        7
+      ]
+    },
+    {
+      "key": "C",
+      "questions": 3,
+      "marks_per_slot": [
+        10,
+        10,
+        10
+      ]
+    }
+  ],
+  "total_marks": 100,
+  "reuse_cap": 4,
+  "distinct_seeds_without_reuse": 4,
+  "feasible_seeds_with_cap": 16,
+  "plans_built_for_max_20": 16,
+  "library_size_policy": "min(20, feasible)",
+  "basis": "Exact printed-mark slots under reuse cap 4. Four seeds are possible without reusing any question; sixteen seeds are possible under the cap (limited by Part B mark-7 slots)."
+}

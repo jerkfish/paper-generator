@@ -1,0 +1,137 @@
+{
+  "schema_version": 3,
+  "subject": "MAT421",
+  "seed": 2,
+  "selection": "role_order_marks_ignored",
+  "reuse_cap": 4,
+  "asset_renumbering": "sequential",
+  "slots": [
+    {
+      "slot": "Q1",
+      "role": "Q1",
+      "part": "Q",
+      "question_no": 1,
+      "question_id": "MAT421-2021-AUG-Q1",
+      "marks": 13,
+      "source_paper": "MAT421-2021-AUG",
+      "topic_tags": [
+        "functions",
+        "limits_continuity"
+      ],
+      "assets": [],
+      "refs": [],
+      "duplicate_cluster": "MAT421-2021-AUG-Q1",
+      "content_hash": "4bfec1ed970e0e3af26e70a45f52a83fbb1893e550b15b7b036b4033cbbdd519",
+      "asset_labels": {}
+    },
+    {
+      "slot": "Q2",
+      "role": "Q2",
+      "part": "Q",
+      "question_no": 2,
+      "question_id": "MAT421-2024-JAN-Q2",
+      "marks": 15,
+      "source_paper": "MAT421-2024-JAN",
+      "topic_tags": [
+        "differentiation",
+        "implicit_logarithmic",
+        "transcendental"
+      ],
+      "assets": [],
+      "refs": [],
+      "duplicate_cluster": "MAT421-2024-JAN-Q2",
+      "content_hash": "b7085d21946936c5b33e01e521953dd9199f8bd112f40324241bf16e3ae45674",
+      "asset_labels": {}
+    },
+    {
+      "slot": "Q3",
+      "role": "Q3",
+      "part": "Q",
+      "question_no": 3,
+      "question_id": "MAT421-2026-JUL-Q3",
+      "marks": 28,
+      "source_paper": "MAT421-2026-JUL",
+      "topic_tags": [
+        "curve_sketching",
+        "functions"
+      ],
+      "assets": [
+        "A-MAT421-2026-JUL-Q3-F1"
+      ],
+      "refs": [
+        "Figure 1"
+      ],
+      "duplicate_cluster": "MAT421-2026-JUL-Q3",
+      "content_hash": "529451f163548f793e50091231531c4004965454b0b274bc779ed5115d316f05",
+      "asset_labels": {
+        "A-MAT421-2026-JUL-Q3-F1": {
+          "old": "Figure 1",
+          "new": "Figure 1"
+        }
+      }
+    },
+    {
+      "slot": "Q4",
+      "role": "Q4",
+      "part": "Q",
+      "question_no": 4,
+      "question_id": "MAT421-2014-DEC-Q4",
+      "marks": 15,
+      "source_paper": "MAT421-2014-DEC",
+      "topic_tags": [
+        "integration",
+        "transcendental"
+      ],
+      "assets": [],
+      "refs": [],
+      "duplicate_cluster": "MAT421-2014-DEC-Q4",
+      "content_hash": "63580d633f4829574fc970503baf343ef04b6e68d04fe0f1ab3334e8d6f62759",
+      "asset_labels": {}
+    },
+    {
+      "slot": "Q5",
+      "role": "Q5",
+      "part": "Q",
+      "question_no": 5,
+      "question_id": "MAT421-2016-JUN-Q5",
+      "marks": 14,
+      "source_paper": "MAT421-2016-JUN",
+      "topic_tags": [
+        "applied_integration"
+      ],
+      "assets": [
+        "A-MAT421-2016-JUN-Q5-F1"
+      ],
+      "refs": [
+        "Figure 1"
+      ],
+      "duplicate_cluster": "MAT421-2016-JUN-Q5",
+      "content_hash": "9b45555c1e14051c984bb069597ac94ab0f1a4732f572444b4f3b722728e7359",
+      "asset_labels": {
+        "A-MAT421-2016-JUN-Q5-F1": {
+          "old": "Figure 1",
+          "new": "Figure 2"
+        }
+      }
+    }
+  ],
+  "total_marks": 85,
+  "distinct_papers": 5,
+  "topic_coverage": [
+    "applied_integration",
+    "curve_sketching",
+    "differentiation",
+    "functions",
+    "implicit_logarithmic",
+    "integration",
+    "limits_continuity",
+    "transcendental"
+  ],
+  "sources": [
+    "MAT421-2014-DEC",
+    "MAT421-2016-JUN",
+    "MAT421-2021-AUG",
+    "MAT421-2024-JAN",
+    "MAT421-2026-JUL"
+  ]
+}
