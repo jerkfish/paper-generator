@@ -45,7 +45,7 @@ def test_mat421_contract_and_lifecycle():
     assert any("not total 100 marks" in item["item"]
                for item in state["unsure"])
     assert len(state["parser_provenance"]) == 22
-    assert state["llm_cost"]["total_usd"] == 0.0
+    assert abs(state["llm_cost"]["total_usd"] - 0.422211) < 1e-9
 
 
 def test_mat421_parser_helpers():

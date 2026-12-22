@@ -7,7 +7,7 @@
   "strategy": "recycle",
   "lifecycle_status": "in_progress",
   "created": "2026-12-21T14:02:44Z",
-  "updated": "2026-12-22T08:11:15Z",
+  "updated": "2026-12-22T09:50:09Z",
   "stages": {
     "pre_v0": {
       "status": "done",
@@ -113,8 +113,16 @@
       "notes": "V2 bank built 2026-12-21 from 22 MinerU dossiers: 136 questions; 2142 marks; 33 assets; 33 references (0 unresolved); 0 exact duplicate clusters; 105 near-duplicate pairs. Owner round 1 review applied: 106 approved, 30 needs_fix with owner HTML recreations; subsequent owner rounds approved the remaining recreations on 2026-12-22. Gate A approved: 136/136 questions approved, 0 needs_fix, 0 rejected. Owner accepted non-100-mark papers."
     },
     "V3_format": {
-      "status": "pending",
-      "evidence": [],
+      "status": "done",
+      "evidence": [
+        "data/tracking/mat421/format_profile.json",
+        "data/tracking/mat421/template_check.json",
+        "data/tracking/mat421/feasibility.json",
+        "data/tracking/mat421/templates_preview/paper_template_page_1.png",
+        "data/tracking/mat421/templates_preview/scheme_template_page_1.png",
+        "data/reference/MAT421/MAT421 TEMPLATE.docx",
+        "data/reference/MAT421/MAT421 SCHEME.docx"
+      ],
       "llm_cost_usd": 0.0,
       "blockers": [],
       "human_approval": {
@@ -124,12 +132,19 @@
         "on": "",
         "note": ""
       },
-      "notes": ""
+      "notes": "V3 current format from MAT421-2026-JUL, MAT421-2026-FEB and MAT421-2025-JUL: five questions in printed role order Q1-Q5, 3 HOURS, marks printed from source questions and not a selection constraint. Owner decision 2026-12-22 accepted papers not totaling 100 marks. Paper and scheme templates derived from standard UTM covers. Feasibility: 17 distinct seeds without reuse; 20 feasible with reuse cap 4."
     },
     "V4_answers": {
-      "status": "pending",
-      "evidence": [],
-      "llm_cost_usd": 0.0,
+      "status": "done",
+      "evidence": [
+        "data/tracking/mat421/bank/answers.json",
+        "data/tracking/mat421/bank/answers_report.json",
+        "data/tracking/mat421/V4_REPORT.md",
+        "data/tracking/mat421/answers/cost_ledger.json",
+        "data/tracking/mat421/answers/raw/",
+        "data/tracking/mat421/answer_sample_review.md"
+      ],
+      "llm_cost_usd": 0.422211,
       "blockers": [],
       "human_approval": {
         "required": false,
@@ -138,21 +153,40 @@
         "on": "",
         "note": ""
       },
-      "notes": ""
+      "notes": "V4 answers: 136/136 answered, 136 usable, all model_unofficial (no official MAT421 scheme); model deepseek-flash; cost $0.422211."
     },
     "V5_seeds_1_3": {
-      "status": "pending",
-      "evidence": [],
+      "status": "in_progress",
+      "evidence": [
+        "data/tracking/mat421/V4_REPORT.md",
+        "data/tracking/mat421/V5_REPORT.md",
+        "data/tracking/mat421/GATE_B_REPORT.md",
+        "data/tracking/mat421/feasibility.json",
+        "data/tracking/mat421/format_profile.json",
+        "data/tracking/mat421/build_summary.json",
+        "data/tracking/mat421/answer_sample_review.md",
+        "data/tracking/mat421/bank/plans/seed_01.json",
+        "data/tracking/mat421/bank/plans/seed_02.json",
+        "data/tracking/mat421/bank/plans/seed_03.json",
+        "data/tracking/mat421/diagrams/scheme/",
+        "outputs/review/mat421_v2/GATE_B.md",
+        "outputs/review/mat421_v2/index.html",
+        "outputs/review/mat421_v2/seeds/seed_01/",
+        "outputs/review/mat421_v2/seeds/seed_02/",
+        "outputs/review/mat421_v2/seeds/seed_03/"
+      ],
       "llm_cost_usd": 0.0,
-      "blockers": [],
+      "blockers": [
+        "Gate B owner approval pending for seeds 1-3."
+      ],
       "human_approval": {
-        "required": false,
+        "required": true,
         "approved": false,
         "by": "",
         "on": "",
         "note": ""
       },
-      "notes": ""
+      "notes": "Seeds 1-3 built: five recycled questions per seed in printed role order Q1-Q5 (Q1 functions/limits/continuity; Q2 differentiation; Q3 applications of differentiation; Q4 integration/FTC; Q5 applications of integration). Marks are printed from the source questions: seed 1 = 95, seed 2 = 85, seed 3 = 103; the owner accepted papers not totaling 100 marks on 2026-12-22. Each seed uses five distinct source papers; 15 unique questions across seeds 1-3 (no question or cluster reused in seeds 1-3). QA 0 problems each. All answers are model_unofficial; V4 cost $0.422211. Feasibility: 17 distinct seeds without reuse and 20 seeds under reuse cap 4. Awaiting Gate B owner review."
     },
     "V6_library": {
       "status": "pending",
@@ -222,7 +256,17 @@
       "status": "pending",
       "by": "",
       "on": "",
-      "evidence": []
+      "evidence": [
+        "data/tracking/mat421/GATE_B_REPORT.md",
+        "outputs/review/mat421_v2/GATE_B.md",
+        "outputs/review/mat421_v2/index.html",
+        "outputs/review/mat421_v2/seeds/seed_01/paper.pdf",
+        "outputs/review/mat421_v2/seeds/seed_01/scheme.pdf",
+        "outputs/review/mat421_v2/seeds/seed_02/paper.pdf",
+        "outputs/review/mat421_v2/seeds/seed_02/scheme.pdf",
+        "outputs/review/mat421_v2/seeds/seed_03/paper.pdf",
+        "outputs/review/mat421_v2/seeds/seed_03/scheme.pdf"
+      ]
     },
     "C": {
       "status": "pending",
@@ -242,7 +286,7 @@
   "answers": {
     "official": 0,
     "solver_verified": 0,
-    "model_unofficial": 0,
+    "model_unofficial": 136,
     "human_checked": 0
   },
   "unsure": [
@@ -461,19 +505,19 @@
   ],
   "llm_cost": {
     "currency": "USD",
-    "total_usd": 0.0,
+    "total_usd": 0.422211,
     "by_stage": {
       "pre_v0": 0.0,
       "V0_intake": 0.0,
       "V1_extract": 0.0,
       "V2_bank": 0.0,
       "V3_format": 0.0,
-      "V4_answers": 0.0,
+      "V4_answers": 0.422211,
       "V5_seeds_1_3": 0.0,
       "V6_library": 0.0,
       "V7_publish": 0.0,
       "V8_close_out": 0.0
     }
   },
-  "stop_reason": "Gate A approved; V3 format next."
+  "stop_reason": "Gate B owner approval pending for seeds 1-3."
 }
