@@ -100,15 +100,16 @@ def _seed_rows() -> list[dict]:
                 _docx_text(scheme_docx) if scheme_docx.is_file() else "")
             for required in (
                     "CALCULUS I", "MAT421", "JULY 2026", "3 HOURS",
-                    "MARKING SCHEME"):
+                    "MARKING SCHEME", "MARKING SCHEME NOTES"):
                 if required not in combined:
                     problems.append(f"scheme cover missing: {required}")
             if f"consists of {scheme_pages} printed pages" not in scheme_text:
                 problems.append("scheme page count does not match cover")
-            for marker in ("QUESTION 1", "QUESTION 5", "model_unofficial",
-                           "Marking points"):
+            for marker in ("QUESTION 1", "QUESTION 5", "model_unofficial"):
                 if marker not in scheme_text:
                     problems.append(f"scheme PDF missing: {marker}")
+            if "Marking points" in scheme_text:
+                problems.append("scheme PDF still contains marking points")
         else:
             problems.append("scheme.pdf is missing")
         rows.append({
@@ -178,9 +179,10 @@ def _write_answer_sample() -> None:
         "a human-checked answer bank and no official MAT421 scheme exists).",
         "",
         "Sample inspected for correctness, calculation accuracy and "
-        "presentation (OMML equations, GFM tables, Mermaid diagrams, marking "
-        "points). The rendered schemes for the samples below were visually "
-        "checked during V5 seed preparation:",
+        "presentation (OMML equations, GFM tables, Mermaid diagrams). The "
+        "rendered schemes for the samples below were visually checked during "
+        "V5 seed preparation (V5 schemes render worked answers only, with "
+        "the marking-points list omitted and 1.5 line spacing):",
         "",
         "| Question | Topic / marks | Check |",
         "|---|---|---|",
@@ -192,11 +194,14 @@ def _write_answer_sample() -> None:
         "Automated checks over all 136 answer objects:",
         "",
         "- 136/136 approved questions answered; 136/136 usable.",
+        "- Marking-point totals in the V4 answer metadata are validated "
+        "against printed marks but are not rendered in the V5 schemes.",
         "- 0 validation errors blocking use; 9 answers had the model's "
         "marking-point total normalized by deterministic part allocation "
         "(recorded in `answers_report.json`).",
         "- Every selected question in seeds 1-3 has labels matching the "
-        "printed parts and marking points summing to its printed total.",
+        "printed parts and answer metadata marking points summing to its "
+        "printed total.",
         f"- {mermaid_answers} answer subparts include Mermaid diagrams; "
         f"{table_answers} answer subparts include GFM tables.",
         "- V4 cost: "
@@ -255,7 +260,10 @@ def _update_lifecycle(summary: dict, approval: dict) -> None:
         "accepted papers not totaling 100 marks on 2026-12-22. Each seed "
         "uses five distinct source papers; 15 unique questions across seeds "
         "1-3 (no question or cluster reused in seeds 1-3). QA 0 problems "
-        "each. All answers are model_unofficial; V4 cost $0.422211. "
+        "each. Scheme marking points omitted and 1.5 line spacing applied "
+        "to question papers and schemes; covers use the new standard HTML "
+        "designs (coverpage_paper_v3.html / coverpage_scheme_v3.html). All "
+        "answers are model_unofficial; V4 cost $0.422211. "
         "Feasibility: "
         f"{summary['feasibility']['distinct_seeds_without_reuse']} distinct "
         "seeds without reuse and "
@@ -450,11 +458,13 @@ def build() -> dict:
         f"planner built {feasibility_summary['plans_built_for_max_20']} "
         "plans for max 20.",
         "- Every seed uses five distinct source papers.",
-        "- Paper and scheme covers derive from the standard UTM templates; "
+        "- Paper and scheme covers use the new standard HTML cover designs "
+        "(`data/reference/MAT421/coverpage_paper_v3.html`, "
+        "`coverpage_scheme_v3.html`) mirrored into the MAT421 DOCX templates; "
         "question maths use native Word OMML equations; scheme answers use "
         "OMML display maths, GFM tables and rendered Mermaid diagrams; "
-        "all seed PDFs were checked for raw markup, appendix contamination "
-        "and right-edge overflow.",
+        "scheme marking points are omitted; all seed PDFs were checked for "
+        "raw markup, appendix contamination and right-edge overflow.",
         "",
         "## Seed composition",
         "",
@@ -489,7 +499,7 @@ def build() -> dict:
         "- Gate B review: `outputs/review/mat421_v2/index.html`, "
         "`outputs/review/mat421_v2/GATE_B.md`",
         "- Line spacing: **1.5** for question text and marks lines in the "
-        "question papers.",
+        "question papers and for scheme body text.",
         "",
         ("Gate B is **approved** by the owner on " + approval_on
          + (f" — {approval_note}" if approval_note else "")
@@ -541,8 +551,9 @@ def build() -> dict:
         "filter is applied (owner decision 2026-12-22 accepting non-100-mark "
         "papers).",
         "- All selected questions are approved; all answers usable and "
-        "labelled `model_unofficial`; marking points sum to each question's "
-        "printed marks; every printed part has a matching answer label.",
+        "labelled `model_unofficial`; every printed part has a matching "
+        "answer label; V4 answer metadata validates against each question's "
+        "printed marks (marking points are not rendered in schemes).",
         "- Composition roles: " + "; ".join(
             f"{role} = {title}" for role, title in
             (format_profile.get("slot_roles") or {}).items()) + ".",
@@ -550,17 +561,18 @@ def build() -> dict:
         "where an approved recreation bakes its original label into the "
         "image, labels are preserved across the seed (seed 3) so the image "
         "and question reference match; other seeds renumber sequentially.",
-        "- Paper and scheme templates: `data/reference/MAT421/MAT421 "
-        "TEMPLATE.docx`, `data/reference/MAT421/MAT421 SCHEME.docx` (derived "
-        "from the standard UTM cover and marking-scheme templates; standard "
-        "scheme cover patched, not bespoke).",
+        "- Paper and scheme covers use the new standard HTML cover designs "
+        "(`data/reference/MAT421/coverpage_paper_v3.html` and "
+        "`coverpage_scheme_v3.html`) mirrored into `MAT421 TEMPLATE.docx` "
+        "and `MAT421 SCHEME.docx`.",
         "- Feasibility: "
         f"{feasibility_summary['distinct_seeds_without_reuse']} distinct "
         "seeds without reuse; "
         f"{feasibility_summary['feasible_seeds_with_cap']} seeds under reuse "
         "cap 4 (V6 Library size min(20, feasible)).",
-        "- Line spacing: all question text and marks lines use **1.5** line "
-        "spacing.",
+        "- Line spacing: **1.5** for all paper question text and marks "
+        "lines and for all scheme body text (including table cells).",
+        "- Scheme pages omit the marking-points list per owner instruction.",
         "- Raw-markup / appendix QA: no `$$`, LaTeX commands, markdown "
         "markers, appendix headings or right-edge overflow in any seed PDF.",
         "",
@@ -627,7 +639,9 @@ def build() -> dict:
          "<p>Gate B: <b>pending owner approval</b>. Seeds 4+ and V6 are "
          "blocked until Gate B is approved.</p>")
         + "<p>Line spacing: <b>1.5</b> for question text and marks lines "
-        "in the question papers.</p>"
+        "in the question papers and for scheme body text. Scheme marking "
+        "points are omitted.</p><p>Covers: new standard HTML designs "
+        "(paper and scheme).</p>"
         "<p><a href='GATE_B.md'>Gate B markdown report</a></p>"
         "</body></html>",
         encoding="utf-8")

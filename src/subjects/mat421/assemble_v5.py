@@ -427,6 +427,7 @@ def _add_asset(doc, asset: dict, info: dict, *,
     p.alignment = WD_ALIGN_PARAGRAPH.CENTER
     p.paragraph_format.space_before = Pt(5)
     p.paragraph_format.space_after = Pt(2)
+    p.paragraph_format.line_spacing = 1.5
     p.paragraph_format.keep_with_next = bool(caption)
     if height_cm:
         p.add_run().add_picture(str(path), width=Cm(width_cm),
@@ -438,6 +439,7 @@ def _add_asset(doc, asset: dict, info: dict, *,
         cap.alignment = WD_ALIGN_PARAGRAPH.CENTER
         cap.paragraph_format.space_before = Pt(0)
         cap.paragraph_format.space_after = Pt(6)
+        cap.paragraph_format.line_spacing = 1.5
         cap.paragraph_format.keep_together = True
         run = cap.add_run(caption)
         _set_run_font(run, 8.5, italic=True)
@@ -979,7 +981,7 @@ def _add_markdown_table(doc, headers: list[str], rows: list[list[str]],
             paragraph = cell.paragraphs[0]
             paragraph.paragraph_format.space_before = Pt(0)
             paragraph.paragraph_format.space_after = Pt(0)
-            paragraph.paragraph_format.line_spacing = 1.0
+            paragraph.paragraph_format.line_spacing = 1.5
             run = paragraph.add_run(str(value))
             _set_run_font(run, size, bold=header)
 
@@ -1000,7 +1002,7 @@ def _add_markdown_table(doc, headers: list[str], rows: list[list[str]],
     spacer = doc.add_paragraph()
     spacer.paragraph_format.space_before = Pt(0)
     spacer.paragraph_format.space_after = Pt(2)
-    spacer.paragraph_format.line_spacing = Pt(2)
+    spacer.paragraph_format.line_spacing = 1.5
 
 
 def _add_code_block(doc, lines: list[str]) -> None:
@@ -1009,7 +1011,7 @@ def _add_code_block(doc, lines: list[str]) -> None:
         p.paragraph_format.left_indent = Cm(0.7)
         p.paragraph_format.space_before = Pt(0)
         p.paragraph_format.space_after = Pt(0)
-        p.paragraph_format.line_spacing = 1.05
+        p.paragraph_format.line_spacing = 1.5
         run = p.add_run(str(line))
         run.font.name = "Consolas"
         _set_run_font(run, 8.5)
@@ -1033,6 +1035,7 @@ def _add_diagram(doc, path: Path, caption: str) -> None:
     p.alignment = WD_ALIGN_PARAGRAPH.CENTER
     p.paragraph_format.space_before = Pt(4)
     p.paragraph_format.space_after = Pt(2)
+    p.paragraph_format.line_spacing = 1.5
     if height_cm:
         p.add_run().add_picture(str(path), width=Cm(width_cm),
                                 height=Cm(height_cm))
@@ -1042,6 +1045,7 @@ def _add_diagram(doc, path: Path, caption: str) -> None:
     cap.alignment = WD_ALIGN_PARAGRAPH.CENTER
     cap.paragraph_format.space_before = Pt(0)
     cap.paragraph_format.space_after = Pt(6)
+    cap.paragraph_format.line_spacing = 1.5
     cap.paragraph_format.keep_together = True
     run = cap.add_run(caption)
     _set_run_font(run, 8.0, italic=True)
@@ -1070,6 +1074,7 @@ def _add_md_paragraph(doc, text: str, cache: Path, key: str,
     paragraph.paragraph_format.left_indent = Cm(indent)
     paragraph.paragraph_format.space_before = Pt(3 if heading else 0)
     paragraph.paragraph_format.space_after = Pt(0)
+    paragraph.paragraph_format.line_spacing = 1.5
     if heading or str(text).rstrip().endswith(":"):
         paragraph.paragraph_format.keep_with_next = True
     if bullet:
@@ -1085,7 +1090,7 @@ def _add_md_paragraph(doc, text: str, cache: Path, key: str,
 def _add_display_math(doc, latex: str, cache: Path, key: str,
                       size: float = 9.6) -> None:
     _render_display_block(doc, latex, cache, key, size=size,
-                          line_spacing=1.1)
+                          line_spacing=1.5)
 
 
 def _add_markdown_answer(doc, text: str, cache: Path, key: str,
@@ -1099,6 +1104,7 @@ def _add_markdown_answer(doc, text: str, cache: Path, key: str,
         label_p.paragraph_format.left_indent = Cm(0.4)
         label_p.paragraph_format.space_before = Pt(3)
         label_p.paragraph_format.space_after = Pt(0)
+        label_p.paragraph_format.line_spacing = 1.5
         label_p.paragraph_format.keep_with_next = True
         run = label_p.add_run(f"{label})")
         _set_run_font(run, 10, bold=True)
@@ -1245,11 +1251,15 @@ def _add_scheme_question(doc, question: dict, number: int, cache: Path,
     heading = doc.add_paragraph()
     heading.paragraph_format.space_before = Pt(8)
     heading.paragraph_format.space_after = Pt(1)
+    heading.paragraph_format.line_spacing = 1.5
     heading.paragraph_format.keep_with_next = True
+    if number == 1:
+        heading.paragraph_format.page_break_before = True
     run = heading.add_run(f"QUESTION {number}")
     _set_run_font(run, 11, bold=True)
     source = doc.add_paragraph()
     source.paragraph_format.space_after = Pt(2)
+    source.paragraph_format.line_spacing = 1.5
     run = source.add_run(
         f"Source: {question.get('source_paper')}  |  "
         f"{question.get('marks')} marks  |  model_unofficial")
@@ -1265,27 +1275,6 @@ def _add_scheme_question(doc, question: dict, number: int, cache: Path,
             f"{question['id']}:{label}", label=label,
             diagram_paths=diagram_paths)
         _marks(doc, int(part.get("marks") or 0))
-    points = answer.get("marking_points") or []
-    if points:
-        p = doc.add_paragraph()
-        p.paragraph_format.space_before = Pt(2)
-        p.paragraph_format.space_after = Pt(0)
-        p.paragraph_format.keep_with_next = True
-        run = p.add_run(
-            "Marking points"
-            + (" (part allocation)" if answer.get("marking_points_source")
-               == "part_allocation" else "") + ":")
-        _set_run_font(run, 8.8, bold=True)
-        for point in points:
-            bp = doc.add_paragraph()
-            bp.paragraph_format.left_indent = Cm(0.55)
-            bp.paragraph_format.space_before = Pt(0)
-            bp.paragraph_format.space_after = Pt(0)
-            bp.paragraph_format.keep_together = True
-            run = bp.add_run("• ")
-            _set_run_font(run, 8.6)
-            _add_rich_text(bp, _md_clean(str(point)), cache,
-                           f"{question['id']}:mp", size=8.6)
 
 
 def build_scheme(plan: dict, out_dir: Path) -> Path:
@@ -1304,13 +1293,18 @@ def build_scheme(plan: dict, out_dir: Path) -> Path:
 
 
 def _set_page_count(path: Path, marker: str, pages: int) -> bool:
+    """Update the printed page count in body text, including VML text boxes."""
     document = docx.Document(str(path))
     changed = False
-    for paragraph in document.paragraphs:
-        if marker in paragraph.text:
-            paragraph.text = f"{marker} {pages} printed pages"
+    for node in document.element.body.iter(qn("w:t")):
+        text = node.text or ""
+        if marker not in text:
+            continue
+        updated = re.sub(r"\b\d+\s+printed pages\b",
+                         f"{pages} printed pages", text)
+        if updated != text:
+            node.text = updated
             changed = True
-            break
     if changed:
         document.save(str(path))
     return changed
@@ -1448,8 +1442,6 @@ def qa_seed(plan: dict, out_dir: Path) -> dict:
         body = (paragraphs[start:] if start is not None else [])
         unspaced = [paragraph.text.strip()[:60] for paragraph in body
                     if paragraph.text.strip()
-                    and not re.match(r"^(?:Figure|Table)\s+\d+\b",
-                                     paragraph.text.strip())
                     and paragraph.paragraph_format.line_spacing != 1.5]
         if unspaced:
             problems.append("question paragraphs without 1.5 line spacing: "
@@ -1461,14 +1453,33 @@ def qa_seed(plan: dict, out_dir: Path) -> dict:
         for marker in ("CALCULUS I", "MAT421"):
             if marker not in scheme_all:
                 problems.append(f"scheme is missing: {marker}")
-        for marker in ("QUESTION 1", "QUESTION 5", "model_unofficial",
-                       "Marking points"):
+        for marker in ("QUESTION 1", "QUESTION 5", "model_unofficial"):
             if marker not in scheme_paras:
                 problems.append(f"scheme is missing: {marker}")
+        if "Marking points" in scheme_all:
+            problems.append("scheme still contains marking points")
         for forbidden in FORBIDDEN:
             if forbidden in scheme_all:
                 problems.append(
                     f"scheme contains forbidden token: {forbidden}")
+        paragraphs = document.paragraphs
+        start = next((index for index, paragraph in enumerate(paragraphs)
+                      if paragraph.text.strip() == "QUESTION 1"), None)
+        body = paragraphs[start:] if start is not None else []
+        unspaced = [paragraph.text.strip()[:60] for paragraph in body
+                    if paragraph.text.strip()
+                    and paragraph.paragraph_format.line_spacing != 1.5]
+        for table in document.tables:
+            for row in table.rows:
+                for cell in row.cells:
+                    for paragraph in cell.paragraphs:
+                        if paragraph.text.strip() and (
+                                paragraph.paragraph_format.line_spacing
+                                != 1.5):
+                            unspaced.append(paragraph.text.strip()[:60])
+        if unspaced:
+            problems.append("scheme paragraphs without 1.5 line spacing: "
+                            + "; ".join(unspaced[:5]))
     if (out_dir / "paper.pdf").is_file():
         paper_pdf = out_dir / "paper.pdf"
         paper_pages = len(pymupdf.open(str(paper_pdf)))
@@ -1489,9 +1500,11 @@ def qa_seed(plan: dict, out_dir: Path) -> dict:
         scheme_pages = len(pymupdf.open(str(scheme_pdf)))
         pdf_text = _pdf_text(scheme_pdf)
         for marker in ("CALCULUS I", "MAT421", "MARKING SCHEME",
-                       "model_unofficial"):
+                       "MARKING SCHEME NOTES", "model_unofficial"):
             if marker not in pdf_text:
                 problems.append(f"scheme PDF is missing: {marker}")
+        if "Marking points" in pdf_text:
+            problems.append("scheme PDF still contains marking points")
         if f"consists of {scheme_pages} printed pages" not in pdf_text:
             problems.append("scheme cover page count does not match PDF")
         for raw in ("$$", "\\frac", "\\begin", "\\end{", "\\operatorname",

@@ -196,11 +196,11 @@ def template_check() -> dict:
         "scheme": scheme,
         "format_profile": str(FORMAT),
         "notes": (
-            "Paper cover is derived from UTM_STANDARD_COVERv2.docx with "
-            "CALCULUS I, MAT421, July 2026, five questions and 3 HOURS. "
-            "Scheme cover is derived from UTM_STANDARD_MARKING_SCHEME.docx "
-            "with MAT421 fields and notes; all answers remain "
-            "model_unofficial."),
+            "Paper and scheme covers use the owner-supplied new standard HTML "
+            "cover pages (coverpage_paper_v3.html and coverpage_scheme_v3.html) "
+            "mirrored into native Word templates: CALCULUS I, MAT421, July "
+            "2026, five questions, 3 HOURS, and the MAT421 marking-scheme "
+            "notes; all answers remain model_unofficial."),
         "problems": problems,
     }
     CHECK.parent.mkdir(parents=True, exist_ok=True)

@@ -162,3 +162,60 @@ def test_mat421_v5_seeds_and_gate_b_package():
     assert plugin.topic_labels()["applied_integration"] == "APPINT"
     assert plugin.seed_cap() == 20
     assert plugin.library_seeds() == list(range(1, 21))
+
+def test_mat421_new_standard_covers_and_scheme_format():
+    import docx
+    from src.subjects.mat421.assemble_v5 import _docx_text
+
+    reference = ROOT / "data" / "reference" / "MAT421"
+    paper_html = reference / "coverpage_paper_v3.html"
+    scheme_html = reference / "coverpage_scheme_v3.html"
+    assert paper_html.is_file()
+    assert scheme_html.is_file()
+    assert "FINAL EXAMINATION" in paper_html.read_text(encoding="utf-8")
+    assert "MARKING SCHEME" in scheme_html.read_text(encoding="utf-8")
+    for name in ("MAT421 TEMPLATE.docx", "MAT421 SCHEME.docx"):
+        assert (reference / name).is_file()
+    template_check = json.loads(
+        (ROOT / "data" / "tracking" / "mat421" /
+         "template_check.json").read_text(encoding="utf-8"))
+    assert template_check["problems"] == []
+    review = ROOT / "outputs" / "review" / "mat421_v2"
+    for seed in (1, 2, 3):
+        root = review / "seeds" / f"seed_{seed:02d}"
+        paper_path = root / "paper.docx"
+        scheme_path = root / "scheme.docx"
+        paper_text = _docx_text(paper_path)
+        scheme_text = _docx_text(scheme_path)
+        for marker in ("INSTRUCTIONS TO CANDIDATES", "DO NOT TURN THIS PAGE",
+                       "This examination paper consists of",
+                       "consists of", "printed pages"):
+            assert marker in paper_text, (seed, marker)
+        for marker in ("MARKING SCHEME NOTES", "FOR MARKERS' USE ONLY",
+                       "This marking scheme consists of"):
+            assert marker in scheme_text, (seed, marker)
+        assert "Marking points" not in scheme_text
+        paper = docx.Document(str(paper_path))
+        paragraphs = paper.paragraphs
+        start = next(index for index, paragraph in enumerate(paragraphs)
+                     if paragraph.text.strip() == "QUESTION 1")
+        for paragraph in paragraphs[start:]:
+            if paragraph.text.strip():
+                assert paragraph.paragraph_format.line_spacing == 1.5, (
+                    seed, paragraph.text[:60])
+        scheme = docx.Document(str(scheme_path))
+        paragraphs = scheme.paragraphs
+        start = next(index for index, paragraph in enumerate(paragraphs)
+                     if paragraph.text.strip() == "QUESTION 1")
+        for paragraph in paragraphs[start:]:
+            if paragraph.text.strip():
+                assert paragraph.paragraph_format.line_spacing == 1.5, (
+                    seed, paragraph.text[:60])
+        for table in scheme.tables:
+            for row in table.rows:
+                for cell in row.cells:
+                    for paragraph in cell.paragraphs:
+                        if paragraph.text.strip():
+                            assert paragraph.paragraph_format.line_spacing == 1.5, (
+                                seed, paragraph.text[:60])
+
