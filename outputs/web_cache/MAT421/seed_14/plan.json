@@ -1,0 +1,135 @@
+{
+  "schema_version": 3,
+  "subject": "MAT421",
+  "seed": 14,
+  "selection": "role_order_marks_ignored",
+  "reuse_cap": 4,
+  "asset_renumbering": "sequential",
+  "slots": [
+    {
+      "slot": "Q1",
+      "role": "Q1",
+      "part": "Q",
+      "question_no": 1,
+      "question_id": "MAT421-2025-FEB-Q1",
+      "marks": 22,
+      "source_paper": "MAT421-2025-FEB",
+      "topic_tags": [
+        "functions"
+      ],
+      "assets": [],
+      "refs": [],
+      "duplicate_cluster": "MAT421-2025-FEB-Q1",
+      "content_hash": "399f452d27c58568466625731e14bfb77dc84f17523e35ead0a403462e9b0121",
+      "asset_labels": {}
+    },
+    {
+      "slot": "Q2",
+      "role": "Q2",
+      "part": "Q",
+      "question_no": 2,
+      "question_id": "MAT421-2017-JUL-Q2",
+      "marks": 17,
+      "source_paper": "MAT421-2017-JUL",
+      "topic_tags": [
+        "differentiation"
+      ],
+      "assets": [],
+      "refs": [],
+      "duplicate_cluster": "MAT421-2017-JUL-Q2",
+      "content_hash": "a7358245775edbcfd5e9062be77fb3a1a21adb112bdd61c35dbe42b7c829da62",
+      "asset_labels": {}
+    },
+    {
+      "slot": "Q3",
+      "role": "Q3",
+      "part": "Q",
+      "question_no": 3,
+      "question_id": "MAT421-2023-JUL-Q3",
+      "marks": 28,
+      "source_paper": "MAT421-2023-JUL",
+      "topic_tags": [
+        "curve_sketching"
+      ],
+      "assets": [
+        "A-MAT421-2023-JUL-Q3-F1",
+        "A-MAT421-2023-JUL-Q3-F2"
+      ],
+      "refs": [
+        "Figure 1",
+        "Figure 2"
+      ],
+      "duplicate_cluster": "MAT421-2023-JUL-Q3",
+      "content_hash": "91de7cbbc7dfe3d700411ae981f852708ea88bc003cda61d10cd410549a5e204",
+      "asset_labels": {
+        "A-MAT421-2023-JUL-Q3-F1": {
+          "old": "Figure 1",
+          "new": "Figure 1"
+        },
+        "A-MAT421-2023-JUL-Q3-F2": {
+          "old": "Figure 2",
+          "new": "Figure 2"
+        }
+      }
+    },
+    {
+      "slot": "Q4",
+      "role": "Q4",
+      "part": "Q",
+      "question_no": 4,
+      "question_id": "MAT421-2026-JUL-Q4",
+      "marks": 21,
+      "source_paper": "MAT421-2026-JUL",
+      "topic_tags": [
+        "integration"
+      ],
+      "assets": [],
+      "refs": [],
+      "duplicate_cluster": "MAT421-2026-JUL-Q4",
+      "content_hash": "eb7ba2fa63218ed08438b1b6f6184f7815605a9a0b9b780f78c3155f67fd57b2",
+      "asset_labels": {}
+    },
+    {
+      "slot": "Q5",
+      "role": "Q5",
+      "part": "Q",
+      "question_no": 5,
+      "question_id": "MAT421-2023-FEB-Q5",
+      "marks": 14,
+      "source_paper": "MAT421-2023-FEB",
+      "topic_tags": [
+        "transcendental"
+      ],
+      "assets": [
+        "A-MAT421-2023-FEB-Q5-F1"
+      ],
+      "refs": [
+        "Figure 2"
+      ],
+      "duplicate_cluster": "MAT421-2023-FEB-Q5",
+      "content_hash": "7948a1f844b79bee8422cf79aaa635d84f4506b5fb55efae52dd518b44c21cbf",
+      "asset_labels": {
+        "A-MAT421-2023-FEB-Q5-F1": {
+          "old": "Figure 2",
+          "new": "Figure 3"
+        }
+      }
+    }
+  ],
+  "total_marks": 102,
+  "distinct_papers": 5,
+  "topic_coverage": [
+    "curve_sketching",
+    "differentiation",
+    "functions",
+    "integration",
+    "transcendental"
+  ],
+  "sources": [
+    "MAT421-2017-JUL",
+    "MAT421-2023-FEB",
+    "MAT421-2023-JUL",
+    "MAT421-2025-FEB",
+    "MAT421-2026-JUL"
+  ]
+}

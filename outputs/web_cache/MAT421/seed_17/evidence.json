@@ -1,0 +1,144 @@
+{
+  "plan": {
+    "schema_version": 3,
+    "subject": "MAT421",
+    "seed": 17,
+    "selection": "role_order_marks_ignored",
+    "reuse_cap": 4,
+    "asset_renumbering": "sequential",
+    "slots": [
+      {
+        "slot": "Q1",
+        "role": "Q1",
+        "part": "Q",
+        "question_no": 1,
+        "question_id": "MAT421-2024-JUL-Q1",
+        "marks": 21,
+        "source_paper": "MAT421-2024-JUL",
+        "topic_tags": [
+          "limits_continuity"
+        ],
+        "assets": [],
+        "refs": [],
+        "duplicate_cluster": "MAT421-2024-JUL-Q1",
+        "content_hash": "181cf7b6cea9cf7b76dc5ede5f15f2474969960a5e705ed1d47d591e03cd5e33",
+        "asset_labels": {}
+      },
+      {
+        "slot": "Q2",
+        "role": "Q2",
+        "part": "Q",
+        "question_no": 2,
+        "question_id": "MAT421-2021-AUG-Q2",
+        "marks": 12,
+        "source_paper": "MAT421-2021-AUG",
+        "topic_tags": [
+          "differentiation"
+        ],
+        "assets": [],
+        "refs": [],
+        "duplicate_cluster": "MAT421-2021-AUG-Q2",
+        "content_hash": "eb6ba4eaf2a43d864bf7d17d704fee98e207e371246aea90c12d6f5902f58ddf",
+        "asset_labels": {}
+      },
+      {
+        "slot": "Q3",
+        "role": "Q3",
+        "part": "Q",
+        "question_no": 3,
+        "question_id": "MAT421-2014-JUN-Q3",
+        "marks": 21,
+        "source_paper": "MAT421-2014-JUN",
+        "topic_tags": [
+          "curve_sketching"
+        ],
+        "assets": [],
+        "refs": [],
+        "duplicate_cluster": "MAT421-2014-JUN-Q3",
+        "content_hash": "193b2c36e5b0958f35eaff1f82538ecc012be8dfca8515d733af103d50cfcc22",
+        "asset_labels": {}
+      },
+      {
+        "slot": "Q4",
+        "role": "Q4",
+        "part": "Q",
+        "question_no": 4,
+        "question_id": "MAT421-2023-JUL-Q4",
+        "marks": 22,
+        "source_paper": "MAT421-2023-JUL",
+        "topic_tags": [
+          "functions",
+          "integration"
+        ],
+        "assets": [],
+        "refs": [],
+        "duplicate_cluster": "MAT421-2023-JUL-Q4",
+        "content_hash": "0d2bed08ed8a6faf7a14ed09bc4acd18a8ee9b155467b4a2a78b53bc07096818",
+        "asset_labels": {}
+      },
+      {
+        "slot": "Q5",
+        "role": "Q5",
+        "part": "Q",
+        "question_no": 5,
+        "question_id": "MAT421-2022-FEB-Q5",
+        "marks": 16,
+        "source_paper": "MAT421-2022-FEB",
+        "topic_tags": [
+          "transcendental"
+        ],
+        "assets": [
+          "A-MAT421-2022-FEB-Q5-F1",
+          "A-MAT421-2022-FEB-Q5-F2"
+        ],
+        "refs": [
+          "Figure 1",
+          "Figure 2"
+        ],
+        "duplicate_cluster": "MAT421-2022-FEB-Q5",
+        "content_hash": "28f46744ebdab91e2f4258c3bb9d7af829878aa328b5214bb53802797d106a59",
+        "asset_labels": {
+          "A-MAT421-2022-FEB-Q5-F1": {
+            "old": "Figure 1",
+            "new": "Figure 1"
+          },
+          "A-MAT421-2022-FEB-Q5-F2": {
+            "old": "Figure 2",
+            "new": "Figure 2"
+          }
+        }
+      }
+    ],
+    "total_marks": 92,
+    "distinct_papers": 5,
+    "topic_coverage": [
+      "curve_sketching",
+      "differentiation",
+      "functions",
+      "integration",
+      "limits_continuity",
+      "transcendental"
+    ],
+    "sources": [
+      "MAT421-2014-JUN",
+      "MAT421-2021-AUG",
+      "MAT421-2022-FEB",
+      "MAT421-2023-JUL",
+      "MAT421-2024-JUL"
+    ]
+  },
+  "qa": {
+    "seed": 17,
+    "slots": 5,
+    "pieces": {
+      "Q": 5
+    },
+    "total_marks": 92,
+    "distinct_papers": 5,
+    "paper_pages": 4,
+    "scheme_pages": 10,
+    "problems": []
+  },
+  "paper_pages": 4,
+  "scheme_pages": 10
+}

@@ -220,3 +220,72 @@ def test_mat421_new_standard_covers_and_scheme_format():
                             assert paragraph.paragraph_format.line_spacing == 1.5, (
                                 seed, paragraph.text[:60])
 
+
+
+def test_mat421_v6_library():
+    from src.subjects.mat421.assemble_v5 import _docx_text
+
+    web = ROOT / "outputs" / "web_cache" / "MAT421"
+    manifest_path = web / "manifest.json"
+    assert manifest_path.is_file()
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    counts = manifest["counts"]
+    assert manifest["subject"] == "MAT421"
+    assert manifest["title"] == "Calculus I"
+    assert counts["seeds"] == 20
+    assert counts["seed_cap"] == 20
+    assert counts["questions_per_seed"] == 5
+    assert counts["total_papers"] == 20
+    assert counts["qa_problems"] == 0
+    assert counts["seeds_with_internal_duplicates"] == []
+    assert counts["over_cap_questions"] == []
+    assert counts["max_question_reuse"] <= counts["reuse_cap"] == 4
+    assert len(manifest["seeds"]) == 20
+    assert [row["seed"] for row in manifest["seeds"]] == list(range(1, 21))
+    for row in manifest["seeds"]:
+        seed = row["seed"]
+        root = web / f"seed_{seed:02d}"
+        for name in ("paper.docx", "paper.pdf", "scheme.docx", "scheme.pdf",
+                     "plan.json", "qa.json", "meta.json", "evidence.json"):
+            assert (root / name).is_file(), (seed, name)
+        qa = json.loads((root / "qa.json").read_text(encoding="utf-8"))
+        assert qa["problems"] == [], (seed, qa["problems"])
+        plan = json.loads((root / "plan.json").read_text(encoding="utf-8"))
+        assert len(plan["slots"]) == 5
+        assert [slot["slot"] for slot in plan["slots"]] == [
+            "Q1", "Q2", "Q3", "Q4", "Q5"]
+        assert row["total_marks"] == plan["total_marks"]
+        assert row["distinct_papers"] == 5
+        paper_text = _docx_text(root / "paper.docx")
+        scheme_text = _docx_text(root / "scheme.docx")
+        assert "This examination paper consists of" in paper_text
+        assert "Marking points" not in scheme_text
+        meta = json.loads((root / "meta.json").read_text(encoding="utf-8"))
+        assert meta["subject"] == "MAT421"
+        assert meta["mode"] == "recycle"
+        assert meta["cost_usd"] == 0.0
+        assert "2" in meta["document_versions"]
+    for name in ("library_manifest.json", "library_manifest.md",
+                 "reuse_report.json", "qa_summary.json"):
+        assert (web / name).is_file(), name
+    report = ROOT / "data" / "tracking" / "mat421" / "V6_REPORT.md"
+    assert report.is_file()
+    report_text = report.read_text(encoding="utf-8")
+    assert "20" in report_text
+    assert "Gate C" in report_text
+    subject = json.loads(
+        (ROOT / "subjects" / "MAT421" / "subject.json").read_text(
+            encoding="utf-8"))
+    assert subject["documents"]["versions"] == [2]
+    assert subject["documents"]["v2_built_seeds"] == list(range(1, 21))
+    assert "Gate C pending" in subject["documents"]["v2_publication"]
+    assert "Gate C pending" in subject["documents"]["v2_status"]
+    state = load_state(ROOT, "MAT421")
+    assert state["stages"]["V6_library"]["status"] == "done"
+    assert state["stages"]["V6_library"]["llm_cost_usd"] == 0.0
+    assert state["stages"]["V7_publish"]["status"] == "pending"
+    assert state["gates"]["B"]["status"] == "approved"
+    assert state["gates"]["C"]["status"] == "pending"
+    assert "Gate C" in state["stop_reason"]
+    assert state["llm_cost"]["by_stage"]["V6_library"] == 0.0
+    assert state["llm_cost"]["total_usd"] == 0.422211
