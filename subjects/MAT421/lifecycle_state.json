@@ -5,9 +5,9 @@
   "title": "Calculus I",
   "type": "D",
   "strategy": "recycle",
-  "lifecycle_status": "in_progress",
+  "lifecycle_status": "complete",
   "created": "2026-12-21T14:02:44Z",
-  "updated": "2026-12-22T15:22:20Z",
+  "updated": "2026-12-22T15:44:12Z",
   "stages": {
     "pre_v0": {
       "status": "done",
@@ -212,22 +212,39 @@
       "notes": "V6 Library built: 20 seeds = min(20, feasible) under reuse cap 4; 20 papers, 1938 marks; 89 distinct questions used; max reuse 2; QA problems 0; cost $0.00. New standard covers, 1.5 line spacing and no scheme marking points; all answers model_unofficial."
     },
     "V7_publish": {
-      "status": "pending",
-      "evidence": [],
+      "status": "done",
+      "evidence": [
+        "outputs/review/mat421_v2/gate_c_approval.json",
+        "outputs/review/mat421_v2/GATE_C_REVIEW.md",
+        "outputs/review/mat421_v2/GATE_C_REPORT.md",
+        "data/tracking/mat421/GATE_C_REPORT.md",
+        "outputs/public_bundle/library/MAT421/manifest.json",
+        "outputs/public_bundle/subjects/MAT421/subject.json",
+        "outputs/public_bundle/subjects.json",
+        "outputs/r2_sync_state.json",
+        "outputs/r2_quota_ledger.json"
+      ],
       "llm_cost_usd": 0.0,
       "blockers": [],
       "human_approval": {
-        "required": false,
-        "approved": false,
-        "by": "",
-        "on": "",
-        "note": ""
+        "required": true,
+        "approved": true,
+        "by": "owner",
+        "on": "2026-12-22",
+        "note": "Gate C approved (\"approved, git it\") for library-only publication of MAT421 v2 seeds 1-20."
       },
-      "notes": ""
+      "notes": "Gate C publication done 2026-12-22: v2-only public bundle 20 seeds (40 paper files + 40 scheme files = 80 documents); manifest count 20, versions [2] only; R2 upload 91 changed objects, 924 unchanged, ledger 1015 objects / 316,890,128 bytes; Worker papergen deployed version 9e17cfa2-8967-4da9-9ed5-c39c500ced73; live routes and seed 1/20 PDFs returned 200; no unrelated subject documents uploaded."
     },
     "V8_close_out": {
-      "status": "pending",
-      "evidence": [],
+      "status": "done",
+      "evidence": [
+        "docs/MAT421.md",
+        "data/tracking/mat421/GATE_C_REPORT.md",
+        "subjects/MAT421/lifecycle_state.json",
+        "subjects/MAT421/subject.json",
+        "outputs/web_cache/MAT421/manifest.json",
+        "outputs/review/mat421_v2/GATE_C_REPORT.md"
+      ],
       "llm_cost_usd": 0.0,
       "blockers": [],
       "human_approval": {
@@ -237,7 +254,7 @@
         "on": "",
         "note": ""
       },
-      "notes": ""
+      "notes": "V8 close-out done: Pre-V0 through V8 complete; Gates A/B/C approved with evidence; all evidence paths exist; 136 answers model_unofficial; final cost $0.422211; secret scan, tests, Worker tests and lifecycle status pass; published library-only on 2026-12-22."
     }
   },
   "gates": {
@@ -279,10 +296,17 @@
       ]
     },
     "C": {
-      "status": "pending",
-      "by": "",
-      "on": "",
-      "evidence": []
+      "status": "approved",
+      "by": "owner",
+      "on": "2026-12-22",
+      "evidence": [
+        "outputs/review/mat421_v2/gate_c_approval.json",
+        "outputs/review/mat421_v2/GATE_C_REVIEW.md",
+        "outputs/review/mat421_v2/GATE_C_REPORT.md",
+        "data/tracking/mat421/GATE_C_REPORT.md",
+        "outputs/web_cache/MAT421/manifest.json",
+        "outputs/public_bundle/library/MAT421/manifest.json"
+      ]
     }
   },
   "bank": {
@@ -529,5 +553,5 @@
       "V8_close_out": 0.0
     }
   },
-  "stop_reason": "V6 Library done; Gate C publication approval pending."
+  "stop_reason": "MAT421 complete: V8 close-out done; published library-only on 2026-12-22 under Gate C."
 }

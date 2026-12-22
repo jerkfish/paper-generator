@@ -18,17 +18,17 @@ def test_mat421_contract_and_lifecycle():
     assert subject.title == "Calculus I"
     assert subject.subject_type == "D"
     assert subject.strategy == "recycle"
-    assert subject.status == "coming_soon"
+    assert subject.status == "available"
     assert subject.variants["enabled"] is False
     perms = subject.permissions
     assert perms["papers"]["allowed"] is True
     assert perms["cloud_processing"]["allowed"] is True
     assert perms["scheme"]["allowed"] is False
     assert perms["slides"]["allowed"] is False
-    assert perms["publication"]["allowed"] is False
+    assert perms["publication"]["allowed"] is True
     state = load_state(ROOT, "MAT421")
     assert state["schema_version"] == 3
-    assert state["lifecycle_status"] == "in_progress"
+    assert state["lifecycle_status"] == "complete"
     assert state["stages"]["pre_v0"]["status"] == "done"
     assert state["stages"]["V0_intake"]["status"] == "done"
     assert state["stages"]["V1_extract"]["status"] == "done"
@@ -37,7 +37,8 @@ def test_mat421_contract_and_lifecycle():
     assert state["gates"]["A"]["by"] == "owner"
     assert state["gates"]["B"]["status"] == "approved"
     assert state["gates"]["B"]["by"] == "owner"
-    assert state["gates"]["C"]["status"] == "pending"
+    assert state["gates"]["C"]["status"] == "approved"
+    assert state["gates"]["C"]["by"] == "owner"
     assert state["bank"]["questions"] == 136
     assert state["bank"]["approved"] == 136
     assert state["bank"]["needs_fix"] == 0

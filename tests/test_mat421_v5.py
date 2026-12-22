@@ -157,7 +157,8 @@ def test_mat421_v5_seeds_and_gate_b_package():
     assert state["stages"]["V5_seeds_1_3"]["human_approval"]["approved"] is True
     assert state["gates"]["B"]["status"] == "approved"
     assert state["gates"]["B"]["by"] == "owner"
-    assert state["gates"]["C"]["status"] == "pending"
+    assert state["gates"]["C"]["status"] == "approved"
+    assert state["gates"]["C"]["by"] == "owner"
     assert "V6" in state["stop_reason"] or "Gate C" in state["stop_reason"]
     assert state["llm_cost"]["total_usd"] == 0.422211
     assert plugin.topic_labels()["applied_integration"] == "APPINT"
@@ -278,14 +279,76 @@ def test_mat421_v6_library():
             encoding="utf-8"))
     assert subject["documents"]["versions"] == [2]
     assert subject["documents"]["v2_built_seeds"] == list(range(1, 21))
-    assert "Gate C pending" in subject["documents"]["v2_publication"]
-    assert "Gate C pending" in subject["documents"]["v2_status"]
+    assert "published library-only" in subject["documents"]["v2_publication"]
+    assert "V8 complete" in subject["documents"]["v2_status"]
     state = load_state(ROOT, "MAT421")
     assert state["stages"]["V6_library"]["status"] == "done"
     assert state["stages"]["V6_library"]["llm_cost_usd"] == 0.0
-    assert state["stages"]["V7_publish"]["status"] == "pending"
+    assert state["stages"]["V7_publish"]["status"] == "done"
+    assert state["stages"]["V8_close_out"]["status"] == "done"
+    assert state["lifecycle_status"] == "complete"
     assert state["gates"]["B"]["status"] == "approved"
-    assert state["gates"]["C"]["status"] == "pending"
-    assert "Gate C" in state["stop_reason"]
+    assert state["gates"]["C"]["status"] == "approved"
+    assert state["gates"]["C"]["by"] == "owner"
+    assert "complete" in state["stop_reason"].lower() or "published" in state["stop_reason"].lower()
     assert state["llm_cost"]["by_stage"]["V6_library"] == 0.0
     assert state["llm_cost"]["total_usd"] == 0.422211
+
+
+def test_mat421_gate_c_publish_and_close_out():
+    review = ROOT / "outputs" / "review" / "mat421_v2"
+    approval = json.loads((review / "gate_c_approval.json").read_text(
+        encoding="utf-8"))
+    assert approval["status"] == "approved"
+    assert approval["by"] == "owner"
+    assert approval["on"] == "2026-12-22"
+    assert (review / "GATE_C_REVIEW.md").is_file()
+    assert (review / "GATE_C_REPORT.md").is_file()
+    assert (review / "gate_c" / "index.html").is_file()
+    assert (ROOT / "data" / "tracking" / "mat421" /
+            "GATE_C_REPORT.md").is_file()
+    bundle = ROOT / "outputs" / "public_bundle"
+    manifest = json.loads(
+        (bundle / "library" / "MAT421" / "manifest.json").read_text(
+            encoding="utf-8"))
+    assert manifest["count"] == 20
+    assert len(manifest["papers"]) == 20
+    for paper in manifest["papers"]:
+        assert [doc["version"] for doc in paper["documents"]] == [2]
+        for version in paper["documents"]:
+            assert set(version["files"]) == {
+                "paper_v2_docx", "paper_v2_pdf",
+                "scheme_v2_docx", "scheme_v2_pdf"}
+            for rel in version["files"].values():
+                assert (bundle / rel).is_file(), rel
+    subject_public = json.loads(
+        (bundle / "subjects" / "MAT421" / "subject.json").read_text(
+            encoding="utf-8"))
+    assert subject_public["status"] == "available"
+    assert subject_public["paper_count"] == 20
+    assert subject_public["title"] == "Calculus I"
+    subject = json.loads(
+        (ROOT / "subjects" / "MAT421" / "subject.json").read_text(
+            encoding="utf-8"))
+    assert subject["status"] == "available"
+    assert subject["permissions"]["publication"]["allowed"] is True
+    assert subject["permissions"]["publication"]["confirmed_by"] == "owner"
+    assert subject["permissions"]["publication"]["confirmed_on"] == "2026-12-22"
+    for key in ("prebuild", "seed_cap", "library_seeds", "library_metadata"):
+        assert key in subject["plugins"]
+    state = load_state(ROOT, "MAT421")
+    assert state["lifecycle_status"] == "complete"
+    assert state["gates"]["A"]["status"] == "approved"
+    assert state["gates"]["B"]["status"] == "approved"
+    assert state["gates"]["C"]["status"] == "approved"
+    assert state["stages"]["V7_publish"]["status"] == "done"
+    assert state["stages"]["V8_close_out"]["status"] == "done"
+    assert state["llm_cost"]["total_usd"] == 0.422211
+    docs = (ROOT / "docs" / "MAT421.md").read_text(encoding="utf-8")
+    assert "published library-only 2026-12-22 under Gate C" in docs
+    assert "V8 close-out" in docs
+    ledger = json.loads(
+        (ROOT / "outputs" / "r2_quota_ledger.json").read_text(
+            encoding="utf-8"))
+    assert ledger["objects"] == 1015
+    assert ledger["bytes"] == 316890128
