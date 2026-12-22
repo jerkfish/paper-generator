@@ -32,12 +32,18 @@ def test_mat421_contract_and_lifecycle():
     assert state["stages"]["pre_v0"]["status"] == "done"
     assert state["stages"]["V0_intake"]["status"] == "done"
     assert state["stages"]["V1_extract"]["status"] == "done"
-    assert state["stages"]["V2_bank"]["status"] == "in_progress"
-    assert state["gates"]["A"]["status"] == "pending"
+    assert state["stages"]["V2_bank"]["status"] == "done"
+    assert state["gates"]["A"]["status"] == "approved"
+    assert state["gates"]["A"]["by"] == "owner"
     assert state["gates"]["B"]["status"] == "pending"
     assert state["gates"]["C"]["status"] == "pending"
     assert state["bank"]["questions"] == 136
-    assert state["bank"]["approved"] == 0
+    assert state["bank"]["approved"] == 136
+    assert state["bank"]["needs_fix"] == 0
+    assert state["bank"]["assets"] == 33
+    assert not any(item.get("blocking") for item in state["unsure"])
+    assert any("not total 100 marks" in item["item"]
+               for item in state["unsure"])
     assert len(state["parser_provenance"]) == 22
     assert state["llm_cost"]["total_usd"] == 0.0
 
@@ -67,9 +73,9 @@ def test_mat421_bank_is_complete_and_recyclable():
     counts = index["counts"]
     assert counts["papers"] == 22
     assert counts["questions"] == 136
-    assert counts["extracted"] == 136
+    assert counts["extracted"] == 0
+    assert counts["approved"] == 136
     assert counts["needs_fix"] == 0
-    assert counts["approved"] == 0
     assert counts["rejected"] == 0
     assert counts["marks_total"] == 2142
     assert counts["assets"] == 33
@@ -80,40 +86,68 @@ def test_mat421_bank_is_complete_and_recyclable():
     question_files = sorted((BANK / "questions").glob("*.json"))
     assert len(question_files) == 136
     marks_total = 0
+    statuses = {"approved": 0, "needs_fix": 0}
     for path in question_files:
         question = json.loads(path.read_text(encoding="utf-8"))
         assert validate_question(question, require_hash=True) == []
-        assert question["status"] == "extracted"
+        assert question["status"] in statuses
+        statuses[question["status"]] += 1
         assert question["marks"] > 0
         marks_total += question["marks"]
     assert marks_total == 2142
+    assert statuses == {"approved": 136, "needs_fix": 0}
     asset_files = sorted((BANK / "assets").glob("*.json"))
     assert len(asset_files) == 33
+    owner_dir = BANK / "review" / "owner_recreations"
+    assert len(list(owner_dir.glob("*.html"))) == 33
+    assert len(list(owner_dir.glob("*.png"))) == 33
     for path in asset_files:
         asset = json.loads(path.read_text(encoding="utf-8"))
         assert validate_asset(asset) == []
-        assert Path(asset["path"]).is_file()
         assert asset["label"] != "Unlabelled figure"
-        assert asset["verdict"] == "pending"
+        assert asset["verdict"] == "approved"
+        assert asset["treatment"] == "html_recreation"
+        assert asset["selected_treatment"] == "html_recreation"
+        assert Path(asset["path"]).is_file()
+        assert asset["owner_recreation_file"] == f"{asset['id']}.png"
+        assert (owner_dir / asset["owner_recreation_file"]).is_file()
+        original = (BANK / str(asset["review_original_path"]).replace(
+            "../", "", 1))
+        assert original.is_file()
     review = (BANK / "review" / "index.html").read_text(encoding="utf-8")
     assert review.count('class="question"') == 136
     assert review.count('class="asset"') == 33
+    full_review = (BANK / "review" / "all.html").read_text(encoding="utf-8")
+    assert full_review.count('class="question"') == 136
+    assert full_review.count('class="asset"') == 33
+    round3 = (BANK / "review" / "round3.html").read_text(encoding="utf-8")
+    assert round3.count('class="question"') == 2
     assert (BANK / "review" / "index_by_paper.html").is_file()
     assert (BANK / "review" / "marks.csv").is_file()
-    assert (BANK / "gate1_report.md").is_file()
-    assert (BANK / "gate1_report.json").is_file()
+    for name in ("review_decisions.json", "review_decisions_round2.json",
+                 "review_decisions_round3.json",
+                 "review_apply_report.json", "review_apply_report.md",
+                 "review_apply_report_round2.json",
+                 "review_apply_report_round2.md",
+                 "review_apply_report_round3.json",
+                 "review_apply_report_round3.md",
+                 "round2.html", "round3.html", "ROUND2.md", "ROUND3.md"):
+        assert (BANK / "review" / name).is_file(), name
     approvals = json.loads(
         (BANK / "approvals.json").read_text(encoding="utf-8"))
-    assert approvals["gate_a"]["status"] == "pending"
+    assert approvals["gate_a"]["status"] == "approved"
+    assert approvals["gate_a"]["by"] == "owner"
     report = json.loads(
         (BANK / "gate1_report.json").read_text(encoding="utf-8"))
-    assert report["status"] == "pending"
-    assert report["owner_approval"]["approved"] is False
-    assert report["source_anomalies"][0]["paper"] == "MAT421-2014-JUN"
-    unsure = json.loads((BANK / "unsure.json").read_text(encoding="utf-8"))
-    assert any(item.get("blocking") and "missing printed page" in item["item"]
-               for item in unsure["items"])
+    assert report["status"] == "approved"
+    assert report["owner_approval"]["approved"] is True
     assert report["needs_fix"] == []
+    assert report["source_anomalies"][0]["paper"] == "MAT421-2014-JUN"
+    assert report["source_anomalies"][0]["owner_accepted"] is True
+    unsure = json.loads((BANK / "unsure.json").read_text(encoding="utf-8"))
+    assert not any(item.get("blocking") for item in unsure["items"])
+    assert any("missing printed page" in item["item"]
+               for item in unsure["items"])
 
 
 def test_mat421_structural_fixes_and_audit():
@@ -157,3 +191,33 @@ def test_mat421_structural_fixes_and_audit():
         ("a", 10), ("b", 5), ("c", 5)]
     assert q["source_complete"] is False
     assert q["source_gaps"][0]["missing_printed_pages"] == [5]
+
+
+def test_mat421_owner_html_is_extracted_from_a_decision_comment():
+    from src.subjects.mat421.review_apply import _owner_html
+    document, note = _owner_html(
+        "```html\n<!DOCTYPE html><html><body><p>Curve</p></body></html>\n```")
+    assert document.startswith("<!DOCTYPE html>")
+    assert "Curve" in document
+    assert note == "```html\n\n```" or note == ""
+
+
+def test_mat421_owner_recreation_wins_over_use_original_choice():
+    from src.subjects.mat421.review_apply import _apply_asset
+    asset = {
+        "id": "A-MAT421-TEST-Q1-F1",
+        "kind": "figure",
+        "path": "C:/bank/assets/A-MAT421-TEST-Q1-F1.png",
+        "review_original_path": "../assets/A-MAT421-TEST-Q1-F1.png",
+        "verdict": "pending",
+    }
+    updated, document, note = _apply_asset(asset, {
+        "choice": "use_original",
+        "comment": "<!DOCTYPE html><html><body>Curve</body></html>",
+    })
+    assert document.startswith("<!DOCTYPE html>")
+    assert updated["review_choice"] == "use_recreation"
+    assert updated["review_choice_original"] == "use_original"
+    assert updated["owner_recreation_file"] == "A-MAT421-TEST-Q1-F1.png"
+    assert updated["verdict"] == "pending"
+    assert "recreation was selected" in note
