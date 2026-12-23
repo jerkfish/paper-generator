@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img">
+<title>PastPapr logo</title>
+<desc>A realistic glass prism splitting a white beam into a spectrum.</desc>
+<defs>
+  <radialGradient id="rfIconBg" cx="52%" cy="50%" r="66%">
+    <stop offset="0%" stop-color="#0D2235"/>
+    <stop offset="55%" stop-color="#050C16"/>
+    <stop offset="100%" stop-color="#03060C"/>
+  </radialGradient>
+  <linearGradient id="rfIconGlass" x1="10%" y1="6%" x2="86%" y2="96%">
+    <stop offset="0%" stop-color="#E1F9FF" stop-opacity="0.88"/>
+    <stop offset="17%" stop-color="#356983" stop-opacity="0.84"/>
+    <stop offset="45%" stop-color="#081521" stop-opacity="0.97"/>
+    <stop offset="76%" stop-color="#0B2233" stop-opacity="0.96"/>
+    <stop offset="100%" stop-color="#A8E8F7" stop-opacity="0.82"/>
+  </linearGradient>
+  <linearGradient id="rfIconEdge" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" stop-color="#FFFFFF"/>
+    <stop offset="40%" stop-color="#8FD2E8"/>
+    <stop offset="72%" stop-color="#2A657E"/>
+    <stop offset="100%" stop-color="#DDF7FF"/>
+  </linearGradient>
+  <linearGradient id="rfIconHighlight" x1="0%" y1="0%" x2="60%" y2="100%">
+    <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.38"/>
+    <stop offset="55%" stop-color="#B9ECFF" stop-opacity="0.07"/>
+    <stop offset="100%" stop-color="#B9ECFF" stop-opacity="0"/>
+  </linearGradient>
+  <filter id="rfIconGlow" x="-40%" y="-40%" width="180%" height="180%">
+    <feGaussianBlur stdDeviation="2.1" result="blur"/>
+    <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <filter id="rfIconSpecBlur" x="-20%" y="-30%" width="140%" height="160%">
+    <feGaussianBlur stdDeviation="2.4"/>
+  </filter>
+  <clipPath id="rfIconClip"><rect width="128" height="128" rx="26"/></clipPath>
+</defs>
+<g clip-path="url(#rfIconClip)">
+  <rect width="128" height="128" fill="url(#rfIconBg)"/>
+  <ellipse cx="64" cy="66" rx="48" ry="45" fill="#1A4A61" opacity="0.2"/>
+  <g filter="url(#rfIconSpecBlur)" opacity="0.75">
+    <polygon points="80,67 126,42 126,91"/>
+  </g>
+  <g filter="url(#rfIconGlow)">
+    <polygon points="80,67 126,42 126,49" fill="#FF3B30"/>
+    <polygon points="80,67 126,49 126,56" fill="#FF8A1F"/>
+    <polygon points="80,67 126,56 126,63" fill="#FFE135"/>
+    <polygon points="80,67 126,63 126,70" fill="#35D05A"/>
+    <polygon points="80,67 126,70 126,77" fill="#2C8CFF"/>
+    <polygon points="80,67 126,77 126,84" fill="#5B4BFF"/>
+    <polygon points="80,67 126,84 126,91" fill="#A23DFF"/>
+  </g>
+  <line x1="3" y1="79" x2="41" y2="58" stroke="#FFFFFF" stroke-width="3.2"
+        stroke-linecap="round" filter="url(#rfIconGlow)"/>
+  <polygon points="58,18 97,102 20,102" fill="url(#rfIconGlass)"/>
+  <polygon points="58,18 20,102 33,102 59,28" fill="url(#rfIconHighlight)"/>
+  <line x1="40" y1="58" x2="80" y2="67" stroke="#FFFFFF" stroke-width="6"
+        stroke-linecap="round" opacity="0.22" filter="url(#rfIconGlow)"/>
+  <line x1="40" y1="58" x2="80" y2="67" stroke="#F2FDFF" stroke-width="2.2"
+        stroke-linecap="round"/>
+  <polygon points="58,18 97,102 20,102" fill="none" stroke="url(#rfIconEdge)"
+           stroke-width="2.4" stroke-linejoin="round" filter="url(#rfIconGlow)"/>
+  <line x1="58" y1="18" x2="20" y2="102" stroke="#FFFFFF" stroke-width="1"
+        opacity="0.58"/>
+  <line x1="58" y1="18" x2="97" y2="102" stroke="#BFEFFF" stroke-width="0.9"
+        opacity="0.58"/>
+  <line x1="20" y1="102" x2="97" y2="102" stroke="#DFF8FF" stroke-width="1.2"
+        opacity="0.5"/>
+  <circle cx="40" cy="58" r="2.6" fill="#FFFFFF" filter="url(#rfIconGlow)"/>
+  <circle cx="80" cy="67" r="2.9" fill="#FFFFFF" filter="url(#rfIconGlow)"/>
+</g>
+<rect x="0.75" y="0.75" width="126.5" height="126.5" rx="25.5" fill="none"
+      stroke="#1D3247" stroke-width="1.5"/>
+</svg>

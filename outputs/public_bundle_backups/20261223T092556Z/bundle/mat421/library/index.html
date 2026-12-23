@@ -1,0 +1,1084 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MAT421 Library</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/logo.svg?v=1797685947">
+  <script src="/assets/htmx.min.js?v=1797685947" defer></script>
+  <script src="/assets/library.js?v=1797685947" defer></script>
+  
+  <link rel="stylesheet" href="/assets/style.css?v=1797685947">
+</head>
+<body>
+<div class="brand">
+  <a href="/"><img class="logo" src="/assets/logo.svg?v=1797685947" alt="PastPapr logo" width="48" height="48"></a>
+  <h1>PastPapr</h1>
+</div>
+<div class="nav">
+  <a href="/">Subjects</a>
+  
+    
+    <a href="/csc402">CSC402</a>
+    <!--  -->
+    
+  
+    
+    <a href="/csc413">CSC413</a>
+    <!--  -->
+    
+  
+    
+    <a href="/csc429">CSC429</a>
+    <!--  -->
+    
+  
+    
+    <a href="/ict450">ICT450</a>
+    <!--  -->
+    
+  
+    
+    <a href="/mat406">MAT406</a>
+    <!--  -->
+    
+  
+    
+    <a href="/csc404">CSC404</a>
+    <!--  -->
+    
+  
+    
+    <a href="/ict502">ICT502</a>
+    <!--  -->
+    
+  
+    
+    <a href="/itt400">ITT400</a>
+    <!--  -->
+    
+  
+    
+    <a href="/mat421">MAT421</a>
+    <!--  -->
+    
+  
+    
+    <a href="/csc662">CSC662</a>
+    <!--  -->
+    
+  
+    
+    <a href="/mat133">MAT133</a>
+    <!--  -->
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+  <a href="/gallery">Gallery</a>
+</div>
+<hr>
+
+
+<div class="notice">Public bundle: papers keep the original local-build cover;
+public schemes omit verbatim slide quotes. The Library contains PUBLIC_BUILD
+files only.</div>
+
+
+
+<p class="small"><a href="/">Subjects</a> &gt;
+  <a href="/mat421">MAT421</a> &gt; Library</p>
+<h2>MAT421 Library</h2>
+<p>20 prebuilt papers. Cached; no API key and no LLM call.
+  Downloads are paper and scheme in DOCX/PDF.</p>
+
+
+
+<form id="library-filter" action="/mat421/library" method="get">
+  <fieldset>
+    <legend>Filter</legend>
+    <label for="q">Text:</label>
+    <input type="text" id="q" name="q" size="24" value="">
+    <label for="computed">Total marks:</label>
+    <select id="computed" name="computed">
+      <option value="any">any</option>
+      
+      <option value="77" >77</option>
+      
+      <option value="78" >78</option>
+      
+      <option value="85" >85</option>
+      
+      <option value="90" >90</option>
+      
+      <option value="92" >92</option>
+      
+      <option value="93" >93</option>
+      
+      <option value="95" >95</option>
+      
+      <option value="97" >97</option>
+      
+      <option value="99" >99</option>
+      
+      <option value="101" >101</option>
+      
+      <option value="102" >102</option>
+      
+      <option value="103" >103</option>
+      
+      <option value="104" >104</option>
+      
+      <option value="105" >105</option>
+      
+      <option value="108" >108</option>
+      
+      <option value="109" >109</option>
+      
+    </select>
+    <label for="topic">Topic:</label>
+    <select id="topic" name="topic">
+      <option value="any">any</option>
+      
+      <option value="applied_integration" >applied_integration</option>
+      
+      <option value="curve_sketching" >curve_sketching</option>
+      
+      <option value="differentiation" >differentiation</option>
+      
+      <option value="functions" >functions</option>
+      
+      <option value="implicit_logarithmic" >implicit_logarithmic</option>
+      
+      <option value="integration" >integration</option>
+      
+      <option value="limits_continuity" >limits_continuity</option>
+      
+      <option value="linear_approximation" >linear_approximation</option>
+      
+      <option value="transcendental" >transcendental</option>
+      
+    </select>
+    
+    <input type="submit" value="Apply">
+    <a href="/mat421/library">Reset</a>
+  </fieldset>
+</form>
+
+
+<div id="library-results">
+
+  
+  
+  
+  <p class="small" id="library-count">Showing 20 of 20.</p>
+  <p class="small">Document versions: <strong>v1</strong> is the legacy build; <strong>v2</strong> is the playbook-v2 build. Each version has its own Docs (paper) and Scheme downloads.</p>
+  <p class="small">Topic abbreviations: APPINT applied_integration, SKETCH curve_sketching, DIFF differentiation, FUNC functions, GEN general, IMPLOG implicit_logarithmic, INT integration, LIMCON limits_continuity, LINAPP linear_approximation, RATE related_rates, TRANS transcendental. Numbers are marks. Click a column title to sort ascending/descending.</p>
+  <div class="table-scroll">
+  <table id="library-table">
+    <thead>
+    <tr>
+      <th data-sort="seed" aria-sort="none"><button type="button" class="sort" data-sort="seed" data-type="number">Seed<span class="sort-mark"></span></button></th>
+      <th data-sort="mode" aria-sort="none"><button type="button" class="sort" data-sort="mode">Mode<span class="sort-mark"></span></button></th>
+      <th data-sort="computed" aria-sort="none"><button type="button" class="sort" data-sort="computed" data-type="number">Total<br>marks<span class="sort-mark"></span></button></th>
+      <th data-sort="topics" aria-sort="none"><button type="button" class="sort" data-sort="topics">Topic mix (marks)<span class="sort-mark"></span></button></th>
+      <th data-sort="placeholders" aria-sort="none"><button type="button" class="sort" data-sort="placeholders" data-type="number">Place-<br>holders<span class="sort-mark"></span></button></th>
+      
+      
+      <th data-sort="paper" aria-sort="none"><button type="button" class="sort" data-sort="paper">Docs v2<span class="sort-mark"></span></button></th>
+      <th data-sort="scheme" aria-sort="none"><button type="button" class="sort" data-sort="scheme">Scheme v2<span class="sort-mark"></span></button></th>
+      
+      
+    </tr>
+    </thead>
+    <tbody>
+    
+    <tr data-seed="1"
+        data-mode="recycle"
+        data-computed="95"
+        data-topics="applied_integration|curve_sketching|differentiation|functions|integration|limits_continuity|linear_approximation|transcendental"
+        data-placeholders=""
+        data-paper=""
+        data-scheme=""
+        data-text="1 recycle 2026 95 INT 42 FUNC 40 TRANS 37 SKETCH 20 LIMCON 20 APPINT 18 DIFF 15 LINAPP 15 applied_integration curve_sketching differentiation functions integration limits_continuity linear_approximation transcendental">
+      <td class="nowrap">01</td>
+      <td>recycle</td>
+      <td>95</td>
+      <td class="mono nowrap">INT 42 FUNC 40 TRANS 37 SKETCH 20 LIMCON 20 APPINT 18 DIFF 15 LINAPP 15</td>
+      <td>&mdash;</td>
+      
+      
+      
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/MAT421/papers/MAT421%20Seed%2001%202026%20%28v2%29.docx?v=1797951875" title="MAT421 Seed 01 2026 (v2).docx">DOCX</a>
+         / 
+        <a href="/library/MAT421/papers/MAT421%20Seed%2001%202026%20%28v2%29.pdf?v=1797951880" title="MAT421 Seed 01 2026 (v2).pdf">PDF</a>
+        
+      </td>
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/MAT421/schemes/MAT421%20Seed%2001%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1797951899" title="MAT421 Seed 01 2026 - Marking Scheme (v2).docx">DOCX</a>
+         / 
+        <a href="/library/MAT421/schemes/MAT421%20Seed%2001%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1797952157" title="MAT421 Seed 01 2026 - Marking Scheme (v2).pdf">PDF</a>
+        
+      </td>
+      
+      
+    </tr>
+    
+    <tr data-seed="2"
+        data-mode="recycle"
+        data-computed="85"
+        data-topics="applied_integration|curve_sketching|differentiation|functions|implicit_logarithmic|integration|limits_continuity|transcendental"
+        data-placeholders=""
+        data-paper=""
+        data-scheme=""
+        data-text="2 recycle 2026 85 FUNC 41 TRANS 30 SKETCH 28 DIFF 15 IMPLOG 15 INT 15 APPINT 14 LIMCON 13 applied_integration curve_sketching differentiation functions implicit_logarithmic integration limits_continuity transcendental">
+      <td class="nowrap">02</td>
+      <td>recycle</td>
+      <td>85</td>
+      <td class="mono nowrap">FUNC 41 TRANS 30 SKETCH 28 DIFF 15 IMPLOG 15 INT 15 APPINT 14 LIMCON 13</td>
+      <td>&mdash;</td>
+      
+      
+      
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/MAT421/papers/MAT421%20Seed%2002%202026%20%28v2%29.docx?v=1797951915" title="MAT421 Seed 02 2026 (v2).docx">DOCX</a>
+         / 
+        <a href="/library/MAT421/papers/MAT421%20Seed%2002%202026%20%28v2%29.pdf?v=1797951920" title="MAT421 Seed 02 2026 (v2).pdf">PDF</a>
+        
+      </td>
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/MAT421/schemes/MAT421%20Seed%2002%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1797951940" title="MAT421 Seed 02 2026 - Marking Scheme (v2).docx">DOCX</a>
+         / 
+        <a href="/library/MAT421/schemes/MAT421%20Seed%2002%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1797951953" title="MAT421 Seed 02 2026 - Marking Scheme (v2).pdf">PDF</a>
+        
+      </td>
+      
+      
+    </tr>
+    
+    <tr data-seed="3"
+        data-mode="recycle"
+        data-computed="103"
+        data-topics="applied_integration|curve_sketching|differentiation|functions|implicit_logarithmic|integration|limits_continuity|transcendental"
+        data-placeholders=""
+        data-paper=""
+        data-scheme=""
+        data-text="3 recycle 2026 103 FUNC 68 SKETCH 28 APPINT 20 INT 20 LIMCON 20 DIFF 15 IMPLOG 15 TRANS 15 applied_integration curve_sketching differentiation functions implicit_logarithmic integration limits_continuity transcendental">
+      <td class="nowrap">03</td>
+      <td>recycle</td>
+      <td>103</td>
+      <td class="mono nowrap">FUNC 68 SKETCH 28 APPINT 20 INT 20 LIMCON 20 DIFF 15 IMPLOG 15 TRANS 15</td>
+      <td>&mdash;</td>
+      
+      
+      
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/MAT421/papers/MAT421%20Seed%2003%202026%20%28v2%29.docx?v=1797951966" title="MAT421 Seed 03 2026 (v2).docx">DOCX</a>
+         / 
+        <a href="/library/MAT421/papers/MAT421%20Seed%2003%202026%20%28v2%29.pdf?v=1797951971" title="MAT421 Seed 03 2026 (v2).pdf">PDF</a>
+        
+      </td>
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/MAT421/schemes/MAT421%20Seed%2003%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1797951991" title="MAT421 Seed 03 2026 - Marking Scheme (v2).docx">DOCX</a>
+         / 
+        <a href="/library/MAT421/schemes/MAT421%20Seed%2003%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1797952005" title="MAT421 Seed 03 2026 - Marking Scheme (v2).pdf">PDF</a>
+        
+      </td>
+      
+      
+    </tr>
+    
+    <tr data-seed="4"
+        data-mode="recycle"
+        data-computed="93"
+        data-topics="applied_integration|curve_sketching|differentiation|functions|implicit_logarithmic|limits_continuity|linear_approximation|transcendental"
+        data-placeholders=""
+        data-paper=""
+        data-scheme=""
+        data-text="4 recycle 2026 93 FUNC 64 SKETCH 27 LIMCON 21 TRANS 16 DIFF 15 IMPLOG 15 LINAPP 15 APPINT 14 applied_integration curve_sketching differentiation functions implicit_logarithmic limits_continuity linear_approximation transcendental">
+      <td class="nowrap">04</td>
+      <td>recycle</td>
+      <td>93</td>
+      <td class="mono nowrap">FUNC 64 SKETCH 27 LIMCON 21 TRANS 16 DIFF 15 IMPLOG 15 LINAPP 15 APPINT 14</td>
+      <td>&mdash;</td>
+      
+      
+      
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/MAT421/papers/MAT421%20Seed%2004%202026%20%28v2%29.docx?v=1797952009" title="MAT421 Seed 04 2026 (v2).docx">DOCX</a>
+         / 
+        <a href="/library/MAT421/papers/MAT421%20Seed%2004%202026%20%28v2%29.pdf?v=1797952014" title="MAT421 Seed 04 2026 (v2).pdf">PDF</a>
+        
+      </td>
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/MAT421/schemes/MAT421%20Seed%2004%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1797952034" title="MAT421 Seed 04 2026 - Marking Scheme (v2).docx">DOCX</a>
+         / 
+        <a href="/library/MAT421/schemes/MAT421%20Seed%2004%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1797952046" title="MAT421 Seed 04 2026 - Marking Scheme (v2).pdf">PDF</a>
+        
+      </td>
+      
+      
+    </tr>
+    
+    <tr data-seed="5"
+        data-mode="recycle"
+        data-computed="105"
+        data-topics="applied_integration|curve_sketching|differentiation|functions|integration|limits_continuity|transcendental"
+        data-placeholders=""
+        data-paper=""
+        data-scheme=""
+        data-text="5 recycle 2026 105 TRANS 40 FUNC 38 SKETCH 27 INT 22 LIMCON 20 APPINT 18 DIFF 18 applied_integration curve_sketching differentiation functions integration limits_continuity transcendental">
+      <td class="nowrap">05</td>
+      <td>recycle</td>
+      <td>105</td>
+      <td class="mono nowrap">TRANS 40 FUNC 38 SKETCH 27 INT 22 LIMCON 20 APPINT 18 DIFF 18</td>
+      <td>&mdash;</td>
+      
+      
+      
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/MAT421/papers/MAT421%20Seed%2005%202026%20%28v2%29.docx?v=1797952065" title="MAT421 Seed 05 2026 (v2).docx">DOCX</a>
+         / 
+        <a href="/library/MAT421/papers/MAT421%20Seed%2005%202026%20%28v2%29.pdf?v=1797952070" title="MAT421 Seed 05 2026 (v2).pdf">PDF</a>
+        
+      </td>
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/MAT421/schemes/MAT421%20Seed%2005%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1797952088" title="MAT421 Seed 05 2026 - Marking Scheme (v2).docx">DOCX</a>
+         / 
+        <a href="/library/MAT421/schemes/MAT421%20Seed%2005%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1797952100" title="MAT421 Seed 05 2026 - Marking Scheme (v2).pdf">PDF</a>
+        
+      </td>
+      
+      
+    </tr>
+    
+    <tr data-seed="6"
+        data-mode="recycle"
+        data-computed="104"
+        data-topics="applied_integration|curve_sketching|differentiation|functions|implicit_logarithmic|integration|limits_continuity|transcendental"
+        data-placeholders=""
+        data-paper=""
+        data-scheme=""
+        data-text="6 recycle 2026 104 TRANS 39 SKETCH 29 FUNC 22 INT 22 LIMCON 22 DIFF 17 IMPLOG 17 APPINT 14 applied_integration curve_sketching differentiation functions implicit_logarithmic integration limits_continuity transcendental">
+      <td class="nowrap">06</td>
+      <td>recycle</td>
+      <td>104</td>
+      <td class="mono nowrap">TRANS 39 SKETCH 29 FUNC 22 INT 22 LIMCON 22 DIFF 17 IMPLOG 17 APPINT 14</td>
+      <td>&mdash;</td>
+      
+      
+      
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/MAT421/papers/MAT421%20Seed%2006%202026%20%28v2%29.docx?v=1797952275" title="MAT421 Seed 06 2026 (v2).docx">DOCX</a>
+         / 
+        <a href="/library/MAT421/papers/MAT421%20Seed%2006%202026%20%28v2%29.pdf?v=1797952280" title="MAT421 Seed 06 2026 (v2).pdf">PDF</a>
+        
+      </td>
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/MAT421/schemes/MAT421%20Seed%2006%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1797952301" title="MAT421 Seed 06 2026 - Marking Scheme (v2).docx">DOCX</a>
+         / 
+        <a href="/library/MAT421/schemes/MAT421%20Seed%2006%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1797952315" title="MAT421 Seed 06 2026 - Marking Scheme (v2).pdf">PDF</a>
+        
+      </td>
+      
+      
+    </tr>
+    
+    <tr data-seed="7"
+        data-mode="recycle"
+        data-computed="99"
+        data-topics="curve_sketching|differentiation|functions|integration|limits_continuity|transcendental"
+        data-placeholders=""
+        data-paper=""
+        data-scheme=""
+        data-text="7 recycle 2026 99 FUNC 36 SKETCH 25 INT 22 LIMCON 21 TRANS 16 DIFF 15 curve_sketching differentiation functions integration limits_continuity transcendental">
+      <td class="nowrap">07</td>
+      <td>recycle</td>
+      <td>99</td>
+      <td class="mono nowrap">FUNC 36 SKETCH 25 INT 22 LIMCON 21 TRANS 16 DIFF 15</td>
+      <td>&mdash;</td>
+      
+      
+      
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/MAT421/papers/MAT421%20Seed%2007%202026%20%28v2%29.docx?v=1797952333" title="MAT421 Seed 07 2026 (v2).docx">DOCX</a>
+         / 
+        <a href="/library/MAT421/papers/MAT421%20Seed%2007%202026%20%28v2%29.pdf?v=1797952338" title="MAT421 Seed 07 2026 (v2).pdf">PDF</a>
+        
+      </td>
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/MAT421/schemes/MAT421%20Seed%2007%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1797952356" title="MAT421 Seed 07 2026 - Marking Scheme (v2).docx">DOCX</a>
+         / 
+        <a href="/library/MAT421/schemes/MAT421%20Seed%2007%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1797952368" title="MAT421 Seed 07 2026 - Marking Scheme (v2).pdf">PDF</a>
+        
+      </td>
+      
+      
+    </tr>
+    
+    <tr data-seed="8"
+        data-mode="recycle"
+        data-computed="104"
+        data-topics="applied_integration|curve_sketching|differentiation|functions|integration|limits_continuity|transcendental"
+        data-placeholders=""
+        data-paper=""
+        data-scheme=""
+        data-text="8 recycle 2026 104 SKETCH 28 INT 23 FUNC 20 LIMCON 20 APPINT 18 DIFF 15 TRANS 15 applied_integration curve_sketching differentiation functions integration limits_continuity transcendental">
+      <td class="nowrap">08</td>
+      <td>recycle</td>
+      <td>104</td>
+      <td class="mono nowrap">SKETCH 28 INT 23 FUNC 20 LIMCON 20 APPINT 18 DIFF 15 TRANS 15</td>
+      <td>&mdash;</td>
+      
+      
+      
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/MAT421/papers/MAT421%20Seed%2008%202026%20%28v2%29.docx?v=1797952384" title="MAT421 Seed 08 2026 (v2).docx">DOCX</a>
+         / 
+        <a href="/library/MAT421/papers/MAT421%20Seed%2008%202026%20%28v2%29.pdf?v=1797952389" title="MAT421 Seed 08 2026 (v2).pdf">PDF</a>
+        
+      </td>
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/MAT421/schemes/MAT421%20Seed%2008%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1797952409" title="MAT421 Seed 08 2026 - Marking Scheme (v2).docx">DOCX</a>
+         / 
+        <a href="/library/MAT421/schemes/MAT421%20Seed%2008%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1797952423" title="MAT421 Seed 08 2026 - Marking Scheme (v2).pdf">PDF</a>
+        
+      </td>
+      
+      
+    </tr>
+    
+    <tr data-seed="9"
+        data-mode="recycle"
+        data-computed="90"
+        data-topics="applied_integration|curve_sketching|differentiation|functions|integration|limits_continuity|transcendental"
+        data-placeholders=""
+        data-paper=""
+        data-scheme=""
+        data-text="9 recycle 2026 90 SKETCH 28 FUNC 21 LIMCON 21 DIFF 15 TRANS 15 APPINT 14 INT 12 applied_integration curve_sketching differentiation functions integration limits_continuity transcendental">
+      <td class="nowrap">09</td>
+      <td>recycle</td>
+      <td>90</td>
+      <td class="mono nowrap">SKETCH 28 FUNC 21 LIMCON 21 DIFF 15 TRANS 15 APPINT 14 INT 12</td>
+      <td>&mdash;</td>
+      
+      
+      
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/MAT421/papers/MAT421%20Seed%2009%202026%20%28v2%29.docx?v=1797952426" title="MAT421 Seed 09 2026 (v2).docx">DOCX</a>
+         / 
+        <a href="/library/MAT421/papers/MAT421%20Seed%2009%202026%20%28v2%29.pdf?v=1797952436" title="MAT421 Seed 09 2026 (v2).pdf">PDF</a>
+        
+      </td>
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/MAT421/schemes/MAT421%20Seed%2009%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1797952454" title="MAT421 Seed 09 2026 - Marking Scheme (v2).docx">DOCX</a>
+         / 
+        <a href="/library/MAT421/schemes/MAT421%20Seed%2009%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1797952466" title="MAT421 Seed 09 2026 - Marking Scheme (v2).pdf">PDF</a>
+        
+      </td>
+      
+      
+    </tr>
+    
+    <tr data-seed="10"
+        data-mode="recycle"
+        data-computed="78"
+        data-topics="curve_sketching|differentiation|functions|integration|limits_continuity|linear_approximation|transcendental"
+        data-placeholders=""
+        data-paper=""
+        data-scheme=""
+        data-text="10 recycle 2026 78 LIMCON 19 FUNC 16 INT 16 DIFF 15 LINAPP 15 SKETCH 14 TRANS 14 curve_sketching differentiation functions integration limits_continuity linear_approximation transcendental">
+      <td class="nowrap">10</td>
+      <td>recycle</td>
+      <td>78</td>
+      <td class="mono nowrap">LIMCON 19 FUNC 16 INT 16 DIFF 15 LINAPP 15 SKETCH 14 TRANS 14</td>
+      <td>&mdash;</td>
+      
+      
+      
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/MAT421/papers/MAT421%20Seed%2010%202026%20%28v2%29.docx?v=1797952470" title="MAT421 Seed 10 2026 (v2).docx">DOCX</a>
+         / 
+        <a href="/library/MAT421/papers/MAT421%20Seed%2010%202026%20%28v2%29.pdf?v=1797952479" title="MAT421 Seed 10 2026 (v2).pdf">PDF</a>
+        
+      </td>
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/MAT421/schemes/MAT421%20Seed%2010%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1797952497" title="MAT421 Seed 10 2026 - Marking Scheme (v2).docx">DOCX</a>
+         / 
+        <a href="/library/MAT421/schemes/MAT421%20Seed%2010%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1797952509" title="MAT421 Seed 10 2026 - Marking Scheme (v2).pdf">PDF</a>
+        
+      </td>
+      
+      
+    </tr>
+    
+    <tr data-seed="11"
+        data-mode="recycle"
+        data-computed="101"
+        data-topics="applied_integration|curve_sketching|differentiation|functions|linear_approximation|transcendental"
+        data-placeholders=""
+        data-paper=""
+        data-scheme=""
+        data-text="11 recycle 2026 101 SKETCH 29 TRANS 22 FUNC 21 DIFF 20 LINAPP 20 APPINT 9 applied_integration curve_sketching differentiation functions linear_approximation transcendental">
+      <td class="nowrap">11</td>
+      <td>recycle</td>
+      <td>101</td>
+      <td class="mono nowrap">SKETCH 29 TRANS 22 FUNC 21 DIFF 20 LINAPP 20 APPINT 9</td>
+      <td>&mdash;</td>
+      
+      
+      
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/MAT421/papers/MAT421%20Seed%2011%202026%20%28v2%29.docx?v=1797952513" title="MAT421 Seed 11 2026 (v2).docx">DOCX</a>
+         / 
+        <a href="/library/MAT421/papers/MAT421%20Seed%2011%202026%20%28v2%29.pdf?v=1797952518" title="MAT421 Seed 11 2026 (v2).pdf">PDF</a>
+        
+      </td>
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/MAT421/schemes/MAT421%20Seed%2011%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1797952513" title="MAT421 Seed 11 2026 - Marking Scheme (v2).docx">DOCX</a>
+         / 
+        <a href="/library/MAT421/schemes/MAT421%20Seed%2011%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1797952532" title="MAT421 Seed 11 2026 - Marking Scheme (v2).pdf">PDF</a>
+        
+      </td>
+      
+      
+    </tr>
+    
+    <tr data-seed="12"
+        data-mode="recycle"
+        data-computed="97"
+        data-topics="curve_sketching|differentiation|functions|integration|limits_continuity|transcendental"
+        data-placeholders=""
+        data-paper=""
+        data-scheme=""
+        data-text="12 recycle 2026 97 SKETCH 28 LIMCON 20 DIFF 19 FUNC 16 INT 16 TRANS 14 curve_sketching differentiation functions integration limits_continuity transcendental">
+      <td class="nowrap">12</td>
+      <td>recycle</td>
+      <td>97</td>
+      <td class="mono nowrap">SKETCH 28 LIMCON 20 DIFF 19 FUNC 16 INT 16 TRANS 14</td>
+      <td>&mdash;</td>
+      
+      
+      
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/MAT421/papers/MAT421%20Seed%2012%202026%20%28v2%29.docx?v=1797952536" title="MAT421 Seed 12 2026 (v2).docx">DOCX</a>
+         / 
+        <a href="/library/MAT421/papers/MAT421%20Seed%2012%202026%20%28v2%29.pdf?v=1797952543" title="MAT421 Seed 12 2026 (v2).pdf">PDF</a>
+        
+      </td>
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/MAT421/schemes/MAT421%20Seed%2012%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1797952562" title="MAT421 Seed 12 2026 - Marking Scheme (v2).docx">DOCX</a>
+         / 
+        <a href="/library/MAT421/schemes/MAT421%20Seed%2012%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1797952575" title="MAT421 Seed 12 2026 - Marking Scheme (v2).pdf">PDF</a>
+        
+      </td>
+      
+      
+    </tr>
+    
+    <tr data-seed="13"
+        data-mode="recycle"
+        data-computed="108"
+        data-topics="applied_integration|curve_sketching|differentiation|functions|transcendental"
+        data-placeholders=""
+        data-paper=""
+        data-scheme=""
+        data-text="13 recycle 2026 108 SKETCH 29 TRANS 26 FUNC 20 DIFF 17 APPINT 16 applied_integration curve_sketching differentiation functions transcendental">
+      <td class="nowrap">13</td>
+      <td>recycle</td>
+      <td>108</td>
+      <td class="mono nowrap">SKETCH 29 TRANS 26 FUNC 20 DIFF 17 APPINT 16</td>
+      <td>&mdash;</td>
+      
+      
+      
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/MAT421/papers/MAT421%20Seed%2013%202026%20%28v2%29.docx?v=1797952578" title="MAT421 Seed 13 2026 (v2).docx">DOCX</a>
+         / 
+        <a href="/library/MAT421/papers/MAT421%20Seed%2013%202026%20%28v2%29.pdf?v=1797952588" title="MAT421 Seed 13 2026 (v2).pdf">PDF</a>
+        
+      </td>
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/MAT421/schemes/MAT421%20Seed%2013%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1797952608" title="MAT421 Seed 13 2026 - Marking Scheme (v2).docx">DOCX</a>
+         / 
+        <a href="/library/MAT421/schemes/MAT421%20Seed%2013%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1797952622" title="MAT421 Seed 13 2026 - Marking Scheme (v2).pdf">PDF</a>
+        
+      </td>
+      
+      
+    </tr>
+    
+    <tr data-seed="14"
+        data-mode="recycle"
+        data-computed="102"
+        data-topics="curve_sketching|differentiation|functions|integration|transcendental"
+        data-placeholders=""
+        data-paper=""
+        data-scheme=""
+        data-text="14 recycle 2026 102 SKETCH 28 FUNC 22 INT 21 DIFF 17 TRANS 14 curve_sketching differentiation functions integration transcendental">
+      <td class="nowrap">14</td>
+      <td>recycle</td>
+      <td>102</td>
+      <td class="mono nowrap">SKETCH 28 FUNC 22 INT 21 DIFF 17 TRANS 14</td>
+      <td>&mdash;</td>
+      
+      
+      
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/MAT421/papers/MAT421%20Seed%2014%202026%20%28v2%29.docx?v=1797952640" title="MAT421 Seed 14 2026 (v2).docx">DOCX</a>
+         / 
+        <a href="/library/MAT421/papers/MAT421%20Seed%2014%202026%20%28v2%29.pdf?v=1797952645" title="MAT421 Seed 14 2026 (v2).pdf">PDF</a>
+        
+      </td>
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/MAT421/schemes/MAT421%20Seed%2014%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1797952663" title="MAT421 Seed 14 2026 - Marking Scheme (v2).docx">DOCX</a>
+         / 
+        <a href="/library/MAT421/schemes/MAT421%20Seed%2014%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1797952676" title="MAT421 Seed 14 2026 - Marking Scheme (v2).pdf">PDF</a>
+        
+      </td>
+      
+      
+    </tr>
+    
+    <tr data-seed="15"
+        data-mode="recycle"
+        data-computed="102"
+        data-topics="applied_integration|curve_sketching|differentiation|functions|transcendental"
+        data-placeholders=""
+        data-paper=""
+        data-scheme=""
+        data-text="15 recycle 2026 102 SKETCH 27 FUNC 21 DIFF 20 APPINT 18 TRANS 16 applied_integration curve_sketching differentiation functions transcendental">
+      <td class="nowrap">15</td>
+      <td>recycle</td>
+      <td>102</td>
+      <td class="mono nowrap">SKETCH 27 FUNC 21 DIFF 20 APPINT 18 TRANS 16</td>
+      <td>&mdash;</td>
+      
+      
+      
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/MAT421/papers/MAT421%20Seed%2015%202026%20%28v2%29.docx?v=1797952680" title="MAT421 Seed 15 2026 (v2).docx">DOCX</a>
+         / 
+        <a href="/library/MAT421/papers/MAT421%20Seed%2015%202026%20%28v2%29.pdf?v=1797952689" title="MAT421 Seed 15 2026 (v2).pdf">PDF</a>
+        
+      </td>
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/MAT421/schemes/MAT421%20Seed%2015%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1797952708" title="MAT421 Seed 15 2026 - Marking Scheme (v2).docx">DOCX</a>
+         / 
+        <a href="/library/MAT421/schemes/MAT421%20Seed%2015%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1797952721" title="MAT421 Seed 15 2026 - Marking Scheme (v2).pdf">PDF</a>
+        
+      </td>
+      
+      
+    </tr>
+    
+    <tr data-seed="16"
+        data-mode="recycle"
+        data-computed="95"
+        data-topics="applied_integration|curve_sketching|differentiation|functions|transcendental"
+        data-placeholders=""
+        data-paper=""
+        data-scheme=""
+        data-text="16 recycle 2026 95 FUNC 21 SKETCH 20 DIFF 20 TRANS 20 APPINT 14 applied_integration curve_sketching differentiation functions transcendental">
+      <td class="nowrap">16</td>
+      <td>recycle</td>
+      <td>95</td>
+      <td class="mono nowrap">FUNC 21 SKETCH 20 DIFF 20 TRANS 20 APPINT 14</td>
+      <td>&mdash;</td>
+      
+      
+      
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/MAT421/papers/MAT421%20Seed%2016%202026%20%28v2%29.docx?v=1797952724" title="MAT421 Seed 16 2026 (v2).docx">DOCX</a>
+         / 
+        <a href="/library/MAT421/papers/MAT421%20Seed%2016%202026%20%28v2%29.pdf?v=1797952733" title="MAT421 Seed 16 2026 (v2).pdf">PDF</a>
+        
+      </td>
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/MAT421/schemes/MAT421%20Seed%2016%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1797952752" title="MAT421 Seed 16 2026 - Marking Scheme (v2).docx">DOCX</a>
+         / 
+        <a href="/library/MAT421/schemes/MAT421%20Seed%2016%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1797952765" title="MAT421 Seed 16 2026 - Marking Scheme (v2).pdf">PDF</a>
+        
+      </td>
+      
+      
+    </tr>
+    
+    <tr data-seed="17"
+        data-mode="recycle"
+        data-computed="92"
+        data-topics="curve_sketching|differentiation|functions|integration|limits_continuity|transcendental"
+        data-placeholders=""
+        data-paper=""
+        data-scheme=""
+        data-text="17 recycle 2026 92 FUNC 22 INT 22 SKETCH 21 LIMCON 21 TRANS 16 DIFF 12 curve_sketching differentiation functions integration limits_continuity transcendental">
+      <td class="nowrap">17</td>
+      <td>recycle</td>
+      <td>92</td>
+      <td class="mono nowrap">FUNC 22 INT 22 SKETCH 21 LIMCON 21 TRANS 16 DIFF 12</td>
+      <td>&mdash;</td>
+      
+      
+      
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/MAT421/papers/MAT421%20Seed%2017%202026%20%28v2%29.docx?v=1797952769" title="MAT421 Seed 17 2026 (v2).docx">DOCX</a>
+         / 
+        <a href="/library/MAT421/papers/MAT421%20Seed%2017%202026%20%28v2%29.pdf?v=1797952779" title="MAT421 Seed 17 2026 (v2).pdf">PDF</a>
+        
+      </td>
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/MAT421/schemes/MAT421%20Seed%2017%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1797952774" title="MAT421 Seed 17 2026 - Marking Scheme (v2).docx">DOCX</a>
+         / 
+        <a href="/library/MAT421/schemes/MAT421%20Seed%2017%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1797952794" title="MAT421 Seed 17 2026 - Marking Scheme (v2).pdf">PDF</a>
+        
+      </td>
+      
+      
+    </tr>
+    
+    <tr data-seed="18"
+        data-mode="recycle"
+        data-computed="109"
+        data-topics="applied_integration|curve_sketching|differentiation|functions|transcendental"
+        data-placeholders=""
+        data-paper=""
+        data-scheme=""
+        data-text="18 recycle 2026 109 SKETCH 28 DIFF 22 FUNC 21 TRANS 20 APPINT 18 applied_integration curve_sketching differentiation functions transcendental">
+      <td class="nowrap">18</td>
+      <td>recycle</td>
+      <td>109</td>
+      <td class="mono nowrap">SKETCH 28 DIFF 22 FUNC 21 TRANS 20 APPINT 18</td>
+      <td>&mdash;</td>
+      
+      
+      
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/MAT421/papers/MAT421%20Seed%2018%202026%20%28v2%29.docx?v=1797952798" title="MAT421 Seed 18 2026 (v2).docx">DOCX</a>
+         / 
+        <a href="/library/MAT421/papers/MAT421%20Seed%2018%202026%20%28v2%29.pdf?v=1797952804" title="MAT421 Seed 18 2026 (v2).pdf">PDF</a>
+        
+      </td>
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/MAT421/schemes/MAT421%20Seed%2018%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1797952825" title="MAT421 Seed 18 2026 - Marking Scheme (v2).docx">DOCX</a>
+         / 
+        <a href="/library/MAT421/schemes/MAT421%20Seed%2018%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1797952841" title="MAT421 Seed 18 2026 - Marking Scheme (v2).pdf">PDF</a>
+        
+      </td>
+      
+      
+    </tr>
+    
+    <tr data-seed="19"
+        data-mode="recycle"
+        data-computed="77"
+        data-topics="curve_sketching|differentiation|functions|implicit_logarithmic|integration|limits_continuity|transcendental"
+        data-placeholders=""
+        data-paper=""
+        data-scheme=""
+        data-text="19 recycle 2026 77 TRANS 44 INT 35 FUNC 33 SKETCH 20 DIFF 15 IMPLOG 15 LIMCON 13 curve_sketching differentiation functions implicit_logarithmic integration limits_continuity transcendental">
+      <td class="nowrap">19</td>
+      <td>recycle</td>
+      <td>77</td>
+      <td class="mono nowrap">TRANS 44 INT 35 FUNC 33 SKETCH 20 DIFF 15 IMPLOG 15 LIMCON 13</td>
+      <td>&mdash;</td>
+      
+      
+      
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/MAT421/papers/MAT421%20Seed%2019%202026%20%28v2%29.docx?v=1797952845" title="MAT421 Seed 19 2026 (v2).docx">DOCX</a>
+         / 
+        <a href="/library/MAT421/papers/MAT421%20Seed%2019%202026%20%28v2%29.pdf?v=1797952850" title="MAT421 Seed 19 2026 (v2).pdf">PDF</a>
+        
+      </td>
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/MAT421/schemes/MAT421%20Seed%2019%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1797952867" title="MAT421 Seed 19 2026 - Marking Scheme (v2).docx">DOCX</a>
+         / 
+        <a href="/library/MAT421/schemes/MAT421%20Seed%2019%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1797952881" title="MAT421 Seed 19 2026 - Marking Scheme (v2).pdf">PDF</a>
+        
+      </td>
+      
+      
+    </tr>
+    
+    <tr data-seed="20"
+        data-mode="recycle"
+        data-computed="99"
+        data-topics="applied_integration|curve_sketching|differentiation|functions|implicit_logarithmic|integration|limits_continuity|linear_approximation|transcendental"
+        data-placeholders=""
+        data-paper=""
+        data-scheme=""
+        data-text="20 recycle 2026 99 FUNC 48 SKETCH 28 INT 22 TRANS 22 LIMCON 20 DIFF 15 IMPLOG 15 LINAPP 15 APPINT 14 applied_integration curve_sketching differentiation functions implicit_logarithmic integration limits_continuity linear_approximation transcendental">
+      <td class="nowrap">20</td>
+      <td>recycle</td>
+      <td>99</td>
+      <td class="mono nowrap">FUNC 48 SKETCH 28 INT 22 TRANS 22 LIMCON 20 DIFF 15 IMPLOG 15 LINAPP 15 APPINT 14</td>
+      <td>&mdash;</td>
+      
+      
+      
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/MAT421/papers/MAT421%20Seed%2020%202026%20%28v2%29.docx?v=1797952894" title="MAT421 Seed 20 2026 (v2).docx">DOCX</a>
+         / 
+        <a href="/library/MAT421/papers/MAT421%20Seed%2020%202026%20%28v2%29.pdf?v=1797952899" title="MAT421 Seed 20 2026 (v2).pdf">PDF</a>
+        
+      </td>
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/MAT421/schemes/MAT421%20Seed%2020%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1797952921" title="MAT421 Seed 20 2026 - Marking Scheme (v2).docx">DOCX</a>
+         / 
+        <a href="/library/MAT421/schemes/MAT421%20Seed%2020%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1797952936" title="MAT421 Seed 20 2026 - Marking Scheme (v2).pdf">PDF</a>
+        
+      </td>
+      
+      
+    </tr>
+    
+    </tbody>
+  </table>
+  </div>
+
+</div>
+
+
+<div class="footer">
+  <hr>
+  <p class="small disclaimer"><strong>Unofficial paper generator</strong> —
+  not affiliated with, endorsed by, or connected to Universiti Teknologi MARA
+  (UiTM) or any other institution. Generated papers and marking schemes are
+  unofficial study aids, not official exam materials, and are not
+  lecturer-marked.</p>
+  <p class="small">Study aid, not an official paper. Theory answers are
+  supported by lecture slides where a subject supplies them; deterministic
+  subjects use paper-derived generators. Not lecturer-marked.
+  <a href="/gallery#takedown">Takedown contact</a>.</p>
+  <p class="small">Contact:
+  <a href="mailto:auzair1990@gmail.com">auzair1990@gmail.com</a><br>
+  Git repository:
+  <a href="https://github.com/jerkfish/paper-generator">https://github.com/jerkfish/paper-generator</a></p>
+</div>
+</body>
+</html>

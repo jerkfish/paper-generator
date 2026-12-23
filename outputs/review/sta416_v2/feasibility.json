@@ -1,0 +1,40 @@
+{
+  "schema_version": 2,
+  "subject": "STA416",
+  "role_order": [
+    "Q1",
+    "Q2",
+    "Q3",
+    "Q4"
+  ],
+  "slot_roles": {
+    "Q1": [
+      "Descriptive statistics"
+    ],
+    "Q2": [
+      "Correlation and regression"
+    ],
+    "Q3": [
+      "Discrete probability distributions"
+    ],
+    "Q4": [
+      "Continuous probability distributions"
+    ]
+  },
+  "marks_policy": {
+    "selection": "exact",
+    "marks_source": "printed source question marks",
+    "target_total_marks": 60,
+    "tolerance": null,
+    "basis": "Current-format 2023-2026 papers print four questions with marks 15, 13, 16 and 16 (total 60) and duration 2 HOURS; the assembler requires the printed slot marks exactly. Older 2013-2016 five-question 100-mark papers and 2016-2022 four-question papers remain approved bank questions but are outside the current-format pool."
+  },
+  "total_marks": 60,
+  "reuse_cap": 4,
+  "library_size_policy": "min(20, feasible)",
+  "distinct_seeds_without_reuse": 7,
+  "feasible_seeds_with_cap": 20,
+  "plans_built_for_max_20": 20,
+  "current_format_papers": 7,
+  "current_format_questions": 28,
+  "basis": "Current format Q1-Q4 from the seven 2023-2026 four-question papers with printed marks 15, 13, 16 and 16 (total 60). 7 seeds are possible without reusing any question; 20 seeds are feasible under reuse cap 4."
+}

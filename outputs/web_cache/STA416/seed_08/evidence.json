@@ -1,0 +1,117 @@
+{
+  "plan": {
+    "schema_version": 3,
+    "subject": "STA416",
+    "seed": 8,
+    "selection": "role_order_marks_exact",
+    "reuse_cap": 4,
+    "asset_renumbering": "sequential",
+    "slots": [
+      {
+        "slot": "Q1",
+        "role": "Q1",
+        "part": "Q",
+        "question_no": 1,
+        "question_id": "STA416-2024-JUL-Q1",
+        "marks": 15,
+        "source_paper": "STA416-2024-JUL",
+        "topic_tags": [
+          "descriptive_statistics"
+        ],
+        "assets": [],
+        "refs": [],
+        "duplicate_cluster": "STA416-2024-JUL-Q1",
+        "content_hash": "206ae8643785eedb6af1f6844be15b500bd548a3b9ab489909ed31a049fb33f8",
+        "asset_labels": {}
+      },
+      {
+        "slot": "Q2",
+        "role": "Q2",
+        "part": "Q",
+        "question_no": 2,
+        "question_id": "STA416-2023-FEB-Q2",
+        "marks": 13,
+        "source_paper": "STA416-2023-FEB",
+        "topic_tags": [
+          "correlation_regression"
+        ],
+        "assets": [
+          "A-STA416-2023-FEB-Q2-F1"
+        ],
+        "refs": [],
+        "duplicate_cluster": "STA416-2023-FEB-Q2",
+        "content_hash": "aa4379f480597a448809ff6d048fb22fbca09e6d2b2e4fd8ea106916bc0a8d50",
+        "asset_labels": {
+          "A-STA416-2023-FEB-Q2-F1": {
+            "old": "Scatter Plot between Number of Computers and Production Costs (RM'000)",
+            "new": "Figure 1"
+          }
+        }
+      },
+      {
+        "slot": "Q3",
+        "role": "Q3",
+        "part": "Q",
+        "question_no": 3,
+        "question_id": "STA416-2023-JUL-Q3",
+        "marks": 16,
+        "source_paper": "STA416-2023-JUL",
+        "topic_tags": [
+          "probability"
+        ],
+        "assets": [],
+        "refs": [],
+        "duplicate_cluster": "STA416-2023-JUL-Q3",
+        "content_hash": "fb3c8b223106df7ffed1365f6007696c2b2dc7a59e001d0d7e3451199be8be05",
+        "asset_labels": {}
+      },
+      {
+        "slot": "Q4",
+        "role": "Q4",
+        "part": "Q",
+        "question_no": 4,
+        "question_id": "STA416-2025-FEB-Q4",
+        "marks": 16,
+        "source_paper": "STA416-2025-FEB",
+        "topic_tags": [
+          "continuous_distributions",
+          "descriptive_statistics",
+          "probability"
+        ],
+        "assets": [],
+        "refs": [],
+        "duplicate_cluster": "STA416-2025-FEB-Q4",
+        "content_hash": "1304fa57444b968c935fc236dea0d216ec562e1dc1eeb73b048ad52fe71bbb65",
+        "asset_labels": {}
+      }
+    ],
+    "total_marks": 60,
+    "distinct_papers": 4,
+    "topic_coverage": [
+      "continuous_distributions",
+      "correlation_regression",
+      "descriptive_statistics",
+      "probability"
+    ],
+    "sources": [
+      "STA416-2023-FEB",
+      "STA416-2023-JUL",
+      "STA416-2024-JUL",
+      "STA416-2025-FEB"
+    ]
+  },
+  "qa": {
+    "seed": 8,
+    "slots": 4,
+    "pieces": {
+      "Q": 4
+    },
+    "total_marks": 60,
+    "distinct_papers": 4,
+    "paper_pages": 5,
+    "scheme_pages": 9,
+    "problems": []
+  },
+  "paper_pages": 5,
+  "scheme_pages": 9
+}
