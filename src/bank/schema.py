@@ -72,12 +72,14 @@ def validate_question(question: dict, *, require_hash: bool = False) -> list[str
     if status not in QUESTION_STATUSES:
         errors.append(f"invalid question status: {status!r}")
     marks = question.get("marks")
-    if not isinstance(marks, int) or marks <= 0:
-        errors.append("marks must be a positive integer")
+    if (isinstance(marks, bool) or not isinstance(marks, (int, float))
+            or marks <= 0):
+        errors.append("marks must be a positive number")
     parts = _subpart_marks(question)
     if parts:
-        total = sum(int(part.get("marks") or 0) for part in parts)
-        if total != marks:
+        total = sum(float(part.get("marks") or 0) for part in parts)
+        if (isinstance(marks, (int, float))
+                and abs(total - float(marks)) > 1e-9):
             errors.append(
                 f"subpart marks {total} do not match question marks {marks}")
     if not normalize_text(

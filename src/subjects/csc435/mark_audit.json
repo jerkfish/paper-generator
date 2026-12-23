@@ -1,0 +1,222 @@
+{
+  "subject": "CSC435",
+  "section_meta": [
+    {
+      "paper_id": "CSC435-2024-JAN",
+      "part_b_count": 3,
+      "evidence": "data/tracking/csc435/page_checks/CSC435 JANUARY 2024 page 1.png",
+      "note": "Source cover page prints PART B (3 Questions)."
+    }
+  ],
+  "block_repairs": [
+    {
+      "paper_id": "CSC435-2026-JUL",
+      "page_idx": 10,
+      "block_starts_with": "3Amirul Courier Services",
+      "heading": "QUESTION 3",
+      "evidence": "data/tracking/csc435/page_checks/CSC435 JULY 2026 page 11.png",
+      "note": "Source page 11 prints QUESTION 3; paragraph text literally begins with typo '3Amirul'; heading inserted and wording preserved."
+    },
+    {
+      "paper_id": "CSC435-2013-DEC",
+      "page_idx": 2,
+      "block_starts_with": "I. Helps in reusability of code.",
+      "heading": "9. Which of the following statements are advantages of Polymorphism?",
+      "evidence": "data/tracking/csc435/page_checks/CSC435 DECEMBER 2013 page 3.png",
+      "note": "MinerU omitted the Q9 stem; inserted before its I-IV statements and A-D options from the source page image."
+    },
+    {
+      "paper_id": "CSC435-2025-JUL",
+      "page_idx": 4,
+      "block_starts_with": "17. Which of the following exceptions is thrown when a dive by zero is attempted?",
+      "heading": "16. What could the code inside try blocks possibly do?\nA. Handle an exception.\nB. Throw an exception.\nC. Catch an exception.\nD. Display an exception.",
+      "evidence": "data/tracking/csc435/page_checks/CSC435 JULY 2025 page 5.png",
+      "note": "MinerU omitted Q16 entirely; restored from the source page image before Q17."
+    }
+  ],
+  "figure_captions": {},
+  "corrections": [
+    {
+      "question_id": "CSC435-2022-FEB-Q2",
+      "part": "b",
+      "subpart": "iii",
+      "marks": 6,
+      "evidence": "data/tracking/csc435/page_checks/CSC435 FEBRUARY 2022 page 9.png",
+      "clear_notes": [
+        "does not match printed QUESTION heading"
+      ]
+    },
+    {
+      "question_id": "CSC435-2014-DEC-Q3",
+      "part": "a",
+      "subpart": "ii",
+      "marks": 11,
+      "evidence": "data/tracking/csc435/page_checks/CSC435 DECEMBER 2014 page 8.png"
+    },
+    {
+      "question_id": "CSC435-2016-DEC-Q3",
+      "part": "a",
+      "subpart": "ii",
+      "marks": 4,
+      "evidence": "data/tracking/csc435/page_checks/CSC435 DECEMBER 2016 page 8.png"
+    },
+    {
+      "question_id": "CSC435-2016-DEC-Q4",
+      "part": "b",
+      "subpart": "iii",
+      "marks": 4,
+      "evidence": "data/tracking/csc435/page_checks/CSC435 DECEMBER 2016 page 10.png"
+    },
+    {
+      "question_id": "CSC435-2008-APR-Q6",
+      "marks": 12,
+      "evidence": "data/tracking/csc435/page_checks/CSC435 APRIL 2008 page 11.png"
+    },
+    {
+      "question_id": "CSC435-2014-DEC-Q5",
+      "part": "b",
+      "marks": 4,
+      "evidence": "data/tracking/csc435/page_checks/CSC435 DECEMBER 2014 page 10.png",
+      "clear_notes": [
+        "duplicate printed mark block",
+        "part b: no printed marks found"
+      ]
+    }
+  ],
+  "add_subparts": [],
+  "text_repairs": [],
+  "part_splits": [],
+  "add_parts": [
+    {
+      "question_id": "CSC435-2019-JUN-Q5",
+      "label": "c",
+      "text": "Apply the exception handling mechanism in the program.",
+      "page": 12,
+      "evidence": "data/tracking/csc435/page_checks/CSC435 JUNE 2019 page 12.png"
+    }
+  ],
+  "question_totals": [
+    {
+      "question_id": "CSC435-2019-JUN-Q5",
+      "marks": 15,
+      "evidence": "data/tracking/csc435/page_checks/CSC435 JUNE 2019 page 12.png"
+    }
+  ],
+  "part_a_repairs": [
+    {
+      "paper_id": "CSC435-2009-APR",
+      "number": 6,
+      "append_text": "A. toString() is used only for displaying a string.\nB. toString() will return a String value.\nC. toString() is a Java reserved word.\nD. toString() is a Java defined function.",
+      "evidence": "data/tracking/csc435/page_checks/CSC435 APRIL 2009 page 3.png"
+    },
+    {
+      "paper_id": "CSC435-2009-APR",
+      "number": 13,
+      "append_text": "I. THREE objects were declared in the above program\nII. Statement III will execute a default constructor of class Vehicle\nIII. Statement IV will execute a mutator method of class Person\nIV. array stud can hold 39 objects only\nA. I and III only\nB. II and IV only\nC. II, III and IV only\nD. I and IV only",
+      "evidence": "data/tracking/csc435/page_checks/CSC435 APRIL 2009 page 5.png"
+    },
+    {
+      "paper_id": "CSC435-2009-APR",
+      "number": 14,
+      "append_text": "int[] num = {3, -5, 8, 4};\nfor(int k = 0; k <= (num.length - 1); k++)\nSystem.out.print(k + \" \");\nA. 4 8 -5 3\nB. 3 2 1 0\nC. 3 -5 8 4\nD. 0 1 2 3",
+      "evidence": "data/tracking/csc435/page_checks/CSC435 APRIL 2009 page 5.png"
+    },
+    {
+      "paper_id": "CSC435-2012-JUN",
+      "number": 7,
+      "append_text": "A. i only\nB. i and ii\nC. i, ii and iii\nD. i, ii, iii and iv",
+      "evidence": "data/tracking/csc435/page_checks/CSC435 JUNE 2012 page 4.png"
+    },
+    {
+      "paper_id": "CSC435-2015-DEC",
+      "number": 2,
+      "replace_text": true,
+      "text": "2. What is the output of the following program fragment?\nint value[] = {4,6,7,8};\nint ind;\nfor (ind = value.length-1; ind >= 0; ind--)\nSystem.out.print(ind + \" \");\nA. 4 6 7 8\nB. 8 7 6 4\nC. 0 1 2 3\nD. 3 2 1 0",
+      "evidence": "data/tracking/csc435/page_checks/CSC435 DECEMBER 2015 page 2.png"
+    },
+    {
+      "paper_id": "CSC435-2016-DEC",
+      "number": 12,
+      "append_text": "A. 01\nB. 11\nC. 12\nD. 10",
+      "evidence": "data/tracking/csc435/page_checks/CSC435 DECEMBER 2016 page 4.png"
+    },
+    {
+      "paper_id": "CSC435-2016-DEC",
+      "number": 15,
+      "append_text": "A. 12\nB. 23\nC. 123\nD. 321",
+      "evidence": "data/tracking/csc435/page_checks/CSC435 DECEMBER 2016 page 5.png"
+    },
+    {
+      "paper_id": "CSC435-2017-JUL",
+      "number": 12,
+      "append_text": "A. Planet Galaxy\nB. Galaxy Planet\nC. Galaxy Galaxy\nD. Planet Planet",
+      "evidence": "data/tracking/csc435/page_checks/CSC435 JULY 2017 page 4.png"
+    },
+    {
+      "paper_id": "CSC435-2018-DEC",
+      "number": 13,
+      "append_text": "A. 1,2\nB. 5,2\nC. 1,6\nD. 5,6",
+      "evidence": "data/tracking/csc435/page_checks/CSC435 DECEMBER 2018 page 5.png"
+    },
+    {
+      "paper_id": "CSC435-2018-DEC",
+      "number": 14,
+      "append_text": "A. 8\nB. 4\nC. 6\nD. 2",
+      "evidence": "data/tracking/csc435/page_checks/CSC435 DECEMBER 2018 page 5.png"
+    },
+    {
+      "paper_id": "CSC435-2018-JAN",
+      "number": 13,
+      "append_text": "A. I\nB. Like\nC. Java\nD. token",
+      "evidence": "data/tracking/csc435/page_checks/CSC435 JANUARY 2018 page 5.png"
+    },
+    {
+      "paper_id": "CSC435-2019-DEC",
+      "number": 5,
+      "append_text": "A. Very first num1 num2\nB. Very Good 44\nC. Very Good 34 10\nD. Very Good3410",
+      "evidence": "data/tracking/csc435/page_checks/CSC435 DECEMBER 2019 page 3.png"
+    },
+    {
+      "paper_id": "CSC435-2024-JAN",
+      "number": 18,
+      "append_text": "A. 1\nB. 2\nC. 3\nD. 4",
+      "evidence": "data/tracking/csc435/page_checks/CSC435 JANUARY 2024 page 6.png"
+    },
+    {
+      "paper_id": "CSC435-2025-FEB",
+      "number": 6,
+      "append_text": "A. 12346789\nB. 1234678910\nC. 123456789\nD. 13456789",
+      "evidence": "data/tracking/csc435/page_checks/CSC435 FEBRUARY 2025 page 3.png"
+    },
+    {
+      "paper_id": "CSC435-2026-FEB",
+      "number": 6,
+      "append_text": "A. 3\nB. 5\nC. 4\nD. Error",
+      "evidence": "data/tracking/csc435/page_checks/CSC435 FEBRUARY 2026 page 3.png"
+    },
+    {
+      "paper_id": "CSC435-2026-FEB",
+      "number": 16,
+      "append_text": "A. 100\nB. 50\nC. 70\nD. 120",
+      "evidence": "data/tracking/csc435/page_checks/CSC435 FEBRUARY 2026 page 5.png"
+    }
+  ],
+  "block_moves": [
+    {
+      "paper_id": "CSC435-2026-JUL",
+      "page_idx": 2,
+      "block_starts_with": "a) A1",
+      "before_starts_with": "7. What is the purpose of the following statements?",
+      "evidence": "data/tracking/csc435/page_checks/CSC435 JULY 2026 page 3.png",
+      "note": "MinerU emitted Q6 options before the Q6 stem; moved after the Q6 code block."
+    },
+    {
+      "paper_id": "CSC435-2026-JUL",
+      "page_idx": 5,
+      "block_starts_with": "i) Device device = new Camera();",
+      "before_starts_with": "17. Which of the following BEST describes a runtime exception?",
+      "evidence": "data/tracking/csc435/page_checks/CSC435 JULY 2026 page 6.png",
+      "note": "MinerU placed Q16 statements/options before Q15; moved after the Q16 stem."
+    }
+  ]
+}
