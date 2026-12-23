@@ -1,0 +1,98 @@
+{
+  "schema_version": 3,
+  "subject": "STA416",
+  "seed": 17,
+  "selection": "role_order_marks_exact",
+  "reuse_cap": 4,
+  "asset_renumbering": "sequential",
+  "slots": [
+    {
+      "slot": "Q1",
+      "role": "Q1",
+      "part": "Q",
+      "question_no": 1,
+      "question_id": "STA416-2025-FEB-Q1",
+      "marks": 15,
+      "source_paper": "STA416-2025-FEB",
+      "topic_tags": [
+        "descriptive_statistics"
+      ],
+      "assets": [],
+      "refs": [],
+      "duplicate_cluster": "STA416-2025-FEB-Q1",
+      "content_hash": "c2f3554a56f79f9077cac7b8f3473047d0b9102620137cc13fda314c2d1bb4cc",
+      "asset_labels": {}
+    },
+    {
+      "slot": "Q2",
+      "role": "Q2",
+      "part": "Q",
+      "question_no": 2,
+      "question_id": "STA416-2023-FEB-Q2",
+      "marks": 13,
+      "source_paper": "STA416-2023-FEB",
+      "topic_tags": [
+        "correlation_regression"
+      ],
+      "assets": [
+        "A-STA416-2023-FEB-Q2-F1"
+      ],
+      "refs": [],
+      "duplicate_cluster": "STA416-2023-FEB-Q2",
+      "content_hash": "aa4379f480597a448809ff6d048fb22fbca09e6d2b2e4fd8ea106916bc0a8d50",
+      "asset_labels": {
+        "A-STA416-2023-FEB-Q2-F1": {
+          "old": "Scatter Plot between Number of Computers and Production Costs (RM'000)",
+          "new": "Figure 1"
+        }
+      }
+    },
+    {
+      "slot": "Q3",
+      "role": "Q3",
+      "part": "Q",
+      "question_no": 3,
+      "question_id": "STA416-2023-JUL-Q3",
+      "marks": 16,
+      "source_paper": "STA416-2023-JUL",
+      "topic_tags": [
+        "probability"
+      ],
+      "assets": [],
+      "refs": [],
+      "duplicate_cluster": "STA416-2023-JUL-Q3",
+      "content_hash": "fb3c8b223106df7ffed1365f6007696c2b2dc7a59e001d0d7e3451199be8be05",
+      "asset_labels": {}
+    },
+    {
+      "slot": "Q4",
+      "role": "Q4",
+      "part": "Q",
+      "question_no": 4,
+      "question_id": "STA416-2024-JAN-Q4",
+      "marks": 16,
+      "source_paper": "STA416-2024-JAN",
+      "topic_tags": [
+        "probability"
+      ],
+      "assets": [],
+      "refs": [],
+      "duplicate_cluster": "STA416-2024-JAN-Q4",
+      "content_hash": "b18026a7fd978ff378e80add44fbf52440bdc43cffcf1d3ed89ea4b7082dd2ac",
+      "asset_labels": {}
+    }
+  ],
+  "total_marks": 60,
+  "distinct_papers": 4,
+  "topic_coverage": [
+    "correlation_regression",
+    "descriptive_statistics",
+    "probability"
+  ],
+  "sources": [
+    "STA416-2023-FEB",
+    "STA416-2023-JUL",
+    "STA416-2024-JAN",
+    "STA416-2025-FEB"
+  ]
+}

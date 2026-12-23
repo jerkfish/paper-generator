@@ -1,0 +1,110 @@
+{
+  "plan": {
+    "schema_version": 3,
+    "subject": "STA416",
+    "seed": 15,
+    "selection": "role_order_marks_exact",
+    "reuse_cap": 4,
+    "asset_renumbering": "sequential",
+    "slots": [
+      {
+        "slot": "Q1",
+        "role": "Q1",
+        "part": "Q",
+        "question_no": 1,
+        "question_id": "STA416-2026-FEB-Q1",
+        "marks": 15,
+        "source_paper": "STA416-2026-FEB",
+        "topic_tags": [
+          "descriptive_statistics"
+        ],
+        "assets": [],
+        "refs": [],
+        "duplicate_cluster": "STA416-2026-FEB-Q1",
+        "content_hash": "21d26a0fb571c389f812cee71fcfdac120e0a4a62970ed22dc21044c46d7440b",
+        "asset_labels": {}
+      },
+      {
+        "slot": "Q2",
+        "role": "Q2",
+        "part": "Q",
+        "question_no": 2,
+        "question_id": "STA416-2023-JUL-Q2",
+        "marks": 13,
+        "source_paper": "STA416-2023-JUL",
+        "topic_tags": [
+          "correlation_regression"
+        ],
+        "assets": [],
+        "refs": [],
+        "duplicate_cluster": "STA416-2023-JUL-Q2",
+        "content_hash": "f5a8d27353a42bc0a20f02adbfb8e2c733d09cd1d16d0f1a25ee2a1631f61521",
+        "asset_labels": {}
+      },
+      {
+        "slot": "Q3",
+        "role": "Q3",
+        "part": "Q",
+        "question_no": 3,
+        "question_id": "STA416-2024-JUL-Q3",
+        "marks": 16,
+        "source_paper": "STA416-2024-JUL",
+        "topic_tags": [
+          "probability"
+        ],
+        "assets": [],
+        "refs": [],
+        "duplicate_cluster": "STA416-2024-JUL-Q3",
+        "content_hash": "f440b3e87cbb86c7a55dbd7b68be6177a2638b8abbbb568db8939b4fc2fb1114",
+        "asset_labels": {}
+      },
+      {
+        "slot": "Q4",
+        "role": "Q4",
+        "part": "Q",
+        "question_no": 4,
+        "question_id": "STA416-2025-FEB-Q4",
+        "marks": 16,
+        "source_paper": "STA416-2025-FEB",
+        "topic_tags": [
+          "continuous_distributions",
+          "descriptive_statistics",
+          "probability"
+        ],
+        "assets": [],
+        "refs": [],
+        "duplicate_cluster": "STA416-2025-FEB-Q4",
+        "content_hash": "1304fa57444b968c935fc236dea0d216ec562e1dc1eeb73b048ad52fe71bbb65",
+        "asset_labels": {}
+      }
+    ],
+    "total_marks": 60,
+    "distinct_papers": 4,
+    "topic_coverage": [
+      "continuous_distributions",
+      "correlation_regression",
+      "descriptive_statistics",
+      "probability"
+    ],
+    "sources": [
+      "STA416-2023-JUL",
+      "STA416-2024-JUL",
+      "STA416-2025-FEB",
+      "STA416-2026-FEB"
+    ]
+  },
+  "qa": {
+    "seed": 15,
+    "slots": 4,
+    "pieces": {
+      "Q": 4
+    },
+    "total_marks": 60,
+    "distinct_papers": 4,
+    "paper_pages": 5,
+    "scheme_pages": 9,
+    "problems": []
+  },
+  "paper_pages": 5,
+  "scheme_pages": 9
+}

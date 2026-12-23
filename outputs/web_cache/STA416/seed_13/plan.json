@@ -1,0 +1,98 @@
+{
+  "schema_version": 3,
+  "subject": "STA416",
+  "seed": 13,
+  "selection": "role_order_marks_exact",
+  "reuse_cap": 4,
+  "asset_renumbering": "sequential",
+  "slots": [
+    {
+      "slot": "Q1",
+      "role": "Q1",
+      "part": "Q",
+      "question_no": 1,
+      "question_id": "STA416-2024-JAN-Q1",
+      "marks": 15,
+      "source_paper": "STA416-2024-JAN",
+      "topic_tags": [
+        "descriptive_statistics"
+      ],
+      "assets": [
+        "A-STA416-2024-JAN-Q1-F1"
+      ],
+      "refs": [],
+      "duplicate_cluster": "STA416-2024-JAN-Q1",
+      "content_hash": "ef6d1f44bf20de1db33b51cbf8e8e743eddfa79c36af0ad23f553a1c7c24be98",
+      "asset_labels": {
+        "A-STA416-2024-JAN-Q1-F1": {
+          "old": "Ogive for Cloud Computing Score",
+          "new": "Figure 1"
+        }
+      }
+    },
+    {
+      "slot": "Q2",
+      "role": "Q2",
+      "part": "Q",
+      "question_no": 2,
+      "question_id": "STA416-2024-JUL-Q2",
+      "marks": 13,
+      "source_paper": "STA416-2024-JUL",
+      "topic_tags": [
+        "correlation_regression"
+      ],
+      "assets": [],
+      "refs": [],
+      "duplicate_cluster": "STA416-2024-JUL-Q2",
+      "content_hash": "bec853077c2bfe57bb4ac54ae39be4db0a0a81b399a9145cc0c9c76d552833ad",
+      "asset_labels": {}
+    },
+    {
+      "slot": "Q3",
+      "role": "Q3",
+      "part": "Q",
+      "question_no": 3,
+      "question_id": "STA416-2025-FEB-Q3",
+      "marks": 16,
+      "source_paper": "STA416-2025-FEB",
+      "topic_tags": [
+        "probability"
+      ],
+      "assets": [],
+      "refs": [],
+      "duplicate_cluster": "STA416-2025-FEB-Q3",
+      "content_hash": "4cb48b6982e1c5f78edf9e4786ddb40cfcab420edc3d09510119799e5d012ef6",
+      "asset_labels": {}
+    },
+    {
+      "slot": "Q4",
+      "role": "Q4",
+      "part": "Q",
+      "question_no": 4,
+      "question_id": "STA416-2026-FEB-Q4",
+      "marks": 16,
+      "source_paper": "STA416-2026-FEB",
+      "topic_tags": [
+        "probability"
+      ],
+      "assets": [],
+      "refs": [],
+      "duplicate_cluster": "STA416-2026-FEB-Q4",
+      "content_hash": "f7aaceff919b625aac83e232fb509d7c0e81158c2325a08956e3c769bc2c6993",
+      "asset_labels": {}
+    }
+  ],
+  "total_marks": 60,
+  "distinct_papers": 4,
+  "topic_coverage": [
+    "correlation_regression",
+    "descriptive_statistics",
+    "probability"
+  ],
+  "sources": [
+    "STA416-2024-JAN",
+    "STA416-2024-JUL",
+    "STA416-2025-FEB",
+    "STA416-2026-FEB"
+  ]
+}

@@ -1,0 +1,126 @@
+{
+  "plan": {
+    "schema_version": 3,
+    "subject": "STA416",
+    "seed": 16,
+    "selection": "role_order_marks_exact",
+    "reuse_cap": 4,
+    "asset_renumbering": "sequential",
+    "slots": [
+      {
+        "slot": "Q1",
+        "role": "Q1",
+        "part": "Q",
+        "question_no": 1,
+        "question_id": "STA416-2024-JAN-Q1",
+        "marks": 15,
+        "source_paper": "STA416-2024-JAN",
+        "topic_tags": [
+          "descriptive_statistics"
+        ],
+        "assets": [
+          "A-STA416-2024-JAN-Q1-F1"
+        ],
+        "refs": [],
+        "duplicate_cluster": "STA416-2024-JAN-Q1",
+        "content_hash": "ef6d1f44bf20de1db33b51cbf8e8e743eddfa79c36af0ad23f553a1c7c24be98",
+        "asset_labels": {
+          "A-STA416-2024-JAN-Q1-F1": {
+            "old": "Ogive for Cloud Computing Score",
+            "new": "Figure 1"
+          }
+        }
+      },
+      {
+        "slot": "Q2",
+        "role": "Q2",
+        "part": "Q",
+        "question_no": 2,
+        "question_id": "STA416-2025-FEB-Q2",
+        "marks": 13,
+        "source_paper": "STA416-2025-FEB",
+        "topic_tags": [
+          "correlation_regression"
+        ],
+        "assets": [
+          "A-STA416-2025-FEB-Q2-F1",
+          "A-STA416-2025-FEB-Q2-F2"
+        ],
+        "refs": [],
+        "duplicate_cluster": "STA416-2025-FEB-Q2",
+        "content_hash": "0aa9f41e99d4755f3f4ae87d0b39833f99d00cb78ab2ff14cdcc36b413d71eb0",
+        "asset_labels": {
+          "A-STA416-2025-FEB-Q2-F1": {
+            "old": "Scatter Plot between Cocoa (%) and Price (RM)",
+            "new": "Figure 2"
+          },
+          "A-STA416-2025-FEB-Q2-F2": {
+            "old": "Scatter Plot between Cocoa (%) and Price (RM) - with regression line",
+            "new": "Figure 3"
+          }
+        }
+      },
+      {
+        "slot": "Q3",
+        "role": "Q3",
+        "part": "Q",
+        "question_no": 3,
+        "question_id": "STA416-2025-JUL-Q3",
+        "marks": 16,
+        "source_paper": "STA416-2025-JUL",
+        "topic_tags": [
+          "probability"
+        ],
+        "assets": [],
+        "refs": [],
+        "duplicate_cluster": "STA416-2025-JUL-Q3",
+        "content_hash": "14be322c6bc8f46785e16c5506ca18bc1c53a9dc674c4b112944944f5404fd97",
+        "asset_labels": {}
+      },
+      {
+        "slot": "Q4",
+        "role": "Q4",
+        "part": "Q",
+        "question_no": 4,
+        "question_id": "STA416-2023-FEB-Q4",
+        "marks": 16,
+        "source_paper": "STA416-2023-FEB",
+        "topic_tags": [
+          "probability"
+        ],
+        "assets": [],
+        "refs": [],
+        "duplicate_cluster": "STA416-2023-FEB-Q4",
+        "content_hash": "dffb43f9bad7a7df1f2dddc86cdd67ebe5e63c20848699374c943da5a4430571",
+        "asset_labels": {}
+      }
+    ],
+    "total_marks": 60,
+    "distinct_papers": 4,
+    "topic_coverage": [
+      "correlation_regression",
+      "descriptive_statistics",
+      "probability"
+    ],
+    "sources": [
+      "STA416-2023-FEB",
+      "STA416-2024-JAN",
+      "STA416-2025-FEB",
+      "STA416-2025-JUL"
+    ]
+  },
+  "qa": {
+    "seed": 16,
+    "slots": 4,
+    "pieces": {
+      "Q": 4
+    },
+    "total_marks": 60,
+    "distinct_papers": 4,
+    "paper_pages": 6,
+    "scheme_pages": 8,
+    "problems": []
+  },
+  "paper_pages": 6,
+  "scheme_pages": 8
+}

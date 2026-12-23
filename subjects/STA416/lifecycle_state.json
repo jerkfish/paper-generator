@@ -1,213 +1,536 @@
 {
-  "schema_version": 1,
+  "schema_version": 3,
+  "playbook_version": "3.0",
   "subject": "STA416",
-  "type": "C",
-  "template_path": "",
-  "created": "2026-11-04T06:27:42Z",
-  "updated": "2026-11-04T06:27:42Z",
+  "title": "Applied Probability and Statistics",
+  "type": "D",
+  "strategy": "recycle",
+  "lifecycle_status": "complete",
+  "created": "2026-12-22T17:14:05Z",
+  "updated": "2026-12-23T09:30:38Z",
   "stages": {
-    "0_intake": {
-      "status": "pending",
-      "evidence": [],
+    "pre_v0": {
+      "status": "done",
+      "evidence": [
+        "data/tracking/sta416/pre_v0_report.md",
+        "data/tracking/sta416/pre_v0_summary.json",
+        "data/tracking/sta416/papers_manifest.csv",
+        "data/papers/STA416/"
+      ],
       "llm_cost_usd": 0.0,
       "blockers": [],
       "human_approval": {
-        "required": true,
+        "required": false,
         "approved": false,
         "by": "",
         "on": "",
         "note": ""
       },
-      "notes": ""
+      "notes": "PERMATA Pre-V0 complete: 22 records, 21 unique PDFs, 1 duplicate record, 0 failures, 163 pages. Credentials not logged."
     },
-    "1_preprocess": {
-      "status": "pending",
-      "evidence": [],
+    "V0_intake": {
+      "status": "done",
+      "evidence": [
+        "subjects/STA416/subject.json",
+        "subjects/STA416/lifecycle_state.json",
+        "docs/STA416.md",
+        "data/tracking/sta416/intake_inventory.json",
+        "data/tracking/sta416/papers_register.json",
+        "data/tracking/sta416/papers_summary.json",
+        "data/tracking/sta416/cover_text.json",
+        "data/tracking/sta416/paper_text/"
+      ],
       "llm_cost_usd": 0.0,
       "blockers": [],
       "human_approval": {
-        "required": true,
+        "required": false,
         "approved": false,
         "by": "",
         "on": "",
         "note": ""
       },
-      "notes": ""
+      "notes": "V0 intake complete 2026-12-23: 21 unique PDFs from Pre-V0 PERMATA scrape (163 pages; 1 byte-identical duplicate record skipped). Papers and cloud processing allowed; scheme, slides and publication not allowed."
     },
-    "2_scheme_slides": {
-      "status": "pending",
-      "evidence": [],
+    "V1_extract": {
+      "status": "done",
+      "evidence": [
+        "data/tracking/sta416/V1_REPORT.md",
+        "data/tracking/sta416/extraction_status.json",
+        "data/tracking/sta416/mineru/",
+        "data/tracking/sta416/papers_summary.json"
+      ],
       "llm_cost_usd": 0.0,
       "blockers": [],
       "human_approval": {
-        "required": true,
+        "required": false,
         "approved": false,
         "by": "",
         "on": "",
         "note": ""
       },
-      "notes": ""
+      "notes": "MinerU vlm: 21/21 papers, 163 pages, 90 normalised questions, 81 normalised assets (72 tables + 9 charts), 0 page-crop fallbacks, 0 failures, $0.00. Full ZIPs, content lists, page renders and per-paper EXTRACTION_REPORT.md are under data/tracking/sta416/mineru/."
     },
-    "3_template": {
-      "status": "pending",
-      "evidence": [],
+    "V2_bank": {
+      "status": "done",
+      "evidence": [
+        "data/tracking/sta416/V2_REPORT.md",
+        "data/tracking/sta416/bank/index.json",
+        "data/tracking/sta416/bank/questions/",
+        "data/tracking/sta416/bank/assets/",
+        "data/tracking/sta416/bank/unsure.json",
+        "data/tracking/sta416/bank/duplicates.json",
+        "data/tracking/sta416/bank/approvals.json",
+        "data/tracking/sta416/bank/gate1_report.md",
+        "data/tracking/sta416/bank/gate1_report.json",
+        "data/tracking/sta416/bank/review/index.html",
+        "data/tracking/sta416/bank/review/index_by_paper.html",
+        "data/tracking/sta416/bank/review/marks.csv",
+        "data/tracking/sta416/page_checks/",
+        "src/subjects/sta416/mark_audit.json",
+        "docs/STA416.md",
+        "data/tracking/sta416/bank/review/review_decisions.json",
+        "data/tracking/sta416/bank/review/review_apply_report.json",
+        "data/tracking/sta416/bank/review/review_apply_report.md",
+        "data/tracking/sta416/bank/review/ROUND2.md",
+        "data/tracking/sta416/bank/review/all.html",
+        "data/tracking/sta416/bank/review/owner_recreations/"
+      ],
       "llm_cost_usd": 0.0,
       "blockers": [],
       "human_approval": {
-        "required": true,
+        "required": false,
         "approved": false,
         "by": "",
         "on": "",
         "note": ""
       },
-      "notes": ""
+      "notes": "V2 bank built 2026-12-23 from 21 MinerU dossiers: 90 questions; 1500 marks; 9 chart assets; 0 exact duplicate clusters; 0 near-duplicate pairs. Owner round 1 review applied: 83 approved, 7 needs_fix with owner HTML recreations; round 2 review applied on 2026-12-23. Gate A approved: 90/90 questions approved, 0 needs_fix, 0 rejected."
     },
-    "4_taxonomy_question_log": {
-      "status": "pending",
-      "evidence": [],
+    "V3_format": {
+      "status": "done",
+      "evidence": [
+        "data/tracking/sta416/format_profile.json",
+        "data/tracking/sta416/template_check.json",
+        "data/tracking/sta416/feasibility.json",
+        "data/tracking/sta416/templates_preview/paper_template_page_1.png",
+        "data/tracking/sta416/templates_preview/scheme_template_page_1.png",
+        "data/reference/STA416/STA416 TEMPLATE.docx",
+        "data/reference/STA416/STA416 SCHEME.docx"
+      ],
       "llm_cost_usd": 0.0,
       "blockers": [],
       "human_approval": {
-        "required": true,
+        "required": false,
         "approved": false,
         "by": "",
         "on": "",
         "note": ""
       },
-      "notes": ""
+      "notes": "V3 current format from STA416-2026-FEB, STA416-2025-JUL and STA416-2025-FEB: four questions in printed role order Q1-Q4 with printed marks 15, 13, 16 and 16 (total 60 marks), 2 HOURS. Paper and scheme templates derived from the owner-approved standard HTML covers with STA416 fields. Feasibility: 7 distinct seeds without reuse; 20 feasible with reuse cap 4."
     },
-    "5_fingerprint_planner": {
-      "status": "pending",
-      "evidence": [],
-      "llm_cost_usd": 0.0,
+    "V4_answers": {
+      "status": "done",
+      "evidence": [
+        "data/tracking/sta416/bank/answers.json",
+        "data/tracking/sta416/bank/answers_report.json",
+        "data/tracking/sta416/V4_REPORT.md",
+        "data/tracking/sta416/answers/cost_ledger.json",
+        "data/tracking/sta416/answers/raw/",
+        "data/tracking/sta416/answer_sample_review.md"
+      ],
+      "llm_cost_usd": 0.441965,
       "blockers": [],
       "human_approval": {
-        "required": true,
+        "required": false,
         "approved": false,
         "by": "",
         "on": "",
         "note": ""
       },
-      "notes": ""
+      "notes": "V4 answers: 90/90 answered, 90 usable, all model_unofficial (no official STA416 scheme); model deepseek-flash; actual V4 LLM cost $0.441965 including pilot ($0.005722), initial 90-answer run ($0.321567), current-format refinement of 28 answers ($0.092787) and ranking revision calls ($0.021889)."
     },
-    "6_generators": {
-      "status": "pending",
-      "evidence": [],
+    "V5_seeds_1_3": {
+      "status": "done",
+      "evidence": [
+        "outputs/review/sta416_v2/gate_b_approval.json",
+        "data/tracking/sta416/V4_REPORT.md",
+        "data/tracking/sta416/V5_REPORT.md",
+        "data/tracking/sta416/GATE_B_REPORT.md",
+        "data/tracking/sta416/feasibility.json",
+        "data/tracking/sta416/format_profile.json",
+        "data/tracking/sta416/build_summary.json",
+        "data/tracking/sta416/answer_sample_review.md",
+        "data/tracking/sta416/bank/plans/seed_01.json",
+        "data/tracking/sta416/bank/plans/seed_02.json",
+        "data/tracking/sta416/bank/plans/seed_03.json",
+        "outputs/review/sta416_v2/GATE_B.md",
+        "outputs/review/sta416_v2/index.html",
+        "outputs/review/sta416_v2/seeds/seed_01/",
+        "outputs/review/sta416_v2/seeds/seed_02/",
+        "outputs/review/sta416_v2/seeds/seed_03/"
+      ],
       "llm_cost_usd": 0.0,
       "blockers": [],
       "human_approval": {
         "required": true,
-        "approved": false,
-        "by": "",
-        "on": "",
-        "note": ""
+        "approved": true,
+        "by": "owner",
+        "on": "2026-12-23",
+        "note": "Gate B approved after fixing paper and scheme tables to AutoFit Window and applying 1.5 line spacing to questions, answers and table cells."
       },
-      "notes": ""
+      "notes": "Seeds 1-3 built: four recycled questions per seed in printed role order Q1-Q4 (Q1 descriptive statistics; Q2 correlation and regression; Q3 discrete probability distributions; Q4 continuous probability distributions) with printed marks 15, 13, 16 and 16 (total 60 marks, 2 HOURS). Each seed uses four distinct source papers; 12 unique questions across seeds 1-3 (no question or cluster reused in seeds 1-3). QA 0 problems each. Covers use the new standard HTML designs with STA416 fields; schemes omit marking points and use 1.5 line spacing. All answers are model_unofficial; actual V4 cost $0.441965. Feasibility: 7 distinct seeds without reuse and 20 seeds under reuse cap 4. Owner Gate B approved; seeds 4+ and V6 may proceed."
     },
-    "7_builders_qa": {
-      "status": "pending",
-      "evidence": [],
+    "V6_library": {
+      "status": "done",
+      "evidence": [
+        "data/tracking/sta416/V6_REPORT.md",
+        "data/tracking/sta416/feasibility.json",
+        "outputs/web_cache/STA416/manifest.json",
+        "outputs/web_cache/STA416/library_manifest.json",
+        "outputs/web_cache/STA416/library_manifest.md",
+        "outputs/web_cache/STA416/reuse_report.json",
+        "outputs/web_cache/STA416/qa_summary.json",
+        "outputs/web_cache/STA416/seed_01/",
+        "outputs/web_cache/STA416/seed_20/"
+      ],
       "llm_cost_usd": 0.0,
       "blockers": [],
       "human_approval": {
-        "required": true,
+        "required": false,
         "approved": false,
         "by": "",
         "on": "",
         "note": ""
       },
-      "notes": ""
+      "notes": "V6 Library built: 20 seeds = min(20, feasible) under reuse cap 4; 20 papers, 1200 marks; 28 distinct questions used; max reuse 3; QA problems 0; cost $0.00. New standard covers, 1.5 line spacing and no scheme marking points; all answers model_unofficial."
     },
-    "8_library_prebuild": {
-      "status": "pending",
-      "evidence": [],
+    "V7_publish": {
+      "status": "done",
+      "evidence": [
+        "outputs/review/sta416_v2/gate_c_approval.json",
+        "outputs/review/sta416_v2/GATE_C_REVIEW.md",
+        "outputs/review/sta416_v2/gate_c/index.html",
+        "outputs/review/sta416_v2/GATE_C_REPORT.md",
+        "data/tracking/sta416/GATE_C_REPORT.md",
+        "outputs/public_bundle/library/STA416/manifest.json",
+        "outputs/public_bundle/subjects/STA416/subject.json",
+        "outputs/public_bundle/subjects.json",
+        "outputs/r2_quota_ledger.json",
+        "outputs/r2_sync_state.json",
+        "outputs/public_bundle_backups/20261223T092319Z/"
+      ],
       "llm_cost_usd": 0.0,
       "blockers": [],
       "human_approval": {
-        "required": true,
+        "required": false,
         "approved": false,
         "by": "",
         "on": "",
         "note": ""
       },
-      "notes": ""
+      "notes": "Gate C approved by owner on 2026-12-23; published library-only STA416 v2: 20 seeds, 80 DOCX/PDF documents, manifest count 20 versions [2]; R2 upload 91 changed objects, bucket ledger 1099 objects / 336,434,098 bytes; Worker papergen deployed version 13162b23-0e9d-49c5-851e-9028d908f040; live routes/PDFs returned 200."
     },
-    "9_publish": {
-      "status": "pending",
-      "evidence": [],
+    "V8_close_out": {
+      "status": "done",
+      "evidence": [
+        "docs/STA416.md",
+        "data/tracking/sta416/GATE_C_REPORT.md",
+        "outputs/review/sta416_v2/GATE_C_REPORT.md",
+        "subjects/STA416/lifecycle_state.json",
+        "outputs/web_cache/STA416/manifest.json",
+        "outputs/public_bundle/library/STA416/manifest.json"
+      ],
       "llm_cost_usd": 0.0,
       "blockers": [],
       "human_approval": {
-        "required": true,
+        "required": false,
         "approved": false,
         "by": "",
         "on": "",
         "note": ""
       },
-      "notes": ""
-    },
-    "10_close_out": {
-      "status": "pending",
-      "evidence": [],
-      "llm_cost_usd": 0.0,
-      "blockers": [],
-      "human_approval": {
-        "required": true,
-        "approved": false,
-        "by": "",
-        "on": "",
-        "note": ""
-      },
-      "notes": ""
+      "notes": "V8 close-out complete: Pre-V0 through V8 done; Gates A, B and C approved; 90/90 bank questions approved; 20-seed Library QA 0 problems (max reuse 3, 28 distinct questions, 1200 marks); final LLM cost $0.441965; subject published library-only at https://uitmpapergen.download/sta416/ with generation disabled and all answers model_unofficial."
     }
+  },
+  "gates": {
+    "A": {
+      "status": "approved",
+      "by": "owner",
+      "on": "2026-12-23",
+      "evidence": [
+        "data/tracking/sta416/V2_REPORT.md",
+        "data/tracking/sta416/bank/gate1_report.md",
+        "data/tracking/sta416/bank/review/index.html",
+        "data/tracking/sta416/bank/approvals.json",
+        "data/tracking/sta416/bank/review/review_decisions.json",
+        "data/tracking/sta416/bank/review/review_apply_report.md",
+        "data/tracking/sta416/bank/review/ROUND2.md",
+        "data/tracking/sta416/bank/review/review_decisions_round2.json",
+        "data/tracking/sta416/bank/review/review_apply_report_round2.json",
+        "data/tracking/sta416/bank/review/review_apply_report_round2.md",
+        "data/tracking/sta416/bank/review/round2.html"
+      ]
+    },
+    "B": {
+      "status": "approved",
+      "by": "owner",
+      "on": "2026-12-23",
+      "evidence": [
+        "outputs/review/sta416_v2/gate_b_approval.json",
+        "data/tracking/sta416/GATE_B_REPORT.md",
+        "outputs/review/sta416_v2/GATE_B.md",
+        "outputs/review/sta416_v2/index.html",
+        "outputs/review/sta416_v2/seeds/seed_01/paper.pdf",
+        "outputs/review/sta416_v2/seeds/seed_01/scheme.pdf",
+        "outputs/review/sta416_v2/seeds/seed_02/paper.pdf",
+        "outputs/review/sta416_v2/seeds/seed_02/scheme.pdf",
+        "outputs/review/sta416_v2/seeds/seed_03/paper.pdf",
+        "outputs/review/sta416_v2/seeds/seed_03/scheme.pdf"
+      ]
+    },
+    "C": {
+      "status": "approved",
+      "by": "owner",
+      "on": "2026-12-23",
+      "evidence": [
+        "outputs/review/sta416_v2/gate_c_approval.json",
+        "outputs/review/sta416_v2/GATE_C_REVIEW.md",
+        "outputs/review/sta416_v2/gate_c/index.html",
+        "outputs/review/sta416_v2/GATE_C_REPORT.md",
+        "data/tracking/sta416/GATE_C_REPORT.md",
+        "outputs/public_bundle/library/STA416/manifest.json",
+        "outputs/public_bundle/subjects/STA416/subject.json"
+      ]
+    }
+  },
+  "bank": {
+    "questions": 90,
+    "approved": 90,
+    "needs_fix": 0,
+    "rejected": 0,
+    "assets": 9,
+    "duplicate_clusters": 0
+  },
+  "answers": {
+    "official": 0,
+    "solver_verified": 0,
+    "model_unofficial": 90,
+    "human_checked": 0
   },
   "unsure": [
     {
-      "stage": "0_intake",
-      "item": "Confirm STA416 title, subject type (C) and curriculum order with the subject owner.",
-      "blocking": true,
-      "opened": "2026-11-04"
+      "stage": "V4_answers",
+      "item": "No official STA416 answer scheme was supplied; answers remain model_unofficial or solver_verified.",
+      "blocking": false,
+      "opened": "2026-12-23"
+    }
+  ],
+  "parser_provenance": [
+    {
+      "paper_id": "STA416-2013-DEC",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 11,
+      "task_id": "7289671a-fa30-4f2c-be0a-1c5de21aaf13",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\sta416\\mineru\\STA416-2013-DEC\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\sta416\\mineru\\STA416-2013-DEC\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
     },
     {
-      "stage": "0_intake",
-      "item": "Record papers permission for STA416.",
-      "blocking": true,
-      "opened": "2026-11-04"
+      "paper_id": "STA416-2014-DEC",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 9,
+      "task_id": "9e6ca996-6c63-4bff-8576-1174263e74fe",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\sta416\\mineru\\STA416-2014-DEC\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\sta416\\mineru\\STA416-2014-DEC\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
     },
     {
-      "stage": "0_intake",
-      "item": "Record scheme permission for STA416.",
-      "blocking": true,
-      "opened": "2026-11-04"
+      "paper_id": "STA416-2014-JUN",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 9,
+      "task_id": "95dcea33-60ec-491b-8d7f-3f8fddf0ab41",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\sta416\\mineru\\STA416-2014-JUN\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\sta416\\mineru\\STA416-2014-JUN\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
     },
     {
-      "stage": "0_intake",
-      "item": "Record lecture-slides permission for STA416.",
-      "blocking": true,
-      "opened": "2026-11-04"
+      "paper_id": "STA416-2015-DEC",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 9,
+      "task_id": "76b3c9fb-770f-47cd-afdd-4cb1a962a5fa",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\sta416\\mineru\\STA416-2015-DEC\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\sta416\\mineru\\STA416-2015-DEC\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
     },
     {
-      "stage": "9_publish",
-      "item": "Record publication permission for STA416 before any upload or deploy.",
-      "blocking": true,
-      "opened": "2026-11-04"
+      "paper_id": "STA416-2015-JUN",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 9,
+      "task_id": "571c7f55-22d2-4c97-bb38-049b95ae434e",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\sta416\\mineru\\STA416-2015-JUN\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\sta416\\mineru\\STA416-2015-JUN\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
+    },
+    {
+      "paper_id": "STA416-2016-DEC",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 6,
+      "task_id": "eb1947ba-7a00-4ca8-9f4e-10bec1bed7a4",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\sta416\\mineru\\STA416-2016-DEC\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\sta416\\mineru\\STA416-2016-DEC\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
+    },
+    {
+      "paper_id": "STA416-2016-JUN",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 8,
+      "task_id": "df3156a6-cae0-42b3-9ff7-7226933d130b",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\sta416\\mineru\\STA416-2016-JUN\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\sta416\\mineru\\STA416-2016-JUN\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
+    },
+    {
+      "paper_id": "STA416-2017-JUL",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 6,
+      "task_id": "bb6e3409-6384-45be-9c0c-5810237e4650",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\sta416\\mineru\\STA416-2017-JUL\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\sta416\\mineru\\STA416-2017-JUL\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
+    },
+    {
+      "paper_id": "STA416-2018-DEC",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 6,
+      "task_id": "730c472b-7ef7-4c77-a018-dc386f6076ce",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\sta416\\mineru\\STA416-2018-DEC\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\sta416\\mineru\\STA416-2018-DEC\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
+    },
+    {
+      "paper_id": "STA416-2018-JAN",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 6,
+      "task_id": "556e63d6-4f6f-4356-a568-e06b2709930b",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\sta416\\mineru\\STA416-2018-JAN\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\sta416\\mineru\\STA416-2018-JAN\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
+    },
+    {
+      "paper_id": "STA416-2018-JUN",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 7,
+      "task_id": "9043232e-00ad-4da0-b039-4eb4136b1153",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\sta416\\mineru\\STA416-2018-JUN\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\sta416\\mineru\\STA416-2018-JUN\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
+    },
+    {
+      "paper_id": "STA416-2019-DEC",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 7,
+      "task_id": "68722dc7-9a6a-4f36-b11b-5bbd6ba8b806",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\sta416\\mineru\\STA416-2019-DEC\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\sta416\\mineru\\STA416-2019-DEC\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
+    },
+    {
+      "paper_id": "STA416-2019-JUN",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 7,
+      "task_id": "39b93fa1-722e-41f4-b5c1-3ab11601818a",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\sta416\\mineru\\STA416-2019-JUN\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\sta416\\mineru\\STA416-2019-JUN\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
+    },
+    {
+      "paper_id": "STA416-2022-FEB",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 7,
+      "task_id": "91925372-bd0e-41db-be3f-73a74983ee0d",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\sta416\\mineru\\STA416-2022-FEB\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\sta416\\mineru\\STA416-2022-FEB\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
+    },
+    {
+      "paper_id": "STA416-2023-FEB",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 7,
+      "task_id": "059d65e8-9e5d-4a87-bbdd-933d0fe0c340",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\sta416\\mineru\\STA416-2023-FEB\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\sta416\\mineru\\STA416-2023-FEB\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
+    },
+    {
+      "paper_id": "STA416-2023-JUL",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 7,
+      "task_id": "85727111-9b61-496a-96f5-858f8256dcfc",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\sta416\\mineru\\STA416-2023-JUL\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\sta416\\mineru\\STA416-2023-JUL\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
+    },
+    {
+      "paper_id": "STA416-2024-JAN",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 12,
+      "task_id": "835da16e-37b3-4c71-b592-4c8d83e3763e",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\sta416\\mineru\\STA416-2024-JAN\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\sta416\\mineru\\STA416-2024-JAN\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
+    },
+    {
+      "paper_id": "STA416-2024-JUL",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 7,
+      "task_id": "4aca2845-66de-4f71-a0da-cfc141fef5c3",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\sta416\\mineru\\STA416-2024-JUL\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\sta416\\mineru\\STA416-2024-JUL\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
+    },
+    {
+      "paper_id": "STA416-2025-FEB",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 8,
+      "task_id": "35391e87-6e49-4abe-8842-0b7097a17910",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\sta416\\mineru\\STA416-2025-FEB\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\sta416\\mineru\\STA416-2025-FEB\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
+    },
+    {
+      "paper_id": "STA416-2025-JUL",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 8,
+      "task_id": "db7ae20d-3638-46ed-82b0-9f0e1e29a221",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\sta416\\mineru\\STA416-2025-JUL\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\sta416\\mineru\\STA416-2025-JUL\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
+    },
+    {
+      "paper_id": "STA416-2026-FEB",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 7,
+      "task_id": "0cce9efc-413d-4a79-bbca-bdf7fdc3095a",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\sta416\\mineru\\STA416-2026-FEB\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\sta416\\mineru\\STA416-2026-FEB\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
     }
   ],
   "llm_cost": {
     "currency": "USD",
-    "total_usd": 0.0,
+    "total_usd": 0.441965,
     "by_stage": {
-      "0_intake": 0.0,
-      "1_preprocess": 0.0,
-      "2_scheme_slides": 0.0,
-      "3_template": 0.0,
-      "4_taxonomy_question_log": 0.0,
-      "5_fingerprint_planner": 0.0,
-      "6_generators": 0.0,
-      "7_builders_qa": 0.0,
-      "8_library_prebuild": 0.0,
-      "9_publish": 0.0,
-      "10_close_out": 0.0
+      "pre_v0": 0.0,
+      "V0_intake": 0.0,
+      "V1_extract": 0.0,
+      "V2_bank": 0.0,
+      "V3_format": 0.0,
+      "V4_answers": 0.441965,
+      "V5_seeds_1_3": 0.0,
+      "V6_library": 0.0,
+      "V7_publish": 0.0,
+      "V8_close_out": 0.0
     }
-  }
+  },
+  "stop_reason": "Complete: published library-only under Gate C; V8 close-out done."
 }
