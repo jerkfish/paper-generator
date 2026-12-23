@@ -1,18 +1,63 @@
 {
-  "schema_version": 1,
+  "schema_version": 3,
+  "playbook_version": "3.0",
   "subject": "CSC435",
-  "type": "C",
-  "template_path": "",
-  "created": "2026-11-04T06:27:42Z",
-  "updated": "2026-11-04T06:27:42Z",
+  "title": "Object-Oriented Programming",
+  "type": "D",
+  "strategy": "recycle",
+  "lifecycle_status": "in_progress",
+  "created": "2026-12-23T11:16:07Z",
+  "updated": "2026-12-23T11:21:43Z",
   "stages": {
-    "0_intake": {
-      "status": "pending",
+    "pre_v0": {
+      "status": "done",
+      "evidence": [
+        "data/tracking/csc435/pre_v0_report.md",
+        "data/tracking/csc435/pre_v0_summary.json",
+        "data/tracking/csc435/papers_manifest.csv",
+        "data/papers/CSC435/"
+      ],
+      "llm_cost_usd": 0.0,
+      "blockers": [],
+      "human_approval": {
+        "required": false,
+        "approved": false,
+        "by": "",
+        "on": "",
+        "note": ""
+      },
+      "notes": "PERMATA Pre-V0 complete: 28 records, 26 unique PDFs, 2 duplicate records, 0 failures, 301 pages. Credentials not logged."
+    },
+    "V0_intake": {
+      "status": "done",
+      "evidence": [
+        "subjects/CSC435/subject.json",
+        "subjects/CSC435/lifecycle_state.json",
+        "docs/CSC435.md",
+        "data/tracking/csc435/intake_inventory.json",
+        "data/tracking/csc435/papers_register.json",
+        "data/tracking/csc435/papers_summary.json",
+        "data/tracking/csc435/cover_text.json",
+        "data/tracking/csc435/paper_text/"
+      ],
+      "llm_cost_usd": 0.0,
+      "blockers": [],
+      "human_approval": {
+        "required": false,
+        "approved": false,
+        "by": "",
+        "on": "",
+        "note": ""
+      },
+      "notes": "V0 intake complete 2026-12-23: 26 unique PDFs from Pre-V0 PERMATA scrape (301 pages; 2 byte-identical duplicate catalogue records skipped). Papers and cloud processing allowed; scheme, slides and publication not allowed."
+    },
+    "V1_extract": {
+      "status": "in_progress",
       "evidence": [],
       "llm_cost_usd": 0.0,
       "blockers": [],
       "human_approval": {
-        "required": true,
+        "required": false,
         "approved": false,
         "by": "",
         "on": "",
@@ -20,13 +65,13 @@
       },
       "notes": ""
     },
-    "1_preprocess": {
+    "V2_bank": {
       "status": "pending",
       "evidence": [],
       "llm_cost_usd": 0.0,
       "blockers": [],
       "human_approval": {
-        "required": true,
+        "required": false,
         "approved": false,
         "by": "",
         "on": "",
@@ -34,13 +79,13 @@
       },
       "notes": ""
     },
-    "2_scheme_slides": {
+    "V3_format": {
       "status": "pending",
       "evidence": [],
       "llm_cost_usd": 0.0,
       "blockers": [],
       "human_approval": {
-        "required": true,
+        "required": false,
         "approved": false,
         "by": "",
         "on": "",
@@ -48,13 +93,13 @@
       },
       "notes": ""
     },
-    "3_template": {
+    "V4_answers": {
       "status": "pending",
       "evidence": [],
       "llm_cost_usd": 0.0,
       "blockers": [],
       "human_approval": {
-        "required": true,
+        "required": false,
         "approved": false,
         "by": "",
         "on": "",
@@ -62,13 +107,13 @@
       },
       "notes": ""
     },
-    "4_taxonomy_question_log": {
+    "V5_seeds_1_3": {
       "status": "pending",
       "evidence": [],
       "llm_cost_usd": 0.0,
       "blockers": [],
       "human_approval": {
-        "required": true,
+        "required": false,
         "approved": false,
         "by": "",
         "on": "",
@@ -76,13 +121,13 @@
       },
       "notes": ""
     },
-    "5_fingerprint_planner": {
+    "V6_library": {
       "status": "pending",
       "evidence": [],
       "llm_cost_usd": 0.0,
       "blockers": [],
       "human_approval": {
-        "required": true,
+        "required": false,
         "approved": false,
         "by": "",
         "on": "",
@@ -90,13 +135,13 @@
       },
       "notes": ""
     },
-    "6_generators": {
+    "V7_publish": {
       "status": "pending",
       "evidence": [],
       "llm_cost_usd": 0.0,
       "blockers": [],
       "human_approval": {
-        "required": true,
+        "required": false,
         "approved": false,
         "by": "",
         "on": "",
@@ -104,55 +149,13 @@
       },
       "notes": ""
     },
-    "7_builders_qa": {
+    "V8_close_out": {
       "status": "pending",
       "evidence": [],
       "llm_cost_usd": 0.0,
       "blockers": [],
       "human_approval": {
-        "required": true,
-        "approved": false,
-        "by": "",
-        "on": "",
-        "note": ""
-      },
-      "notes": ""
-    },
-    "8_library_prebuild": {
-      "status": "pending",
-      "evidence": [],
-      "llm_cost_usd": 0.0,
-      "blockers": [],
-      "human_approval": {
-        "required": true,
-        "approved": false,
-        "by": "",
-        "on": "",
-        "note": ""
-      },
-      "notes": ""
-    },
-    "9_publish": {
-      "status": "pending",
-      "evidence": [],
-      "llm_cost_usd": 0.0,
-      "blockers": [],
-      "human_approval": {
-        "required": true,
-        "approved": false,
-        "by": "",
-        "on": "",
-        "note": ""
-      },
-      "notes": ""
-    },
-    "10_close_out": {
-      "status": "pending",
-      "evidence": [],
-      "llm_cost_usd": 0.0,
-      "blockers": [],
-      "human_approval": {
-        "required": true,
+        "required": false,
         "approved": false,
         "by": "",
         "on": "",
@@ -161,53 +164,57 @@
       "notes": ""
     }
   },
-  "unsure": [
-    {
-      "stage": "0_intake",
-      "item": "Confirm CSC435 title, subject type (C) and curriculum order with the subject owner.",
-      "blocking": true,
-      "opened": "2026-11-04"
+  "gates": {
+    "A": {
+      "status": "pending",
+      "by": "",
+      "on": "",
+      "evidence": []
     },
-    {
-      "stage": "0_intake",
-      "item": "Record papers permission for CSC435.",
-      "blocking": true,
-      "opened": "2026-11-04"
+    "B": {
+      "status": "pending",
+      "by": "",
+      "on": "",
+      "evidence": []
     },
-    {
-      "stage": "0_intake",
-      "item": "Record scheme permission for CSC435.",
-      "blocking": true,
-      "opened": "2026-11-04"
-    },
-    {
-      "stage": "0_intake",
-      "item": "Record lecture-slides permission for CSC435.",
-      "blocking": true,
-      "opened": "2026-11-04"
-    },
-    {
-      "stage": "9_publish",
-      "item": "Record publication permission for CSC435 before any upload or deploy.",
-      "blocking": true,
-      "opened": "2026-11-04"
+    "C": {
+      "status": "pending",
+      "by": "",
+      "on": "",
+      "evidence": []
     }
-  ],
+  },
+  "bank": {
+    "questions": 0,
+    "approved": 0,
+    "needs_fix": 0,
+    "rejected": 0,
+    "assets": 0,
+    "duplicate_clusters": 0
+  },
+  "answers": {
+    "official": 0,
+    "solver_verified": 0,
+    "model_unofficial": 0,
+    "human_checked": 0
+  },
+  "unsure": [],
+  "parser_provenance": [],
   "llm_cost": {
     "currency": "USD",
     "total_usd": 0.0,
     "by_stage": {
-      "0_intake": 0.0,
-      "1_preprocess": 0.0,
-      "2_scheme_slides": 0.0,
-      "3_template": 0.0,
-      "4_taxonomy_question_log": 0.0,
-      "5_fingerprint_planner": 0.0,
-      "6_generators": 0.0,
-      "7_builders_qa": 0.0,
-      "8_library_prebuild": 0.0,
-      "9_publish": 0.0,
-      "10_close_out": 0.0
+      "pre_v0": 0.0,
+      "V0_intake": 0.0,
+      "V1_extract": 0.0,
+      "V2_bank": 0.0,
+      "V3_format": 0.0,
+      "V4_answers": 0.0,
+      "V5_seeds_1_3": 0.0,
+      "V6_library": 0.0,
+      "V7_publish": 0.0,
+      "V8_close_out": 0.0
     }
-  }
+  },
+  "stop_reason": "Pre-V0 paper acquisition pending."
 }
