@@ -7,7 +7,7 @@
   "has_practice_mode": false,
   "has_placeholders": false,
   "header_text": "CSC435 OBJECT-ORIENTED PROGRAMMING",
-  "template_path": "",
+  "template_path": "data/reference/CSC435/CSC435 TEMPLATE.docx",
   "fingerprint": {
     "source_papers": "data/papers/CSC435",
     "paper_count": 26,
@@ -73,7 +73,11 @@
   },
   "plugins": {
     "generator_labels": "src.subjects.csc435.plugin:generator_labels",
-    "topic_labels": "src.subjects.csc435.plugin:topic_labels"
+    "topic_labels": "src.subjects.csc435.plugin:topic_labels",
+    "prebuild": "src.subjects.csc435.plugin:build_seed",
+    "seed_cap": "src.subjects.csc435.plugin:seed_cap",
+    "library_seeds": "src.subjects.csc435.plugin:library_seeds",
+    "library_metadata": "src.subjects.csc435.plugin:library_metadata"
   },
   "strategy": "recycle",
   "variants": {
@@ -93,5 +97,42 @@
     "model": "vlm",
     "keep_full_zip": true,
     "fallback": "page_crop"
+  },
+  "scheme_template_path": "data/reference/CSC435/CSC435 SCHEME.docx",
+  "documents": {
+    "versions": [
+      2
+    ],
+    "public_versions": [
+      2
+    ],
+    "labels": {
+      "2": "v2"
+    },
+    "v2_playbook_version": "3.0",
+    "v2_status": "V6 complete; Gate C pending",
+    "v2_built_seeds": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "v2_publication": "not published; Gate C pending; v1 is legacy and not public"
   }
 }

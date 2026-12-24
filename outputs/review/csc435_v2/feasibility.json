@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "subject": "CSC435",
+  "part_a_slots": 20,
+  "part_a_marks_each": 2,
+  "part_b_order": [
+    "Q1",
+    "Q2",
+    "Q3"
+  ],
+  "part_b_marks": {
+    "Q1": 15,
+    "Q2": 30,
+    "Q3": 15
+  },
+  "total_marks": 100,
+  "reuse_cap": 4,
+  "library_size_policy": "min(20, feasible)",
+  "distinct_seeds_without_reuse": 9,
+  "feasible_seeds_with_cap": 20,
+  "plans_built_for_max_20": 20,
+  "current_format_papers": 9,
+  "current_format_questions": 207,
+  "basis": "Current 2022-2026 format: PART A 20 objective questions x 2 marks (40) and PART B Q1 15, Q2 30, Q3 15 (60); total 100 marks. 9 seeds are possible without reusing any question (limited by the nine current Part B questions per role); 20 seeds are feasible under reuse cap 4."
+}
