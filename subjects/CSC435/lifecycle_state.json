@@ -1,213 +1,596 @@
 {
-  "schema_version": 1,
+  "schema_version": 3,
+  "playbook_version": "3.0",
   "subject": "CSC435",
-  "type": "C",
-  "template_path": "",
-  "created": "2026-11-04T06:27:42Z",
-  "updated": "2026-11-04T06:27:42Z",
+  "title": "Object-Oriented Programming",
+  "type": "D",
+  "strategy": "recycle",
+  "lifecycle_status": "complete",
+  "created": "2026-12-23T11:16:07Z",
+  "updated": "2026-12-24T16:30:11Z",
   "stages": {
-    "0_intake": {
-      "status": "pending",
-      "evidence": [],
+    "pre_v0": {
+      "status": "done",
+      "evidence": [
+        "data/tracking/csc435/pre_v0_report.md",
+        "data/tracking/csc435/pre_v0_summary.json",
+        "data/tracking/csc435/papers_manifest.csv",
+        "data/papers/CSC435/"
+      ],
       "llm_cost_usd": 0.0,
       "blockers": [],
       "human_approval": {
-        "required": true,
+        "required": false,
         "approved": false,
         "by": "",
         "on": "",
         "note": ""
       },
-      "notes": ""
+      "notes": "PERMATA Pre-V0 complete: 28 records, 26 unique PDFs, 2 duplicate records, 0 failures, 301 pages. Credentials not logged."
     },
-    "1_preprocess": {
-      "status": "pending",
-      "evidence": [],
+    "V0_intake": {
+      "status": "done",
+      "evidence": [
+        "subjects/CSC435/subject.json",
+        "subjects/CSC435/lifecycle_state.json",
+        "docs/CSC435.md",
+        "data/tracking/csc435/intake_inventory.json",
+        "data/tracking/csc435/papers_register.json",
+        "data/tracking/csc435/papers_summary.json",
+        "data/tracking/csc435/cover_text.json",
+        "data/tracking/csc435/paper_text/"
+      ],
       "llm_cost_usd": 0.0,
       "blockers": [],
       "human_approval": {
-        "required": true,
+        "required": false,
         "approved": false,
         "by": "",
         "on": "",
         "note": ""
       },
-      "notes": ""
+      "notes": "V0 intake complete 2026-12-23: 26 unique PDFs from Pre-V0 PERMATA scrape (301 pages; 2 byte-identical duplicate catalogue records skipped). Papers and cloud processing allowed; scheme, slides and publication not allowed."
     },
-    "2_scheme_slides": {
-      "status": "pending",
-      "evidence": [],
+    "V1_extract": {
+      "status": "done",
+      "evidence": [
+        "data/tracking/csc435/V1_REPORT.md",
+        "data/tracking/csc435/extraction_status.json",
+        "data/tracking/csc435/mineru/",
+        "data/tracking/csc435/papers_summary.json"
+      ],
       "llm_cost_usd": 0.0,
       "blockers": [],
       "human_approval": {
-        "required": true,
+        "required": false,
         "approved": false,
         "by": "",
         "on": "",
         "note": ""
       },
-      "notes": ""
+      "notes": "MinerU vlm: 26/26 papers, 301 pages, 118 normalised Part B questions, 155 normalised asset blocks (107 tables + 48 figure/chart blocks; watermark/decoration crops filtered at V2), 3 page-crop fallbacks, 0 failures, $0.00. Full ZIPs, content lists, page renders and per-paper EXTRACTION_REPORT.md are under data/tracking/csc435/mineru/."
     },
-    "3_template": {
-      "status": "pending",
-      "evidence": [],
+    "V2_bank": {
+      "status": "done",
+      "evidence": [
+        "data/tracking/csc435/V2_REPORT.md",
+        "data/tracking/csc435/bank/index.json",
+        "data/tracking/csc435/bank/questions/",
+        "data/tracking/csc435/bank/assets/",
+        "data/tracking/csc435/bank/unsure.json",
+        "data/tracking/csc435/bank/duplicates.json",
+        "data/tracking/csc435/bank/approvals.json",
+        "data/tracking/csc435/bank/gate1_report.md",
+        "data/tracking/csc435/bank/gate1_report.json",
+        "data/tracking/csc435/bank/review/index.html",
+        "data/tracking/csc435/bank/review/index_by_paper.html",
+        "data/tracking/csc435/bank/review/marks.csv",
+        "data/tracking/csc435/page_checks/",
+        "src/subjects/csc435/mark_audit.json",
+        "docs/CSC435.md",
+        "data/tracking/csc435/bank/review/review_decisions.json",
+        "data/tracking/csc435/bank/review/review_apply_report.json",
+        "data/tracking/csc435/bank/review/review_apply_report.md",
+        "data/tracking/csc435/bank/review/ROUND2.md",
+        "data/tracking/csc435/bank/review/all.html",
+        "data/tracking/csc435/bank/review/owner_recreations/",
+        "data/tracking/csc435/bank/review/review_decisions_round2.json",
+        "data/tracking/csc435/bank/review/review_apply_report_round2.json",
+        "data/tracking/csc435/bank/review/review_apply_report_round2.md",
+        "data/tracking/csc435/bank/review/round2.html",
+        "data/tracking/csc435/bank/review/ROUND3.md",
+        "data/tracking/csc435/bank/review/review_decisions_round3.json",
+        "data/tracking/csc435/bank/review/review_apply_report_round3.json",
+        "data/tracking/csc435/bank/review/review_apply_report_round3.md",
+        "data/tracking/csc435/bank/review/round3.html"
+      ],
       "llm_cost_usd": 0.0,
       "blockers": [],
       "human_approval": {
-        "required": true,
+        "required": false,
         "approved": false,
         "by": "",
         "on": "",
         "note": ""
       },
-      "notes": ""
+      "notes": "V2 bank built 2026-12-23 from 26 MinerU dossiers: 542 questions (430 PART A objective + 112 PART B structured), 2600 marks (100 per paper), 145 active assets, 1 exact duplicate cluster, 25 near-duplicate pairs, 0 unresolved references. Owner round 1 review applied (492 approved, 50 needs_fix); owner round 3 review applied on 2026-12-23: 542/542 questions approved, 0 needs_fix, 0 rejected. Gate A approved."
     },
-    "4_taxonomy_question_log": {
-      "status": "pending",
-      "evidence": [],
+    "V3_format": {
+      "status": "done",
+      "evidence": [
+        "data/tracking/csc435/format_profile.json",
+        "data/tracking/csc435/code_palette.json",
+        "data/tracking/csc435/template_check.json",
+        "data/tracking/csc435/feasibility.json",
+        "data/tracking/csc435/templates_preview/paper_template_page_1.png",
+        "data/tracking/csc435/templates_preview/scheme_template_page_1.png",
+        "data/reference/CSC435/CSC435 TEMPLATE.docx",
+        "data/reference/CSC435/CSC435 SCHEME.docx"
+      ],
       "llm_cost_usd": 0.0,
       "blockers": [],
       "human_approval": {
-        "required": true,
+        "required": false,
         "approved": false,
         "by": "",
         "on": "",
         "note": ""
       },
-      "notes": ""
+      "notes": "V3 current format from the nine 2022-2026 papers: PART A 20 objective questions x 2 marks (40 marks), PART B Q1 15, Q2 30, Q3 15 (60 marks); total 100 marks, 3 HOURS. Templates derived from the owner-approved standard HTML covers with CSC435 fields. Formatting rules (updated after Gate B rework): paper question code blocks with VS Code Light+ colours; Part A code options and scheme code answers plain indented text (no block/colour); Roman statements prose only; native Word tables recreated from extracted cells; .txt/Notepad samples in Notepad-window style; CLI console output code blocks; scheme Part A answer key then reasons summary; 1.5 line spacing for Part A, Part B and scheme. Feasibility: 9 distinct seeds without reuse; 20 feasible with reuse cap 4."
     },
-    "5_fingerprint_planner": {
-      "status": "pending",
-      "evidence": [],
-      "llm_cost_usd": 0.0,
+    "V4_answers": {
+      "status": "done",
+      "evidence": [
+        "data/tracking/csc435/bank/answers.json",
+        "data/tracking/csc435/bank/answers_report.json",
+        "data/tracking/csc435/V4_REPORT.md",
+        "data/tracking/csc435/answers/cost_ledger.json",
+        "data/tracking/csc435/answers/raw/",
+        "data/tracking/csc435/answer_sample_review.md"
+      ],
+      "llm_cost_usd": 0.420612,
       "blockers": [],
       "human_approval": {
-        "required": true,
+        "required": false,
         "approved": false,
         "by": "",
         "on": "",
         "note": ""
       },
-      "notes": ""
+      "notes": "V4 answers: 542/542 answered, 542 usable, all model_unofficial (no official CSC435 scheme); model deepseek-flash; cost $0.420612. Answers cover objective choices and structured parts; Java code in ```java blocks, CLI/file output in ```text blocks."
     },
-    "6_generators": {
-      "status": "pending",
-      "evidence": [],
+    "V5_seeds_1_3": {
+      "status": "done",
+      "evidence": [
+        "outputs/review/csc435_v2/gate_b_approval.json",
+        "data/tracking/csc435/V4_REPORT.md",
+        "data/tracking/csc435/V5_REPORT.md",
+        "data/tracking/csc435/GATE_B_REPORT.md",
+        "data/tracking/csc435/feasibility.json",
+        "data/tracking/csc435/format_profile.json",
+        "data/tracking/csc435/build_summary.json",
+        "data/tracking/csc435/answer_sample_review.md",
+        "data/tracking/csc435/bank/plans/seed_01.json",
+        "data/tracking/csc435/bank/plans/seed_02.json",
+        "data/tracking/csc435/bank/plans/seed_03.json",
+        "outputs/review/csc435_v2/GATE_B.md",
+        "outputs/review/csc435_v2/index.html",
+        "outputs/review/csc435_v2/feasibility.json",
+        "outputs/review/csc435_v2/seeds/seed_01/",
+        "outputs/review/csc435_v2/seeds/seed_02/",
+        "outputs/review/csc435_v2/seeds/seed_03/"
+      ],
       "llm_cost_usd": 0.0,
       "blockers": [],
       "human_approval": {
         "required": true,
-        "approved": false,
-        "by": "",
-        "on": "",
-        "note": ""
+        "approved": true,
+        "by": "owner",
+        "on": "2026-12-24",
+        "note": "Gate B approved after the seeds 1-3 rework: paper question code blocks with VS Code Light+ colours, plain indented code options and scheme answers, Roman statements as prose, native Word tables recreated, Notepad-window style for .txt samples, scheme Part A answer key then reasons summary, and 1.5 line spacing throughout Part A, Part B and the scheme."
       },
-      "notes": ""
+      "notes": "Seeds 1-3 built: 23 recycled questions per seed (20 PART A objective x 2 marks + PART B Q1 15, Q2 30, Q3 15; total 100 marks, 3 HOURS), 23 distinct source papers per seed, no question or duplicate cluster repeated inside a seed, and 69 unique question IDs across seeds 1-3. QA 0 problems each. Reworked formatting applied: paper question Java snippets use shaded VS Code Light+ code blocks, while Part A code options and scheme code answers are plain indented text (no colour/box); Roman-number statements stay prose; extracted tables are native Word tables (AutoFit Window) not images; .txt/Notepad samples use Notepad-window style; CLI output uses console blocks; scheme Part A shows the answer key first then a reasons summary; 1.5 line spacing throughout Part A/Part B and scheme. All answers model_unofficial; actual V4 cost $0.420612. Feasibility: 9 distinct seeds without reuse and 20 seeds under reuse cap 4. Owner Gate B approved; seeds 4+ and V6 may proceed."
     },
-    "7_builders_qa": {
-      "status": "pending",
-      "evidence": [],
+    "V6_library": {
+      "status": "done",
+      "evidence": [
+        "data/tracking/csc435/V6_REPORT.md",
+        "data/tracking/csc435/feasibility.json",
+        "outputs/web_cache/CSC435/manifest.json",
+        "outputs/web_cache/CSC435/library_manifest.json",
+        "outputs/web_cache/CSC435/library_manifest.md",
+        "outputs/web_cache/CSC435/reuse_report.json",
+        "outputs/web_cache/CSC435/qa_summary.json",
+        "outputs/web_cache/CSC435/seed_01/",
+        "outputs/web_cache/CSC435/seed_20/"
+      ],
       "llm_cost_usd": 0.0,
       "blockers": [],
       "human_approval": {
-        "required": true,
+        "required": false,
         "approved": false,
         "by": "",
         "on": "",
         "note": ""
       },
-      "notes": ""
+      "notes": "V6 Library built: 20 seeds = min(20, feasible) under reuse cap 4; 20 papers, 2000 marks; 397 distinct questions used; max reuse 3; QA problems 0; cost $0.00. Current 2022-2026 CSC435 format (PART A 20 x 2 marks; PART B Q1 15, Q2 30, Q3 15); reworked Gate B formatting applied; all answers model_unofficial."
     },
-    "8_library_prebuild": {
-      "status": "pending",
-      "evidence": [],
+    "V7_publish": {
+      "status": "done",
+      "evidence": [
+        "outputs/review/csc435_v2/gate_c_approval.json",
+        "outputs/review/csc435_v2/GATE_C_REVIEW.md",
+        "outputs/review/csc435_v2/gate_c/index.html",
+        "outputs/review/csc435_v2/gate_c/live_checks.json",
+        "outputs/review/csc435_v2/GATE_C_REPORT.md",
+        "data/tracking/csc435/GATE_C_REPORT.md",
+        "data/tracking/csc435/live_checks.json",
+        "outputs/public_bundle/library/CSC435/manifest.json",
+        "outputs/public_bundle/subjects/CSC435/subject.json",
+        "outputs/public_bundle/subjects.json",
+        "outputs/r2_quota_ledger.json",
+        "outputs/r2_sync_state.json",
+        "outputs/public_bundle_backups/20261224T162414Z/"
+      ],
       "llm_cost_usd": 0.0,
       "blockers": [],
       "human_approval": {
-        "required": true,
+        "required": false,
         "approved": false,
         "by": "",
         "on": "",
         "note": ""
       },
-      "notes": ""
+      "notes": "Gate C approved by owner on 2026-12-25; published library-only CSC435 v2: 20 seeds, 80 DOCX/PDF documents, manifest count 20 versions [2]; R2 upload 91 changed objects, bucket ledger 1183 objects / 352,356,049 bytes; Worker papergen deployed version bc897173-7317-4ea4-aecf-2b9ae7785290; live routes/PDFs returned 200."
     },
-    "9_publish": {
-      "status": "pending",
-      "evidence": [],
+    "V8_close_out": {
+      "status": "done",
+      "evidence": [
+        "docs/CSC435.md",
+        "data/tracking/csc435/GATE_C_REPORT.md",
+        "outputs/review/csc435_v2/GATE_C_REPORT.md",
+        "subjects/CSC435/lifecycle_state.json",
+        "outputs/web_cache/CSC435/manifest.json",
+        "outputs/public_bundle/library/CSC435/manifest.json"
+      ],
       "llm_cost_usd": 0.0,
       "blockers": [],
       "human_approval": {
-        "required": true,
+        "required": false,
         "approved": false,
         "by": "",
         "on": "",
         "note": ""
       },
-      "notes": ""
-    },
-    "10_close_out": {
-      "status": "pending",
-      "evidence": [],
-      "llm_cost_usd": 0.0,
-      "blockers": [],
-      "human_approval": {
-        "required": true,
-        "approved": false,
-        "by": "",
-        "on": "",
-        "note": ""
-      },
-      "notes": ""
+      "notes": "V8 close-out complete: Pre-V0 through V8 done; Gates A, B and C approved; 542/542 bank questions approved; 20-seed Library QA 0 problems (max reuse 3, 397 distinct questions, 2,000 marks); final LLM cost $0.420612; subject published library-only at https://uitmpapergen.download/csc435/ with generation disabled and all answers model_unofficial."
     }
+  },
+  "gates": {
+    "A": {
+      "status": "approved",
+      "by": "owner",
+      "on": "2026-12-23",
+      "evidence": [
+        "data/tracking/csc435/bank/review/review_decisions.json",
+        "data/tracking/csc435/bank/review/review_apply_report.md",
+        "data/tracking/csc435/bank/review/ROUND2.md",
+        "data/tracking/csc435/bank/gate1_report.md",
+        "data/tracking/csc435/bank/review/review_decisions_round2.json",
+        "data/tracking/csc435/bank/review/review_apply_report_round2.md",
+        "data/tracking/csc435/bank/review/round2.html",
+        "data/tracking/csc435/bank/review/review_apply_report_round2.json",
+        "data/tracking/csc435/bank/review/ROUND3.md",
+        "data/tracking/csc435/bank/review/review_decisions_round3.json",
+        "data/tracking/csc435/bank/review/review_apply_report_round3.md",
+        "data/tracking/csc435/bank/review/round3.html"
+      ]
+    },
+    "B": {
+      "status": "approved",
+      "by": "owner",
+      "on": "2026-12-24",
+      "evidence": [
+        "outputs/review/csc435_v2/gate_b_approval.json",
+        "data/tracking/csc435/GATE_B_REPORT.md",
+        "outputs/review/csc435_v2/GATE_B.md",
+        "outputs/review/csc435_v2/index.html",
+        "outputs/review/csc435_v2/seeds/seed_01/paper.pdf",
+        "outputs/review/csc435_v2/seeds/seed_01/scheme.pdf",
+        "outputs/review/csc435_v2/seeds/seed_02/paper.pdf",
+        "outputs/review/csc435_v2/seeds/seed_02/scheme.pdf",
+        "outputs/review/csc435_v2/seeds/seed_03/paper.pdf",
+        "outputs/review/csc435_v2/seeds/seed_03/scheme.pdf"
+      ]
+    },
+    "C": {
+      "status": "approved",
+      "by": "owner",
+      "on": "2026-12-25",
+      "evidence": [
+        "outputs/review/csc435_v2/gate_c_approval.json",
+        "outputs/review/csc435_v2/GATE_C_REVIEW.md",
+        "outputs/review/csc435_v2/gate_c/index.html",
+        "outputs/review/csc435_v2/gate_c/live_checks.json",
+        "outputs/review/csc435_v2/GATE_C_REPORT.md",
+        "data/tracking/csc435/GATE_C_REPORT.md",
+        "outputs/public_bundle/library/CSC435/manifest.json",
+        "outputs/public_bundle/subjects/CSC435/subject.json"
+      ]
+    }
+  },
+  "bank": {
+    "questions": 542,
+    "approved": 542,
+    "needs_fix": 0,
+    "rejected": 0,
+    "assets": 145,
+    "duplicate_clusters": 1
+  },
+  "answers": {
+    "official": 0,
+    "solver_verified": 0,
+    "model_unofficial": 542,
+    "human_checked": 0
   },
   "unsure": [
     {
-      "stage": "0_intake",
-      "item": "Confirm CSC435 title, subject type (C) and curriculum order with the subject owner.",
-      "blocking": true,
-      "opened": "2026-11-04"
+      "stage": "V2_bank",
+      "item": "No official CSC435 answer scheme was supplied; answers must remain model_unofficial or solver_verified.",
+      "blocking": false,
+      "opened": "2026-12-23"
+    }
+  ],
+  "parser_provenance": [
+    {
+      "paper_id": "CSC435-2008-APR",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 11,
+      "task_id": "a59068eb-e162-40e5-8fb9-0d35474cf71f",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc435\\mineru\\CSC435-2008-APR\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc435\\mineru\\CSC435-2008-APR\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
     },
     {
-      "stage": "0_intake",
-      "item": "Record papers permission for CSC435.",
-      "blocking": true,
-      "opened": "2026-11-04"
+      "paper_id": "CSC435-2009-APR",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 9,
+      "task_id": "6f8c653a-30f1-4c07-8518-7527416649b3",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc435\\mineru\\CSC435-2009-APR\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc435\\mineru\\CSC435-2009-APR\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
     },
     {
-      "stage": "0_intake",
-      "item": "Record scheme permission for CSC435.",
-      "blocking": true,
-      "opened": "2026-11-04"
+      "paper_id": "CSC435-2012-JUN",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 14,
+      "task_id": "abafd8b0-4285-432e-a70f-6052fc825128",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc435\\mineru\\CSC435-2012-JUN\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc435\\mineru\\CSC435-2012-JUN\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
     },
     {
-      "stage": "0_intake",
-      "item": "Record lecture-slides permission for CSC435.",
-      "blocking": true,
-      "opened": "2026-11-04"
+      "paper_id": "CSC435-2013-DEC",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 11,
+      "task_id": "41c61f71-d3fe-48de-b3c7-9987d0008121",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc435\\mineru\\CSC435-2013-DEC\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc435\\mineru\\CSC435-2013-DEC\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
     },
     {
-      "stage": "9_publish",
-      "item": "Record publication permission for CSC435 before any upload or deploy.",
-      "blocking": true,
-      "opened": "2026-11-04"
+      "paper_id": "CSC435-2013-JUN",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 11,
+      "task_id": "a569508f-8f2b-44cf-b0b7-49fdabebbf49",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc435\\mineru\\CSC435-2013-JUN\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc435\\mineru\\CSC435-2013-JUN\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
+    },
+    {
+      "paper_id": "CSC435-2014-DEC",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 11,
+      "task_id": "35999e07-33c8-4542-b3f8-31477f8de1aa",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc435\\mineru\\CSC435-2014-DEC\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc435\\mineru\\CSC435-2014-DEC\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
+    },
+    {
+      "paper_id": "CSC435-2014-JUN",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 12,
+      "task_id": "0530ada1-1dfc-439d-b4d7-0260f7c51a9c",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc435\\mineru\\CSC435-2014-JUN\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc435\\mineru\\CSC435-2014-JUN\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
+    },
+    {
+      "paper_id": "CSC435-2015-DEC",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 11,
+      "task_id": "76ee5234-8df5-4cda-ab05-a716b301ffe8",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc435\\mineru\\CSC435-2015-DEC\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc435\\mineru\\CSC435-2015-DEC\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
+    },
+    {
+      "paper_id": "CSC435-2015-JUN",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 11,
+      "task_id": "625f0ef7-472a-407a-ad50-08601f29d776",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc435\\mineru\\CSC435-2015-JUN\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc435\\mineru\\CSC435-2015-JUN\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
+    },
+    {
+      "paper_id": "CSC435-2016-DEC",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 12,
+      "task_id": "b8d0a402-b93c-4bb9-99b2-0deae468f5e0",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc435\\mineru\\CSC435-2016-DEC\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc435\\mineru\\CSC435-2016-DEC\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
+    },
+    {
+      "paper_id": "CSC435-2016-JUN",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 11,
+      "task_id": "ec334826-9383-4358-af4b-9f7afb509a7a",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc435\\mineru\\CSC435-2016-JUN\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc435\\mineru\\CSC435-2016-JUN\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
+    },
+    {
+      "paper_id": "CSC435-2017-JUL",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 11,
+      "task_id": "5773bae9-7f01-4a26-95e5-57526a222411",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc435\\mineru\\CSC435-2017-JUL\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc435\\mineru\\CSC435-2017-JUL\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
+    },
+    {
+      "paper_id": "CSC435-2018-DEC",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 11,
+      "task_id": "273bfb3d-09c4-44c6-a619-d775b9b3a00d",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc435\\mineru\\CSC435-2018-DEC\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc435\\mineru\\CSC435-2018-DEC\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
+    },
+    {
+      "paper_id": "CSC435-2018-JAN",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 11,
+      "task_id": "e0e88b01-7a83-430b-a65e-38f3c316d5b5",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc435\\mineru\\CSC435-2018-JAN\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc435\\mineru\\CSC435-2018-JAN\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
+    },
+    {
+      "paper_id": "CSC435-2018-JUN",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 12,
+      "task_id": "20d3a14b-58ee-4a95-b376-227360d8b172",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc435\\mineru\\CSC435-2018-JUN\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc435\\mineru\\CSC435-2018-JUN\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
+    },
+    {
+      "paper_id": "CSC435-2019-DEC",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 13,
+      "task_id": "476726fb-fcec-4e8d-801a-0c029defc07e",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc435\\mineru\\CSC435-2019-DEC\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc435\\mineru\\CSC435-2019-DEC\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
+    },
+    {
+      "paper_id": "CSC435-2019-JUN",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 12,
+      "task_id": "9b4a428a-7878-4634-bde9-c1249340aca3",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc435\\mineru\\CSC435-2019-JUN\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc435\\mineru\\CSC435-2019-JUN\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
+    },
+    {
+      "paper_id": "CSC435-2022-FEB",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 11,
+      "task_id": "2ddbddc5-e464-429c-8549-ac40a44e6b20",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc435\\mineru\\CSC435-2022-FEB\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc435\\mineru\\CSC435-2022-FEB\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
+    },
+    {
+      "paper_id": "CSC435-2023-FEB",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 12,
+      "task_id": "aff5de78-15fb-4960-a0e8-b419666229a4",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc435\\mineru\\CSC435-2023-FEB\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc435\\mineru\\CSC435-2023-FEB\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
+    },
+    {
+      "paper_id": "CSC435-2023-JUL",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 12,
+      "task_id": "311c7704-e1da-4f6f-8e33-ae48f5a35718",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc435\\mineru\\CSC435-2023-JUL\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc435\\mineru\\CSC435-2023-JUL\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
+    },
+    {
+      "paper_id": "CSC435-2024-JAN",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 12,
+      "task_id": "dd7d18a7-d42b-4762-9c85-9e1908055e40",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc435\\mineru\\CSC435-2024-JAN\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc435\\mineru\\CSC435-2024-JAN\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
+    },
+    {
+      "paper_id": "CSC435-2024-JUL",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 14,
+      "task_id": "686f7acd-878f-4f18-b882-529c20bcae6b",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc435\\mineru\\CSC435-2024-JUL\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc435\\mineru\\CSC435-2024-JUL\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
+    },
+    {
+      "paper_id": "CSC435-2025-FEB",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 12,
+      "task_id": "a0c83fd1-ceaf-488a-b475-2d754b3712ea",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc435\\mineru\\CSC435-2025-FEB\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc435\\mineru\\CSC435-2025-FEB\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
+    },
+    {
+      "paper_id": "CSC435-2025-JUL",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 11,
+      "task_id": "741e2891-c49a-4914-bee9-92ee9e9d77b7",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc435\\mineru\\CSC435-2025-JUL\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc435\\mineru\\CSC435-2025-JUL\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
+    },
+    {
+      "paper_id": "CSC435-2026-FEB",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 11,
+      "task_id": "30967b2f-d4d5-4d01-ae5e-ff7583f910cc",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc435\\mineru\\CSC435-2026-FEB\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc435\\mineru\\CSC435-2026-FEB\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
+    },
+    {
+      "paper_id": "CSC435-2026-JUL",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 12,
+      "task_id": "eb827587-134c-47b3-969a-2cc9ec063e1e",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc435\\mineru\\CSC435-2026-JUL\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc435\\mineru\\CSC435-2026-JUL\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
     }
   ],
   "llm_cost": {
     "currency": "USD",
-    "total_usd": 0.0,
+    "total_usd": 0.420612,
     "by_stage": {
-      "0_intake": 0.0,
-      "1_preprocess": 0.0,
-      "2_scheme_slides": 0.0,
-      "3_template": 0.0,
-      "4_taxonomy_question_log": 0.0,
-      "5_fingerprint_planner": 0.0,
-      "6_generators": 0.0,
-      "7_builders_qa": 0.0,
-      "8_library_prebuild": 0.0,
-      "9_publish": 0.0,
-      "10_close_out": 0.0
+      "pre_v0": 0.0,
+      "V0_intake": 0.0,
+      "V1_extract": 0.0,
+      "V2_bank": 0.0,
+      "V3_format": 0.0,
+      "V4_answers": 0.420612,
+      "V5_seeds_1_3": 0.0,
+      "V6_library": 0.0,
+      "V7_publish": 0.0,
+      "V8_close_out": 0.0
     }
-  }
+  },
+  "stop_reason": "Complete: published library-only under Gate C; V8 close-out done."
 }

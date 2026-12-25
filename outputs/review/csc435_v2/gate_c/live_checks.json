@@ -1,0 +1,114 @@
+{
+  "checked_on": "2026-12-24T16:26:00Z",
+  "base": "https://uitmpapergen.download",
+  "all_ok": true,
+  "checks": [
+    {
+      "url": "https://uitmpapergen.download/",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 15494,
+      "ok": true
+    },
+    {
+      "url": "https://uitmpapergen.download/csc435/",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 4851,
+      "ok": true
+    },
+    {
+      "url": "https://uitmpapergen.download/csc435/library/",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 38922,
+      "ok": true
+    },
+    {
+      "url": "https://uitmpapergen.download/csc435/generate/",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 3362,
+      "ok": true
+    },
+    {
+      "url": "https://uitmpapergen.download/library/CSC435/manifest.json",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 40715,
+      "ok": true
+    },
+    {
+      "url": "https://uitmpapergen.download/library/CSC435/manifest.json",
+      "check": "manifest count 20, versions [2]",
+      "ok": true,
+      "count": 20
+    },
+    {
+      "url": "https://uitmpapergen.download/library/CSC435/papers/CSC435%20Seed%2001%202026%20%28v2%29.pdf?v=1798126941",
+      "status": 200,
+      "content_type": "application/pdf",
+      "bytes": 316277,
+      "ok": true
+    },
+    {
+      "url": "https://uitmpapergen.download/library/CSC435/schemes/CSC435%20Seed%2001%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1798126957",
+      "status": 200,
+      "content_type": "application/pdf",
+      "bytes": 330986,
+      "ok": true
+    },
+    {
+      "url": "https://uitmpapergen.download/library/CSC435/papers/CSC435%20Seed%2020%202026%20%28v2%29.pdf?v=1798127538",
+      "status": 200,
+      "content_type": "application/pdf",
+      "bytes": 354640,
+      "ok": true
+    },
+    {
+      "url": "https://uitmpapergen.download/library/CSC435/schemes/CSC435%20Seed%2020%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1798127553",
+      "status": 200,
+      "content_type": "application/pdf",
+      "bytes": 329438,
+      "ok": true
+    },
+    {
+      "url": "https://uitmpapergen.download/subjects/CSC435/subject.json",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 1279,
+      "ok": true
+    },
+    {
+      "url": "https://uitmpapergen.download/subjects/CSC435/subject.json",
+      "check": "available, paper_count 20, title",
+      "ok": true,
+      "subject": {
+        "code": "CSC435",
+        "title": "Object-Oriented Programming",
+        "status": "available",
+        "paper_count": 20
+      }
+    },
+    {
+      "url": "https://uitmpapergen.download/library/manifest.json",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 7580,
+      "ok": true
+    },
+    {
+      "url": "https://uitmpapergen.download/library/manifest.json",
+      "check": "CSC435 available 20; 44 registry entries",
+      "ok": true,
+      "csc435": {
+        "code": "CSC435",
+        "title": "Object-Oriented Programming",
+        "status": "available",
+        "papers": 20,
+        "manifest": "/library/CSC435/manifest.json"
+      },
+      "subjects": 44
+    }
+  ]
+}
