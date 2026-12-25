@@ -1,0 +1,942 @@
+{
+  "subject": "CSC435",
+  "title": "Object-Oriented Programming",
+  "year": 2026,
+  "has_practice_mode": false,
+  "has_placeholders": false,
+  "count": 20,
+  "papers": [
+    {
+      "seed": 1,
+      "mode": "recycle",
+      "computed_marks": 0,
+      "total_marks": 100,
+      "marks_value": 100,
+      "has_practice_mode": false,
+      "has_placeholders": false,
+      "year": 2026,
+      "accepted": 23,
+      "placeholders": 0,
+      "topic_marks": {
+        "arrays_strings": 6,
+        "classes_objects": 49,
+        "control_flow": 4,
+        "data_types": 8,
+        "exceptions_file_io": 19,
+        "general": 6,
+        "inheritance_polymorphism": 34,
+        "oop_fundamentals": 21
+      },
+      "topic_mix": "CLASS 49 INHERIT 34 OOP 21 IO 19 DATA 8 ARR 6 GEN 6 CTRL 4",
+      "documents": [
+        {
+          "version": 2,
+          "label": "v2",
+          "files": {
+            "paper_v2_docx": "library/CSC435/papers/CSC435 Seed 01 2026 (v2).docx",
+            "paper_v2_pdf": "library/CSC435/papers/CSC435 Seed 01 2026 (v2).pdf",
+            "scheme_v2_docx": "library/CSC435/schemes/CSC435 Seed 01 2026 - Marking Scheme (v2).docx",
+            "scheme_v2_pdf": "library/CSC435/schemes/CSC435 Seed 01 2026 - Marking Scheme (v2).pdf"
+          }
+        }
+      ],
+      "files": {
+        "paper_v2_docx": "library/CSC435/papers/CSC435 Seed 01 2026 (v2).docx",
+        "paper_v2_pdf": "library/CSC435/papers/CSC435 Seed 01 2026 (v2).pdf",
+        "scheme_v2_docx": "library/CSC435/schemes/CSC435 Seed 01 2026 - Marking Scheme (v2).docx",
+        "scheme_v2_pdf": "library/CSC435/schemes/CSC435 Seed 01 2026 - Marking Scheme (v2).pdf"
+      },
+      "urls": {
+        "paper_v2_docx": "/library/CSC435/papers/CSC435%20Seed%2001%202026%20%28v2%29.docx?v=1798126937",
+        "paper_v2_pdf": "/library/CSC435/papers/CSC435%20Seed%2001%202026%20%28v2%29.pdf?v=1798126941",
+        "scheme_v2_docx": "/library/CSC435/schemes/CSC435%20Seed%2001%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1798126952",
+        "scheme_v2_pdf": "/library/CSC435/schemes/CSC435%20Seed%2001%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1798126957"
+      }
+    },
+    {
+      "seed": 2,
+      "mode": "recycle",
+      "computed_marks": 0,
+      "total_marks": 100,
+      "marks_value": 100,
+      "has_practice_mode": false,
+      "has_placeholders": false,
+      "year": 2026,
+      "accepted": 23,
+      "placeholders": 0,
+      "topic_marks": {
+        "arrays_strings": 8,
+        "classes_objects": 21,
+        "control_flow": 6,
+        "data_types": 6,
+        "exceptions_file_io": 19,
+        "general": 8,
+        "inheritance_polymorphism": 8,
+        "oop_fundamentals": 36
+      },
+      "topic_mix": "OOP 36 CLASS 21 IO 19 ARR 8 GEN 8 INHERIT 8 CTRL 6 DATA 6",
+      "documents": [
+        {
+          "version": 2,
+          "label": "v2",
+          "files": {
+            "paper_v2_docx": "library/CSC435/papers/CSC435 Seed 02 2026 (v2).docx",
+            "paper_v2_pdf": "library/CSC435/papers/CSC435 Seed 02 2026 (v2).pdf",
+            "scheme_v2_docx": "library/CSC435/schemes/CSC435 Seed 02 2026 - Marking Scheme (v2).docx",
+            "scheme_v2_pdf": "library/CSC435/schemes/CSC435 Seed 02 2026 - Marking Scheme (v2).pdf"
+          }
+        }
+      ],
+      "files": {
+        "paper_v2_docx": "library/CSC435/papers/CSC435 Seed 02 2026 (v2).docx",
+        "paper_v2_pdf": "library/CSC435/papers/CSC435 Seed 02 2026 (v2).pdf",
+        "scheme_v2_docx": "library/CSC435/schemes/CSC435 Seed 02 2026 - Marking Scheme (v2).docx",
+        "scheme_v2_pdf": "library/CSC435/schemes/CSC435 Seed 02 2026 - Marking Scheme (v2).pdf"
+      },
+      "urls": {
+        "paper_v2_docx": "/library/CSC435/papers/CSC435%20Seed%2002%202026%20%28v2%29.docx?v=1798126971",
+        "paper_v2_pdf": "/library/CSC435/papers/CSC435%20Seed%2002%202026%20%28v2%29.pdf?v=1798126976",
+        "scheme_v2_docx": "/library/CSC435/schemes/CSC435%20Seed%2002%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1798126963",
+        "scheme_v2_pdf": "/library/CSC435/schemes/CSC435%20Seed%2002%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1798126983"
+      }
+    },
+    {
+      "seed": 3,
+      "mode": "recycle",
+      "computed_marks": 0,
+      "total_marks": 100,
+      "marks_value": 100,
+      "has_practice_mode": false,
+      "has_placeholders": false,
+      "year": 2026,
+      "accepted": 23,
+      "placeholders": 0,
+      "topic_marks": {
+        "arrays_strings": 6,
+        "classes_objects": 47,
+        "control_flow": 6,
+        "data_types": 6,
+        "exceptions_file_io": 19,
+        "general": 6,
+        "inheritance_polymorphism": 6,
+        "oop_fundamentals": 8
+      },
+      "topic_mix": "CLASS 47 IO 19 OOP 8 ARR 6 CTRL 6 DATA 6 GEN 6 INHERIT 6",
+      "documents": [
+        {
+          "version": 2,
+          "label": "v2",
+          "files": {
+            "paper_v2_docx": "library/CSC435/papers/CSC435 Seed 03 2026 (v2).docx",
+            "paper_v2_pdf": "library/CSC435/papers/CSC435 Seed 03 2026 (v2).pdf",
+            "scheme_v2_docx": "library/CSC435/schemes/CSC435 Seed 03 2026 - Marking Scheme (v2).docx",
+            "scheme_v2_pdf": "library/CSC435/schemes/CSC435 Seed 03 2026 - Marking Scheme (v2).pdf"
+          }
+        }
+      ],
+      "files": {
+        "paper_v2_docx": "library/CSC435/papers/CSC435 Seed 03 2026 (v2).docx",
+        "paper_v2_pdf": "library/CSC435/papers/CSC435 Seed 03 2026 (v2).pdf",
+        "scheme_v2_docx": "library/CSC435/schemes/CSC435 Seed 03 2026 - Marking Scheme (v2).docx",
+        "scheme_v2_pdf": "library/CSC435/schemes/CSC435 Seed 03 2026 - Marking Scheme (v2).pdf"
+      },
+      "urls": {
+        "paper_v2_docx": "/library/CSC435/papers/CSC435%20Seed%2003%202026%20%28v2%29.docx?v=1798126995",
+        "paper_v2_pdf": "/library/CSC435/papers/CSC435%20Seed%2003%202026%20%28v2%29.pdf?v=1798126999",
+        "scheme_v2_docx": "/library/CSC435/schemes/CSC435%20Seed%2003%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1798127009",
+        "scheme_v2_pdf": "/library/CSC435/schemes/CSC435%20Seed%2003%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1798127014"
+      }
+    },
+    {
+      "seed": 4,
+      "mode": "recycle",
+      "computed_marks": 0,
+      "total_marks": 100,
+      "marks_value": 100,
+      "has_practice_mode": false,
+      "has_placeholders": false,
+      "year": 2026,
+      "accepted": 23,
+      "placeholders": 0,
+      "topic_marks": {
+        "arrays_strings": 6,
+        "classes_objects": 49,
+        "control_flow": 8,
+        "data_types": 8,
+        "exceptions_file_io": 19,
+        "general": 8,
+        "inheritance_polymorphism": 8,
+        "oop_fundamentals": 8
+      },
+      "topic_mix": "CLASS 49 IO 19 CTRL 8 DATA 8 GEN 8 INHERIT 8 OOP 8 ARR 6",
+      "documents": [
+        {
+          "version": 2,
+          "label": "v2",
+          "files": {
+            "paper_v2_docx": "library/CSC435/papers/CSC435 Seed 04 2026 (v2).docx",
+            "paper_v2_pdf": "library/CSC435/papers/CSC435 Seed 04 2026 (v2).pdf",
+            "scheme_v2_docx": "library/CSC435/schemes/CSC435 Seed 04 2026 - Marking Scheme (v2).docx",
+            "scheme_v2_pdf": "library/CSC435/schemes/CSC435 Seed 04 2026 - Marking Scheme (v2).pdf"
+          }
+        }
+      ],
+      "files": {
+        "paper_v2_docx": "library/CSC435/papers/CSC435 Seed 04 2026 (v2).docx",
+        "paper_v2_pdf": "library/CSC435/papers/CSC435 Seed 04 2026 (v2).pdf",
+        "scheme_v2_docx": "library/CSC435/schemes/CSC435 Seed 04 2026 - Marking Scheme (v2).docx",
+        "scheme_v2_pdf": "library/CSC435/schemes/CSC435 Seed 04 2026 - Marking Scheme (v2).pdf"
+      },
+      "urls": {
+        "paper_v2_docx": "/library/CSC435/papers/CSC435%20Seed%2004%202026%20%28v2%29.docx?v=1798127026",
+        "paper_v2_pdf": "/library/CSC435/papers/CSC435%20Seed%2004%202026%20%28v2%29.pdf?v=1798127030",
+        "scheme_v2_docx": "/library/CSC435/schemes/CSC435%20Seed%2004%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1798127040",
+        "scheme_v2_pdf": "/library/CSC435/schemes/CSC435%20Seed%2004%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1798127045"
+      }
+    },
+    {
+      "seed": 5,
+      "mode": "recycle",
+      "computed_marks": 0,
+      "total_marks": 100,
+      "marks_value": 100,
+      "has_practice_mode": false,
+      "has_placeholders": false,
+      "year": 2026,
+      "accepted": 23,
+      "placeholders": 0,
+      "topic_marks": {
+        "arrays_strings": 6,
+        "classes_objects": 49,
+        "control_flow": 4,
+        "data_types": 6,
+        "exceptions_file_io": 19,
+        "general": 8,
+        "inheritance_polymorphism": 8,
+        "oop_fundamentals": 8
+      },
+      "topic_mix": "CLASS 49 IO 19 GEN 8 INHERIT 8 OOP 8 ARR 6 DATA 6 CTRL 4",
+      "documents": [
+        {
+          "version": 2,
+          "label": "v2",
+          "files": {
+            "paper_v2_docx": "library/CSC435/papers/CSC435 Seed 05 2026 (v2).docx",
+            "paper_v2_pdf": "library/CSC435/papers/CSC435 Seed 05 2026 (v2).pdf",
+            "scheme_v2_docx": "library/CSC435/schemes/CSC435 Seed 05 2026 - Marking Scheme (v2).docx",
+            "scheme_v2_pdf": "library/CSC435/schemes/CSC435 Seed 05 2026 - Marking Scheme (v2).pdf"
+          }
+        }
+      ],
+      "files": {
+        "paper_v2_docx": "library/CSC435/papers/CSC435 Seed 05 2026 (v2).docx",
+        "paper_v2_pdf": "library/CSC435/papers/CSC435 Seed 05 2026 (v2).pdf",
+        "scheme_v2_docx": "library/CSC435/schemes/CSC435 Seed 05 2026 - Marking Scheme (v2).docx",
+        "scheme_v2_pdf": "library/CSC435/schemes/CSC435 Seed 05 2026 - Marking Scheme (v2).pdf"
+      },
+      "urls": {
+        "paper_v2_docx": "/library/CSC435/papers/CSC435%20Seed%2005%202026%20%28v2%29.docx?v=1798127058",
+        "paper_v2_pdf": "/library/CSC435/papers/CSC435%20Seed%2005%202026%20%28v2%29.pdf?v=1798127062",
+        "scheme_v2_docx": "/library/CSC435/schemes/CSC435%20Seed%2005%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1798127072",
+        "scheme_v2_pdf": "/library/CSC435/schemes/CSC435%20Seed%2005%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1798127077"
+      }
+    },
+    {
+      "seed": 6,
+      "mode": "recycle",
+      "computed_marks": 0,
+      "total_marks": 100,
+      "marks_value": 100,
+      "has_practice_mode": false,
+      "has_placeholders": false,
+      "year": 2026,
+      "accepted": 23,
+      "placeholders": 0,
+      "topic_marks": {
+        "arrays_strings": 6,
+        "classes_objects": 47,
+        "control_flow": 4,
+        "data_types": 8,
+        "exceptions_file_io": 19,
+        "general": 6,
+        "inheritance_polymorphism": 8,
+        "oop_fundamentals": 8
+      },
+      "topic_mix": "CLASS 47 IO 19 DATA 8 INHERIT 8 OOP 8 ARR 6 GEN 6 CTRL 4",
+      "documents": [
+        {
+          "version": 2,
+          "label": "v2",
+          "files": {
+            "paper_v2_docx": "library/CSC435/papers/CSC435 Seed 06 2026 (v2).docx",
+            "paper_v2_pdf": "library/CSC435/papers/CSC435 Seed 06 2026 (v2).pdf",
+            "scheme_v2_docx": "library/CSC435/schemes/CSC435 Seed 06 2026 - Marking Scheme (v2).docx",
+            "scheme_v2_pdf": "library/CSC435/schemes/CSC435 Seed 06 2026 - Marking Scheme (v2).pdf"
+          }
+        }
+      ],
+      "files": {
+        "paper_v2_docx": "library/CSC435/papers/CSC435 Seed 06 2026 (v2).docx",
+        "paper_v2_pdf": "library/CSC435/papers/CSC435 Seed 06 2026 (v2).pdf",
+        "scheme_v2_docx": "library/CSC435/schemes/CSC435 Seed 06 2026 - Marking Scheme (v2).docx",
+        "scheme_v2_pdf": "library/CSC435/schemes/CSC435 Seed 06 2026 - Marking Scheme (v2).pdf"
+      },
+      "urls": {
+        "paper_v2_docx": "/library/CSC435/papers/CSC435%20Seed%2006%202026%20%28v2%29.docx?v=1798127089",
+        "paper_v2_pdf": "/library/CSC435/papers/CSC435%20Seed%2006%202026%20%28v2%29.pdf?v=1798127093",
+        "scheme_v2_docx": "/library/CSC435/schemes/CSC435%20Seed%2006%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1798127103",
+        "scheme_v2_pdf": "/library/CSC435/schemes/CSC435%20Seed%2006%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1798127108"
+      }
+    },
+    {
+      "seed": 7,
+      "mode": "recycle",
+      "computed_marks": 0,
+      "total_marks": 100,
+      "marks_value": 100,
+      "has_practice_mode": false,
+      "has_placeholders": false,
+      "year": 2026,
+      "accepted": 23,
+      "placeholders": 0,
+      "topic_marks": {
+        "arrays_strings": 6,
+        "classes_objects": 49,
+        "control_flow": 2,
+        "data_types": 6,
+        "exceptions_file_io": 19,
+        "general": 6,
+        "inheritance_polymorphism": 8,
+        "oop_fundamentals": 8
+      },
+      "topic_mix": "CLASS 49 IO 19 INHERIT 8 OOP 8 ARR 6 DATA 6 GEN 6 CTRL 2",
+      "documents": [
+        {
+          "version": 2,
+          "label": "v2",
+          "files": {
+            "paper_v2_docx": "library/CSC435/papers/CSC435 Seed 07 2026 (v2).docx",
+            "paper_v2_pdf": "library/CSC435/papers/CSC435 Seed 07 2026 (v2).pdf",
+            "scheme_v2_docx": "library/CSC435/schemes/CSC435 Seed 07 2026 - Marking Scheme (v2).docx",
+            "scheme_v2_pdf": "library/CSC435/schemes/CSC435 Seed 07 2026 - Marking Scheme (v2).pdf"
+          }
+        }
+      ],
+      "files": {
+        "paper_v2_docx": "library/CSC435/papers/CSC435 Seed 07 2026 (v2).docx",
+        "paper_v2_pdf": "library/CSC435/papers/CSC435 Seed 07 2026 (v2).pdf",
+        "scheme_v2_docx": "library/CSC435/schemes/CSC435 Seed 07 2026 - Marking Scheme (v2).docx",
+        "scheme_v2_pdf": "library/CSC435/schemes/CSC435 Seed 07 2026 - Marking Scheme (v2).pdf"
+      },
+      "urls": {
+        "paper_v2_docx": "/library/CSC435/papers/CSC435%20Seed%2007%202026%20%28v2%29.docx?v=1798127120",
+        "paper_v2_pdf": "/library/CSC435/papers/CSC435%20Seed%2007%202026%20%28v2%29.pdf?v=1798127125",
+        "scheme_v2_docx": "/library/CSC435/schemes/CSC435%20Seed%2007%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1798127135",
+        "scheme_v2_pdf": "/library/CSC435/schemes/CSC435%20Seed%2007%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1798127140"
+      }
+    },
+    {
+      "seed": 8,
+      "mode": "recycle",
+      "computed_marks": 0,
+      "total_marks": 100,
+      "marks_value": 100,
+      "has_practice_mode": false,
+      "has_placeholders": false,
+      "year": 2026,
+      "accepted": 23,
+      "placeholders": 0,
+      "topic_marks": {
+        "arrays_strings": 21,
+        "classes_objects": 36,
+        "data_types": 10,
+        "exceptions_file_io": 21,
+        "general": 6,
+        "inheritance_polymorphism": 8,
+        "oop_fundamentals": 23
+      },
+      "topic_mix": "CLASS 36 OOP 23 ARR 21 IO 21 DATA 10 INHERIT 8 GEN 6",
+      "documents": [
+        {
+          "version": 2,
+          "label": "v2",
+          "files": {
+            "paper_v2_docx": "library/CSC435/papers/CSC435 Seed 08 2026 (v2).docx",
+            "paper_v2_pdf": "library/CSC435/papers/CSC435 Seed 08 2026 (v2).pdf",
+            "scheme_v2_docx": "library/CSC435/schemes/CSC435 Seed 08 2026 - Marking Scheme (v2).docx",
+            "scheme_v2_pdf": "library/CSC435/schemes/CSC435 Seed 08 2026 - Marking Scheme (v2).pdf"
+          }
+        }
+      ],
+      "files": {
+        "paper_v2_docx": "library/CSC435/papers/CSC435 Seed 08 2026 (v2).docx",
+        "paper_v2_pdf": "library/CSC435/papers/CSC435 Seed 08 2026 (v2).pdf",
+        "scheme_v2_docx": "library/CSC435/schemes/CSC435 Seed 08 2026 - Marking Scheme (v2).docx",
+        "scheme_v2_pdf": "library/CSC435/schemes/CSC435 Seed 08 2026 - Marking Scheme (v2).pdf"
+      },
+      "urls": {
+        "paper_v2_docx": "/library/CSC435/papers/CSC435%20Seed%2008%202026%20%28v2%29.docx?v=1798127152",
+        "paper_v2_pdf": "/library/CSC435/papers/CSC435%20Seed%2008%202026%20%28v2%29.pdf?v=1798127157",
+        "scheme_v2_docx": "/library/CSC435/schemes/CSC435%20Seed%2008%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1798127167",
+        "scheme_v2_pdf": "/library/CSC435/schemes/CSC435%20Seed%2008%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1798127172"
+      }
+    },
+    {
+      "seed": 9,
+      "mode": "recycle",
+      "computed_marks": 0,
+      "total_marks": 100,
+      "marks_value": 100,
+      "has_practice_mode": false,
+      "has_placeholders": false,
+      "year": 2026,
+      "accepted": 23,
+      "placeholders": 0,
+      "topic_marks": {
+        "arrays_strings": 8,
+        "classes_objects": 49,
+        "control_flow": 17,
+        "data_types": 38,
+        "exceptions_file_io": 21,
+        "general": 8,
+        "inheritance_polymorphism": 8,
+        "oop_fundamentals": 10
+      },
+      "topic_mix": "CLASS 49 DATA 38 IO 21 CTRL 17 OOP 10 ARR 8 GEN 8 INHERIT 8",
+      "documents": [
+        {
+          "version": 2,
+          "label": "v2",
+          "files": {
+            "paper_v2_docx": "library/CSC435/papers/CSC435 Seed 09 2026 (v2).docx",
+            "paper_v2_pdf": "library/CSC435/papers/CSC435 Seed 09 2026 (v2).pdf",
+            "scheme_v2_docx": "library/CSC435/schemes/CSC435 Seed 09 2026 - Marking Scheme (v2).docx",
+            "scheme_v2_pdf": "library/CSC435/schemes/CSC435 Seed 09 2026 - Marking Scheme (v2).pdf"
+          }
+        }
+      ],
+      "files": {
+        "paper_v2_docx": "library/CSC435/papers/CSC435 Seed 09 2026 (v2).docx",
+        "paper_v2_pdf": "library/CSC435/papers/CSC435 Seed 09 2026 (v2).pdf",
+        "scheme_v2_docx": "library/CSC435/schemes/CSC435 Seed 09 2026 - Marking Scheme (v2).docx",
+        "scheme_v2_pdf": "library/CSC435/schemes/CSC435 Seed 09 2026 - Marking Scheme (v2).pdf"
+      },
+      "urls": {
+        "paper_v2_docx": "/library/CSC435/papers/CSC435%20Seed%2009%202026%20%28v2%29.docx?v=1798127184",
+        "paper_v2_pdf": "/library/CSC435/papers/CSC435%20Seed%2009%202026%20%28v2%29.pdf?v=1798127189",
+        "scheme_v2_docx": "/library/CSC435/schemes/CSC435%20Seed%2009%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1798127199",
+        "scheme_v2_pdf": "/library/CSC435/schemes/CSC435%20Seed%2009%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1798127203"
+      }
+    },
+    {
+      "seed": 10,
+      "mode": "recycle",
+      "computed_marks": 0,
+      "total_marks": 100,
+      "marks_value": 100,
+      "has_practice_mode": false,
+      "has_placeholders": false,
+      "year": 2026,
+      "accepted": 23,
+      "placeholders": 0,
+      "topic_marks": {
+        "arrays_strings": 23,
+        "classes_objects": 38,
+        "data_types": 12,
+        "exceptions_file_io": 17,
+        "general": 2,
+        "inheritance_polymorphism": 12,
+        "oop_fundamentals": 25
+      },
+      "topic_mix": "CLASS 38 OOP 25 ARR 23 IO 17 DATA 12 INHERIT 12 GEN 2",
+      "documents": [
+        {
+          "version": 2,
+          "label": "v2",
+          "files": {
+            "paper_v2_docx": "library/CSC435/papers/CSC435 Seed 10 2026 (v2).docx",
+            "paper_v2_pdf": "library/CSC435/papers/CSC435 Seed 10 2026 (v2).pdf",
+            "scheme_v2_docx": "library/CSC435/schemes/CSC435 Seed 10 2026 - Marking Scheme (v2).docx",
+            "scheme_v2_pdf": "library/CSC435/schemes/CSC435 Seed 10 2026 - Marking Scheme (v2).pdf"
+          }
+        }
+      ],
+      "files": {
+        "paper_v2_docx": "library/CSC435/papers/CSC435 Seed 10 2026 (v2).docx",
+        "paper_v2_pdf": "library/CSC435/papers/CSC435 Seed 10 2026 (v2).pdf",
+        "scheme_v2_docx": "library/CSC435/schemes/CSC435 Seed 10 2026 - Marking Scheme (v2).docx",
+        "scheme_v2_pdf": "library/CSC435/schemes/CSC435 Seed 10 2026 - Marking Scheme (v2).pdf"
+      },
+      "urls": {
+        "paper_v2_docx": "/library/CSC435/papers/CSC435%20Seed%2010%202026%20%28v2%29.docx?v=1798127215",
+        "paper_v2_pdf": "/library/CSC435/papers/CSC435%20Seed%2010%202026%20%28v2%29.pdf?v=1798127220",
+        "scheme_v2_docx": "/library/CSC435/schemes/CSC435%20Seed%2010%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1798127230",
+        "scheme_v2_pdf": "/library/CSC435/schemes/CSC435%20Seed%2010%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1798127235"
+      }
+    },
+    {
+      "seed": 11,
+      "mode": "recycle",
+      "computed_marks": 0,
+      "total_marks": 100,
+      "marks_value": 100,
+      "has_practice_mode": false,
+      "has_placeholders": false,
+      "year": 2026,
+      "accepted": 23,
+      "placeholders": 0,
+      "topic_marks": {
+        "arrays_strings": 8,
+        "classes_objects": 27,
+        "data_types": 12,
+        "exceptions_file_io": 17,
+        "general": 2,
+        "inheritance_polymorphism": 6,
+        "oop_fundamentals": 42
+      },
+      "topic_mix": "OOP 42 CLASS 27 IO 17 DATA 12 ARR 8 INHERIT 6 GEN 2",
+      "documents": [
+        {
+          "version": 2,
+          "label": "v2",
+          "files": {
+            "paper_v2_docx": "library/CSC435/papers/CSC435 Seed 11 2026 (v2).docx",
+            "paper_v2_pdf": "library/CSC435/papers/CSC435 Seed 11 2026 (v2).pdf",
+            "scheme_v2_docx": "library/CSC435/schemes/CSC435 Seed 11 2026 - Marking Scheme (v2).docx",
+            "scheme_v2_pdf": "library/CSC435/schemes/CSC435 Seed 11 2026 - Marking Scheme (v2).pdf"
+          }
+        }
+      ],
+      "files": {
+        "paper_v2_docx": "library/CSC435/papers/CSC435 Seed 11 2026 (v2).docx",
+        "paper_v2_pdf": "library/CSC435/papers/CSC435 Seed 11 2026 (v2).pdf",
+        "scheme_v2_docx": "library/CSC435/schemes/CSC435 Seed 11 2026 - Marking Scheme (v2).docx",
+        "scheme_v2_pdf": "library/CSC435/schemes/CSC435 Seed 11 2026 - Marking Scheme (v2).pdf"
+      },
+      "urls": {
+        "paper_v2_docx": "/library/CSC435/papers/CSC435%20Seed%2011%202026%20%28v2%29.docx?v=1798127247",
+        "paper_v2_pdf": "/library/CSC435/papers/CSC435%20Seed%2011%202026%20%28v2%29.pdf?v=1798127252",
+        "scheme_v2_docx": "/library/CSC435/schemes/CSC435%20Seed%2011%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1798127262",
+        "scheme_v2_pdf": "/library/CSC435/schemes/CSC435%20Seed%2011%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1798127267"
+      }
+    },
+    {
+      "seed": 12,
+      "mode": "recycle",
+      "computed_marks": 0,
+      "total_marks": 100,
+      "marks_value": 100,
+      "has_practice_mode": false,
+      "has_placeholders": false,
+      "year": 2026,
+      "accepted": 23,
+      "placeholders": 0,
+      "topic_marks": {
+        "arrays_strings": 6,
+        "classes_objects": 51,
+        "control_flow": 2,
+        "data_types": 10,
+        "exceptions_file_io": 17,
+        "general": 4,
+        "inheritance_polymorphism": 36,
+        "oop_fundamentals": 12
+      },
+      "topic_mix": "CLASS 51 INHERIT 36 IO 17 OOP 12 DATA 10 ARR 6 GEN 4 CTRL 2",
+      "documents": [
+        {
+          "version": 2,
+          "label": "v2",
+          "files": {
+            "paper_v2_docx": "library/CSC435/papers/CSC435 Seed 12 2026 (v2).docx",
+            "paper_v2_pdf": "library/CSC435/papers/CSC435 Seed 12 2026 (v2).pdf",
+            "scheme_v2_docx": "library/CSC435/schemes/CSC435 Seed 12 2026 - Marking Scheme (v2).docx",
+            "scheme_v2_pdf": "library/CSC435/schemes/CSC435 Seed 12 2026 - Marking Scheme (v2).pdf"
+          }
+        }
+      ],
+      "files": {
+        "paper_v2_docx": "library/CSC435/papers/CSC435 Seed 12 2026 (v2).docx",
+        "paper_v2_pdf": "library/CSC435/papers/CSC435 Seed 12 2026 (v2).pdf",
+        "scheme_v2_docx": "library/CSC435/schemes/CSC435 Seed 12 2026 - Marking Scheme (v2).docx",
+        "scheme_v2_pdf": "library/CSC435/schemes/CSC435 Seed 12 2026 - Marking Scheme (v2).pdf"
+      },
+      "urls": {
+        "paper_v2_docx": "/library/CSC435/papers/CSC435%20Seed%2012%202026%20%28v2%29.docx?v=1798127279",
+        "paper_v2_pdf": "/library/CSC435/papers/CSC435%20Seed%2012%202026%20%28v2%29.pdf?v=1798127284",
+        "scheme_v2_docx": "/library/CSC435/schemes/CSC435%20Seed%2012%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1798127272",
+        "scheme_v2_pdf": "/library/CSC435/schemes/CSC435%20Seed%2012%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1798127291"
+      }
+    },
+    {
+      "seed": 13,
+      "mode": "recycle",
+      "computed_marks": 0,
+      "total_marks": 100,
+      "marks_value": 100,
+      "has_practice_mode": false,
+      "has_placeholders": false,
+      "year": 2026,
+      "accepted": 23,
+      "placeholders": 0,
+      "topic_marks": {
+        "arrays_strings": 4,
+        "classes_objects": 57,
+        "data_types": 10,
+        "exceptions_file_io": 15,
+        "general": 4,
+        "inheritance_polymorphism": 8,
+        "oop_fundamentals": 14
+      },
+      "topic_mix": "CLASS 57 IO 15 OOP 14 DATA 10 INHERIT 8 ARR 4 GEN 4",
+      "documents": [
+        {
+          "version": 2,
+          "label": "v2",
+          "files": {
+            "paper_v2_docx": "library/CSC435/papers/CSC435 Seed 13 2026 (v2).docx",
+            "paper_v2_pdf": "library/CSC435/papers/CSC435 Seed 13 2026 (v2).pdf",
+            "scheme_v2_docx": "library/CSC435/schemes/CSC435 Seed 13 2026 - Marking Scheme (v2).docx",
+            "scheme_v2_pdf": "library/CSC435/schemes/CSC435 Seed 13 2026 - Marking Scheme (v2).pdf"
+          }
+        }
+      ],
+      "files": {
+        "paper_v2_docx": "library/CSC435/papers/CSC435 Seed 13 2026 (v2).docx",
+        "paper_v2_pdf": "library/CSC435/papers/CSC435 Seed 13 2026 (v2).pdf",
+        "scheme_v2_docx": "library/CSC435/schemes/CSC435 Seed 13 2026 - Marking Scheme (v2).docx",
+        "scheme_v2_pdf": "library/CSC435/schemes/CSC435 Seed 13 2026 - Marking Scheme (v2).pdf"
+      },
+      "urls": {
+        "paper_v2_docx": "/library/CSC435/papers/CSC435%20Seed%2013%202026%20%28v2%29.docx?v=1798127303",
+        "paper_v2_pdf": "/library/CSC435/papers/CSC435%20Seed%2013%202026%20%28v2%29.pdf?v=1798127308",
+        "scheme_v2_docx": "/library/CSC435/schemes/CSC435%20Seed%2013%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1798127318",
+        "scheme_v2_pdf": "/library/CSC435/schemes/CSC435%20Seed%2013%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1798127322"
+      }
+    },
+    {
+      "seed": 14,
+      "mode": "recycle",
+      "computed_marks": 0,
+      "total_marks": 100,
+      "marks_value": 100,
+      "has_practice_mode": false,
+      "has_placeholders": false,
+      "year": 2026,
+      "accepted": 23,
+      "placeholders": 0,
+      "topic_marks": {
+        "arrays_strings": 4,
+        "classes_objects": 55,
+        "control_flow": 2,
+        "data_types": 8,
+        "exceptions_file_io": 15,
+        "general": 2,
+        "inheritance_polymorphism": 8,
+        "oop_fundamentals": 16
+      },
+      "topic_mix": "CLASS 55 OOP 16 IO 15 DATA 8 INHERIT 8 ARR 4 CTRL 2 GEN 2",
+      "documents": [
+        {
+          "version": 2,
+          "label": "v2",
+          "files": {
+            "paper_v2_docx": "library/CSC435/papers/CSC435 Seed 14 2026 (v2).docx",
+            "paper_v2_pdf": "library/CSC435/papers/CSC435 Seed 14 2026 (v2).pdf",
+            "scheme_v2_docx": "library/CSC435/schemes/CSC435 Seed 14 2026 - Marking Scheme (v2).docx",
+            "scheme_v2_pdf": "library/CSC435/schemes/CSC435 Seed 14 2026 - Marking Scheme (v2).pdf"
+          }
+        }
+      ],
+      "files": {
+        "paper_v2_docx": "library/CSC435/papers/CSC435 Seed 14 2026 (v2).docx",
+        "paper_v2_pdf": "library/CSC435/papers/CSC435 Seed 14 2026 (v2).pdf",
+        "scheme_v2_docx": "library/CSC435/schemes/CSC435 Seed 14 2026 - Marking Scheme (v2).docx",
+        "scheme_v2_pdf": "library/CSC435/schemes/CSC435 Seed 14 2026 - Marking Scheme (v2).pdf"
+      },
+      "urls": {
+        "paper_v2_docx": "/library/CSC435/papers/CSC435%20Seed%2014%202026%20%28v2%29.docx?v=1798127336",
+        "paper_v2_pdf": "/library/CSC435/papers/CSC435%20Seed%2014%202026%20%28v2%29.pdf?v=1798127341",
+        "scheme_v2_docx": "/library/CSC435/schemes/CSC435%20Seed%2014%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1798127351",
+        "scheme_v2_pdf": "/library/CSC435/schemes/CSC435%20Seed%2014%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1798127355"
+      }
+    },
+    {
+      "seed": 15,
+      "mode": "recycle",
+      "computed_marks": 0,
+      "total_marks": 100,
+      "marks_value": 100,
+      "has_practice_mode": false,
+      "has_placeholders": false,
+      "year": 2026,
+      "accepted": 23,
+      "placeholders": 0,
+      "topic_marks": {
+        "arrays_strings": 2,
+        "classes_objects": 53,
+        "control_flow": 15,
+        "data_types": 6,
+        "exceptions_file_io": 15,
+        "inheritance_polymorphism": 4,
+        "oop_fundamentals": 39
+      },
+      "topic_mix": "CLASS 53 OOP 39 CTRL 15 IO 15 DATA 6 INHERIT 4 ARR 2",
+      "documents": [
+        {
+          "version": 2,
+          "label": "v2",
+          "files": {
+            "paper_v2_docx": "library/CSC435/papers/CSC435 Seed 15 2026 (v2).docx",
+            "paper_v2_pdf": "library/CSC435/papers/CSC435 Seed 15 2026 (v2).pdf",
+            "scheme_v2_docx": "library/CSC435/schemes/CSC435 Seed 15 2026 - Marking Scheme (v2).docx",
+            "scheme_v2_pdf": "library/CSC435/schemes/CSC435 Seed 15 2026 - Marking Scheme (v2).pdf"
+          }
+        }
+      ],
+      "files": {
+        "paper_v2_docx": "library/CSC435/papers/CSC435 Seed 15 2026 (v2).docx",
+        "paper_v2_pdf": "library/CSC435/papers/CSC435 Seed 15 2026 (v2).pdf",
+        "scheme_v2_docx": "library/CSC435/schemes/CSC435 Seed 15 2026 - Marking Scheme (v2).docx",
+        "scheme_v2_pdf": "library/CSC435/schemes/CSC435 Seed 15 2026 - Marking Scheme (v2).pdf"
+      },
+      "urls": {
+        "paper_v2_docx": "/library/CSC435/papers/CSC435%20Seed%2015%202026%20%28v2%29.docx?v=1798127369",
+        "paper_v2_pdf": "/library/CSC435/papers/CSC435%20Seed%2015%202026%20%28v2%29.pdf?v=1798127374",
+        "scheme_v2_docx": "/library/CSC435/schemes/CSC435%20Seed%2015%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1798127384",
+        "scheme_v2_pdf": "/library/CSC435/schemes/CSC435%20Seed%2015%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1798127389"
+      }
+    },
+    {
+      "seed": 16,
+      "mode": "recycle",
+      "computed_marks": 0,
+      "total_marks": 100,
+      "marks_value": 100,
+      "has_practice_mode": false,
+      "has_placeholders": false,
+      "year": 2026,
+      "accepted": 23,
+      "placeholders": 0,
+      "topic_marks": {
+        "arrays_strings": 2,
+        "classes_objects": 53,
+        "data_types": 34,
+        "exceptions_file_io": 15,
+        "inheritance_polymorphism": 4,
+        "oop_fundamentals": 26
+      },
+      "topic_mix": "CLASS 53 DATA 34 OOP 26 IO 15 INHERIT 4 ARR 2",
+      "documents": [
+        {
+          "version": 2,
+          "label": "v2",
+          "files": {
+            "paper_v2_docx": "library/CSC435/papers/CSC435 Seed 16 2026 (v2).docx",
+            "paper_v2_pdf": "library/CSC435/papers/CSC435 Seed 16 2026 (v2).pdf",
+            "scheme_v2_docx": "library/CSC435/schemes/CSC435 Seed 16 2026 - Marking Scheme (v2).docx",
+            "scheme_v2_pdf": "library/CSC435/schemes/CSC435 Seed 16 2026 - Marking Scheme (v2).pdf"
+          }
+        }
+      ],
+      "files": {
+        "paper_v2_docx": "library/CSC435/papers/CSC435 Seed 16 2026 (v2).docx",
+        "paper_v2_pdf": "library/CSC435/papers/CSC435 Seed 16 2026 (v2).pdf",
+        "scheme_v2_docx": "library/CSC435/schemes/CSC435 Seed 16 2026 - Marking Scheme (v2).docx",
+        "scheme_v2_pdf": "library/CSC435/schemes/CSC435 Seed 16 2026 - Marking Scheme (v2).pdf"
+      },
+      "urls": {
+        "paper_v2_docx": "/library/CSC435/papers/CSC435%20Seed%2016%202026%20%28v2%29.docx?v=1798127402",
+        "paper_v2_pdf": "/library/CSC435/papers/CSC435%20Seed%2016%202026%20%28v2%29.pdf?v=1798127406",
+        "scheme_v2_docx": "/library/CSC435/schemes/CSC435%20Seed%2016%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1798127416",
+        "scheme_v2_pdf": "/library/CSC435/schemes/CSC435%20Seed%2016%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1798127421"
+      }
+    },
+    {
+      "seed": 17,
+      "mode": "recycle",
+      "computed_marks": 0,
+      "total_marks": 100,
+      "marks_value": 100,
+      "has_practice_mode": false,
+      "has_placeholders": false,
+      "year": 2026,
+      "accepted": 23,
+      "placeholders": 0,
+      "topic_marks": {
+        "arrays_strings": 2,
+        "classes_objects": 45,
+        "control_flow": 2,
+        "data_types": 4,
+        "exceptions_file_io": 15,
+        "inheritance_polymorphism": 4,
+        "oop_fundamentals": 32
+      },
+      "topic_mix": "CLASS 45 OOP 32 IO 15 DATA 4 INHERIT 4 ARR 2 CTRL 2",
+      "documents": [
+        {
+          "version": 2,
+          "label": "v2",
+          "files": {
+            "paper_v2_docx": "library/CSC435/papers/CSC435 Seed 17 2026 (v2).docx",
+            "paper_v2_pdf": "library/CSC435/papers/CSC435 Seed 17 2026 (v2).pdf",
+            "scheme_v2_docx": "library/CSC435/schemes/CSC435 Seed 17 2026 - Marking Scheme (v2).docx",
+            "scheme_v2_pdf": "library/CSC435/schemes/CSC435 Seed 17 2026 - Marking Scheme (v2).pdf"
+          }
+        }
+      ],
+      "files": {
+        "paper_v2_docx": "library/CSC435/papers/CSC435 Seed 17 2026 (v2).docx",
+        "paper_v2_pdf": "library/CSC435/papers/CSC435 Seed 17 2026 (v2).pdf",
+        "scheme_v2_docx": "library/CSC435/schemes/CSC435 Seed 17 2026 - Marking Scheme (v2).docx",
+        "scheme_v2_pdf": "library/CSC435/schemes/CSC435 Seed 17 2026 - Marking Scheme (v2).pdf"
+      },
+      "urls": {
+        "paper_v2_docx": "/library/CSC435/papers/CSC435%20Seed%2017%202026%20%28v2%29.docx?v=1798127435",
+        "paper_v2_pdf": "/library/CSC435/papers/CSC435%20Seed%2017%202026%20%28v2%29.pdf?v=1798127440",
+        "scheme_v2_docx": "/library/CSC435/schemes/CSC435%20Seed%2017%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1798127449",
+        "scheme_v2_pdf": "/library/CSC435/schemes/CSC435%20Seed%2017%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1798127454"
+      }
+    },
+    {
+      "seed": 18,
+      "mode": "recycle",
+      "computed_marks": 0,
+      "total_marks": 100,
+      "marks_value": 100,
+      "has_practice_mode": false,
+      "has_placeholders": false,
+      "year": 2026,
+      "accepted": 23,
+      "placeholders": 0,
+      "topic_marks": {
+        "arrays_strings": 4,
+        "classes_objects": 47,
+        "control_flow": 4,
+        "data_types": 8,
+        "exceptions_file_io": 15,
+        "general": 4,
+        "inheritance_polymorphism": 6,
+        "oop_fundamentals": 28
+      },
+      "topic_mix": "CLASS 47 OOP 28 IO 15 DATA 8 INHERIT 6 ARR 4 CTRL 4 GEN 4",
+      "documents": [
+        {
+          "version": 2,
+          "label": "v2",
+          "files": {
+            "paper_v2_docx": "library/CSC435/papers/CSC435 Seed 18 2026 (v2).docx",
+            "paper_v2_pdf": "library/CSC435/papers/CSC435 Seed 18 2026 (v2).pdf",
+            "scheme_v2_docx": "library/CSC435/schemes/CSC435 Seed 18 2026 - Marking Scheme (v2).docx",
+            "scheme_v2_pdf": "library/CSC435/schemes/CSC435 Seed 18 2026 - Marking Scheme (v2).pdf"
+          }
+        }
+      ],
+      "files": {
+        "paper_v2_docx": "library/CSC435/papers/CSC435 Seed 18 2026 (v2).docx",
+        "paper_v2_pdf": "library/CSC435/papers/CSC435 Seed 18 2026 (v2).pdf",
+        "scheme_v2_docx": "library/CSC435/schemes/CSC435 Seed 18 2026 - Marking Scheme (v2).docx",
+        "scheme_v2_pdf": "library/CSC435/schemes/CSC435 Seed 18 2026 - Marking Scheme (v2).pdf"
+      },
+      "urls": {
+        "paper_v2_docx": "/library/CSC435/papers/CSC435%20Seed%2018%202026%20%28v2%29.docx?v=1798127468",
+        "paper_v2_pdf": "/library/CSC435/papers/CSC435%20Seed%2018%202026%20%28v2%29.pdf?v=1798127473",
+        "scheme_v2_docx": "/library/CSC435/schemes/CSC435%20Seed%2018%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1798127483",
+        "scheme_v2_pdf": "/library/CSC435/schemes/CSC435%20Seed%2018%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1798127488"
+      }
+    },
+    {
+      "seed": 19,
+      "mode": "recycle",
+      "computed_marks": 0,
+      "total_marks": 100,
+      "marks_value": 100,
+      "has_practice_mode": false,
+      "has_placeholders": false,
+      "year": 2026,
+      "accepted": 23,
+      "placeholders": 0,
+      "topic_marks": {
+        "arrays_strings": 6,
+        "classes_objects": 47,
+        "control_flow": 6,
+        "data_types": 8,
+        "exceptions_file_io": 19,
+        "general": 6,
+        "inheritance_polymorphism": 34,
+        "oop_fundamentals": 29
+      },
+      "topic_mix": "CLASS 47 INHERIT 34 OOP 29 IO 19 DATA 8 ARR 6 CTRL 6 GEN 6",
+      "documents": [
+        {
+          "version": 2,
+          "label": "v2",
+          "files": {
+            "paper_v2_docx": "library/CSC435/papers/CSC435 Seed 19 2026 (v2).docx",
+            "paper_v2_pdf": "library/CSC435/papers/CSC435 Seed 19 2026 (v2).pdf",
+            "scheme_v2_docx": "library/CSC435/schemes/CSC435 Seed 19 2026 - Marking Scheme (v2).docx",
+            "scheme_v2_pdf": "library/CSC435/schemes/CSC435 Seed 19 2026 - Marking Scheme (v2).pdf"
+          }
+        }
+      ],
+      "files": {
+        "paper_v2_docx": "library/CSC435/papers/CSC435 Seed 19 2026 (v2).docx",
+        "paper_v2_pdf": "library/CSC435/papers/CSC435 Seed 19 2026 (v2).pdf",
+        "scheme_v2_docx": "library/CSC435/schemes/CSC435 Seed 19 2026 - Marking Scheme (v2).docx",
+        "scheme_v2_pdf": "library/CSC435/schemes/CSC435 Seed 19 2026 - Marking Scheme (v2).pdf"
+      },
+      "urls": {
+        "paper_v2_docx": "/library/CSC435/papers/CSC435%20Seed%2019%202026%20%28v2%29.docx?v=1798127502",
+        "paper_v2_pdf": "/library/CSC435/papers/CSC435%20Seed%2019%202026%20%28v2%29.pdf?v=1798127506",
+        "scheme_v2_docx": "/library/CSC435/schemes/CSC435%20Seed%2019%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1798127516",
+        "scheme_v2_pdf": "/library/CSC435/schemes/CSC435%20Seed%2019%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1798127520"
+      }
+    },
+    {
+      "seed": 20,
+      "mode": "recycle",
+      "computed_marks": 0,
+      "total_marks": 100,
+      "marks_value": 100,
+      "has_practice_mode": false,
+      "has_placeholders": false,
+      "year": 2026,
+      "accepted": 23,
+      "placeholders": 0,
+      "topic_marks": {
+        "arrays_strings": 6,
+        "classes_objects": 19,
+        "control_flow": 4,
+        "data_types": 6,
+        "exceptions_file_io": 19,
+        "general": 6,
+        "inheritance_polymorphism": 6,
+        "oop_fundamentals": 34
+      },
+      "topic_mix": "OOP 34 CLASS 19 IO 19 ARR 6 DATA 6 GEN 6 INHERIT 6 CTRL 4",
+      "documents": [
+        {
+          "version": 2,
+          "label": "v2",
+          "files": {
+            "paper_v2_docx": "library/CSC435/papers/CSC435 Seed 20 2026 (v2).docx",
+            "paper_v2_pdf": "library/CSC435/papers/CSC435 Seed 20 2026 (v2).pdf",
+            "scheme_v2_docx": "library/CSC435/schemes/CSC435 Seed 20 2026 - Marking Scheme (v2).docx",
+            "scheme_v2_pdf": "library/CSC435/schemes/CSC435 Seed 20 2026 - Marking Scheme (v2).pdf"
+          }
+        }
+      ],
+      "files": {
+        "paper_v2_docx": "library/CSC435/papers/CSC435 Seed 20 2026 (v2).docx",
+        "paper_v2_pdf": "library/CSC435/papers/CSC435 Seed 20 2026 (v2).pdf",
+        "scheme_v2_docx": "library/CSC435/schemes/CSC435 Seed 20 2026 - Marking Scheme (v2).docx",
+        "scheme_v2_pdf": "library/CSC435/schemes/CSC435 Seed 20 2026 - Marking Scheme (v2).pdf"
+      },
+      "urls": {
+        "paper_v2_docx": "/library/CSC435/papers/CSC435%20Seed%2020%202026%20%28v2%29.docx?v=1798127534",
+        "paper_v2_pdf": "/library/CSC435/papers/CSC435%20Seed%2020%202026%20%28v2%29.pdf?v=1798127538",
+        "scheme_v2_docx": "/library/CSC435/schemes/CSC435%20Seed%2020%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1798127548",
+        "scheme_v2_pdf": "/library/CSC435/schemes/CSC435%20Seed%2020%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1798127553"
+      }
+    }
+  ]
+}

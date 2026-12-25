@@ -117,19 +117,101 @@ def test_csc435_v6_library():
     subject = json.loads(
         (ROOT / "subjects" / "CSC435" / "subject.json").read_text(
             encoding="utf-8"))
-    assert subject["status"] == "coming_soon"
-    assert subject["permissions"]["publication"]["allowed"] is False
+    assert subject["status"] == "available"
+    assert subject["permissions"]["publication"]["allowed"] is True
+    assert subject["permissions"]["publication"]["confirmed_by"] == "owner"
+    assert subject["permissions"]["publication"]["confirmed_on"] == "2026-12-25"
     assert subject["documents"]["versions"] == [2]
     assert subject["documents"]["v2_built_seeds"] == list(range(1, 21))
-    assert "V6 complete; Gate C pending" in subject["documents"]["v2_status"]
-    assert "not published" in subject["documents"]["v2_publication"]
+    assert subject["documents"]["v2_status"] == (
+        "V8 complete; published library-only under Gate C")
+    assert "published library-only on 2026-12-25 under Gate C" in (
+        subject["documents"]["v2_publication"])
     state = load_state(ROOT, "CSC435")
-    assert state["lifecycle_status"] == "in_progress"
+    assert state["lifecycle_status"] == "complete"
     assert state["stages"]["V6_library"]["status"] == "done"
     assert state["stages"]["V6_library"]["llm_cost_usd"] == 0.0
-    assert state["stages"]["V7_publish"]["status"] == "pending"
-    assert state["stages"]["V8_close_out"]["status"] == "pending"
+    assert state["stages"]["V7_publish"]["status"] == "done"
+    assert state["stages"]["V8_close_out"]["status"] == "done"
     assert state["gates"]["B"]["status"] == "approved"
-    assert state["gates"]["C"]["status"] == "pending"
-    assert "Gate C" in state["stop_reason"]
+    assert state["gates"]["C"]["status"] == "approved"
+    assert state["gates"]["C"]["by"] == "owner"
+    assert state["gates"]["C"]["on"] == "2026-12-25"
+    assert "Complete" in state["stop_reason"]
     assert abs(state["llm_cost"]["total_usd"] - 0.420612) < 1e-9
+
+
+def test_csc435_gate_c_publish_and_close_out():
+    review = ROOT / "outputs" / "review" / "csc435_v2"
+    approval = json.loads(
+        (review / "gate_c_approval.json").read_text(encoding="utf-8"))
+    assert approval["status"] == "approved"
+    assert approval["gate"] == "C"
+    assert approval["by"] == "owner"
+    assert approval["on"] == "2026-12-25"
+    assert "approved continue" in approval["note"].lower()
+    assert (review / "GATE_C_REVIEW.md").is_file()
+    assert (review / "GATE_C_REPORT.md").is_file()
+    assert (review / "gate_c" / "index.html").is_file()
+    assert (review / "gate_c" / "live_checks.json").is_file()
+    assert (TRACKING / "GATE_C_REPORT.md").is_file()
+    live = json.loads(
+        (review / "gate_c" / "live_checks.json").read_text(encoding="utf-8"))
+    assert live["all_ok"] is True
+    assert len(live["checks"]) == 14
+    bundle = ROOT / "outputs" / "public_bundle"
+    manifest = json.loads(
+        (bundle / "library" / "CSC435" / "manifest.json").read_text(
+            encoding="utf-8"))
+    assert manifest["count"] == 20
+    assert len(manifest["papers"]) == 20
+    for paper in manifest["papers"]:
+        assert [doc["version"] for doc in paper["documents"]] == [2]
+        for version in paper["documents"]:
+            assert set(version["files"]) == {
+                "paper_v2_docx", "paper_v2_pdf",
+                "scheme_v2_docx", "scheme_v2_pdf"}
+            for rel in version["files"].values():
+                assert (bundle / rel).is_file(), rel
+    assert len(list((bundle / "library" / "CSC435" / "papers").iterdir())) == 40
+    assert len(list((bundle / "library" / "CSC435" / "schemes").iterdir())) == 40
+    subject_public = json.loads(
+        (bundle / "subjects" / "CSC435" / "subject.json").read_text(
+            encoding="utf-8"))
+    assert subject_public["status"] == "available"
+    assert subject_public["paper_count"] == 20
+    assert subject_public["title"] == "Object-Oriented Programming"
+    public_index = json.loads(
+        (bundle / "library" / "manifest.json").read_text(encoding="utf-8"))
+    row = next(x for x in public_index["subjects"] if x["code"] == "CSC435")
+    assert row["status"] == "available" and row["papers"] == 20
+    subjects_index = json.loads(
+        (bundle / "subjects.json").read_text(encoding="utf-8"))
+    row = next(x for x in subjects_index["subjects"] if x["code"] == "CSC435")
+    assert row["available"] is True and row["papers"] == 20
+    subject = json.loads(
+        (ROOT / "subjects" / "CSC435" / "subject.json").read_text(
+            encoding="utf-8"))
+    assert subject["status"] == "available"
+    assert subject["permissions"]["publication"]["allowed"] is True
+    for key in ("prebuild", "seed_cap", "library_seeds", "library_metadata"):
+        assert key in subject["plugins"]
+    state = load_state(ROOT, "CSC435")
+    assert state["lifecycle_status"] == "complete"
+    for gate in ("A", "B", "C"):
+        assert state["gates"][gate]["status"] == "approved"
+    assert state["stages"]["V7_publish"]["status"] == "done"
+    assert state["stages"]["V8_close_out"]["status"] == "done"
+    assert abs(state["llm_cost"]["total_usd"] - 0.420612) < 1e-9
+    docs = (ROOT / "docs" / "CSC435.md").read_text(encoding="utf-8")
+    assert "published library-only 2026-12-25 under Gate C" in docs
+    assert "V8 close-out" in docs
+    assert "Next stage\n\nNone — CSC435 is complete" in docs
+    ledger = json.loads(
+        (ROOT / "outputs" / "r2_quota_ledger.json").read_text(
+            encoding="utf-8"))
+    assert ledger["objects"] == 1183
+    assert ledger["bytes"] == 352356049
+    assert ledger["month"] == "2026-12"
+    assert "outputs/public_bundle_backups/20261224T162414Z/" in (
+        state["stages"]["V7_publish"]["evidence"])

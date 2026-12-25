@@ -5,9 +5,9 @@
   "title": "Object-Oriented Programming",
   "type": "D",
   "strategy": "recycle",
-  "lifecycle_status": "in_progress",
+  "lifecycle_status": "complete",
   "created": "2026-12-23T11:16:07Z",
-  "updated": "2026-12-24T15:52:56Z",
+  "updated": "2026-12-24T16:30:11Z",
   "stages": {
     "pre_v0": {
       "status": "done",
@@ -216,8 +216,22 @@
       "notes": "V6 Library built: 20 seeds = min(20, feasible) under reuse cap 4; 20 papers, 2000 marks; 397 distinct questions used; max reuse 3; QA problems 0; cost $0.00. Current 2022-2026 CSC435 format (PART A 20 x 2 marks; PART B Q1 15, Q2 30, Q3 15); reworked Gate B formatting applied; all answers model_unofficial."
     },
     "V7_publish": {
-      "status": "pending",
-      "evidence": [],
+      "status": "done",
+      "evidence": [
+        "outputs/review/csc435_v2/gate_c_approval.json",
+        "outputs/review/csc435_v2/GATE_C_REVIEW.md",
+        "outputs/review/csc435_v2/gate_c/index.html",
+        "outputs/review/csc435_v2/gate_c/live_checks.json",
+        "outputs/review/csc435_v2/GATE_C_REPORT.md",
+        "data/tracking/csc435/GATE_C_REPORT.md",
+        "data/tracking/csc435/live_checks.json",
+        "outputs/public_bundle/library/CSC435/manifest.json",
+        "outputs/public_bundle/subjects/CSC435/subject.json",
+        "outputs/public_bundle/subjects.json",
+        "outputs/r2_quota_ledger.json",
+        "outputs/r2_sync_state.json",
+        "outputs/public_bundle_backups/20261224T162414Z/"
+      ],
       "llm_cost_usd": 0.0,
       "blockers": [],
       "human_approval": {
@@ -227,11 +241,18 @@
         "on": "",
         "note": ""
       },
-      "notes": ""
+      "notes": "Gate C approved by owner on 2026-12-25; published library-only CSC435 v2: 20 seeds, 80 DOCX/PDF documents, manifest count 20 versions [2]; R2 upload 91 changed objects, bucket ledger 1183 objects / 352,356,049 bytes; Worker papergen deployed version bc897173-7317-4ea4-aecf-2b9ae7785290; live routes/PDFs returned 200."
     },
     "V8_close_out": {
-      "status": "pending",
-      "evidence": [],
+      "status": "done",
+      "evidence": [
+        "docs/CSC435.md",
+        "data/tracking/csc435/GATE_C_REPORT.md",
+        "outputs/review/csc435_v2/GATE_C_REPORT.md",
+        "subjects/CSC435/lifecycle_state.json",
+        "outputs/web_cache/CSC435/manifest.json",
+        "outputs/public_bundle/library/CSC435/manifest.json"
+      ],
       "llm_cost_usd": 0.0,
       "blockers": [],
       "human_approval": {
@@ -241,7 +262,7 @@
         "on": "",
         "note": ""
       },
-      "notes": ""
+      "notes": "V8 close-out complete: Pre-V0 through V8 done; Gates A, B and C approved; 542/542 bank questions approved; 20-seed Library QA 0 problems (max reuse 3, 397 distinct questions, 2,000 marks); final LLM cost $0.420612; subject published library-only at https://uitmpapergen.download/csc435/ with generation disabled and all answers model_unofficial."
     }
   },
   "gates": {
@@ -282,10 +303,19 @@
       ]
     },
     "C": {
-      "status": "pending",
-      "by": "",
-      "on": "",
-      "evidence": []
+      "status": "approved",
+      "by": "owner",
+      "on": "2026-12-25",
+      "evidence": [
+        "outputs/review/csc435_v2/gate_c_approval.json",
+        "outputs/review/csc435_v2/GATE_C_REVIEW.md",
+        "outputs/review/csc435_v2/gate_c/index.html",
+        "outputs/review/csc435_v2/gate_c/live_checks.json",
+        "outputs/review/csc435_v2/GATE_C_REPORT.md",
+        "data/tracking/csc435/GATE_C_REPORT.md",
+        "outputs/public_bundle/library/CSC435/manifest.json",
+        "outputs/public_bundle/subjects/CSC435/subject.json"
+      ]
     }
   },
   "bank": {
@@ -562,5 +592,5 @@
       "V8_close_out": 0.0
     }
   },
-  "stop_reason": "V6 Library done; Gate C publication approval pending."
+  "stop_reason": "Complete: published library-only under Gate C; V8 close-out done."
 }

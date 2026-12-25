@@ -22,14 +22,16 @@ def test_csc435_contract_and_lifecycle():
     assert subject.title == "Object-Oriented Programming"
     assert subject.subject_type == "D"
     assert subject.strategy == "recycle"
-    assert subject.status == "coming_soon"
+    assert subject.status == "available"
     assert subject.variants["enabled"] is False
     perms = subject.permissions
     assert perms["papers"]["allowed"] is True
     assert perms["cloud_processing"]["allowed"] is True
     assert perms["scheme"]["allowed"] is False
     assert perms["slides"]["allowed"] is False
-    assert perms["publication"]["allowed"] is False
+    assert perms["publication"]["allowed"] is True
+    assert perms["publication"]["confirmed_by"] == "owner"
+    assert perms["publication"]["confirmed_on"] == "2026-12-25"
     assert subject.template_path == (
         "data/reference/CSC435/CSC435 TEMPLATE.docx")
     raw_subject = json.loads((ROOT / "subjects" / "CSC435" / "subject.json")
@@ -38,18 +40,18 @@ def test_csc435_contract_and_lifecycle():
         "data/reference/CSC435/CSC435 SCHEME.docx")
     state = load_state(ROOT, "CSC435")
     assert state["schema_version"] == 3
-    assert state["lifecycle_status"] == "in_progress"
+    assert state["lifecycle_status"] == "complete"
     for stage in ("pre_v0", "V0_intake", "V1_extract", "V2_bank",
                   "V3_format", "V4_answers", "V5_seeds_1_3",
-                  "V6_library"):
+                  "V6_library", "V7_publish", "V8_close_out"):
         assert state["stages"][stage]["status"] == "done"
-    for stage in ("V7_publish", "V8_close_out"):
-        assert state["stages"][stage]["status"] == "pending"
     assert state["gates"]["A"]["status"] == "approved"
     assert state["gates"]["A"]["by"] == "owner"
     assert state["gates"]["B"]["status"] == "approved"
     assert state["gates"]["B"]["by"] == "owner"
-    assert state["gates"]["C"]["status"] == "pending"
+    assert state["gates"]["C"]["status"] == "approved"
+    assert state["gates"]["C"]["by"] == "owner"
+    assert state["gates"]["C"]["on"] == "2026-12-25"
     assert state["bank"]["questions"] == 542
     assert state["bank"]["approved"] == 542
     assert state["bank"]["needs_fix"] == 0
@@ -64,13 +66,18 @@ def test_csc435_contract_and_lifecycle():
     assert state["llm_cost"]["by_stage"]["V3_format"] == 0.0
     assert state["llm_cost"]["by_stage"]["V5_seeds_1_3"] == 0.0
     assert state["llm_cost"]["by_stage"]["V6_library"] == 0.0
+    assert state["llm_cost"]["by_stage"]["V7_publish"] == 0.0
+    assert state["llm_cost"]["by_stage"]["V8_close_out"] == 0.0
     assert len(state["parser_provenance"]) == 26
-    assert "Gate C" in state["stop_reason"]
+    assert "Complete" in state["stop_reason"]
     assert not any(item.get("blocking") for item in state["unsure"])
-    assert raw_subject["status"] == "coming_soon"
+    assert raw_subject["status"] == "available"
     assert raw_subject["documents"]["versions"] == [2]
     assert raw_subject["documents"]["v2_built_seeds"] == list(range(1, 21))
-    assert "Gate C pending" in raw_subject["documents"]["v2_status"]
+    assert raw_subject["documents"]["v2_status"] == (
+        "V8 complete; published library-only under Gate C")
+    assert "published library-only on 2026-12-25 under Gate C" in (
+        raw_subject["documents"]["v2_publication"])
     for plugin in ("prebuild", "seed_cap", "library_seeds",
                    "library_metadata"):
         assert plugin in raw_subject["plugins"]
@@ -583,8 +590,8 @@ def test_csc435_v5_seeds_and_gate_b_package():
     assert state["gates"]["B"]["status"] == "approved"
     assert state["gates"]["B"]["by"] == "owner"
     assert state["stages"]["V5_seeds_1_3"]["status"] == "done"
-    assert state["gates"]["C"]["status"] == "pending"
-    assert "Gate C" in state["stop_reason"]
+    assert state["gates"]["C"]["status"] == "approved"
+    assert "Complete" in state["stop_reason"]
     report = (TRACKING / "GATE_B_REPORT.md").read_text(encoding="utf-8")
     assert "approved by owner, 2026-12-24" in report
     index = (REVIEW_OUT / "index.html").read_text(encoding="utf-8")

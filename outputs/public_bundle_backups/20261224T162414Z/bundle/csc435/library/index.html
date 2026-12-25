@@ -1,0 +1,1058 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CSC435 Library</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/logo.svg?v=1797685947">
+  <script src="/assets/htmx.min.js?v=1797685947" defer></script>
+  <script src="/assets/library.js?v=1797685947" defer></script>
+  
+  <link rel="stylesheet" href="/assets/style.css?v=1797685947">
+</head>
+<body>
+<div class="brand">
+  <a href="/"><img class="logo" src="/assets/logo.svg?v=1797685947" alt="PastPapr logo" width="48" height="48"></a>
+  <h1>PastPapr</h1>
+</div>
+<div class="nav">
+  <a href="/">Subjects</a>
+  
+    
+    <a href="/csc402">CSC402</a>
+    <!--  -->
+    
+  
+    
+    <a href="/csc413">CSC413</a>
+    <!--  -->
+    
+  
+    
+    <a href="/csc429">CSC429</a>
+    <!--  -->
+    
+  
+    
+    <a href="/ict450">ICT450</a>
+    <!--  -->
+    
+  
+    
+    <a href="/mat406">MAT406</a>
+    <!--  -->
+    
+  
+    
+    <a href="/csc404">CSC404</a>
+    <!--  -->
+    
+  
+    
+    <a href="/ict502">ICT502</a>
+    <!--  -->
+    
+  
+    
+    <a href="/itt400">ITT400</a>
+    <!--  -->
+    
+  
+    
+    <a href="/mat421">MAT421</a>
+    <!--  -->
+    
+  
+    
+    <a href="/sta416">STA416</a>
+    <!--  -->
+    
+  
+    
+    <a href="/csc435">CSC435</a>
+    <!--  -->
+    
+  
+    
+    <a href="/csc662">CSC662</a>
+    <!--  -->
+    
+  
+    
+    <a href="/mat133">MAT133</a>
+    <!--  -->
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+  <a href="/gallery">Gallery</a>
+</div>
+<hr>
+
+
+<div class="notice">Public bundle: papers keep the original local-build cover;
+public schemes omit verbatim slide quotes. The Library contains PUBLIC_BUILD
+files only.</div>
+
+
+
+<p class="small"><a href="/">Subjects</a> &gt;
+  <a href="/csc435">CSC435</a> &gt; Library</p>
+<h2>CSC435 Library</h2>
+<p>20 prebuilt papers. Cached; no API key and no LLM call.
+  Downloads are paper and scheme in DOCX/PDF.</p>
+
+
+
+<form id="library-filter" action="/csc435/library" method="get">
+  <fieldset>
+    <legend>Filter</legend>
+    <label for="q">Text:</label>
+    <input type="text" id="q" name="q" size="24" value="">
+    <label for="computed">Total marks:</label>
+    <select id="computed" name="computed">
+      <option value="any">any</option>
+      
+      <option value="100" >100</option>
+      
+    </select>
+    <label for="topic">Topic:</label>
+    <select id="topic" name="topic">
+      <option value="any">any</option>
+      
+      <option value="arrays_strings" >arrays_strings</option>
+      
+      <option value="classes_objects" >classes_objects</option>
+      
+      <option value="control_flow" >control_flow</option>
+      
+      <option value="data_types" >data_types</option>
+      
+      <option value="exceptions_file_io" >exceptions_file_io</option>
+      
+      <option value="general" >general</option>
+      
+      <option value="inheritance_polymorphism" >inheritance_polymorphism</option>
+      
+      <option value="oop_fundamentals" >oop_fundamentals</option>
+      
+    </select>
+    
+    <input type="submit" value="Apply">
+    <a href="/csc435/library">Reset</a>
+  </fieldset>
+</form>
+
+
+<div id="library-results">
+
+  
+  
+  
+  <p class="small" id="library-count">Showing 20 of 20.</p>
+  <p class="small">Document versions: <strong>v1</strong> is the legacy build; <strong>v2</strong> is the playbook-v2 build. Each version has its own Docs (paper) and Scheme downloads.</p>
+  <p class="small">Topic abbreviations: ARR arrays_strings, CLASS classes_objects, CTRL control_flow, DATA data_types, IO exceptions_file_io, GEN general, INHERIT inheritance_polymorphism, OOP oop_fundamentals. Numbers are marks. Click a column title to sort ascending/descending.</p>
+  <div class="table-scroll">
+  <table id="library-table">
+    <thead>
+    <tr>
+      <th data-sort="seed" aria-sort="none"><button type="button" class="sort" data-sort="seed" data-type="number">Seed<span class="sort-mark"></span></button></th>
+      <th data-sort="mode" aria-sort="none"><button type="button" class="sort" data-sort="mode">Mode<span class="sort-mark"></span></button></th>
+      <th data-sort="computed" aria-sort="none"><button type="button" class="sort" data-sort="computed" data-type="number">Total<br>marks<span class="sort-mark"></span></button></th>
+      <th data-sort="topics" aria-sort="none"><button type="button" class="sort" data-sort="topics">Topic mix (marks)<span class="sort-mark"></span></button></th>
+      <th data-sort="placeholders" aria-sort="none"><button type="button" class="sort" data-sort="placeholders" data-type="number">Place-<br>holders<span class="sort-mark"></span></button></th>
+      
+      
+      <th data-sort="paper" aria-sort="none"><button type="button" class="sort" data-sort="paper">Docs v2<span class="sort-mark"></span></button></th>
+      <th data-sort="scheme" aria-sort="none"><button type="button" class="sort" data-sort="scheme">Scheme v2<span class="sort-mark"></span></button></th>
+      
+      
+    </tr>
+    </thead>
+    <tbody>
+    
+    <tr data-seed="1"
+        data-mode="recycle"
+        data-computed="100"
+        data-topics="arrays_strings|classes_objects|control_flow|data_types|exceptions_file_io|general|inheritance_polymorphism|oop_fundamentals"
+        data-placeholders=""
+        data-paper=""
+        data-scheme=""
+        data-text="1 recycle 2026 100 CLASS 49 INHERIT 34 OOP 21 IO 19 DATA 8 ARR 6 GEN 6 CTRL 4 arrays_strings classes_objects control_flow data_types exceptions_file_io general inheritance_polymorphism oop_fundamentals">
+      <td class="nowrap">01</td>
+      <td>recycle</td>
+      <td>100</td>
+      <td class="mono nowrap">CLASS 49 INHERIT 34 OOP 21 IO 19 DATA 8 ARR 6 GEN 6 CTRL 4</td>
+      <td>&mdash;</td>
+      
+      
+      
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/CSC435/papers/CSC435%20Seed%2001%202026%20%28v2%29.docx?v=1798126937" title="CSC435 Seed 01 2026 (v2).docx">DOCX</a>
+         / 
+        <a href="/library/CSC435/papers/CSC435%20Seed%2001%202026%20%28v2%29.pdf?v=1798126941" title="CSC435 Seed 01 2026 (v2).pdf">PDF</a>
+        
+      </td>
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/CSC435/schemes/CSC435%20Seed%2001%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1798126952" title="CSC435 Seed 01 2026 - Marking Scheme (v2).docx">DOCX</a>
+         / 
+        <a href="/library/CSC435/schemes/CSC435%20Seed%2001%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1798126957" title="CSC435 Seed 01 2026 - Marking Scheme (v2).pdf">PDF</a>
+        
+      </td>
+      
+      
+    </tr>
+    
+    <tr data-seed="2"
+        data-mode="recycle"
+        data-computed="100"
+        data-topics="arrays_strings|classes_objects|control_flow|data_types|exceptions_file_io|general|inheritance_polymorphism|oop_fundamentals"
+        data-placeholders=""
+        data-paper=""
+        data-scheme=""
+        data-text="2 recycle 2026 100 OOP 36 CLASS 21 IO 19 ARR 8 GEN 8 INHERIT 8 CTRL 6 DATA 6 arrays_strings classes_objects control_flow data_types exceptions_file_io general inheritance_polymorphism oop_fundamentals">
+      <td class="nowrap">02</td>
+      <td>recycle</td>
+      <td>100</td>
+      <td class="mono nowrap">OOP 36 CLASS 21 IO 19 ARR 8 GEN 8 INHERIT 8 CTRL 6 DATA 6</td>
+      <td>&mdash;</td>
+      
+      
+      
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/CSC435/papers/CSC435%20Seed%2002%202026%20%28v2%29.docx?v=1798126971" title="CSC435 Seed 02 2026 (v2).docx">DOCX</a>
+         / 
+        <a href="/library/CSC435/papers/CSC435%20Seed%2002%202026%20%28v2%29.pdf?v=1798126976" title="CSC435 Seed 02 2026 (v2).pdf">PDF</a>
+        
+      </td>
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/CSC435/schemes/CSC435%20Seed%2002%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1798126963" title="CSC435 Seed 02 2026 - Marking Scheme (v2).docx">DOCX</a>
+         / 
+        <a href="/library/CSC435/schemes/CSC435%20Seed%2002%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1798126983" title="CSC435 Seed 02 2026 - Marking Scheme (v2).pdf">PDF</a>
+        
+      </td>
+      
+      
+    </tr>
+    
+    <tr data-seed="3"
+        data-mode="recycle"
+        data-computed="100"
+        data-topics="arrays_strings|classes_objects|control_flow|data_types|exceptions_file_io|general|inheritance_polymorphism|oop_fundamentals"
+        data-placeholders=""
+        data-paper=""
+        data-scheme=""
+        data-text="3 recycle 2026 100 CLASS 47 IO 19 OOP 8 ARR 6 CTRL 6 DATA 6 GEN 6 INHERIT 6 arrays_strings classes_objects control_flow data_types exceptions_file_io general inheritance_polymorphism oop_fundamentals">
+      <td class="nowrap">03</td>
+      <td>recycle</td>
+      <td>100</td>
+      <td class="mono nowrap">CLASS 47 IO 19 OOP 8 ARR 6 CTRL 6 DATA 6 GEN 6 INHERIT 6</td>
+      <td>&mdash;</td>
+      
+      
+      
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/CSC435/papers/CSC435%20Seed%2003%202026%20%28v2%29.docx?v=1798126995" title="CSC435 Seed 03 2026 (v2).docx">DOCX</a>
+         / 
+        <a href="/library/CSC435/papers/CSC435%20Seed%2003%202026%20%28v2%29.pdf?v=1798126999" title="CSC435 Seed 03 2026 (v2).pdf">PDF</a>
+        
+      </td>
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/CSC435/schemes/CSC435%20Seed%2003%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1798127009" title="CSC435 Seed 03 2026 - Marking Scheme (v2).docx">DOCX</a>
+         / 
+        <a href="/library/CSC435/schemes/CSC435%20Seed%2003%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1798127014" title="CSC435 Seed 03 2026 - Marking Scheme (v2).pdf">PDF</a>
+        
+      </td>
+      
+      
+    </tr>
+    
+    <tr data-seed="4"
+        data-mode="recycle"
+        data-computed="100"
+        data-topics="arrays_strings|classes_objects|control_flow|data_types|exceptions_file_io|general|inheritance_polymorphism|oop_fundamentals"
+        data-placeholders=""
+        data-paper=""
+        data-scheme=""
+        data-text="4 recycle 2026 100 CLASS 49 IO 19 CTRL 8 DATA 8 GEN 8 INHERIT 8 OOP 8 ARR 6 arrays_strings classes_objects control_flow data_types exceptions_file_io general inheritance_polymorphism oop_fundamentals">
+      <td class="nowrap">04</td>
+      <td>recycle</td>
+      <td>100</td>
+      <td class="mono nowrap">CLASS 49 IO 19 CTRL 8 DATA 8 GEN 8 INHERIT 8 OOP 8 ARR 6</td>
+      <td>&mdash;</td>
+      
+      
+      
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/CSC435/papers/CSC435%20Seed%2004%202026%20%28v2%29.docx?v=1798127026" title="CSC435 Seed 04 2026 (v2).docx">DOCX</a>
+         / 
+        <a href="/library/CSC435/papers/CSC435%20Seed%2004%202026%20%28v2%29.pdf?v=1798127030" title="CSC435 Seed 04 2026 (v2).pdf">PDF</a>
+        
+      </td>
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/CSC435/schemes/CSC435%20Seed%2004%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1798127040" title="CSC435 Seed 04 2026 - Marking Scheme (v2).docx">DOCX</a>
+         / 
+        <a href="/library/CSC435/schemes/CSC435%20Seed%2004%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1798127045" title="CSC435 Seed 04 2026 - Marking Scheme (v2).pdf">PDF</a>
+        
+      </td>
+      
+      
+    </tr>
+    
+    <tr data-seed="5"
+        data-mode="recycle"
+        data-computed="100"
+        data-topics="arrays_strings|classes_objects|control_flow|data_types|exceptions_file_io|general|inheritance_polymorphism|oop_fundamentals"
+        data-placeholders=""
+        data-paper=""
+        data-scheme=""
+        data-text="5 recycle 2026 100 CLASS 49 IO 19 GEN 8 INHERIT 8 OOP 8 ARR 6 DATA 6 CTRL 4 arrays_strings classes_objects control_flow data_types exceptions_file_io general inheritance_polymorphism oop_fundamentals">
+      <td class="nowrap">05</td>
+      <td>recycle</td>
+      <td>100</td>
+      <td class="mono nowrap">CLASS 49 IO 19 GEN 8 INHERIT 8 OOP 8 ARR 6 DATA 6 CTRL 4</td>
+      <td>&mdash;</td>
+      
+      
+      
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/CSC435/papers/CSC435%20Seed%2005%202026%20%28v2%29.docx?v=1798127058" title="CSC435 Seed 05 2026 (v2).docx">DOCX</a>
+         / 
+        <a href="/library/CSC435/papers/CSC435%20Seed%2005%202026%20%28v2%29.pdf?v=1798127062" title="CSC435 Seed 05 2026 (v2).pdf">PDF</a>
+        
+      </td>
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/CSC435/schemes/CSC435%20Seed%2005%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1798127072" title="CSC435 Seed 05 2026 - Marking Scheme (v2).docx">DOCX</a>
+         / 
+        <a href="/library/CSC435/schemes/CSC435%20Seed%2005%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1798127077" title="CSC435 Seed 05 2026 - Marking Scheme (v2).pdf">PDF</a>
+        
+      </td>
+      
+      
+    </tr>
+    
+    <tr data-seed="6"
+        data-mode="recycle"
+        data-computed="100"
+        data-topics="arrays_strings|classes_objects|control_flow|data_types|exceptions_file_io|general|inheritance_polymorphism|oop_fundamentals"
+        data-placeholders=""
+        data-paper=""
+        data-scheme=""
+        data-text="6 recycle 2026 100 CLASS 47 IO 19 DATA 8 INHERIT 8 OOP 8 ARR 6 GEN 6 CTRL 4 arrays_strings classes_objects control_flow data_types exceptions_file_io general inheritance_polymorphism oop_fundamentals">
+      <td class="nowrap">06</td>
+      <td>recycle</td>
+      <td>100</td>
+      <td class="mono nowrap">CLASS 47 IO 19 DATA 8 INHERIT 8 OOP 8 ARR 6 GEN 6 CTRL 4</td>
+      <td>&mdash;</td>
+      
+      
+      
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/CSC435/papers/CSC435%20Seed%2006%202026%20%28v2%29.docx?v=1798127089" title="CSC435 Seed 06 2026 (v2).docx">DOCX</a>
+         / 
+        <a href="/library/CSC435/papers/CSC435%20Seed%2006%202026%20%28v2%29.pdf?v=1798127093" title="CSC435 Seed 06 2026 (v2).pdf">PDF</a>
+        
+      </td>
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/CSC435/schemes/CSC435%20Seed%2006%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1798127103" title="CSC435 Seed 06 2026 - Marking Scheme (v2).docx">DOCX</a>
+         / 
+        <a href="/library/CSC435/schemes/CSC435%20Seed%2006%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1798127108" title="CSC435 Seed 06 2026 - Marking Scheme (v2).pdf">PDF</a>
+        
+      </td>
+      
+      
+    </tr>
+    
+    <tr data-seed="7"
+        data-mode="recycle"
+        data-computed="100"
+        data-topics="arrays_strings|classes_objects|control_flow|data_types|exceptions_file_io|general|inheritance_polymorphism|oop_fundamentals"
+        data-placeholders=""
+        data-paper=""
+        data-scheme=""
+        data-text="7 recycle 2026 100 CLASS 49 IO 19 INHERIT 8 OOP 8 ARR 6 DATA 6 GEN 6 CTRL 2 arrays_strings classes_objects control_flow data_types exceptions_file_io general inheritance_polymorphism oop_fundamentals">
+      <td class="nowrap">07</td>
+      <td>recycle</td>
+      <td>100</td>
+      <td class="mono nowrap">CLASS 49 IO 19 INHERIT 8 OOP 8 ARR 6 DATA 6 GEN 6 CTRL 2</td>
+      <td>&mdash;</td>
+      
+      
+      
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/CSC435/papers/CSC435%20Seed%2007%202026%20%28v2%29.docx?v=1798127120" title="CSC435 Seed 07 2026 (v2).docx">DOCX</a>
+         / 
+        <a href="/library/CSC435/papers/CSC435%20Seed%2007%202026%20%28v2%29.pdf?v=1798127125" title="CSC435 Seed 07 2026 (v2).pdf">PDF</a>
+        
+      </td>
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/CSC435/schemes/CSC435%20Seed%2007%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1798127135" title="CSC435 Seed 07 2026 - Marking Scheme (v2).docx">DOCX</a>
+         / 
+        <a href="/library/CSC435/schemes/CSC435%20Seed%2007%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1798127140" title="CSC435 Seed 07 2026 - Marking Scheme (v2).pdf">PDF</a>
+        
+      </td>
+      
+      
+    </tr>
+    
+    <tr data-seed="8"
+        data-mode="recycle"
+        data-computed="100"
+        data-topics="arrays_strings|classes_objects|data_types|exceptions_file_io|general|inheritance_polymorphism|oop_fundamentals"
+        data-placeholders=""
+        data-paper=""
+        data-scheme=""
+        data-text="8 recycle 2026 100 CLASS 36 OOP 23 ARR 21 IO 21 DATA 10 INHERIT 8 GEN 6 arrays_strings classes_objects data_types exceptions_file_io general inheritance_polymorphism oop_fundamentals">
+      <td class="nowrap">08</td>
+      <td>recycle</td>
+      <td>100</td>
+      <td class="mono nowrap">CLASS 36 OOP 23 ARR 21 IO 21 DATA 10 INHERIT 8 GEN 6</td>
+      <td>&mdash;</td>
+      
+      
+      
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/CSC435/papers/CSC435%20Seed%2008%202026%20%28v2%29.docx?v=1798127152" title="CSC435 Seed 08 2026 (v2).docx">DOCX</a>
+         / 
+        <a href="/library/CSC435/papers/CSC435%20Seed%2008%202026%20%28v2%29.pdf?v=1798127157" title="CSC435 Seed 08 2026 (v2).pdf">PDF</a>
+        
+      </td>
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/CSC435/schemes/CSC435%20Seed%2008%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1798127167" title="CSC435 Seed 08 2026 - Marking Scheme (v2).docx">DOCX</a>
+         / 
+        <a href="/library/CSC435/schemes/CSC435%20Seed%2008%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1798127172" title="CSC435 Seed 08 2026 - Marking Scheme (v2).pdf">PDF</a>
+        
+      </td>
+      
+      
+    </tr>
+    
+    <tr data-seed="9"
+        data-mode="recycle"
+        data-computed="100"
+        data-topics="arrays_strings|classes_objects|control_flow|data_types|exceptions_file_io|general|inheritance_polymorphism|oop_fundamentals"
+        data-placeholders=""
+        data-paper=""
+        data-scheme=""
+        data-text="9 recycle 2026 100 CLASS 49 DATA 38 IO 21 CTRL 17 OOP 10 ARR 8 GEN 8 INHERIT 8 arrays_strings classes_objects control_flow data_types exceptions_file_io general inheritance_polymorphism oop_fundamentals">
+      <td class="nowrap">09</td>
+      <td>recycle</td>
+      <td>100</td>
+      <td class="mono nowrap">CLASS 49 DATA 38 IO 21 CTRL 17 OOP 10 ARR 8 GEN 8 INHERIT 8</td>
+      <td>&mdash;</td>
+      
+      
+      
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/CSC435/papers/CSC435%20Seed%2009%202026%20%28v2%29.docx?v=1798127184" title="CSC435 Seed 09 2026 (v2).docx">DOCX</a>
+         / 
+        <a href="/library/CSC435/papers/CSC435%20Seed%2009%202026%20%28v2%29.pdf?v=1798127189" title="CSC435 Seed 09 2026 (v2).pdf">PDF</a>
+        
+      </td>
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/CSC435/schemes/CSC435%20Seed%2009%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1798127199" title="CSC435 Seed 09 2026 - Marking Scheme (v2).docx">DOCX</a>
+         / 
+        <a href="/library/CSC435/schemes/CSC435%20Seed%2009%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1798127203" title="CSC435 Seed 09 2026 - Marking Scheme (v2).pdf">PDF</a>
+        
+      </td>
+      
+      
+    </tr>
+    
+    <tr data-seed="10"
+        data-mode="recycle"
+        data-computed="100"
+        data-topics="arrays_strings|classes_objects|data_types|exceptions_file_io|general|inheritance_polymorphism|oop_fundamentals"
+        data-placeholders=""
+        data-paper=""
+        data-scheme=""
+        data-text="10 recycle 2026 100 CLASS 38 OOP 25 ARR 23 IO 17 DATA 12 INHERIT 12 GEN 2 arrays_strings classes_objects data_types exceptions_file_io general inheritance_polymorphism oop_fundamentals">
+      <td class="nowrap">10</td>
+      <td>recycle</td>
+      <td>100</td>
+      <td class="mono nowrap">CLASS 38 OOP 25 ARR 23 IO 17 DATA 12 INHERIT 12 GEN 2</td>
+      <td>&mdash;</td>
+      
+      
+      
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/CSC435/papers/CSC435%20Seed%2010%202026%20%28v2%29.docx?v=1798127215" title="CSC435 Seed 10 2026 (v2).docx">DOCX</a>
+         / 
+        <a href="/library/CSC435/papers/CSC435%20Seed%2010%202026%20%28v2%29.pdf?v=1798127220" title="CSC435 Seed 10 2026 (v2).pdf">PDF</a>
+        
+      </td>
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/CSC435/schemes/CSC435%20Seed%2010%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1798127230" title="CSC435 Seed 10 2026 - Marking Scheme (v2).docx">DOCX</a>
+         / 
+        <a href="/library/CSC435/schemes/CSC435%20Seed%2010%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1798127235" title="CSC435 Seed 10 2026 - Marking Scheme (v2).pdf">PDF</a>
+        
+      </td>
+      
+      
+    </tr>
+    
+    <tr data-seed="11"
+        data-mode="recycle"
+        data-computed="100"
+        data-topics="arrays_strings|classes_objects|data_types|exceptions_file_io|general|inheritance_polymorphism|oop_fundamentals"
+        data-placeholders=""
+        data-paper=""
+        data-scheme=""
+        data-text="11 recycle 2026 100 OOP 42 CLASS 27 IO 17 DATA 12 ARR 8 INHERIT 6 GEN 2 arrays_strings classes_objects data_types exceptions_file_io general inheritance_polymorphism oop_fundamentals">
+      <td class="nowrap">11</td>
+      <td>recycle</td>
+      <td>100</td>
+      <td class="mono nowrap">OOP 42 CLASS 27 IO 17 DATA 12 ARR 8 INHERIT 6 GEN 2</td>
+      <td>&mdash;</td>
+      
+      
+      
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/CSC435/papers/CSC435%20Seed%2011%202026%20%28v2%29.docx?v=1798127247" title="CSC435 Seed 11 2026 (v2).docx">DOCX</a>
+         / 
+        <a href="/library/CSC435/papers/CSC435%20Seed%2011%202026%20%28v2%29.pdf?v=1798127252" title="CSC435 Seed 11 2026 (v2).pdf">PDF</a>
+        
+      </td>
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/CSC435/schemes/CSC435%20Seed%2011%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1798127262" title="CSC435 Seed 11 2026 - Marking Scheme (v2).docx">DOCX</a>
+         / 
+        <a href="/library/CSC435/schemes/CSC435%20Seed%2011%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1798127267" title="CSC435 Seed 11 2026 - Marking Scheme (v2).pdf">PDF</a>
+        
+      </td>
+      
+      
+    </tr>
+    
+    <tr data-seed="12"
+        data-mode="recycle"
+        data-computed="100"
+        data-topics="arrays_strings|classes_objects|control_flow|data_types|exceptions_file_io|general|inheritance_polymorphism|oop_fundamentals"
+        data-placeholders=""
+        data-paper=""
+        data-scheme=""
+        data-text="12 recycle 2026 100 CLASS 51 INHERIT 36 IO 17 OOP 12 DATA 10 ARR 6 GEN 4 CTRL 2 arrays_strings classes_objects control_flow data_types exceptions_file_io general inheritance_polymorphism oop_fundamentals">
+      <td class="nowrap">12</td>
+      <td>recycle</td>
+      <td>100</td>
+      <td class="mono nowrap">CLASS 51 INHERIT 36 IO 17 OOP 12 DATA 10 ARR 6 GEN 4 CTRL 2</td>
+      <td>&mdash;</td>
+      
+      
+      
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/CSC435/papers/CSC435%20Seed%2012%202026%20%28v2%29.docx?v=1798127279" title="CSC435 Seed 12 2026 (v2).docx">DOCX</a>
+         / 
+        <a href="/library/CSC435/papers/CSC435%20Seed%2012%202026%20%28v2%29.pdf?v=1798127284" title="CSC435 Seed 12 2026 (v2).pdf">PDF</a>
+        
+      </td>
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/CSC435/schemes/CSC435%20Seed%2012%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1798127272" title="CSC435 Seed 12 2026 - Marking Scheme (v2).docx">DOCX</a>
+         / 
+        <a href="/library/CSC435/schemes/CSC435%20Seed%2012%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1798127291" title="CSC435 Seed 12 2026 - Marking Scheme (v2).pdf">PDF</a>
+        
+      </td>
+      
+      
+    </tr>
+    
+    <tr data-seed="13"
+        data-mode="recycle"
+        data-computed="100"
+        data-topics="arrays_strings|classes_objects|data_types|exceptions_file_io|general|inheritance_polymorphism|oop_fundamentals"
+        data-placeholders=""
+        data-paper=""
+        data-scheme=""
+        data-text="13 recycle 2026 100 CLASS 57 IO 15 OOP 14 DATA 10 INHERIT 8 ARR 4 GEN 4 arrays_strings classes_objects data_types exceptions_file_io general inheritance_polymorphism oop_fundamentals">
+      <td class="nowrap">13</td>
+      <td>recycle</td>
+      <td>100</td>
+      <td class="mono nowrap">CLASS 57 IO 15 OOP 14 DATA 10 INHERIT 8 ARR 4 GEN 4</td>
+      <td>&mdash;</td>
+      
+      
+      
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/CSC435/papers/CSC435%20Seed%2013%202026%20%28v2%29.docx?v=1798127303" title="CSC435 Seed 13 2026 (v2).docx">DOCX</a>
+         / 
+        <a href="/library/CSC435/papers/CSC435%20Seed%2013%202026%20%28v2%29.pdf?v=1798127308" title="CSC435 Seed 13 2026 (v2).pdf">PDF</a>
+        
+      </td>
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/CSC435/schemes/CSC435%20Seed%2013%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1798127318" title="CSC435 Seed 13 2026 - Marking Scheme (v2).docx">DOCX</a>
+         / 
+        <a href="/library/CSC435/schemes/CSC435%20Seed%2013%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1798127322" title="CSC435 Seed 13 2026 - Marking Scheme (v2).pdf">PDF</a>
+        
+      </td>
+      
+      
+    </tr>
+    
+    <tr data-seed="14"
+        data-mode="recycle"
+        data-computed="100"
+        data-topics="arrays_strings|classes_objects|control_flow|data_types|exceptions_file_io|general|inheritance_polymorphism|oop_fundamentals"
+        data-placeholders=""
+        data-paper=""
+        data-scheme=""
+        data-text="14 recycle 2026 100 CLASS 55 OOP 16 IO 15 DATA 8 INHERIT 8 ARR 4 CTRL 2 GEN 2 arrays_strings classes_objects control_flow data_types exceptions_file_io general inheritance_polymorphism oop_fundamentals">
+      <td class="nowrap">14</td>
+      <td>recycle</td>
+      <td>100</td>
+      <td class="mono nowrap">CLASS 55 OOP 16 IO 15 DATA 8 INHERIT 8 ARR 4 CTRL 2 GEN 2</td>
+      <td>&mdash;</td>
+      
+      
+      
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/CSC435/papers/CSC435%20Seed%2014%202026%20%28v2%29.docx?v=1798127336" title="CSC435 Seed 14 2026 (v2).docx">DOCX</a>
+         / 
+        <a href="/library/CSC435/papers/CSC435%20Seed%2014%202026%20%28v2%29.pdf?v=1798127341" title="CSC435 Seed 14 2026 (v2).pdf">PDF</a>
+        
+      </td>
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/CSC435/schemes/CSC435%20Seed%2014%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1798127351" title="CSC435 Seed 14 2026 - Marking Scheme (v2).docx">DOCX</a>
+         / 
+        <a href="/library/CSC435/schemes/CSC435%20Seed%2014%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1798127355" title="CSC435 Seed 14 2026 - Marking Scheme (v2).pdf">PDF</a>
+        
+      </td>
+      
+      
+    </tr>
+    
+    <tr data-seed="15"
+        data-mode="recycle"
+        data-computed="100"
+        data-topics="arrays_strings|classes_objects|control_flow|data_types|exceptions_file_io|inheritance_polymorphism|oop_fundamentals"
+        data-placeholders=""
+        data-paper=""
+        data-scheme=""
+        data-text="15 recycle 2026 100 CLASS 53 OOP 39 CTRL 15 IO 15 DATA 6 INHERIT 4 ARR 2 arrays_strings classes_objects control_flow data_types exceptions_file_io inheritance_polymorphism oop_fundamentals">
+      <td class="nowrap">15</td>
+      <td>recycle</td>
+      <td>100</td>
+      <td class="mono nowrap">CLASS 53 OOP 39 CTRL 15 IO 15 DATA 6 INHERIT 4 ARR 2</td>
+      <td>&mdash;</td>
+      
+      
+      
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/CSC435/papers/CSC435%20Seed%2015%202026%20%28v2%29.docx?v=1798127369" title="CSC435 Seed 15 2026 (v2).docx">DOCX</a>
+         / 
+        <a href="/library/CSC435/papers/CSC435%20Seed%2015%202026%20%28v2%29.pdf?v=1798127374" title="CSC435 Seed 15 2026 (v2).pdf">PDF</a>
+        
+      </td>
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/CSC435/schemes/CSC435%20Seed%2015%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1798127384" title="CSC435 Seed 15 2026 - Marking Scheme (v2).docx">DOCX</a>
+         / 
+        <a href="/library/CSC435/schemes/CSC435%20Seed%2015%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1798127389" title="CSC435 Seed 15 2026 - Marking Scheme (v2).pdf">PDF</a>
+        
+      </td>
+      
+      
+    </tr>
+    
+    <tr data-seed="16"
+        data-mode="recycle"
+        data-computed="100"
+        data-topics="arrays_strings|classes_objects|data_types|exceptions_file_io|inheritance_polymorphism|oop_fundamentals"
+        data-placeholders=""
+        data-paper=""
+        data-scheme=""
+        data-text="16 recycle 2026 100 CLASS 53 DATA 34 OOP 26 IO 15 INHERIT 4 ARR 2 arrays_strings classes_objects data_types exceptions_file_io inheritance_polymorphism oop_fundamentals">
+      <td class="nowrap">16</td>
+      <td>recycle</td>
+      <td>100</td>
+      <td class="mono nowrap">CLASS 53 DATA 34 OOP 26 IO 15 INHERIT 4 ARR 2</td>
+      <td>&mdash;</td>
+      
+      
+      
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/CSC435/papers/CSC435%20Seed%2016%202026%20%28v2%29.docx?v=1798127402" title="CSC435 Seed 16 2026 (v2).docx">DOCX</a>
+         / 
+        <a href="/library/CSC435/papers/CSC435%20Seed%2016%202026%20%28v2%29.pdf?v=1798127406" title="CSC435 Seed 16 2026 (v2).pdf">PDF</a>
+        
+      </td>
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/CSC435/schemes/CSC435%20Seed%2016%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1798127416" title="CSC435 Seed 16 2026 - Marking Scheme (v2).docx">DOCX</a>
+         / 
+        <a href="/library/CSC435/schemes/CSC435%20Seed%2016%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1798127421" title="CSC435 Seed 16 2026 - Marking Scheme (v2).pdf">PDF</a>
+        
+      </td>
+      
+      
+    </tr>
+    
+    <tr data-seed="17"
+        data-mode="recycle"
+        data-computed="100"
+        data-topics="arrays_strings|classes_objects|control_flow|data_types|exceptions_file_io|inheritance_polymorphism|oop_fundamentals"
+        data-placeholders=""
+        data-paper=""
+        data-scheme=""
+        data-text="17 recycle 2026 100 CLASS 45 OOP 32 IO 15 DATA 4 INHERIT 4 ARR 2 CTRL 2 arrays_strings classes_objects control_flow data_types exceptions_file_io inheritance_polymorphism oop_fundamentals">
+      <td class="nowrap">17</td>
+      <td>recycle</td>
+      <td>100</td>
+      <td class="mono nowrap">CLASS 45 OOP 32 IO 15 DATA 4 INHERIT 4 ARR 2 CTRL 2</td>
+      <td>&mdash;</td>
+      
+      
+      
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/CSC435/papers/CSC435%20Seed%2017%202026%20%28v2%29.docx?v=1798127435" title="CSC435 Seed 17 2026 (v2).docx">DOCX</a>
+         / 
+        <a href="/library/CSC435/papers/CSC435%20Seed%2017%202026%20%28v2%29.pdf?v=1798127440" title="CSC435 Seed 17 2026 (v2).pdf">PDF</a>
+        
+      </td>
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/CSC435/schemes/CSC435%20Seed%2017%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1798127449" title="CSC435 Seed 17 2026 - Marking Scheme (v2).docx">DOCX</a>
+         / 
+        <a href="/library/CSC435/schemes/CSC435%20Seed%2017%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1798127454" title="CSC435 Seed 17 2026 - Marking Scheme (v2).pdf">PDF</a>
+        
+      </td>
+      
+      
+    </tr>
+    
+    <tr data-seed="18"
+        data-mode="recycle"
+        data-computed="100"
+        data-topics="arrays_strings|classes_objects|control_flow|data_types|exceptions_file_io|general|inheritance_polymorphism|oop_fundamentals"
+        data-placeholders=""
+        data-paper=""
+        data-scheme=""
+        data-text="18 recycle 2026 100 CLASS 47 OOP 28 IO 15 DATA 8 INHERIT 6 ARR 4 CTRL 4 GEN 4 arrays_strings classes_objects control_flow data_types exceptions_file_io general inheritance_polymorphism oop_fundamentals">
+      <td class="nowrap">18</td>
+      <td>recycle</td>
+      <td>100</td>
+      <td class="mono nowrap">CLASS 47 OOP 28 IO 15 DATA 8 INHERIT 6 ARR 4 CTRL 4 GEN 4</td>
+      <td>&mdash;</td>
+      
+      
+      
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/CSC435/papers/CSC435%20Seed%2018%202026%20%28v2%29.docx?v=1798127468" title="CSC435 Seed 18 2026 (v2).docx">DOCX</a>
+         / 
+        <a href="/library/CSC435/papers/CSC435%20Seed%2018%202026%20%28v2%29.pdf?v=1798127473" title="CSC435 Seed 18 2026 (v2).pdf">PDF</a>
+        
+      </td>
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/CSC435/schemes/CSC435%20Seed%2018%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1798127483" title="CSC435 Seed 18 2026 - Marking Scheme (v2).docx">DOCX</a>
+         / 
+        <a href="/library/CSC435/schemes/CSC435%20Seed%2018%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1798127488" title="CSC435 Seed 18 2026 - Marking Scheme (v2).pdf">PDF</a>
+        
+      </td>
+      
+      
+    </tr>
+    
+    <tr data-seed="19"
+        data-mode="recycle"
+        data-computed="100"
+        data-topics="arrays_strings|classes_objects|control_flow|data_types|exceptions_file_io|general|inheritance_polymorphism|oop_fundamentals"
+        data-placeholders=""
+        data-paper=""
+        data-scheme=""
+        data-text="19 recycle 2026 100 CLASS 47 INHERIT 34 OOP 29 IO 19 DATA 8 ARR 6 CTRL 6 GEN 6 arrays_strings classes_objects control_flow data_types exceptions_file_io general inheritance_polymorphism oop_fundamentals">
+      <td class="nowrap">19</td>
+      <td>recycle</td>
+      <td>100</td>
+      <td class="mono nowrap">CLASS 47 INHERIT 34 OOP 29 IO 19 DATA 8 ARR 6 CTRL 6 GEN 6</td>
+      <td>&mdash;</td>
+      
+      
+      
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/CSC435/papers/CSC435%20Seed%2019%202026%20%28v2%29.docx?v=1798127502" title="CSC435 Seed 19 2026 (v2).docx">DOCX</a>
+         / 
+        <a href="/library/CSC435/papers/CSC435%20Seed%2019%202026%20%28v2%29.pdf?v=1798127506" title="CSC435 Seed 19 2026 (v2).pdf">PDF</a>
+        
+      </td>
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/CSC435/schemes/CSC435%20Seed%2019%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1798127516" title="CSC435 Seed 19 2026 - Marking Scheme (v2).docx">DOCX</a>
+         / 
+        <a href="/library/CSC435/schemes/CSC435%20Seed%2019%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1798127520" title="CSC435 Seed 19 2026 - Marking Scheme (v2).pdf">PDF</a>
+        
+      </td>
+      
+      
+    </tr>
+    
+    <tr data-seed="20"
+        data-mode="recycle"
+        data-computed="100"
+        data-topics="arrays_strings|classes_objects|control_flow|data_types|exceptions_file_io|general|inheritance_polymorphism|oop_fundamentals"
+        data-placeholders=""
+        data-paper=""
+        data-scheme=""
+        data-text="20 recycle 2026 100 OOP 34 CLASS 19 IO 19 ARR 6 DATA 6 GEN 6 INHERIT 6 CTRL 4 arrays_strings classes_objects control_flow data_types exceptions_file_io general inheritance_polymorphism oop_fundamentals">
+      <td class="nowrap">20</td>
+      <td>recycle</td>
+      <td>100</td>
+      <td class="mono nowrap">OOP 34 CLASS 19 IO 19 ARR 6 DATA 6 GEN 6 INHERIT 6 CTRL 4</td>
+      <td>&mdash;</td>
+      
+      
+      
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/CSC435/papers/CSC435%20Seed%2020%202026%20%28v2%29.docx?v=1798127534" title="CSC435 Seed 20 2026 (v2).docx">DOCX</a>
+         / 
+        <a href="/library/CSC435/papers/CSC435%20Seed%2020%202026%20%28v2%29.pdf?v=1798127538" title="CSC435 Seed 20 2026 (v2).pdf">PDF</a>
+        
+      </td>
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/CSC435/schemes/CSC435%20Seed%2020%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1798127548" title="CSC435 Seed 20 2026 - Marking Scheme (v2).docx">DOCX</a>
+         / 
+        <a href="/library/CSC435/schemes/CSC435%20Seed%2020%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1798127553" title="CSC435 Seed 20 2026 - Marking Scheme (v2).pdf">PDF</a>
+        
+      </td>
+      
+      
+    </tr>
+    
+    </tbody>
+  </table>
+  </div>
+
+</div>
+
+
+<div class="footer">
+  <hr>
+  <p class="small disclaimer"><strong>Unofficial paper generator</strong> —
+  not affiliated with, endorsed by, or connected to Universiti Teknologi MARA
+  (UiTM) or any other institution. Generated papers and marking schemes are
+  unofficial study aids, not official exam materials, and are not
+  lecturer-marked.</p>
+  <p class="small">Study aid, not an official paper. Theory answers are
+  supported by lecture slides where a subject supplies them; deterministic
+  subjects use paper-derived generators. Not lecturer-marked.
+  <a href="/gallery#takedown">Takedown contact</a>.</p>
+  <p class="small">Contact:
+  <a href="mailto:auzair1990@gmail.com">auzair1990@gmail.com</a><br>
+  Git repository:
+  <a href="https://github.com/jerkfish/paper-generator">https://github.com/jerkfish/paper-generator</a></p>
+</div>
+</body>
+</html>
