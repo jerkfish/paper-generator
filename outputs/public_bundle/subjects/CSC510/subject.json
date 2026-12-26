@@ -1,29 +1,30 @@
 {
   "code": "CSC510",
   "title": "Discrete Structures",
-  "status": "coming_soon",
-  "type": "C",
+  "status": "available",
+  "status_note": "",
+  "type": "D",
   "header_text": "CSC510 DISCRETE STRUCTURES",
   "enabled_computed_generators": [],
-  "has_practice_mode": true,
-  "has_placeholders": true,
+  "has_practice_mode": false,
+  "has_placeholders": false,
   "order": 16,
   "has_past_papers": false,
   "highlight_no_past_papers": false,
   "capabilities": {
-    "subject_type": "C",
-    "generation": "hybrid",
-    "prebuild": "plugin",
-    "public_documents": "rebuild_scheme",
-    "needs_llm": true,
+    "subject_type": "D",
+    "generation": "recycle",
+    "prebuild": "recycle_assembler",
+    "public_documents": "copy_cached",
+    "needs_llm": false,
     "uses_slides": true,
     "uses_past_papers": true,
-    "deterministic": false,
-    "practice_mode": true,
-    "placeholders": true,
-    "public_scheme_requires_quote_marker": true
+    "deterministic": true,
+    "practice_mode": false,
+    "placeholders": false,
+    "public_scheme_requires_quote_marker": false
   },
-  "strategy": "generate",
+  "strategy": "recycle",
   "variants": {
     "enabled": false
   },
@@ -31,15 +32,38 @@
     "size_policy": "min(20, feasible)"
   },
   "answers": {
-    "sources": []
+    "sources": [
+      "model_unofficial",
+      "solver_verified"
+    ],
+    "notes_grounding": "required",
+    "notes_manifest": "data/tracking/csc510/notes_manifest.json",
+    "fallback": {
+      "approved": true,
+      "approved_by": "owner",
+      "approved_on": "2026-12-26",
+      "basis": "No additional CSC510 lecture notes are available; owner approved the suggested note fallback for topics absent from the 8 supplied note files.",
+      "applies_to_topics": [
+        "grammars_automata",
+        "program_correctness"
+      ],
+      "rule": "Answers for topics not covered by the 8 supplied lecture notes (grammars/automata and Hoare-triple program correctness) may be produced as model_unofficial using standard Discrete Structures reasoning with an explicit notes-fallback disclosure; they must not claim direct grounding in the supplied lecture notes. Solver-verified answers remain allowed when independently verified.",
+      "source": "Owner instruction 2026-12-26"
+    }
   },
   "documents": {
     "versions": [
-      1
+      2
     ],
     "public_versions": [
-      "1"
+      "2"
     ]
   },
-  "paper_count": 0
+  "paper_count": 20,
+  "library_manifest": "/library/CSC510/manifest.json",
+  "routes": {
+    "home": "/csc510",
+    "library": "/csc510/library",
+    "generate": "/csc510/generate"
+  }
 }

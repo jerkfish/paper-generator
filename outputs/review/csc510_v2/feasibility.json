@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "subject": "CSC510",
+  "source_papers": [
+    "CSC510-2026-JUL",
+    "CSC510-2026-FEB",
+    "CSC510-2025-JUL"
+  ],
+  "sections": [
+    {
+      "key": "A",
+      "questions": 15,
+      "marks_per_slot": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "key": "B",
+      "questions": 4,
+      "marks_selection": "sum_exact",
+      "total_marks": 70
+    }
+  ],
+  "total_marks": 100,
+  "duration": "3 HOURS",
+  "reuse_cap": 4,
+  "distinct_seeds_without_reuse": 6,
+  "feasible_seeds_with_cap": 20,
+  "valid_structured_combinations": 810,
+  "plans_built_for_max_20": 20,
+  "library_size_policy": "min(20, feasible)",
+  "basis": "Current CSC510 format from the eight 2023-2026 papers: PART A 15 objective x 2 marks = 30 and PART B 4 structured questions from four distinct source papers whose printed marks sum exactly to 70. Part B valid combinations: 810. Six seeds are possible without reusing any question; twenty seeds are possible under reuse cap 4."
+}
