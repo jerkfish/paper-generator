@@ -1,0 +1,899 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ITT400 Library</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/logo.svg?v=1797685947">
+  <script src="/assets/htmx.min.js?v=1797685947" defer></script>
+  <script src="/assets/library.js?v=1797685947" defer></script>
+  
+  <link rel="stylesheet" href="/assets/style.css?v=1797685947">
+</head>
+<body>
+<div class="brand">
+  <a href="/"><img class="logo" src="/assets/logo.svg?v=1797685947" alt="PastPapr logo" width="48" height="48"></a>
+  <h1>PastPapr</h1>
+</div>
+<div class="nav">
+  <a href="/">Subjects</a>
+  
+    
+    <a href="/csc402">CSC402</a>
+    <!--  -->
+    
+  
+    
+    <a href="/csc413">CSC413</a>
+    <!--  -->
+    
+  
+    
+    <a href="/csc429">CSC429</a>
+    <!--  -->
+    
+  
+    
+    <a href="/ict450">ICT450</a>
+    <!--  -->
+    
+  
+    
+    <a href="/mat406">MAT406</a>
+    <!--  -->
+    
+  
+    
+    <a href="/csc404">CSC404</a>
+    <!--  -->
+    
+  
+    
+    <a href="/ict502">ICT502</a>
+    <!--  -->
+    
+  
+    
+    <a href="/itt400">ITT400</a>
+    <!--  -->
+    
+  
+    
+    <a href="/csc662">CSC662</a>
+    <!--  -->
+    
+  
+    
+    <a href="/mat133">MAT133</a>
+    <!--  -->
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+  <a href="/gallery">Gallery</a>
+</div>
+<hr>
+
+
+<div class="notice">Public bundle: papers keep the original local-build cover;
+public schemes omit verbatim slide quotes. The Library contains PUBLIC_BUILD
+files only.</div>
+
+
+
+<p class="small"><a href="/">Subjects</a> &gt;
+  <a href="/itt400">ITT400</a> &gt; Library</p>
+<h2>ITT400 Library</h2>
+<p>16 prebuilt papers. Cached; no API key and no LLM call.
+  Downloads are paper and scheme in DOCX/PDF.</p>
+
+
+
+<form id="library-filter" action="/itt400/library" method="get">
+  <fieldset>
+    <legend>Filter</legend>
+    <label for="q">Text:</label>
+    <input type="text" id="q" name="q" size="24" value="">
+    <label for="computed">Total marks:</label>
+    <select id="computed" name="computed">
+      <option value="any">any</option>
+      
+      <option value="100" >100</option>
+      
+    </select>
+    <label for="topic">Topic:</label>
+    <select id="topic" name="topic">
+      <option value="any">any</option>
+      
+      <option value="data_communication" >data_communication</option>
+      
+      <option value="data_link_switching" >data_link_switching</option>
+      
+      <option value="encoding_modulation" >encoding_modulation</option>
+      
+      <option value="error_control" >error_control</option>
+      
+      <option value="general" >general</option>
+      
+      <option value="ip_addressing" >ip_addressing</option>
+      
+      <option value="multiplexing" >multiplexing</option>
+      
+      <option value="network_security" >network_security</option>
+      
+      <option value="networks_topologies" >networks_topologies</option>
+      
+      <option value="osi_tcp_ip" >osi_tcp_ip</option>
+      
+      <option value="signals" >signals</option>
+      
+      <option value="transmission_media" >transmission_media</option>
+      
+      <option value="wireless" >wireless</option>
+      
+    </select>
+    
+    <input type="submit" value="Apply">
+    <a href="/itt400/library">Reset</a>
+  </fieldset>
+</form>
+
+
+<div id="library-results">
+
+  
+  
+  
+  <p class="small" id="library-count">Showing 16 of 16.</p>
+  <p class="small">Document versions: <strong>v1</strong> is the legacy build; <strong>v2</strong> is the playbook-v2 build. Each version has its own Docs (paper) and Scheme downloads.</p>
+  <p class="small">Topic abbreviations: DCOM data_communication, DLS data_link_switching, ENC encoding_modulation, ERR error_control, GEN general, IP ip_addressing, MUX multiplexing, SEC network_security, NET networks_topologies, OSI osi_tcp_ip, SIG signals, MED transmission_media, WIR wireless. Numbers are marks. Click a column title to sort ascending/descending.</p>
+  <div class="table-scroll">
+  <table id="library-table">
+    <thead>
+    <tr>
+      <th data-sort="seed" aria-sort="none"><button type="button" class="sort" data-sort="seed" data-type="number">Seed<span class="sort-mark"></span></button></th>
+      <th data-sort="mode" aria-sort="none"><button type="button" class="sort" data-sort="mode">Mode<span class="sort-mark"></span></button></th>
+      <th data-sort="computed" aria-sort="none"><button type="button" class="sort" data-sort="computed" data-type="number">Total<br>marks<span class="sort-mark"></span></button></th>
+      <th data-sort="topics" aria-sort="none"><button type="button" class="sort" data-sort="topics">Topic mix (marks)<span class="sort-mark"></span></button></th>
+      <th data-sort="placeholders" aria-sort="none"><button type="button" class="sort" data-sort="placeholders" data-type="number">Place-<br>holders<span class="sort-mark"></span></button></th>
+      
+      
+      <th data-sort="paper" aria-sort="none"><button type="button" class="sort" data-sort="paper">Docs v2<span class="sort-mark"></span></button></th>
+      <th data-sort="scheme" aria-sort="none"><button type="button" class="sort" data-sort="scheme">Scheme v2<span class="sort-mark"></span></button></th>
+      
+      
+    </tr>
+    </thead>
+    <tbody>
+    
+    <tr data-seed="1"
+        data-mode="realistic"
+        data-computed="100"
+        data-topics="data_communication|data_link_switching|encoding_modulation|error_control|general|ip_addressing|multiplexing|network_security|networks_topologies|osi_tcp_ip|signals|transmission_media|wireless"
+        data-placeholders=""
+        data-paper=""
+        data-scheme=""
+        data-text="1 realistic 2026 100 SIG 18 DLS 17 DCOM 15 IP 12 MUX 12 MED 12 NET 11 WIR 10 ENC 9 ERR 9 GEN 9 SEC 3 OSI 3 data_communication data_link_switching encoding_modulation error_control general ip_addressing multiplexing network_security networks_topologies osi_tcp_ip signals transmission_media wireless">
+      <td class="nowrap">01</td>
+      <td>realistic</td>
+      <td>100</td>
+      <td class="mono nowrap">SIG 18 DLS 17 DCOM 15 IP 12 MUX 12 MED 12 NET 11 WIR 10 ENC 9 ERR 9 GEN 9 SEC 3 OSI 3</td>
+      <td>&mdash;</td>
+      
+      
+      
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/ITT400/papers/ITT400%20Seed%2001%202026%20%28v2%29.docx?v=1797737022" title="ITT400 Seed 01 2026 (v2).docx">DOCX</a>
+         / 
+        <a href="/library/ITT400/papers/ITT400%20Seed%2001%202026%20%28v2%29.pdf?v=1797737026" title="ITT400 Seed 01 2026 (v2).pdf">PDF</a>
+        
+      </td>
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/ITT400/schemes/ITT400%20Seed%2001%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1797737038" title="ITT400 Seed 01 2026 - Marking Scheme (v2).docx">DOCX</a>
+         / 
+        <a href="/library/ITT400/schemes/ITT400%20Seed%2001%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1797737044" title="ITT400 Seed 01 2026 - Marking Scheme (v2).pdf">PDF</a>
+        
+      </td>
+      
+      
+    </tr>
+    
+    <tr data-seed="2"
+        data-mode="realistic"
+        data-computed="100"
+        data-topics="data_communication|data_link_switching|encoding_modulation|error_control|general|ip_addressing|multiplexing|network_security|networks_topologies|osi_tcp_ip|signals|transmission_media|wireless"
+        data-placeholders=""
+        data-paper=""
+        data-scheme=""
+        data-text="2 realistic 2026 100 DLS 26 SIG 15 ENC 14 ERR 13 GEN 12 IP 12 DCOM 10 OSI 9 MED 8 NET 4 WIR 4 MUX 3 SEC 1 data_communication data_link_switching encoding_modulation error_control general ip_addressing multiplexing network_security networks_topologies osi_tcp_ip signals transmission_media wireless">
+      <td class="nowrap">02</td>
+      <td>realistic</td>
+      <td>100</td>
+      <td class="mono nowrap">DLS 26 SIG 15 ENC 14 ERR 13 GEN 12 IP 12 DCOM 10 OSI 9 MED 8 NET 4 WIR 4 MUX 3 SEC 1</td>
+      <td>&mdash;</td>
+      
+      
+      
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/ITT400/papers/ITT400%20Seed%2002%202026%20%28v2%29.docx?v=1797737055" title="ITT400 Seed 02 2026 (v2).docx">DOCX</a>
+         / 
+        <a href="/library/ITT400/papers/ITT400%20Seed%2002%202026%20%28v2%29.pdf?v=1797737059" title="ITT400 Seed 02 2026 (v2).pdf">PDF</a>
+        
+      </td>
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/ITT400/schemes/ITT400%20Seed%2002%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1797737070" title="ITT400 Seed 02 2026 - Marking Scheme (v2).docx">DOCX</a>
+         / 
+        <a href="/library/ITT400/schemes/ITT400%20Seed%2002%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1797737076" title="ITT400 Seed 02 2026 - Marking Scheme (v2).pdf">PDF</a>
+        
+      </td>
+      
+      
+    </tr>
+    
+    <tr data-seed="3"
+        data-mode="realistic"
+        data-computed="100"
+        data-topics="data_communication|data_link_switching|encoding_modulation|error_control|general|ip_addressing|networks_topologies|osi_tcp_ip|signals|transmission_media|wireless"
+        data-placeholders=""
+        data-paper=""
+        data-scheme=""
+        data-text="3 realistic 2026 100 DLS 27 DCOM 18 ERR 12 IP 12 OSI 11 SIG 10 ENC 9 NET 9 GEN 4 MED 4 WIR 4 data_communication data_link_switching encoding_modulation error_control general ip_addressing networks_topologies osi_tcp_ip signals transmission_media wireless">
+      <td class="nowrap">03</td>
+      <td>realistic</td>
+      <td>100</td>
+      <td class="mono nowrap">DLS 27 DCOM 18 ERR 12 IP 12 OSI 11 SIG 10 ENC 9 NET 9 GEN 4 MED 4 WIR 4</td>
+      <td>&mdash;</td>
+      
+      
+      
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/ITT400/papers/ITT400%20Seed%2003%202026%20%28v2%29.docx?v=1797737087" title="ITT400 Seed 03 2026 (v2).docx">DOCX</a>
+         / 
+        <a href="/library/ITT400/papers/ITT400%20Seed%2003%202026%20%28v2%29.pdf?v=1797737091" title="ITT400 Seed 03 2026 (v2).pdf">PDF</a>
+        
+      </td>
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/ITT400/schemes/ITT400%20Seed%2003%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1797737102" title="ITT400 Seed 03 2026 - Marking Scheme (v2).docx">DOCX</a>
+         / 
+        <a href="/library/ITT400/schemes/ITT400%20Seed%2003%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1797737108" title="ITT400 Seed 03 2026 - Marking Scheme (v2).pdf">PDF</a>
+        
+      </td>
+      
+      
+    </tr>
+    
+    <tr data-seed="4"
+        data-mode="realistic"
+        data-computed="100"
+        data-topics="data_communication|data_link_switching|encoding_modulation|error_control|general|ip_addressing|multiplexing|network_security|networks_topologies|signals|transmission_media|wireless"
+        data-placeholders=""
+        data-paper=""
+        data-scheme=""
+        data-text="4 realistic 2026 100 DCOM 25 SIG 18 ENC 15 ERR 13 IP 13 DLS 12 MUX 10 GEN 4 NET 4 MED 4 WIR 4 SEC 1 data_communication data_link_switching encoding_modulation error_control general ip_addressing multiplexing network_security networks_topologies signals transmission_media wireless">
+      <td class="nowrap">04</td>
+      <td>realistic</td>
+      <td>100</td>
+      <td class="mono nowrap">DCOM 25 SIG 18 ENC 15 ERR 13 IP 13 DLS 12 MUX 10 GEN 4 NET 4 MED 4 WIR 4 SEC 1</td>
+      <td>&mdash;</td>
+      
+      
+      
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/ITT400/papers/ITT400%20Seed%2004%202026%20%28v2%29.docx?v=1797737119" title="ITT400 Seed 04 2026 (v2).docx">DOCX</a>
+         / 
+        <a href="/library/ITT400/papers/ITT400%20Seed%2004%202026%20%28v2%29.pdf?v=1797737123" title="ITT400 Seed 04 2026 (v2).pdf">PDF</a>
+        
+      </td>
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/ITT400/schemes/ITT400%20Seed%2004%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1797737136" title="ITT400 Seed 04 2026 - Marking Scheme (v2).docx">DOCX</a>
+         / 
+        <a href="/library/ITT400/schemes/ITT400%20Seed%2004%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1797737142" title="ITT400 Seed 04 2026 - Marking Scheme (v2).pdf">PDF</a>
+        
+      </td>
+      
+      
+    </tr>
+    
+    <tr data-seed="5"
+        data-mode="realistic"
+        data-computed="100"
+        data-topics="data_communication|data_link_switching|encoding_modulation|error_control|general|ip_addressing|networks_topologies|signals|transmission_media|wireless"
+        data-placeholders=""
+        data-paper=""
+        data-scheme=""
+        data-text="5 realistic 2026 100 IP 21 DLS 18 DCOM 17 ENC 12 SIG 10 WIR 10 MED 9 ERR 4 GEN 4 NET 3 data_communication data_link_switching encoding_modulation error_control general ip_addressing networks_topologies signals transmission_media wireless">
+      <td class="nowrap">05</td>
+      <td>realistic</td>
+      <td>100</td>
+      <td class="mono nowrap">IP 21 DLS 18 DCOM 17 ENC 12 SIG 10 WIR 10 MED 9 ERR 4 GEN 4 NET 3</td>
+      <td>&mdash;</td>
+      
+      
+      
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/ITT400/papers/ITT400%20Seed%2005%202026%20%28v2%29.docx?v=1797737153" title="ITT400 Seed 05 2026 (v2).docx">DOCX</a>
+         / 
+        <a href="/library/ITT400/papers/ITT400%20Seed%2005%202026%20%28v2%29.pdf?v=1797737158" title="ITT400 Seed 05 2026 (v2).pdf">PDF</a>
+        
+      </td>
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/ITT400/schemes/ITT400%20Seed%2005%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1797737169" title="ITT400 Seed 05 2026 - Marking Scheme (v2).docx">DOCX</a>
+         / 
+        <a href="/library/ITT400/schemes/ITT400%20Seed%2005%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1797737175" title="ITT400 Seed 05 2026 - Marking Scheme (v2).pdf">PDF</a>
+        
+      </td>
+      
+      
+    </tr>
+    
+    <tr data-seed="6"
+        data-mode="realistic"
+        data-computed="100"
+        data-topics="data_communication|data_link_switching|encoding_modulation|error_control|general|ip_addressing|networks_topologies|osi_tcp_ip|signals|transmission_media|wireless"
+        data-placeholders=""
+        data-paper=""
+        data-scheme=""
+        data-text="6 realistic 2026 100 DCOM 21 OSI 17 DLS 15 IP 12 SIG 11 WIR 11 ENC 10 MED 10 ERR 4 GEN 3 NET 3 data_communication data_link_switching encoding_modulation error_control general ip_addressing networks_topologies osi_tcp_ip signals transmission_media wireless">
+      <td class="nowrap">06</td>
+      <td>realistic</td>
+      <td>100</td>
+      <td class="mono nowrap">DCOM 21 OSI 17 DLS 15 IP 12 SIG 11 WIR 11 ENC 10 MED 10 ERR 4 GEN 3 NET 3</td>
+      <td>&mdash;</td>
+      
+      
+      
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/ITT400/papers/ITT400%20Seed%2006%202026%20%28v2%29.docx?v=1797737186" title="ITT400 Seed 06 2026 (v2).docx">DOCX</a>
+         / 
+        <a href="/library/ITT400/papers/ITT400%20Seed%2006%202026%20%28v2%29.pdf?v=1797737190" title="ITT400 Seed 06 2026 (v2).pdf">PDF</a>
+        
+      </td>
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/ITT400/schemes/ITT400%20Seed%2006%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1797737203" title="ITT400 Seed 06 2026 - Marking Scheme (v2).docx">DOCX</a>
+         / 
+        <a href="/library/ITT400/schemes/ITT400%20Seed%2006%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1797737210" title="ITT400 Seed 06 2026 - Marking Scheme (v2).pdf">PDF</a>
+        
+      </td>
+      
+      
+    </tr>
+    
+    <tr data-seed="7"
+        data-mode="realistic"
+        data-computed="100"
+        data-topics="data_communication|data_link_switching|encoding_modulation|error_control|general|ip_addressing|multiplexing|network_security|networks_topologies|osi_tcp_ip|signals|transmission_media|wireless"
+        data-placeholders=""
+        data-paper=""
+        data-scheme=""
+        data-text="7 realistic 2026 100 SIG 21 DCOM 18 DLS 18 IP 11 MUX 10 NET 10 ENC 9 ERR 8 MED 6 GEN 4 WIR 4 SEC 2 OSI 1 data_communication data_link_switching encoding_modulation error_control general ip_addressing multiplexing network_security networks_topologies osi_tcp_ip signals transmission_media wireless">
+      <td class="nowrap">07</td>
+      <td>realistic</td>
+      <td>100</td>
+      <td class="mono nowrap">SIG 21 DCOM 18 DLS 18 IP 11 MUX 10 NET 10 ENC 9 ERR 8 MED 6 GEN 4 WIR 4 SEC 2 OSI 1</td>
+      <td>&mdash;</td>
+      
+      
+      
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/ITT400/papers/ITT400%20Seed%2007%202026%20%28v2%29.docx?v=1797737221" title="ITT400 Seed 07 2026 (v2).docx">DOCX</a>
+         / 
+        <a href="/library/ITT400/papers/ITT400%20Seed%2007%202026%20%28v2%29.pdf?v=1797737226" title="ITT400 Seed 07 2026 (v2).pdf">PDF</a>
+        
+      </td>
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/ITT400/schemes/ITT400%20Seed%2007%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1797737238" title="ITT400 Seed 07 2026 - Marking Scheme (v2).docx">DOCX</a>
+         / 
+        <a href="/library/ITT400/schemes/ITT400%20Seed%2007%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1797737244" title="ITT400 Seed 07 2026 - Marking Scheme (v2).pdf">PDF</a>
+        
+      </td>
+      
+      
+    </tr>
+    
+    <tr data-seed="8"
+        data-mode="realistic"
+        data-computed="100"
+        data-topics="data_communication|data_link_switching|encoding_modulation|error_control|general|ip_addressing|network_security|networks_topologies|osi_tcp_ip|signals|transmission_media|wireless"
+        data-placeholders=""
+        data-paper=""
+        data-scheme=""
+        data-text="8 realistic 2026 100 SIG 21 DCOM 17 MED 16 DLS 13 ENC 10 IP 10 GEN 5 NET 5 WIR 5 ERR 1 SEC 1 OSI 1 data_communication data_link_switching encoding_modulation error_control general ip_addressing network_security networks_topologies osi_tcp_ip signals transmission_media wireless">
+      <td class="nowrap">08</td>
+      <td>realistic</td>
+      <td>100</td>
+      <td class="mono nowrap">SIG 21 DCOM 17 MED 16 DLS 13 ENC 10 IP 10 GEN 5 NET 5 WIR 5 ERR 1 SEC 1 OSI 1</td>
+      <td>&mdash;</td>
+      
+      
+      
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/ITT400/papers/ITT400%20Seed%2008%202026%20%28v2%29.docx?v=1797737255" title="ITT400 Seed 08 2026 (v2).docx">DOCX</a>
+         / 
+        <a href="/library/ITT400/papers/ITT400%20Seed%2008%202026%20%28v2%29.pdf?v=1797737259" title="ITT400 Seed 08 2026 (v2).pdf">PDF</a>
+        
+      </td>
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/ITT400/schemes/ITT400%20Seed%2008%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1797737271" title="ITT400 Seed 08 2026 - Marking Scheme (v2).docx">DOCX</a>
+         / 
+        <a href="/library/ITT400/schemes/ITT400%20Seed%2008%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1797737276" title="ITT400 Seed 08 2026 - Marking Scheme (v2).pdf">PDF</a>
+        
+      </td>
+      
+      
+    </tr>
+    
+    <tr data-seed="9"
+        data-mode="realistic"
+        data-computed="100"
+        data-topics="data_communication|data_link_switching|encoding_modulation|error_control|general|ip_addressing|networks_topologies|osi_tcp_ip|signals|transmission_media|wireless"
+        data-placeholders=""
+        data-paper=""
+        data-scheme=""
+        data-text="9 realistic 2026 100 DLS 22 DCOM 21 OSI 17 SIG 16 ENC 15 IP 11 NET 11 GEN 10 WIR 5 ERR 1 MED 1 data_communication data_link_switching encoding_modulation error_control general ip_addressing networks_topologies osi_tcp_ip signals transmission_media wireless">
+      <td class="nowrap">09</td>
+      <td>realistic</td>
+      <td>100</td>
+      <td class="mono nowrap">DLS 22 DCOM 21 OSI 17 SIG 16 ENC 15 IP 11 NET 11 GEN 10 WIR 5 ERR 1 MED 1</td>
+      <td>&mdash;</td>
+      
+      
+      
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/ITT400/papers/ITT400%20Seed%2009%202026%20%28v2%29.docx?v=1797737287" title="ITT400 Seed 09 2026 (v2).docx">DOCX</a>
+         / 
+        <a href="/library/ITT400/papers/ITT400%20Seed%2009%202026%20%28v2%29.pdf?v=1797737291" title="ITT400 Seed 09 2026 (v2).pdf">PDF</a>
+        
+      </td>
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/ITT400/schemes/ITT400%20Seed%2009%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1797737303" title="ITT400 Seed 09 2026 - Marking Scheme (v2).docx">DOCX</a>
+         / 
+        <a href="/library/ITT400/schemes/ITT400%20Seed%2009%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1797737309" title="ITT400 Seed 09 2026 - Marking Scheme (v2).pdf">PDF</a>
+        
+      </td>
+      
+      
+    </tr>
+    
+    <tr data-seed="10"
+        data-mode="realistic"
+        data-computed="100"
+        data-topics="data_communication|data_link_switching|encoding_modulation|error_control|general|multiplexing|networks_topologies|signals|transmission_media|wireless"
+        data-placeholders=""
+        data-paper=""
+        data-scheme=""
+        data-text="10 realistic 2026 100 DLS 28 ENC 19 DCOM 17 SIG 16 ERR 11 MUX 10 MED 10 WIR 10 GEN 4 NET 3 data_communication data_link_switching encoding_modulation error_control general multiplexing networks_topologies signals transmission_media wireless">
+      <td class="nowrap">10</td>
+      <td>realistic</td>
+      <td>100</td>
+      <td class="mono nowrap">DLS 28 ENC 19 DCOM 17 SIG 16 ERR 11 MUX 10 MED 10 WIR 10 GEN 4 NET 3</td>
+      <td>&mdash;</td>
+      
+      
+      
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/ITT400/papers/ITT400%20Seed%2010%202026%20%28v2%29.docx?v=1797737320" title="ITT400 Seed 10 2026 (v2).docx">DOCX</a>
+         / 
+        <a href="/library/ITT400/papers/ITT400%20Seed%2010%202026%20%28v2%29.pdf?v=1797737324" title="ITT400 Seed 10 2026 (v2).pdf">PDF</a>
+        
+      </td>
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/ITT400/schemes/ITT400%20Seed%2010%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1797737336" title="ITT400 Seed 10 2026 - Marking Scheme (v2).docx">DOCX</a>
+         / 
+        <a href="/library/ITT400/schemes/ITT400%20Seed%2010%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1797737343" title="ITT400 Seed 10 2026 - Marking Scheme (v2).pdf">PDF</a>
+        
+      </td>
+      
+      
+    </tr>
+    
+    <tr data-seed="11"
+        data-mode="realistic"
+        data-computed="100"
+        data-topics="data_communication|data_link_switching|encoding_modulation|error_control|general|osi_tcp_ip|signals|transmission_media|wireless"
+        data-placeholders=""
+        data-paper=""
+        data-scheme=""
+        data-text="11 realistic 2026 100 DCOM 34 DLS 17 SIG 14 ENC 13 ERR 10 OSI 10 MED 10 WIR 9 GEN 3 data_communication data_link_switching encoding_modulation error_control general osi_tcp_ip signals transmission_media wireless">
+      <td class="nowrap">11</td>
+      <td>realistic</td>
+      <td>100</td>
+      <td class="mono nowrap">DCOM 34 DLS 17 SIG 14 ENC 13 ERR 10 OSI 10 MED 10 WIR 9 GEN 3</td>
+      <td>&mdash;</td>
+      
+      
+      
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/ITT400/papers/ITT400%20Seed%2011%202026%20%28v2%29.docx?v=1797737352" title="ITT400 Seed 11 2026 (v2).docx">DOCX</a>
+         / 
+        <a href="/library/ITT400/papers/ITT400%20Seed%2011%202026%20%28v2%29.pdf?v=1797737356" title="ITT400 Seed 11 2026 (v2).pdf">PDF</a>
+        
+      </td>
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/ITT400/schemes/ITT400%20Seed%2011%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1797737368" title="ITT400 Seed 11 2026 - Marking Scheme (v2).docx">DOCX</a>
+         / 
+        <a href="/library/ITT400/schemes/ITT400%20Seed%2011%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1797737374" title="ITT400 Seed 11 2026 - Marking Scheme (v2).pdf">PDF</a>
+        
+      </td>
+      
+      
+    </tr>
+    
+    <tr data-seed="12"
+        data-mode="realistic"
+        data-computed="100"
+        data-topics="data_communication|data_link_switching|encoding_modulation|error_control|ip_addressing|signals"
+        data-placeholders=""
+        data-paper=""
+        data-scheme=""
+        data-text="12 realistic 2026 100 DLS 25 ENC 21 IP 20 DCOM 18 SIG 16 ERR 10 data_communication data_link_switching encoding_modulation error_control ip_addressing signals">
+      <td class="nowrap">12</td>
+      <td>realistic</td>
+      <td>100</td>
+      <td class="mono nowrap">DLS 25 ENC 21 IP 20 DCOM 18 SIG 16 ERR 10</td>
+      <td>&mdash;</td>
+      
+      
+      
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/ITT400/papers/ITT400%20Seed%2012%202026%20%28v2%29.docx?v=1797737385" title="ITT400 Seed 12 2026 (v2).docx">DOCX</a>
+         / 
+        <a href="/library/ITT400/papers/ITT400%20Seed%2012%202026%20%28v2%29.pdf?v=1797737389" title="ITT400 Seed 12 2026 (v2).pdf">PDF</a>
+        
+      </td>
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/ITT400/schemes/ITT400%20Seed%2012%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1797737401" title="ITT400 Seed 12 2026 - Marking Scheme (v2).docx">DOCX</a>
+         / 
+        <a href="/library/ITT400/schemes/ITT400%20Seed%2012%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1797737408" title="ITT400 Seed 12 2026 - Marking Scheme (v2).pdf">PDF</a>
+        
+      </td>
+      
+      
+    </tr>
+    
+    <tr data-seed="13"
+        data-mode="realistic"
+        data-computed="100"
+        data-topics="data_communication|data_link_switching|encoding_modulation|general|ip_addressing|osi_tcp_ip|signals|transmission_media|wireless"
+        data-placeholders=""
+        data-paper=""
+        data-scheme=""
+        data-text="13 realistic 2026 100 DLS 20 SIG 18 MED 16 ENC 11 GEN 10 IP 10 WIR 8 DCOM 7 OSI 7 data_communication data_link_switching encoding_modulation general ip_addressing osi_tcp_ip signals transmission_media wireless">
+      <td class="nowrap">13</td>
+      <td>realistic</td>
+      <td>100</td>
+      <td class="mono nowrap">DLS 20 SIG 18 MED 16 ENC 11 GEN 10 IP 10 WIR 8 DCOM 7 OSI 7</td>
+      <td>&mdash;</td>
+      
+      
+      
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/ITT400/papers/ITT400%20Seed%2013%202026%20%28v2%29.docx?v=1797737419" title="ITT400 Seed 13 2026 (v2).docx">DOCX</a>
+         / 
+        <a href="/library/ITT400/papers/ITT400%20Seed%2013%202026%20%28v2%29.pdf?v=1797737423" title="ITT400 Seed 13 2026 (v2).pdf">PDF</a>
+        
+      </td>
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/ITT400/schemes/ITT400%20Seed%2013%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1797737435" title="ITT400 Seed 13 2026 - Marking Scheme (v2).docx">DOCX</a>
+         / 
+        <a href="/library/ITT400/schemes/ITT400%20Seed%2013%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1797737441" title="ITT400 Seed 13 2026 - Marking Scheme (v2).pdf">PDF</a>
+        
+      </td>
+      
+      
+    </tr>
+    
+    <tr data-seed="14"
+        data-mode="realistic"
+        data-computed="100"
+        data-topics="data_communication|data_link_switching|encoding_modulation|error_control|general|ip_addressing|network_security|networks_topologies|osi_tcp_ip|signals|transmission_media|wireless"
+        data-placeholders=""
+        data-paper=""
+        data-scheme=""
+        data-text="14 realistic 2026 100 SIG 27 DLS 24 DCOM 17 NET 15 IP 10 WIR 9 ENC 7 ERR 7 MED 6 GEN 3 SEC 2 OSI 1 data_communication data_link_switching encoding_modulation error_control general ip_addressing network_security networks_topologies osi_tcp_ip signals transmission_media wireless">
+      <td class="nowrap">14</td>
+      <td>realistic</td>
+      <td>100</td>
+      <td class="mono nowrap">SIG 27 DLS 24 DCOM 17 NET 15 IP 10 WIR 9 ENC 7 ERR 7 MED 6 GEN 3 SEC 2 OSI 1</td>
+      <td>&mdash;</td>
+      
+      
+      
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/ITT400/papers/ITT400%20Seed%2014%202026%20%28v2%29.docx?v=1797737452" title="ITT400 Seed 14 2026 (v2).docx">DOCX</a>
+         / 
+        <a href="/library/ITT400/papers/ITT400%20Seed%2014%202026%20%28v2%29.pdf?v=1797737457" title="ITT400 Seed 14 2026 (v2).pdf">PDF</a>
+        
+      </td>
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/ITT400/schemes/ITT400%20Seed%2014%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1797737468" title="ITT400 Seed 14 2026 - Marking Scheme (v2).docx">DOCX</a>
+         / 
+        <a href="/library/ITT400/schemes/ITT400%20Seed%2014%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1797737474" title="ITT400 Seed 14 2026 - Marking Scheme (v2).pdf">PDF</a>
+        
+      </td>
+      
+      
+    </tr>
+    
+    <tr data-seed="15"
+        data-mode="realistic"
+        data-computed="100"
+        data-topics="data_communication|data_link_switching|encoding_modulation|error_control|general|ip_addressing|multiplexing|network_security|networks_topologies|signals|transmission_media|wireless"
+        data-placeholders=""
+        data-paper=""
+        data-scheme=""
+        data-text="15 realistic 2026 100 DLS 23 SIG 23 DCOM 15 ERR 11 IP 11 MED 10 ENC 8 GEN 8 NET 3 WIR 3 MUX 1 SEC 1 data_communication data_link_switching encoding_modulation error_control general ip_addressing multiplexing network_security networks_topologies signals transmission_media wireless">
+      <td class="nowrap">15</td>
+      <td>realistic</td>
+      <td>100</td>
+      <td class="mono nowrap">DLS 23 SIG 23 DCOM 15 ERR 11 IP 11 MED 10 ENC 8 GEN 8 NET 3 WIR 3 MUX 1 SEC 1</td>
+      <td>&mdash;</td>
+      
+      
+      
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/ITT400/papers/ITT400%20Seed%2015%202026%20%28v2%29.docx?v=1797737485" title="ITT400 Seed 15 2026 (v2).docx">DOCX</a>
+         / 
+        <a href="/library/ITT400/papers/ITT400%20Seed%2015%202026%20%28v2%29.pdf?v=1797737490" title="ITT400 Seed 15 2026 (v2).pdf">PDF</a>
+        
+      </td>
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/ITT400/schemes/ITT400%20Seed%2015%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1797737500" title="ITT400 Seed 15 2026 - Marking Scheme (v2).docx">DOCX</a>
+         / 
+        <a href="/library/ITT400/schemes/ITT400%20Seed%2015%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1797737506" title="ITT400 Seed 15 2026 - Marking Scheme (v2).pdf">PDF</a>
+        
+      </td>
+      
+      
+    </tr>
+    
+    <tr data-seed="16"
+        data-mode="realistic"
+        data-computed="100"
+        data-topics="data_communication|data_link_switching|encoding_modulation|error_control|general|ip_addressing|multiplexing|network_security|networks_topologies|osi_tcp_ip|signals|transmission_media|wireless"
+        data-placeholders=""
+        data-paper=""
+        data-scheme=""
+        data-text="16 realistic 2026 100 DCOM 33 DLS 17 SIG 15 ERR 12 MED 12 ENC 10 WIR 4 GEN 3 IP 3 NET 3 OSI 3 MUX 2 SEC 1 data_communication data_link_switching encoding_modulation error_control general ip_addressing multiplexing network_security networks_topologies osi_tcp_ip signals transmission_media wireless">
+      <td class="nowrap">16</td>
+      <td>realistic</td>
+      <td>100</td>
+      <td class="mono nowrap">DCOM 33 DLS 17 SIG 15 ERR 12 MED 12 ENC 10 WIR 4 GEN 3 IP 3 NET 3 OSI 3 MUX 2 SEC 1</td>
+      <td>&mdash;</td>
+      
+      
+      
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/ITT400/papers/ITT400%20Seed%2016%202026%20%28v2%29.docx?v=1797737517" title="ITT400 Seed 16 2026 (v2).docx">DOCX</a>
+         / 
+        <a href="/library/ITT400/papers/ITT400%20Seed%2016%202026%20%28v2%29.pdf?v=1797737521" title="ITT400 Seed 16 2026 (v2).pdf">PDF</a>
+        
+      </td>
+      <td class="nowrap">
+        
+        
+        
+        
+        <a href="/library/ITT400/schemes/ITT400%20Seed%2016%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1797737533" title="ITT400 Seed 16 2026 - Marking Scheme (v2).docx">DOCX</a>
+         / 
+        <a href="/library/ITT400/schemes/ITT400%20Seed%2016%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1797737538" title="ITT400 Seed 16 2026 - Marking Scheme (v2).pdf">PDF</a>
+        
+      </td>
+      
+      
+    </tr>
+    
+    </tbody>
+  </table>
+  </div>
+
+</div>
+
+
+<div class="footer">
+  <hr>
+  <p class="small disclaimer"><strong>Unofficial paper generator</strong> —
+  not affiliated with, endorsed by, or connected to Universiti Teknologi MARA
+  (UiTM) or any other institution. Generated papers and marking schemes are
+  unofficial study aids, not official exam materials, and are not
+  lecturer-marked.</p>
+  <p class="small">Study aid, not an official paper. Theory answers are
+  supported by lecture slides where a subject supplies them; deterministic
+  subjects use paper-derived generators. Not lecturer-marked.
+  <a href="/gallery#takedown">Takedown contact</a>.</p>
+  <p class="small">Contact:
+  <a href="mailto:auzair1990@gmail.com">auzair1990@gmail.com</a><br>
+  Git repository:
+  <a href="https://github.com/jerkfish/paper-generator">https://github.com/jerkfish/paper-generator</a></p>
+</div>
+</body>
+</html>

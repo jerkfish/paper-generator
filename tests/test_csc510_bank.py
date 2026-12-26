@@ -24,14 +24,16 @@ def test_csc510_contract_and_lifecycle_gate_a_approved():
     assert subject.title == "Discrete Structures"
     assert subject.subject_type == "D"
     assert subject.strategy == "recycle"
-    assert subject.status == "coming_soon"
+    assert subject.status == "available"
     assert subject.variants["enabled"] is False
     perms = subject.permissions
     assert perms["papers"]["allowed"] is True
     assert perms["slides"]["allowed"] is True
     assert perms["cloud_processing"]["allowed"] is True
     assert perms["scheme"]["allowed"] is False
-    assert perms["publication"]["allowed"] is False
+    assert perms["publication"]["allowed"] is True
+    assert perms["publication"]["confirmed_by"] == "owner"
+    assert perms["publication"]["confirmed_on"] == "2026-12-26"
     raw = json.loads((ROOT / "subjects" / "CSC510" / "subject.json")
                      .read_text(encoding="utf-8"))
     assert raw["capabilities"]["notes_grounded_answers"] is True
@@ -54,17 +56,28 @@ def test_csc510_contract_and_lifecycle_gate_a_approved():
         assert (ROOT / "docs" / "archive" / "csc510_v1" / name).is_file()
     state = load_state(ROOT, "CSC510")
     assert state["schema_version"] == 3
-    assert state["lifecycle_status"] == "in_progress"
-    for stage in ("pre_v0", "V0_intake", "V1_extract", "V2_bank"):
+    assert state["lifecycle_status"] == "complete"
+    for stage in ("pre_v0", "V0_intake", "V1_extract", "V2_bank",
+                  "V3_format", "V4_answers", "V5_seeds_1_3", "V6_library",
+                  "V7_publish", "V8_close_out"):
         assert state["stages"][stage]["status"] == "done"
-    for stage in ("V3_format", "V4_answers", "V5_seeds_1_3",
-                  "V6_library", "V7_publish", "V8_close_out"):
-        assert state["stages"][stage]["status"] == "pending"
+    assert state["stages"]["V5_seeds_1_3"]["human_approval"]["required"] is True
+    assert state["stages"]["V5_seeds_1_3"]["human_approval"]["approved"] is True
+    assert state["stages"]["V5_seeds_1_3"]["human_approval"]["by"] == "owner"
+    assert state["stages"]["V5_seeds_1_3"]["human_approval"]["on"] == (
+        "2026-12-26")
+    assert state["stages"]["V5_seeds_1_3"]["blockers"] == []
+    assert all(stage["status"] == "done"
+               for stage in state["stages"].values())
     assert state["gates"]["A"]["status"] == "approved"
     assert state["gates"]["A"]["by"] == "owner"
     assert state["gates"]["A"]["on"] == "2026-12-26"
-    assert state["gates"]["B"]["status"] == "pending"
-    assert state["gates"]["C"]["status"] == "pending"
+    assert state["gates"]["B"]["status"] == "approved"
+    assert state["gates"]["B"]["by"] == "owner"
+    assert state["gates"]["B"]["on"] == "2026-12-26"
+    assert state["gates"]["C"]["status"] == "approved"
+    assert state["gates"]["C"]["by"] == "owner"
+    assert state["gates"]["C"]["on"] == "2026-12-26"
     assert state["bank"] == {
         "questions": 267,
         "approved": 267,
@@ -75,12 +88,19 @@ def test_csc510_contract_and_lifecycle_gate_a_approved():
     }
     assert state["answers"] == {
         "official": 0, "solver_verified": 0,
-        "model_unofficial": 0, "human_checked": 0,
+        "model_unofficial": 267, "human_checked": 0,
     }
-    assert state["llm_cost"]["total_usd"] == 0.0
+    assert state["llm_cost"]["total_usd"] == 0.618938
+    assert state["llm_cost"]["by_stage"]["V4_answers"] == 0.618938
+    assert state["llm_cost"]["by_stage"]["V3_format"] == 0.0
+    assert state["llm_cost"]["by_stage"]["V5_seeds_1_3"] == 0.0
+    assert state["llm_cost"]["by_stage"]["V6_library"] == 0.0
+    assert state["llm_cost"]["by_stage"]["V7_publish"] == 0.0
+    assert state["llm_cost"]["by_stage"]["V8_close_out"] == 0.0
     assert len(state["parser_provenance"]) == 21
     assert len(state["notes_parser_provenance"]) == 8
-    assert "Gate A approved" in state["stop_reason"]
+    assert state["stop_reason"] == (
+        "Complete: published library-only under Gate C; V8 close-out done.")
     assert state["notes_fallback"]["approved"] is True
     assert state["notes_fallback"]["approved_by"] == "owner"
     assert state["notes_fallback"]["approved_on"] == "2026-12-26"
@@ -94,8 +114,8 @@ def test_csc510_contract_and_lifecycle_gate_a_approved():
     assert len(state["unsure"]) == 1
     assert state["unsure"][0]["blocking"] is False
     assert "No official CSC510 marking scheme" in state["unsure"][0]["item"]
-    assert state["lifecycle_status"] == "in_progress"
-    assert raw["status"] == "coming_soon"
+    assert state["lifecycle_status"] == "complete"
+    assert raw["status"] == "available"
     for stage in ("pre_v0", "V0_intake", "V1_extract"):
         for evidence in state["stages"][stage]["evidence"]:
             if evidence.startswith(("http://", "https://")):
@@ -110,6 +130,24 @@ def test_csc510_contract_and_lifecycle_gate_a_approved():
         if evidence.startswith(("http://", "https://")):
             continue
         assert (ROOT / evidence).exists(), evidence
+    for stage in ("V3_format", "V4_answers", "V5_seeds_1_3",
+                  "V6_library", "V7_publish", "V8_close_out"):
+        for evidence in state["stages"][stage]["evidence"]:
+            if evidence.startswith(("http://", "https://")):
+                continue
+            assert (ROOT / evidence).exists(), evidence
+    for gate in ("B", "C"):
+        for evidence in state["gates"][gate]["evidence"]:
+            assert (ROOT / evidence).exists(), evidence
+    documents = raw.get("documents") or {}
+    assert documents["versions"] == [2]
+    assert documents["public_versions"] == [2]
+    assert documents["v2_status"] == (
+        "V8 complete; published library-only under Gate C")
+    assert documents["v2_built_seeds"] == list(range(1, 21))
+    assert documents["v2_publication"] == (
+        "published library-only on 2026-12-26 under Gate C; v1 is legacy "
+        "and not public")
 
 
 def test_csc510_parser_helpers_and_audit_config():
@@ -562,3 +600,552 @@ def test_csc510_bank_source_corrections_applied():
         assert recreation["verdict"] == "approved"
         assert recreation["selected_treatment"] == "html_recreation"
         assert "round 2" in recreation["review_note_text"]
+
+
+def test_csc510_v3_v4_v5_pipeline_and_gate_b_package():
+    format_path = TRACKING / "format_profile.json"
+    if not format_path.is_file():
+        pytest.skip("private CSC510 V3-V5 artifacts are not present")
+    from src.subjects.csc510 import roles
+    from src.subjects.csc510.assemble_v5 import build_plans
+
+    report = roles.role_report()
+    assert report["subject"] == "CSC510"
+    assert report["current_format_paper_count"] == 8
+    assert report["total_marks"] == 100
+    assert report["part_a_slots"] == 15
+    assert report["part_a_marks_each"] == 2
+    assert report["part_a_total"] == 30
+    assert report["part_b_slots"] == 4
+    assert report["part_b_total"] == 70
+    slot_b = report["slot_roles"]["B"]
+    assert report["slot_roles"]["A"]["questions"] == 120
+    assert slot_b["questions"] == 32
+    assert slot_b["valid_combinations_sum_70"] == 810
+    assert report["distinct_seeds_without_reuse"] == 6
+    assert report["feasible_seeds"] == 20
+
+    profile = json.loads(format_path.read_text(encoding="utf-8"))
+    assert profile["subject"] == "CSC510"
+    assert profile["total_marks"] == 100
+    assert profile["duration"] == "3 HOURS"
+    assert [section["key"] for section in profile["sections"]] == [
+        "A", "B"]
+    assert profile["sections"][0]["questions"] == 15
+    assert profile["sections"][0]["marks_per_slot"] == [2] * 15
+    assert profile["sections"][0]["total_marks"] == 30
+    assert profile["sections"][1]["marks_selection"] == "sum_exact"
+    assert profile["sections"][1]["total_marks"] == 70
+    assert profile["marks_policy"]["selection"] == "sum_exact_structured"
+    assert profile["marks_policy"]["tolerance"] is None
+    assert profile["cover_template"] == (
+        "data/reference/CSC510/CSC510 TEMPLATE.docx")
+    assert profile["scheme_template"] == (
+        "data/reference/CSC510/CSC510 SCHEME.docx")
+    check = json.loads(
+        (TRACKING / "template_check.json").read_text(encoding="utf-8"))
+    assert check["problems"] == []
+    for rel in (profile["cover_template"], profile["scheme_template"]):
+        assert (ROOT / rel).is_file()
+    reference = ROOT / "data" / "reference" / "CSC510"
+    paper_html = reference / "coverpage_paper_v3.html"
+    scheme_html = reference / "coverpage_scheme_v3.html"
+    assert paper_html.is_file()
+    assert scheme_html.is_file()
+    paper_source = paper_html.read_text(encoding="utf-8")
+    scheme_source = scheme_html.read_text(encoding="utf-8")
+    for marker in ("DISCRETE STRUCTURES", "CSC510", "JULY 2026",
+                   "PART A (15 Questions)", "PART B (4 Questions)",
+                   "3 HOURS", "FINAL EXAMINATION", "CS/JUL 2026/CSC510"):
+        assert marker in paper_source, marker
+    for marker in ("DISCRETE STRUCTURES", "CSC510", "JULY 2026",
+                   "3 HOURS", "MARKING SCHEME", "MARKING SCHEME NOTES",
+                   "267 approved bank questions"):
+        assert marker in scheme_source, marker
+    import re as _re
+    for source in (paper_source, scheme_source):
+        assert _re.search(r"\.meta\s*\{[^}]*font-size:\s*11\.5pt",
+                          source, _re.S)
+    import zipfile as _zipfile
+    for template_name in ("CSC510 TEMPLATE.docx", "CSC510 SCHEME.docx"):
+        with _zipfile.ZipFile(reference / template_name) as archive:
+            xml = archive.read("word/document.xml").decode("utf-8")
+        assert "DISCRETE STRUCTURES" in xml
+        sizes = set()
+        for block in _re.findall(r"<w:r\b[^>]*>.*?</w:r>", xml, _re.S):
+            if "DISCRETE STRUCTURES" in block:
+                sizes.update(_re.findall(r'<w:sz w:val="(\d+)"/>', block))
+        assert "23" in sizes, (template_name, sizes)
+    feasibility = json.loads(
+        (TRACKING / "feasibility.json").read_text(encoding="utf-8"))
+    assert feasibility["feasible_seeds"] == 20
+    assert feasibility["distinct_seeds_without_reuse"] == 6
+    assert feasibility["slot_roles"]["B"]["valid_combinations_sum_70"] == 810
+
+    answer_report = json.loads(
+        (BANK / "answers_report.json").read_text(encoding="utf-8"))
+    assert answer_report["questions"] == 267
+    assert answer_report["answered"] == 267
+    assert answer_report["usable"] == 267
+    assert answer_report["provenance"] == {
+        "official": 0, "solver_verified": 0,
+        "model_unofficial": 267, "human_checked": 0}
+    assert answer_report["model"] == "deepseek-flash"
+    assert answer_report["cost_usd"] == pytest.approx(0.618938)
+    grounding = answer_report["notes_grounding"]
+    assert grounding["mode_counts"] == {"notes": 193, "notes_fallback": 74}
+    assert grounding["missing_citations"] == []
+    assert grounding["fallback_approval"]["approved"] is True
+    assert grounding["fallback_approval"]["approved_by"] == "owner"
+    assert grounding["fallback_approval"]["approved_on"] == "2026-12-26"
+    assert set(grounding["fallback_approval"]["applies_to_topics"]) == {
+        "grammars_automata", "program_correctness"}
+    answers = json.loads(
+        (BANK / "answers.json").read_text(encoding="utf-8"))["by_qid"]
+    assert len(answers) == 267
+    assert all(answer["usable"] for answer in answers.values())
+    assert all(answer["provenance"] == "model_unofficial"
+               for answer in answers.values())
+    modes: dict[str, int] = {}
+    for answer in answers.values():
+        mode = answer["notes_grounding"]["mode"]
+        modes[mode] = modes.get(mode, 0) + 1
+        if mode == "notes_fallback":
+            fallback = answer["notes_grounding"]["fallback"]
+            assert fallback["approved"] is True
+            assert fallback["topics"]
+            assert set(fallback["topics"]) <= {
+                "grammars_automata", "program_correctness"}
+        else:
+            assert answer["notes_grounding"]["citations"]
+    assert modes == {"notes": 193, "notes_fallback": 74}
+
+    plans = build_plans(3)
+    assert len(plans) == 3
+    all_ids: list[str] = []
+    for plan in plans:
+        slots = plan["slots"]
+        assert len(slots) == 19
+        assert plan["total_marks"] == 100
+        assert plan["part_a_marks"] == 30
+        assert plan["part_b_marks"] == 70
+        assert plan["distinct_papers"] == 8
+        assert len([row for row in slots if row["part"] == "A"]) == 15
+        assert all(row["marks"] == 2 for row in slots
+                   if row["part"] == "A")
+        part_b = [row for row in slots if row["part"] == "B"]
+        assert len(part_b) == 4
+        assert sum(row["marks"] for row in part_b) == 70
+        assert len({row["source_paper"] for row in part_b}) == 4
+        all_ids.extend(row["question_id"] for row in slots)
+    assert len(all_ids) == 57
+    assert len(set(all_ids)) == 57
+
+    summary = json.loads(
+        (TRACKING / "build_summary.json").read_text(encoding="utf-8"))
+    assert summary["subject"] == "CSC510"
+    counts = summary["counts"]
+    assert counts["seeds"] == 3
+    assert counts["questions_per_seed"] == 19
+    assert counts["part_a_per_seed"] == 15
+    assert counts["part_b_per_seed"] == 4
+    assert counts["marks_per_seed"] == 100
+    assert counts["part_a_marks_per_seed"] == 30
+    assert counts["part_b_marks_per_seed"] == 70
+    assert counts["distinct_papers_per_seed"] == 8
+    assert counts["unique_questions_across_seeds"] == 57
+    assert counts["unique_clusters_across_seeds"] == 57
+    assert counts["slots_across_seeds"] == 57
+    assert counts["max_reuse_seed_1_3"] == 1
+    assert counts["qa_problems"] == 0
+    assert counts["model_unofficial_answers"] == 267
+    assert counts["notes_grounded_answers"] == 193
+    assert counts["notes_fallback_answers"] == 74
+    assert counts["v4_cost_usd"] == pytest.approx(0.618938)
+    assert counts["paper_code_blocks"] >= 13
+    assert counts["paper_code_block_lines"] >= 92
+    assert counts["paper_code_syntax_runs"] >= 840
+    for seed in (1, 2, 3):
+        root = (ROOT / "outputs" / "review" / "csc510_v2" / "seeds" /
+                f"seed_{seed:02d}")
+        for name in ("plan.json", "paper.docx", "paper.pdf", "scheme.docx",
+                     "scheme.pdf", "qa.json", "meta.json", "evidence.json"):
+            path = root / name
+            assert path.is_file(), name
+            assert path.stat().st_size > 0
+        qa = json.loads((root / "qa.json").read_text(encoding="utf-8"))
+        assert qa["problems"] == []
+        assert qa["slots"] == 19
+        assert qa["pieces"] == {"A": 15, "B": 4}
+        assert qa["total_marks"] == 100
+        assert qa["part_a_marks"] == 30
+        assert qa["part_b_marks"] == 70
+        assert qa["distinct_papers"] == 8
+        assert qa["paper_pages"] >= 1
+        assert qa["scheme_pages"] >= 1
+        assert qa["code_blocks"] >= 1
+        assert qa["code_block_lines"] >= 1
+        assert qa["code_syntax_runs"] >= 1
+        with _zipfile.ZipFile(root / "paper.docx") as archive:
+            paper_xml = archive.read("word/document.xml").decode("utf-8")
+        with _zipfile.ZipFile(root / "scheme.docx") as archive:
+            scheme_xml = archive.read("word/document.xml").decode("utf-8")
+        assert 'w:fill="F6F8FA"' in paper_xml
+        assert "Consolas" in paper_xml
+        assert 'w:sz w:val="23"' in paper_xml
+        assert "Marking points" not in scheme_xml
+        assert "ANSWER KEY" in scheme_xml
+        assert "ANSWER EXPLANATIONS" in scheme_xml
+        scheme_text = "\n".join(
+            _re.findall(r"<w:t(?:\s[^>]*)?>(.*?)</w:t>", scheme_xml, _re.S))
+        key_block = scheme_text.split("ANSWER KEY", 1)[1].split(
+            "ANSWER EXPLANATIONS", 1)[0]
+        assert len(_re.findall(r"\b\d+\.\s*[A-D]\b", key_block)) == 15
+        assert "DISCRETE STRUCTURES" in paper_xml
+        assert "DISCRETE STRUCTURES" in scheme_xml
+    for rel in (
+            "data/tracking/csc510/V4_REPORT.md",
+            "data/tracking/csc510/V5_REPORT.md",
+            "data/tracking/csc510/GATE_B_REPORT.md",
+            "data/tracking/csc510/answer_sample_review.md",
+            "outputs/review/csc510_v2/GATE_B.md",
+            "outputs/review/csc510_v2/index.html",
+            "outputs/review/csc510_v2/feasibility.json"):
+        assert (ROOT / rel).is_file(), rel
+    gate_md = (ROOT / "outputs" / "review" / "csc510_v2" /
+               "GATE_B.md").read_text(encoding="utf-8")
+    assert "Status: **approved by owner, 2026-12-26**" in gate_md
+    assert "Gate B is **approved** by the owner on 2026-12-26" in gate_md
+    assert "pending owner approval" not in gate_md
+    approval = json.loads(
+        (ROOT / "outputs" / "review" / "csc510_v2" /
+         "gate_b_approval.json").read_text(encoding="utf-8"))
+    assert approval["subject"] == "CSC510"
+    assert approval["gate"] == "B"
+    assert approval["status"] == "approved"
+    assert approval["by"] == "owner"
+    assert approval["on"] == "2026-12-26"
+    state = load_state(ROOT, "CSC510")
+    assert state["gates"]["B"]["status"] == "approved"
+    assert state["stages"]["V5_seeds_1_3"]["status"] == "done"
+    assert state["stages"]["V5_seeds_1_3"]["human_approval"]["approved"] is True
+    assert state["stages"]["V6_library"]["status"] == "done"
+    assert state["stages"]["V7_publish"]["status"] == "done"
+    assert state["stages"]["V8_close_out"]["status"] == "done"
+    assert state["gates"]["C"]["status"] == "approved"
+
+def test_csc510_v6_library_and_gate_c_pending():
+    import re
+    import zipfile
+
+    from src.subjects.csc510 import plugin
+
+    assert plugin.seed_cap() == 20
+    assert plugin.library_seeds() == list(range(1, 21))
+    labels = plugin.topic_labels()
+    assert labels["grammars_automata"] == "GRAM"
+    assert labels["program_correctness"] == "CORR"
+    assert labels["sets"] == "SET"
+
+    web = ROOT / "outputs" / "web_cache" / "CSC510"
+    manifest_path = web / "manifest.json"
+    assert manifest_path.is_file()
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    assert manifest["subject"] == "CSC510"
+    assert manifest["title"] == "Discrete Structures"
+    assert manifest["seed_cap"] == 20
+    counts = manifest["counts"]
+    assert counts["seeds"] == 20
+    assert counts["seed_cap"] == 20
+    assert counts["questions_per_seed"] == 19
+    assert counts["part_a_per_seed"] == 15
+    assert counts["part_b_per_seed"] == 4
+    assert counts["marks_per_seed"] == [100] * 20
+    assert counts["total_papers"] == 20
+    assert counts["total_marks"] == 2000
+    assert counts["distinct_questions_used"] == 149
+    assert counts["distinct_clusters_used"] == 149
+    assert counts["max_question_reuse"] == 3
+    assert counts["max_cluster_reuse"] == 3
+    assert counts["reuse_cap"] == 4
+    assert counts["qa_problems"] == 0
+    assert counts["seeds_with_internal_duplicates"] == []
+    assert counts["over_cap_questions"] == []
+    assert counts["over_cap_clusters"] == []
+    assert counts["code_blocks"] == 103
+    assert counts["code_block_lines"] == 507
+    assert counts["code_syntax_runs"] == 4582
+    feasibility = manifest["feasibility"]
+    assert feasibility["seeds_possible"] == 20
+    assert feasibility["plans_available_max_20"] == 20
+    assert feasibility["distinct_seeds_without_reuse"] == 6
+    assert feasibility["feasible_seeds_with_cap"] == 20
+    assert manifest["answers"]["provenance"] == "model_unofficial"
+    assert manifest["answers"]["model"] == "deepseek-flash"
+    assert manifest["answers"]["cost_usd"] == pytest.approx(0.618938)
+    assert manifest["answers"]["notes_grounding_mode_counts"] == {
+        "notes": 193, "notes_fallback": 74}
+    assert manifest["cost_usd"] == 0.0
+    assert len(manifest["seeds"]) == 20
+    assert [row["seed"] for row in manifest["seeds"]] == list(range(1, 21))
+
+    all_questions = []
+    all_clusters = []
+    for row in manifest["seeds"]:
+        seed = row["seed"]
+        root = web / f"seed_{seed:02d}"
+        for name in ("paper.docx", "paper.pdf", "scheme.docx", "scheme.pdf",
+                     "plan.json", "qa.json", "meta.json", "evidence.json"):
+            path = root / name
+            assert path.is_file(), (seed, name)
+            assert path.stat().st_size > 0
+        qa = json.loads((root / "qa.json").read_text(encoding="utf-8"))
+        assert qa["problems"] == [], (seed, qa["problems"])
+        assert qa["slots"] == 19
+        assert qa["pieces"] == {"A": 15, "B": 4}
+        assert qa["total_marks"] == 100
+        assert qa["part_a_marks"] == 30
+        assert qa["part_b_marks"] == 70
+        assert qa["distinct_papers"] == 8
+        assert qa["code_blocks"] >= 1
+        assert qa["code_block_lines"] >= 1
+        assert qa["code_syntax_runs"] >= 1
+        plan = json.loads((root / "plan.json").read_text(encoding="utf-8"))
+        assert len(plan["slots"]) == 19
+        assert plan["total_marks"] == 100
+        assert plan["distinct_papers"] == 8
+        slots = plan["slots"]
+        assert len([s for s in slots if s["part"] == "A"]) == 15
+        part_b = [s for s in slots if s["part"] == "B"]
+        assert len(part_b) == 4
+        assert sum(s["marks"] for s in part_b) == 70
+        assert len({s["source_paper"] for s in part_b}) == 4
+        assert len({s["question_id"] for s in slots}) == 19
+        assert len({s["duplicate_cluster"] for s in slots}) == 19
+        all_questions.extend(s["question_id"] for s in slots)
+        all_clusters.extend(s["duplicate_cluster"] for s in slots)
+        meta = json.loads((root / "meta.json").read_text(encoding="utf-8"))
+        assert meta["subject"] == "CSC510"
+        assert meta["seed"] == seed
+        assert meta["mode"] == "recycle"
+        assert meta["cost_usd"] == 0.0
+        assert meta["total_marks"] == 100
+        assert meta["paper_pages"] == qa["paper_pages"]
+        assert meta["scheme_pages"] == qa["scheme_pages"]
+        assert meta["formatting"]["marking_points"] is False
+        assert meta["formatting"]["cover_standard"] == "uniform_html_v3"
+        assert meta["formatting"]["course_meta_pt"] == 11.5
+        assert meta["formatting"]["scheme_part_a"] == (
+            "answer_key_then_explanations")
+        assert "document_versions" in meta
+        assert "2" in meta["document_versions"]
+        assert sorted(meta["document_versions"]["2"]["files"]) == [
+            "paper_docx", "paper_pdf", "scheme_docx", "scheme_pdf"]
+        assert row["qa"] == []
+        assert row["slots"] == 19
+        assert row["part_a_slots"] == 15
+        assert row["part_b_slots"] == 4
+        assert row["total_marks"] == 100
+        assert row["distinct_papers"] == 8
+        with zipfile.ZipFile(root / "paper.docx") as archive:
+            paper_xml = archive.read("word/document.xml").decode("utf-8")
+        with zipfile.ZipFile(root / "scheme.docx") as archive:
+            scheme_xml = archive.read("word/document.xml").decode("utf-8")
+        assert 'w:fill="F6F8FA"' in paper_xml
+        assert "Consolas" in paper_xml
+        assert "Marking points" not in scheme_xml
+        assert "ANSWER KEY" in scheme_xml
+        assert "ANSWER EXPLANATIONS" in scheme_xml
+        assert "DISCRETE STRUCTURES" in paper_xml
+        assert "DISCRETE STRUCTURES" in scheme_xml
+        assert 'w:sz w:val="23"' in paper_xml
+        scheme_text = "\n".join(re.findall(
+            r"<w:t(?:\s[^>]*)?>(.*?)</w:t>", scheme_xml, re.S))
+        key_block = scheme_text.split("ANSWER KEY", 1)[1].split(
+            "ANSWER EXPLANATIONS", 1)[0]
+        assert len(re.findall(r"\b\d+\.\s*[A-D]\b", key_block)) == 15
+    assert len(all_questions) == 380
+    assert len(set(all_questions)) == 149
+    assert len(set(all_clusters)) == 149
+
+    for name in ("manifest.json", "library_manifest.json",
+                 "library_manifest.md", "reuse_report.json",
+                 "qa_summary.json"):
+        assert (web / name).is_file(), name
+    assert (web / "library_manifest.json").read_text(
+        encoding="utf-8") == manifest_path.read_text(encoding="utf-8")
+    reuse = json.loads((web / "reuse_report.json").read_text(
+        encoding="utf-8"))
+    assert reuse["subject"] == "CSC510"
+    assert reuse["seeds"] == 20
+    assert reuse["reuse_cap"] == 4
+    assert reuse["max_reuse"] == 3
+    assert reuse["max_cluster_reuse"] == 3
+    assert reuse["distinct_questions_used"] == 149
+    assert reuse["over_cap_questions"] == []
+    assert len(reuse["counts"]) == 149
+    qa_summary = json.loads((web / "qa_summary.json").read_text(
+        encoding="utf-8"))
+    assert qa_summary["seeds"] == 20
+    assert qa_summary["qa_problems"] == 0
+    assert qa_summary["internal_duplicates"] == []
+    assert len(qa_summary["per_seed"]) == 20
+    assert all(row["problems"] == [] for row in qa_summary["per_seed"])
+    assert (TRACKING / "V6_REPORT.md").is_file()
+    report = (TRACKING / "V6_REPORT.md").read_text(encoding="utf-8")
+    assert "V6 — Library" in report
+    assert "QA problems: **0**" in report
+
+    state = load_state(ROOT, "CSC510")
+    assert state["stages"]["V5_seeds_1_3"]["status"] == "done"
+    assert state["stages"]["V6_library"]["status"] == "done"
+    assert state["stages"]["V6_library"]["blockers"] == []
+    assert state["stages"]["V6_library"]["llm_cost_usd"] == 0.0
+    assert state["lifecycle_status"] == "complete"
+    assert state["stages"]["V7_publish"]["status"] == "done"
+    assert state["stages"]["V8_close_out"]["status"] == "done"
+    assert state["gates"]["B"]["status"] == "approved"
+    assert state["gates"]["C"]["status"] == "approved"
+    assert state["gates"]["C"]["by"] == "owner"
+    assert state["gates"]["C"]["on"] == "2026-12-26"
+    assert state["stop_reason"] == (
+        "Complete: published library-only under Gate C; V8 close-out done.")
+    assert state["llm_cost"]["total_usd"] == pytest.approx(0.618938)
+    assert state["llm_cost"]["by_stage"]["V6_library"] == 0.0
+    assert state["llm_cost"]["by_stage"]["V7_publish"] == 0.0
+    assert state["llm_cost"]["by_stage"]["V8_close_out"] == 0.0
+    for evidence in state["stages"]["V6_library"]["evidence"]:
+        assert (ROOT / evidence).exists(), evidence
+    assert (ROOT / "outputs" / "review" / "csc510_v2" /
+            "gate_c_approval.json").is_file()
+    raw = json.loads((ROOT / "subjects" / "CSC510" / "subject.json")
+                     .read_text(encoding="utf-8"))
+    assert raw["status"] == "available"
+    assert raw["permissions"]["publication"]["allowed"] is True
+    assert raw["permissions"]["publication"]["confirmed_by"] == "owner"
+    assert raw["permissions"]["publication"]["confirmed_on"] == "2026-12-26"
+    assert raw["documents"]["v2_status"] == (
+        "V8 complete; published library-only under Gate C")
+    assert raw["documents"]["v2_built_seeds"] == list(range(1, 21))
+    assert raw["documents"]["v2_publication"] == (
+        "published library-only on 2026-12-26 under Gate C; v1 is legacy "
+        "and not public")
+    assert raw["plugins"]["prebuild"] == (
+        "src.subjects.csc510.plugin:build_seed")
+    assert raw["plugins"]["seed_cap"] == (
+        "src.subjects.csc510.plugin:seed_cap")
+    assert raw["plugins"]["library_seeds"] == (
+        "src.subjects.csc510.plugin:library_seeds")
+    assert raw["plugins"]["library_metadata"] == (
+        "src.subjects.csc510.plugin:library_metadata")
+
+def test_csc510_gate_c_publish_and_close_out():
+    review = ROOT / "outputs" / "review" / "csc510_v2"
+    approval = json.loads(
+        (review / "gate_c_approval.json").read_text(encoding="utf-8"))
+    assert approval["subject"] == "CSC510"
+    assert approval["gate"] == "C"
+    assert approval["status"] == "approved"
+    assert approval["by"] == "owner"
+    assert approval["on"] == "2026-12-26"
+    assert "approved continue" in approval["note"].lower()
+    assert "v2" in approval["scope"]
+    assert (review / "GATE_C_REVIEW.md").is_file()
+    assert (review / "GATE_C_REPORT.md").is_file()
+    assert (review / "gate_c" / "index.html").is_file()
+    assert (review / "gate_c" / "live_checks.json").is_file()
+    assert (TRACKING / "GATE_C_REPORT.md").is_file()
+    assert (TRACKING / "live_checks.json").is_file()
+    live = json.loads(
+        (review / "gate_c" / "live_checks.json").read_text(
+            encoding="utf-8"))
+    assert live["all_ok"] is True
+    assert len(live["checks"]) == 14
+    assert all(row["ok"] for row in live["checks"])
+
+    bundle = ROOT / "outputs" / "public_bundle"
+    manifest = json.loads(
+        (bundle / "library" / "CSC510" / "manifest.json").read_text(
+            encoding="utf-8"))
+    assert manifest["subject"] == "CSC510"
+    assert manifest["count"] == 20
+    assert len(manifest["papers"]) == 20
+    for paper in manifest["papers"]:
+        assert [doc["version"] for doc in paper["documents"]] == [2]
+        for version in paper["documents"]:
+            assert set(version["files"]) == {
+                "paper_v2_docx", "paper_v2_pdf",
+                "scheme_v2_docx", "scheme_v2_pdf"}
+            for rel in version["files"].values():
+                assert (bundle / rel).is_file(), rel
+    assert len(list((bundle / "library" / "CSC510" / "papers").iterdir())) == 40
+    assert len(list((bundle / "library" / "CSC510" / "schemes").iterdir())) == 40
+    subject_public = json.loads(
+        (bundle / "subjects" / "CSC510" / "subject.json").read_text(
+            encoding="utf-8"))
+    assert subject_public["status"] == "available"
+    assert subject_public["paper_count"] == 20
+    assert subject_public["title"] == "Discrete Structures"
+    assert subject_public["documents"]["versions"] == [2]
+    public_index = json.loads(
+        (bundle / "library" / "manifest.json").read_text(encoding="utf-8"))
+    row = next(x for x in public_index["subjects"] if x["code"] == "CSC510")
+    assert row["status"] == "available" and row["papers"] == 20
+    subjects_index = json.loads(
+        (bundle / "subjects.json").read_text(encoding="utf-8"))
+    row = next(x for x in subjects_index["subjects"] if x["code"] == "CSC510")
+    assert row["available"] is True and row["papers"] == 20
+    assert row["route"] == "csc510"
+    for rel in ("csc510/index.html", "csc510/library/index.html",
+                "csc510/generate/index.html"):
+        assert (bundle / rel).is_file(), rel
+    assert "CSC510" in (bundle / "index.html").read_text(encoding="utf-8")
+    assert "CSC510" in (bundle / "subjects.json").read_text(encoding="utf-8")
+
+    subject = json.loads(
+        (ROOT / "subjects" / "CSC510" / "subject.json").read_text(
+            encoding="utf-8"))
+    assert subject["status"] == "available"
+    assert subject["permissions"]["publication"]["allowed"] is True
+    assert subject["permissions"]["publication"]["confirmed_by"] == "owner"
+    assert subject["permissions"]["publication"]["confirmed_on"] == "2026-12-26"
+    for key in ("prebuild", "seed_cap", "library_seeds", "library_metadata"):
+        assert key in subject["plugins"]
+    state = load_state(ROOT, "CSC510")
+    assert state["lifecycle_status"] == "complete"
+    for gate in ("A", "B", "C"):
+        assert state["gates"][gate]["status"] == "approved"
+    assert state["gates"]["C"]["by"] == "owner"
+    assert state["gates"]["C"]["on"] == "2026-12-26"
+    assert state["stages"]["V7_publish"]["status"] == "done"
+    assert state["stages"]["V8_close_out"]["status"] == "done"
+    assert state["stop_reason"] == (
+        "Complete: published library-only under Gate C; V8 close-out done.")
+    assert state["llm_cost"]["total_usd"] == pytest.approx(0.618938)
+    for stage in ("V7_publish", "V8_close_out"):
+        for evidence in state["stages"][stage]["evidence"]:
+            if evidence.startswith(("http://", "https://")):
+                continue
+            assert (ROOT / evidence).exists(), evidence
+    for evidence in state["gates"]["C"]["evidence"]:
+        assert (ROOT / evidence).exists(), evidence
+    assert "outputs/public_bundle_backups/20261226T154251Z/" in (
+        state["stages"]["V7_publish"]["evidence"])
+    docs = (ROOT / "docs" / "CSC510.md").read_text(encoding="utf-8")
+    assert "published library-only 2026-12-26 under Gate C" in docs
+    assert "V8 close-out" in docs
+    assert "Next stage\n\nNone — CSC510 is complete" in docs
+    assert "https://uitmpapergen.download/csc510/" in docs
+    ledger = json.loads(
+        (ROOT / "outputs" / "r2_quota_ledger.json").read_text(
+            encoding="utf-8"))
+    assert ledger["objects"] == 1267
+    assert ledger["bytes"] == 373902040
+    assert ledger["month"] == "2026-12"
+    assert ledger["class_a"] == 703
+    sync_state = json.loads(
+        (ROOT / "outputs" / "r2_sync_state.json").read_text(
+            encoding="utf-8"))
+    assert "library/CSC510/manifest.json" in sync_state["objects"]
+    assert "subjects/CSC510/subject.json" in sync_state["objects"]
+    assert "csc510/local" not in sync_state["objects"]

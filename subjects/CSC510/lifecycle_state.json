@@ -5,9 +5,9 @@
   "title": "Discrete Structures",
   "type": "D",
   "strategy": "recycle",
-  "lifecycle_status": "in_progress",
+  "lifecycle_status": "complete",
   "created": "2026-12-25T07:21:09Z",
-  "updated": "2026-12-26T09:11:16Z",
+  "updated": "2026-12-26T15:46:47Z",
   "stages": {
     "pre_v0": {
       "status": "done",
@@ -123,8 +123,18 @@
       "notes": "V2 bank built 2026-12-25 from 21 MinerU V1 dossiers: 267 questions (120 PART A objective + 147 structured), 2100 marks (100 per paper), 12 active assets, 4 rejected watermark assets, 0 exact duplicate clusters, 20 near-duplicate pairs. Gate A round 1 applied 2026-12-26 (255 approved, 12 needs_fix; owner accepted joint attribution on CSC510-2014-JUN-Q2 and approved the notes fallback). Gate A round 2 applied 2026-12-26: 11/11 remaining questions approved; all 267/267 questions approved; 12/12 active assets approved (8 rendered recreations + 4 native table/original crops); Gate A approved by owner on 2026-12-26."
     },
     "V3_format": {
-      "status": "pending",
-      "evidence": [],
+      "status": "done",
+      "evidence": [
+        "data/tracking/csc510/format_profile.json",
+        "data/tracking/csc510/template_check.json",
+        "data/tracking/csc510/feasibility.json",
+        "data/tracking/csc510/templates_preview/paper_template_page_1.png",
+        "data/tracking/csc510/templates_preview/scheme_template_page_1.png",
+        "data/reference/CSC510/CSC510 TEMPLATE.docx",
+        "data/reference/CSC510/CSC510 SCHEME.docx",
+        "data/reference/CSC510/coverpage_paper_v3.html",
+        "data/reference/CSC510/coverpage_scheme_v3.html"
+      ],
       "llm_cost_usd": 0.0,
       "blockers": [],
       "human_approval": {
@@ -134,12 +144,19 @@
         "on": "",
         "note": ""
       },
-      "notes": ""
+      "notes": "V3 current format from the eight 2023-2026 papers: PART A 15 objective questions x 2 marks (30) + PART B 4 structured questions whose printed marks total 70; total 100 marks, 3 HOURS. Structured per-question marks vary 14-20; selection requires four distinct current-format source papers whose printed marks sum exactly to 70 (no tolerance). Paper and scheme covers use the new uniform HTML cover standard mirrored into DOCX templates (course name 11.5pt, scheme cover notes cleanly laid out). Feasibility: 6 distinct seeds without reuse; 20 feasible with reuse cap 4."
     },
     "V4_answers": {
-      "status": "pending",
-      "evidence": [],
-      "llm_cost_usd": 0.0,
+      "status": "done",
+      "evidence": [
+        "data/tracking/csc510/bank/answers.json",
+        "data/tracking/csc510/bank/answers_report.json",
+        "data/tracking/csc510/V4_REPORT.md",
+        "data/tracking/csc510/answers/cost_ledger.json",
+        "data/tracking/csc510/answers/raw/",
+        "data/tracking/csc510/answer_sample_review.md"
+      ],
+      "llm_cost_usd": 0.618938,
       "blockers": [],
       "human_approval": {
         "required": false,
@@ -148,25 +165,49 @@
         "on": "",
         "note": ""
       },
-      "notes": ""
+      "notes": "V4 answers: 267/267 answered, 267 usable, all model_unofficial (no official CSC510 scheme); model deepseek-flash; cost $0.618938; notes grounding modes {'notes': 193, 'notes_fallback': 74}."
     },
     "V5_seeds_1_3": {
-      "status": "pending",
-      "evidence": [],
+      "status": "done",
+      "evidence": [
+        "outputs/review/csc510_v2/gate_b_approval.json",
+        "data/tracking/csc510/V5_REPORT.md",
+        "data/tracking/csc510/GATE_B_REPORT.md",
+        "data/tracking/csc510/feasibility.json",
+        "data/tracking/csc510/build_summary.json",
+        "data/tracking/csc510/answer_sample_review.md",
+        "outputs/review/csc510_v2/GATE_B.md",
+        "outputs/review/csc510_v2/index.html",
+        "outputs/review/csc510_v2/feasibility.json",
+        "outputs/review/csc510_v2/seeds/seed_01/",
+        "outputs/review/csc510_v2/seeds/seed_02/",
+        "outputs/review/csc510_v2/seeds/seed_03/",
+        "data/tracking/csc510/diagrams/scheme/"
+      ],
       "llm_cost_usd": 0.0,
       "blockers": [],
       "human_approval": {
-        "required": false,
-        "approved": false,
-        "by": "",
-        "on": "",
-        "note": ""
+        "required": true,
+        "approved": true,
+        "by": "owner",
+        "on": "2026-12-26",
+        "note": "Gate B approved after the seeds 1-3 rework: new uniform HTML paper/scheme covers mirrored into DOCX with 11.5pt course-details meta and clean scheme cover notes, formatted syntax-coloured paper code blocks, scheme PART A separate ANSWER KEY and ANSWER EXPLANATIONS, and marking points removed from schemes."
       },
-      "notes": ""
+      "notes": "Seeds 1-3 built: 19 questions each (PART A 15 objective x 2 marks = 30; PART B 4 structured from four distinct current-format papers whose printed marks sum exactly to 70: seed 1 15/15/20/20, seed 2 20/15/20/15, seed 3 20/20/15/15), 100 marks; 8 distinct source papers per seed; 57 unique question IDs and 57 unique duplicate clusters across seeds 1-3; QA 0 problems each. Covers use the new uniform HTML cover standard mirrored into DOCX (course name 11.5pt, scheme cover notes reformatted). Paper code is rendered in shaded syntax-coloured code blocks; scheme PART A has separate compact ANSWER KEY and ANSWER EXPLANATIONS; marking points are removed from schemes. All answers are model_unofficial with notes grounding citations or owner-approved notes-fallback disclosure. Feasibility: 6 distinct seeds without reuse and 20 seeds under reuse cap 4. Owner Gate B approved; V6 library next."
     },
     "V6_library": {
-      "status": "pending",
-      "evidence": [],
+      "status": "done",
+      "evidence": [
+        "data/tracking/csc510/V6_REPORT.md",
+        "data/tracking/csc510/feasibility.json",
+        "outputs/web_cache/CSC510/manifest.json",
+        "outputs/web_cache/CSC510/library_manifest.json",
+        "outputs/web_cache/CSC510/library_manifest.md",
+        "outputs/web_cache/CSC510/reuse_report.json",
+        "outputs/web_cache/CSC510/qa_summary.json",
+        "outputs/web_cache/CSC510/seed_01/",
+        "outputs/web_cache/CSC510/seed_20/"
+      ],
       "llm_cost_usd": 0.0,
       "blockers": [],
       "human_approval": {
@@ -176,11 +217,25 @@
         "on": "",
         "note": ""
       },
-      "notes": ""
+      "notes": "V6 Library built: 20 seeds = min(20, feasible) under reuse cap 4; 20 papers, 2000 marks; 149 distinct questions used; max reuse 3; QA problems 0; cost $0.00. Current 2023-2026 CSC510 format (PART A 15 x 2 marks; PART B 4 structured questions from four distinct papers summing exactly to 70); new uniform HTML covers, formatted code blocks, separate Part A ANSWER KEY / ANSWER EXPLANATIONS, no marking points, notes-grounded answers; all answers model_unofficial."
     },
     "V7_publish": {
-      "status": "pending",
-      "evidence": [],
+      "status": "done",
+      "evidence": [
+        "outputs/review/csc510_v2/gate_c_approval.json",
+        "outputs/review/csc510_v2/GATE_C_REVIEW.md",
+        "outputs/review/csc510_v2/gate_c/index.html",
+        "outputs/review/csc510_v2/gate_c/live_checks.json",
+        "outputs/review/csc510_v2/GATE_C_REPORT.md",
+        "data/tracking/csc510/GATE_C_REPORT.md",
+        "data/tracking/csc510/live_checks.json",
+        "outputs/public_bundle/library/CSC510/manifest.json",
+        "outputs/public_bundle/subjects/CSC510/subject.json",
+        "outputs/public_bundle/subjects.json",
+        "outputs/r2_quota_ledger.json",
+        "outputs/r2_sync_state.json",
+        "outputs/public_bundle_backups/20261226T154251Z/"
+      ],
       "llm_cost_usd": 0.0,
       "blockers": [],
       "human_approval": {
@@ -190,11 +245,18 @@
         "on": "",
         "note": ""
       },
-      "notes": ""
+      "notes": "Gate C approved by owner on 2026-12-26; published library-only CSC510 v2: 20 seeds, 80 DOCX/PDF documents, manifest count 20 versions [2]; R2 upload 91 changed objects, bucket ledger 1267 objects / 373,902,040 bytes; Worker papergen deployed version eb82ac1e-a716-4f71-8626-d16a2972753e; live routes/PDFs returned 200 (14/14 checks)."
     },
     "V8_close_out": {
-      "status": "pending",
-      "evidence": [],
+      "status": "done",
+      "evidence": [
+        "docs/CSC510.md",
+        "data/tracking/csc510/GATE_C_REPORT.md",
+        "outputs/review/csc510_v2/GATE_C_REPORT.md",
+        "subjects/CSC510/lifecycle_state.json",
+        "outputs/web_cache/CSC510/manifest.json",
+        "outputs/public_bundle/library/CSC510/manifest.json"
+      ],
       "llm_cost_usd": 0.0,
       "blockers": [],
       "human_approval": {
@@ -204,7 +266,7 @@
         "on": "",
         "note": ""
       },
-      "notes": ""
+      "notes": "V8 close-out complete: Pre-V0 through V8 done; Gates A, B and C approved; 267/267 bank questions approved; 20-seed Library QA 0 problems (max reuse 3, 149 distinct questions/clusters, 2,000 marks); final LLM cost $0.618938; subject published library-only at https://uitmpapergen.download/csc510/ with generation disabled and all answers model_unofficial."
     }
   },
   "gates": {
@@ -234,16 +296,36 @@
       "note": "Gate A approved by owner on 2026-12-26 after round 2 review: 11/11 remaining questions approved; all 267 questions approved; 12 active assets approved (8 rendered recreations + 4 native table/original crops)."
     },
     "B": {
-      "status": "pending",
-      "by": "",
-      "on": "",
-      "evidence": []
+      "status": "approved",
+      "by": "owner",
+      "on": "2026-12-26",
+      "evidence": [
+        "outputs/review/csc510_v2/gate_b_approval.json",
+        "data/tracking/csc510/GATE_B_REPORT.md",
+        "outputs/review/csc510_v2/GATE_B.md",
+        "outputs/review/csc510_v2/index.html",
+        "outputs/review/csc510_v2/seeds/seed_01/paper.pdf",
+        "outputs/review/csc510_v2/seeds/seed_01/scheme.pdf",
+        "outputs/review/csc510_v2/seeds/seed_02/paper.pdf",
+        "outputs/review/csc510_v2/seeds/seed_02/scheme.pdf",
+        "outputs/review/csc510_v2/seeds/seed_03/paper.pdf",
+        "outputs/review/csc510_v2/seeds/seed_03/scheme.pdf"
+      ]
     },
     "C": {
-      "status": "pending",
-      "by": "",
-      "on": "",
-      "evidence": []
+      "status": "approved",
+      "by": "owner",
+      "on": "2026-12-26",
+      "evidence": [
+        "outputs/review/csc510_v2/gate_c_approval.json",
+        "outputs/review/csc510_v2/GATE_C_REVIEW.md",
+        "outputs/review/csc510_v2/gate_c/index.html",
+        "outputs/review/csc510_v2/gate_c/live_checks.json",
+        "outputs/review/csc510_v2/GATE_C_REPORT.md",
+        "data/tracking/csc510/GATE_C_REPORT.md",
+        "outputs/public_bundle/library/CSC510/manifest.json",
+        "outputs/public_bundle/subjects/CSC510/subject.json"
+      ]
     }
   },
   "bank": {
@@ -257,7 +339,7 @@
   "answers": {
     "official": 0,
     "solver_verified": 0,
-    "model_unofficial": 0,
+    "model_unofficial": 267,
     "human_checked": 0
   },
   "unsure": [
@@ -460,21 +542,21 @@
   ],
   "llm_cost": {
     "currency": "USD",
-    "total_usd": 0.0,
+    "total_usd": 0.618938,
     "by_stage": {
       "pre_v0": 0.0,
       "V0_intake": 0.0,
       "V1_extract": 0.0,
       "V2_bank": 0.0,
       "V3_format": 0.0,
-      "V4_answers": 0.0,
+      "V4_answers": 0.618938,
       "V5_seeds_1_3": 0.0,
       "V6_library": 0.0,
       "V7_publish": 0.0,
       "V8_close_out": 0.0
     }
   },
-  "stop_reason": "Gate A approved; V3 format next.",
+  "stop_reason": "Complete: published library-only under Gate C; V8 close-out done.",
   "notes_parser_provenance": [
     {
       "note_id": "CSC510-NOTE-01",
