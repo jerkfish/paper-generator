@@ -1,18 +1,134 @@
 {
-  "schema_version": 1,
+  "schema_version": 3,
+  "playbook_version": "3.0",
   "subject": "CSC510",
-  "type": "C",
-  "template_path": "",
-  "created": "2026-11-04T06:27:42Z",
-  "updated": "2026-11-04T06:27:42Z",
+  "title": "Discrete Structures",
+  "type": "D",
+  "strategy": "recycle",
+  "lifecycle_status": "in_progress",
+  "created": "2026-12-25T07:21:09Z",
+  "updated": "2026-12-26T09:11:16Z",
   "stages": {
-    "0_intake": {
+    "pre_v0": {
+      "status": "done",
+      "evidence": [
+        "data/tracking/csc510/pre_v0_report.md",
+        "data/tracking/csc510/pre_v0_summary.json",
+        "data/tracking/csc510/papers_manifest.csv",
+        "data/papers/CSC510/"
+      ],
+      "llm_cost_usd": 0.0,
+      "blockers": [],
+      "human_approval": {
+        "required": false,
+        "approved": false,
+        "by": "",
+        "on": "",
+        "note": ""
+      },
+      "notes": "PERMATA Pre-V0 complete: 23 records, 21 unique PDFs, 2 duplicate records, 0 failures, 138 pages."
+    },
+    "V0_intake": {
+      "status": "done",
+      "evidence": [
+        "subjects/CSC510/subject.json",
+        "subjects/CSC510/lifecycle_state.json",
+        "docs/CSC510.md",
+        "data/tracking/csc510/intake_inventory.json",
+        "data/tracking/csc510/papers_register.json",
+        "data/tracking/csc510/papers_summary.json",
+        "data/tracking/csc510/cover_text.json",
+        "data/tracking/csc510/paper_text/",
+        "data/tracking/csc510/notes_manifest.json",
+        "data/lecturedecks/CSC510/"
+      ],
+      "llm_cost_usd": 0.0,
+      "blockers": [],
+      "human_approval": {
+        "required": false,
+        "approved": false,
+        "by": "",
+        "on": "",
+        "note": ""
+      },
+      "notes": "V0 intake complete 2026-12-25: 21 unique CSC510 past papers (23 PERMATA records, 2 byte-identical duplicates skipped; 138 pages) registered and OCR/text corpus built. Owner supplied 8 lecture note files (5 PPTX, 3 PDF; 172 slides/pages) copied to data/lecturedecks/CSC510 with originals unchanged and SHA-256 recorded. Permissions: papers allowed; slides allowed; cloud_processing allowed (MinerU only); scheme not allowed (no official scheme; answers must be notes-grounded model_unofficial/solver_verified); publication not allowed until Gate C."
+    },
+    "V1_extract": {
+      "status": "done",
+      "evidence": [
+        "data/tracking/csc510/V1_REPORT.md",
+        "data/tracking/csc510/extraction_status.json",
+        "data/tracking/csc510/parser_provenance.json",
+        "data/tracking/csc510/mineru/",
+        "data/tracking/csc510/V1_NOTES_REPORT.md",
+        "data/tracking/csc510/notes/notes_status.json",
+        "data/tracking/csc510/notes/notes_corpus.json",
+        "data/tracking/csc510/notes/notes_corpus.md",
+        "data/tracking/csc510/notes/mineru/"
+      ],
+      "llm_cost_usd": 0.0,
+      "blockers": [],
+      "human_approval": {
+        "required": false,
+        "approved": false,
+        "by": "",
+        "on": "",
+        "note": ""
+      },
+      "notes": "V1 MinerU extraction complete: 21/21 papers (138 pages, 0 failed) and 8/8 lecture notes (172 slides/pages, 0 failed; 172 grounding chunks). All 8 notes (5 PPTX, 3 PDF) uploaded directly to MinerU vlm; full ZIPs/dossiers and searchable notes corpus stored under data/tracking/csc510/notes/."
+    },
+    "V2_bank": {
+      "status": "done",
+      "evidence": [
+        "data/tracking/csc510/V2_REPORT.md",
+        "data/tracking/csc510/bank/index.json",
+        "data/tracking/csc510/bank/questions/",
+        "data/tracking/csc510/bank/assets/",
+        "data/tracking/csc510/bank/review/index.html",
+        "data/tracking/csc510/bank/review/index_by_paper.html",
+        "data/tracking/csc510/bank/review/marks.csv",
+        "data/tracking/csc510/bank/gate1_report.md",
+        "data/tracking/csc510/bank/gate1_report.json",
+        "data/tracking/csc510/bank/unsure.json",
+        "data/tracking/csc510/bank/duplicates.json",
+        "data/tracking/csc510/bank/corrections.json",
+        "data/tracking/csc510/bank/approvals.json",
+        "src/subjects/csc510/mark_audit.json",
+        "src/subjects/csc510/bank_build.py",
+        "data/tracking/csc510/page_checks/",
+        "data/tracking/csc510/notes/notes_corpus.json",
+        "data/tracking/csc510/bank/review/review_decisions.json",
+        "data/tracking/csc510/bank/review/owner_decisions_round1.json",
+        "src/subjects/csc510/owner_decisions.json",
+        "data/tracking/csc510/bank/review/review_apply_report.json",
+        "data/tracking/csc510/bank/review/review_apply_report.md",
+        "data/tracking/csc510/bank/review/ROUND2.md",
+        "data/tracking/csc510/bank/review/all.html",
+        "data/tracking/csc510/bank/review/owner_recreations/",
+        "data/tracking/csc510/bank/review/review_decisions_round2.json",
+        "data/tracking/csc510/bank/review/review_apply_report_round2.json",
+        "data/tracking/csc510/bank/review/review_apply_report_round2.md",
+        "data/tracking/csc510/bank/review/round2.html",
+        "src/subjects/csc510/review_apply.py"
+      ],
+      "llm_cost_usd": 0.0,
+      "blockers": [],
+      "human_approval": {
+        "required": false,
+        "approved": false,
+        "by": "",
+        "on": "",
+        "note": ""
+      },
+      "notes": "V2 bank built 2026-12-25 from 21 MinerU V1 dossiers: 267 questions (120 PART A objective + 147 structured), 2100 marks (100 per paper), 12 active assets, 4 rejected watermark assets, 0 exact duplicate clusters, 20 near-duplicate pairs. Gate A round 1 applied 2026-12-26 (255 approved, 12 needs_fix; owner accepted joint attribution on CSC510-2014-JUN-Q2 and approved the notes fallback). Gate A round 2 applied 2026-12-26: 11/11 remaining questions approved; all 267/267 questions approved; 12/12 active assets approved (8 rendered recreations + 4 native table/original crops); Gate A approved by owner on 2026-12-26."
+    },
+    "V3_format": {
       "status": "pending",
       "evidence": [],
       "llm_cost_usd": 0.0,
       "blockers": [],
       "human_approval": {
-        "required": true,
+        "required": false,
         "approved": false,
         "by": "",
         "on": "",
@@ -20,13 +136,13 @@
       },
       "notes": ""
     },
-    "1_preprocess": {
+    "V4_answers": {
       "status": "pending",
       "evidence": [],
       "llm_cost_usd": 0.0,
       "blockers": [],
       "human_approval": {
-        "required": true,
+        "required": false,
         "approved": false,
         "by": "",
         "on": "",
@@ -34,13 +150,13 @@
       },
       "notes": ""
     },
-    "2_scheme_slides": {
+    "V5_seeds_1_3": {
       "status": "pending",
       "evidence": [],
       "llm_cost_usd": 0.0,
       "blockers": [],
       "human_approval": {
-        "required": true,
+        "required": false,
         "approved": false,
         "by": "",
         "on": "",
@@ -48,13 +164,13 @@
       },
       "notes": ""
     },
-    "3_template": {
+    "V6_library": {
       "status": "pending",
       "evidence": [],
       "llm_cost_usd": 0.0,
       "blockers": [],
       "human_approval": {
-        "required": true,
+        "required": false,
         "approved": false,
         "by": "",
         "on": "",
@@ -62,13 +178,13 @@
       },
       "notes": ""
     },
-    "4_taxonomy_question_log": {
+    "V7_publish": {
       "status": "pending",
       "evidence": [],
       "llm_cost_usd": 0.0,
       "blockers": [],
       "human_approval": {
-        "required": true,
+        "required": false,
         "approved": false,
         "by": "",
         "on": "",
@@ -76,83 +192,13 @@
       },
       "notes": ""
     },
-    "5_fingerprint_planner": {
+    "V8_close_out": {
       "status": "pending",
       "evidence": [],
       "llm_cost_usd": 0.0,
       "blockers": [],
       "human_approval": {
-        "required": true,
-        "approved": false,
-        "by": "",
-        "on": "",
-        "note": ""
-      },
-      "notes": ""
-    },
-    "6_generators": {
-      "status": "pending",
-      "evidence": [],
-      "llm_cost_usd": 0.0,
-      "blockers": [],
-      "human_approval": {
-        "required": true,
-        "approved": false,
-        "by": "",
-        "on": "",
-        "note": ""
-      },
-      "notes": ""
-    },
-    "7_builders_qa": {
-      "status": "pending",
-      "evidence": [],
-      "llm_cost_usd": 0.0,
-      "blockers": [],
-      "human_approval": {
-        "required": true,
-        "approved": false,
-        "by": "",
-        "on": "",
-        "note": ""
-      },
-      "notes": ""
-    },
-    "8_library_prebuild": {
-      "status": "pending",
-      "evidence": [],
-      "llm_cost_usd": 0.0,
-      "blockers": [],
-      "human_approval": {
-        "required": true,
-        "approved": false,
-        "by": "",
-        "on": "",
-        "note": ""
-      },
-      "notes": ""
-    },
-    "9_publish": {
-      "status": "pending",
-      "evidence": [],
-      "llm_cost_usd": 0.0,
-      "blockers": [],
-      "human_approval": {
-        "required": true,
-        "approved": false,
-        "by": "",
-        "on": "",
-        "note": ""
-      },
-      "notes": ""
-    },
-    "10_close_out": {
-      "status": "pending",
-      "evidence": [],
-      "llm_cost_usd": 0.0,
-      "blockers": [],
-      "human_approval": {
-        "required": true,
+        "required": false,
         "approved": false,
         "by": "",
         "on": "",
@@ -161,53 +207,387 @@
       "notes": ""
     }
   },
+  "gates": {
+    "A": {
+      "status": "approved",
+      "by": "owner",
+      "on": "2026-12-26",
+      "evidence": [
+        "data/tracking/csc510/bank/review/review_decisions.json",
+        "data/tracking/csc510/bank/review/owner_decisions_round1.json",
+        "data/tracking/csc510/bank/review/review_apply_report.json",
+        "data/tracking/csc510/bank/review/review_apply_report.md",
+        "data/tracking/csc510/bank/review/ROUND2.md",
+        "data/tracking/csc510/bank/review/review_decisions_round2.json",
+        "data/tracking/csc510/bank/review/review_apply_report_round2.json",
+        "data/tracking/csc510/bank/review/review_apply_report_round2.md",
+        "data/tracking/csc510/bank/review/round2.html",
+        "data/tracking/csc510/bank/review/index.html",
+        "data/tracking/csc510/bank/review/all.html",
+        "data/tracking/csc510/bank/review/owner_recreations/",
+        "src/subjects/csc510/mark_audit.json",
+        "src/subjects/csc510/owner_decisions.json",
+        "data/tracking/csc510/bank/gate1_report.md",
+        "data/tracking/csc510/bank/gate1_report.json",
+        "data/tracking/csc510/bank/approvals.json"
+      ],
+      "note": "Gate A approved by owner on 2026-12-26 after round 2 review: 11/11 remaining questions approved; all 267 questions approved; 12 active assets approved (8 rendered recreations + 4 native table/original crops)."
+    },
+    "B": {
+      "status": "pending",
+      "by": "",
+      "on": "",
+      "evidence": []
+    },
+    "C": {
+      "status": "pending",
+      "by": "",
+      "on": "",
+      "evidence": []
+    }
+  },
+  "bank": {
+    "questions": 267,
+    "approved": 267,
+    "needs_fix": 0,
+    "rejected": 0,
+    "assets": 12,
+    "duplicate_clusters": 0
+  },
+  "answers": {
+    "official": 0,
+    "solver_verified": 0,
+    "model_unofficial": 0,
+    "human_checked": 0
+  },
   "unsure": [
     {
-      "stage": "0_intake",
-      "item": "Confirm CSC510 title, subject type (C) and curriculum order with the subject owner.",
-      "blocking": true,
-      "opened": "2026-11-04"
+      "stage": "V2_bank",
+      "item": "No official CSC510 marking scheme was supplied; answers must remain model_unofficial or solver_verified and notes-grounded under the approved fallback for uncovered topics.",
+      "blocking": false
+    }
+  ],
+  "parser_provenance": [
+    {
+      "paper_id": "CSC510-2014-DEC",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 6,
+      "task_id": "5543c01e-097c-4c16-9e31-b0ff7b7514fd",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc510\\mineru\\CSC510-2014-DEC\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc510\\mineru\\CSC510-2014-DEC\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
     },
     {
-      "stage": "0_intake",
-      "item": "Record papers permission for CSC510.",
-      "blocking": true,
-      "opened": "2026-11-04"
+      "paper_id": "CSC510-2014-JUN",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 5,
+      "task_id": "8a9a9dda-edb0-4d27-b039-d2192f1599db",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc510\\mineru\\CSC510-2014-JUN\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc510\\mineru\\CSC510-2014-JUN\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
     },
     {
-      "stage": "0_intake",
-      "item": "Record scheme permission for CSC510.",
-      "blocking": true,
-      "opened": "2026-11-04"
+      "paper_id": "CSC510-2015-DEC",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 5,
+      "task_id": "a90c38aa-75ef-48ca-be78-2df47f805633",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc510\\mineru\\CSC510-2015-DEC\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc510\\mineru\\CSC510-2015-DEC\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
     },
     {
-      "stage": "0_intake",
-      "item": "Record lecture-slides permission for CSC510.",
-      "blocking": true,
-      "opened": "2026-11-04"
+      "paper_id": "CSC510-2015-JUN",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 5,
+      "task_id": "d4f1f58a-e822-4451-a4b9-88c986f33aa4",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc510\\mineru\\CSC510-2015-JUN\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc510\\mineru\\CSC510-2015-JUN\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
     },
     {
-      "stage": "9_publish",
-      "item": "Record publication permission for CSC510 before any upload or deploy.",
-      "blocking": true,
-      "opened": "2026-11-04"
+      "paper_id": "CSC510-2016-DEC",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 5,
+      "task_id": "5280444b-98dc-4975-97a6-e064c0e99adc",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc510\\mineru\\CSC510-2016-DEC\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc510\\mineru\\CSC510-2016-DEC\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
+    },
+    {
+      "paper_id": "CSC510-2016-JUN",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 6,
+      "task_id": "c892b6b5-8c0c-42ad-b7a7-57559503d9cb",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc510\\mineru\\CSC510-2016-JUN\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc510\\mineru\\CSC510-2016-JUN\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
+    },
+    {
+      "paper_id": "CSC510-2017-JUL",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 6,
+      "task_id": "30268aaf-dfcb-4712-a9d4-2f6d3b35e983",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc510\\mineru\\CSC510-2017-JUL\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc510\\mineru\\CSC510-2017-JUL\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
+    },
+    {
+      "paper_id": "CSC510-2018-DEC",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 6,
+      "task_id": "4f7447af-1e4e-4f06-9289-b0157e5de026",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc510\\mineru\\CSC510-2018-DEC\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc510\\mineru\\CSC510-2018-DEC\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
+    },
+    {
+      "paper_id": "CSC510-2018-JAN",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 5,
+      "task_id": "1dab328c-549a-4690-bffc-84ec19d3089b",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc510\\mineru\\CSC510-2018-JAN\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc510\\mineru\\CSC510-2018-JAN\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
+    },
+    {
+      "paper_id": "CSC510-2018-JUN",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 6,
+      "task_id": "e0830369-f8bc-4ff3-9f10-f89c19333b97",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc510\\mineru\\CSC510-2018-JUN\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc510\\mineru\\CSC510-2018-JUN\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
+    },
+    {
+      "paper_id": "CSC510-2019-DEC",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 6,
+      "task_id": "adf134eb-07e2-4d25-8d94-71ab89d4503c",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc510\\mineru\\CSC510-2019-DEC\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc510\\mineru\\CSC510-2019-DEC\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
+    },
+    {
+      "paper_id": "CSC510-2019-JUN",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 6,
+      "task_id": "a5cb9430-260e-468d-aea5-ff759ee60c11",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc510\\mineru\\CSC510-2019-JUN\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc510\\mineru\\CSC510-2019-JUN\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
+    },
+    {
+      "paper_id": "CSC510-2022-FEB",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 7,
+      "task_id": "2575b9d9-89d8-4583-a3ec-061170ab6c68",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc510\\mineru\\CSC510-2022-FEB\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc510\\mineru\\CSC510-2022-FEB\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
+    },
+    {
+      "paper_id": "CSC510-2023-FEB",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 8,
+      "task_id": "ff8c6348-5f9d-43ff-a9e1-e3e9aed6e929",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc510\\mineru\\CSC510-2023-FEB\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc510\\mineru\\CSC510-2023-FEB\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
+    },
+    {
+      "paper_id": "CSC510-2023-JUL",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 8,
+      "task_id": "11aa10c8-9524-427f-8f3a-990b13774bff",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc510\\mineru\\CSC510-2023-JUL\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc510\\mineru\\CSC510-2023-JUL\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
+    },
+    {
+      "paper_id": "CSC510-2024-JAN",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 8,
+      "task_id": "8a6e78bd-8980-4bd1-9449-e5e42f143e2f",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc510\\mineru\\CSC510-2024-JAN\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc510\\mineru\\CSC510-2024-JAN\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
+    },
+    {
+      "paper_id": "CSC510-2024-JUL",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 8,
+      "task_id": "ba8dc496-71a6-4b0a-887a-d49324922010",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc510\\mineru\\CSC510-2024-JUL\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc510\\mineru\\CSC510-2024-JUL\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
+    },
+    {
+      "paper_id": "CSC510-2025-FEB",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 8,
+      "task_id": "c40ec1a8-c087-44e3-a3ca-6971155151bd",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc510\\mineru\\CSC510-2025-FEB\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc510\\mineru\\CSC510-2025-FEB\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
+    },
+    {
+      "paper_id": "CSC510-2025-JUL",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 8,
+      "task_id": "40c0e0cf-fbdf-4eb6-97f6-9528b98561ba",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc510\\mineru\\CSC510-2025-JUL\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc510\\mineru\\CSC510-2025-JUL\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
+    },
+    {
+      "paper_id": "CSC510-2026-FEB",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 8,
+      "task_id": "a763ad8b-3c65-40cd-99e7-6dc6a4175ff6",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc510\\mineru\\CSC510-2026-FEB\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc510\\mineru\\CSC510-2026-FEB\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
+    },
+    {
+      "paper_id": "CSC510-2026-JUL",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 8,
+      "task_id": "966c39eb-af0a-4ec4-8dc5-82b8a161a67b",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc510\\mineru\\CSC510-2026-JUL\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc510\\mineru\\CSC510-2026-JUL\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
     }
   ],
   "llm_cost": {
     "currency": "USD",
     "total_usd": 0.0,
     "by_stage": {
-      "0_intake": 0.0,
-      "1_preprocess": 0.0,
-      "2_scheme_slides": 0.0,
-      "3_template": 0.0,
-      "4_taxonomy_question_log": 0.0,
-      "5_fingerprint_planner": 0.0,
-      "6_generators": 0.0,
-      "7_builders_qa": 0.0,
-      "8_library_prebuild": 0.0,
-      "9_publish": 0.0,
-      "10_close_out": 0.0
+      "pre_v0": 0.0,
+      "V0_intake": 0.0,
+      "V1_extract": 0.0,
+      "V2_bank": 0.0,
+      "V3_format": 0.0,
+      "V4_answers": 0.0,
+      "V5_seeds_1_3": 0.0,
+      "V6_library": 0.0,
+      "V7_publish": 0.0,
+      "V8_close_out": 0.0
     }
-  }
+  },
+  "stop_reason": "Gate A approved; V3 format next.",
+  "notes_parser_provenance": [
+    {
+      "note_id": "CSC510-NOTE-01",
+      "title": "Lecture 1: Propositional logic",
+      "kind": "pptx",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 17,
+      "task_id": "183601b1-f15c-4e6f-86ff-0a4e1a127cb9",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc510\\notes\\mineru\\CSC510-NOTE-01\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc510\\notes\\mineru\\CSC510-NOTE-01\\vlm_c51270358e\\review\\notes_note.json"
+    },
+    {
+      "note_id": "CSC510-NOTE-02",
+      "title": "Lecture 2: Propositional logic",
+      "kind": "pptx",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 20,
+      "task_id": "fd31e0f1-a947-4b10-8617-9edf1dccd0fb",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc510\\notes\\mineru\\CSC510-NOTE-02\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc510\\notes\\mineru\\CSC510-NOTE-02\\vlm_c51270358e\\review\\notes_note.json"
+    },
+    {
+      "note_id": "CSC510-NOTE-03",
+      "title": "Lecture 3: Logical equivalences and equality",
+      "kind": "pptx",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 19,
+      "task_id": "673b6191-42b7-4d48-9172-259f41ddeed1",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc510\\notes\\mineru\\CSC510-NOTE-03\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc510\\notes\\mineru\\CSC510-NOTE-03\\vlm_c51270358e\\review\\notes_note.json"
+    },
+    {
+      "note_id": "CSC510-NOTE-04",
+      "title": "Lecture 4: Predicate logic",
+      "kind": "pptx",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 28,
+      "task_id": "4a658b44-bf7f-4465-817c-4e4b0c72ab0d",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc510\\notes\\mineru\\CSC510-NOTE-04\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc510\\notes\\mineru\\CSC510-NOTE-04\\vlm_c51270358e\\review\\notes_note.json"
+    },
+    {
+      "note_id": "CSC510-NOTE-05",
+      "title": "Lecture 5: Rules of inference and formal proofs",
+      "kind": "pptx",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 17,
+      "task_id": "838fe148-5f4c-4190-8d7b-bf2c4fb67129",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc510\\notes\\mineru\\CSC510-NOTE-05\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc510\\notes\\mineru\\CSC510-NOTE-05\\vlm_c51270358e\\review\\notes_note.json"
+    },
+    {
+      "note_id": "CSC510-NOTE-06",
+      "title": "Sets and set operations",
+      "kind": "pdf",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 27,
+      "task_id": "0d68f01c-07fa-4300-99f3-45064dd4ad5e",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc510\\notes\\mineru\\CSC510-NOTE-06\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc510\\notes\\mineru\\CSC510-NOTE-06\\vlm_c51270358e\\review\\notes_note.json"
+    },
+    {
+      "note_id": "CSC510-NOTE-07",
+      "title": "Relations",
+      "kind": "pdf",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 19,
+      "task_id": "3e3b8a39-e6e7-432d-8a2c-1535a12e3343",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc510\\notes\\mineru\\CSC510-NOTE-07\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc510\\notes\\mineru\\CSC510-NOTE-07\\vlm_c51270358e\\review\\notes_note.json"
+    },
+    {
+      "note_id": "CSC510-NOTE-08",
+      "title": "Functions",
+      "kind": "pdf",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 25,
+      "task_id": "7ea6a410-c01b-4107-8632-e2a9d4fd06de",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc510\\notes\\mineru\\CSC510-NOTE-08\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc510\\notes\\mineru\\CSC510-NOTE-08\\vlm_c51270358e\\review\\notes_note.json"
+    }
+  ],
+  "notes_fallback": {
+    "approved": true,
+    "approved_by": "owner",
+    "approved_on": "2026-12-26",
+    "basis": "No additional CSC510 lecture notes are available; owner approved the suggested note fallback for topics absent from the 8 supplied note files.",
+    "applies_to_topics": [
+      "grammars_automata",
+      "program_correctness"
+    ],
+    "rule": "Answers for topics not covered by the 8 supplied lecture notes (grammars/automata and Hoare-triple program correctness) may be produced as model_unofficial using standard Discrete Structures reasoning with an explicit notes-fallback disclosure; they must not claim direct grounding in the supplied lecture notes. Solver-verified answers remain allowed when independently verified.",
+    "source": "Owner instruction 2026-12-26"
+  },
+  "owner_resolutions": [
+    {
+      "recorded_on": "2026-12-26",
+      "question_id": "CSC510-2014-JUN-Q2",
+      "decision": "accept joint attribution",
+      "detail": "Parts c) and d) share one printed (6 marks) after d); the bank attributes the joint 6 marks to d) and leaves c) at 0. Owner accepted the joint attribution; no split is invented."
+    },
+    {
+      "recorded_on": "2026-12-26",
+      "decision": "approve notes fallback",
+      "detail": "Answers for topics not covered by the 8 supplied lecture notes (grammars/automata and Hoare-triple program correctness) may be produced as model_unofficial using standard Discrete Structures reasoning with an explicit notes-fallback disclosure; they must not claim direct grounding in the supplied lecture notes. Solver-verified answers remain allowed when independently verified."
+    }
+  ]
 }

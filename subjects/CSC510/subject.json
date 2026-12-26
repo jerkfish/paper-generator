@@ -2,11 +2,125 @@
   "code": "CSC510",
   "title": "Discrete Structures",
   "status": "coming_soon",
+  "type": "D",
   "order": 16,
+  "has_practice_mode": false,
+  "has_placeholders": false,
   "header_text": "CSC510 DISCRETE STRUCTURES",
   "template_path": "",
   "fingerprint": {},
   "deck_map": {},
   "topic_deck_allowlist": {},
-  "enabled_computed_generators": []
+  "enabled_computed_generators": [],
+  "capabilities": {
+    "subject_type": "D",
+    "generation": "recycle",
+    "prebuild": "recycle_assembler",
+    "public_documents": "copy_cached",
+    "needs_llm": false,
+    "uses_slides": true,
+    "uses_past_papers": true,
+    "deterministic": true,
+    "practice_mode": false,
+    "placeholders": false,
+    "public_scheme_requires_quote_marker": false,
+    "planner_style": "modern",
+    "notes_grounded_answers": true
+  },
+  "permissions": {
+    "papers": {
+      "allowed": true,
+      "basis": "Owner instructed new subject CSC510 on 2026-12-25; Pre-V0 PERMATA paper acquisition authorised.",
+      "confirmed_by": "owner",
+      "confirmed_on": "2026-12-25",
+      "notes": "Working copies only under data/papers/CSC510; supplied originals remain read-only."
+    },
+    "scheme": {
+      "allowed": false,
+      "basis": "No CSC510 marking scheme supplied.",
+      "confirmed_by": "",
+      "confirmed_on": "",
+      "notes": "Answers must remain model_unofficial or solver_verified and grounded in the supplied lecture notes."
+    },
+    "slides": {
+      "allowed": true,
+      "basis": "Owner supplied 8 CSC510 lecture note files (5 PPTX, 3 PDF; 172 slides/pages) on 2026-12-25; answers must be based on these notes.",
+      "confirmed_by": "owner",
+      "confirmed_on": "2026-12-25",
+      "notes": "Working copies under data/lecturedecks/CSC510; originals read-only; parsed via MinerU for answer grounding."
+    },
+    "cloud_processing": {
+      "allowed": true,
+      "basis": "Owner policy 2026-11-22 (cloud processing allowed by default) and owner instruction 2026-12-25 to parse the lecture notes with MinerU.",
+      "confirmed_by": "owner",
+      "confirmed_on": "2026-12-25",
+      "notes": "MinerU only; working copies under data/papers/CSC510 and data/lecturedecks/CSC510; credentials stay in the environment."
+    },
+    "publication": {
+      "allowed": false,
+      "basis": "Gate C required before publication.",
+      "confirmed_by": "",
+      "confirmed_on": "",
+      "notes": "Do not publish, upload to R2 or deploy the Worker without an explicit Gate C approval."
+    }
+  },
+  "plugins": {
+    "generator_labels": "src.subjects.csc510.plugin:generator_labels",
+    "topic_labels": "src.subjects.csc510.plugin:topic_labels"
+  },
+  "strategy": "recycle",
+  "variants": {
+    "enabled": false
+  },
+  "library": {
+    "size_policy": "min(20, feasible)"
+  },
+  "answers": {
+    "sources": [
+      "model_unofficial",
+      "solver_verified"
+    ],
+    "notes_grounding": "required",
+    "notes_manifest": "data/tracking/csc510/notes_manifest.json",
+    "fallback": {
+      "approved": true,
+      "approved_by": "owner",
+      "approved_on": "2026-12-26",
+      "basis": "No additional CSC510 lecture notes are available; owner approved the suggested note fallback for topics absent from the 8 supplied note files.",
+      "applies_to_topics": [
+        "grammars_automata",
+        "program_correctness"
+      ],
+      "rule": "Answers for topics not covered by the 8 supplied lecture notes (grammars/automata and Hoare-triple program correctness) may be produced as model_unofficial using standard Discrete Structures reasoning with an explicit notes-fallback disclosure; they must not claim direct grounding in the supplied lecture notes. Solver-verified answers remain allowed when independently verified.",
+      "source": "Owner instruction 2026-12-26"
+    }
+  },
+  "notes": {
+    "source": "owner-supplied lecture notes",
+    "working_dir": "data/lecturedecks/CSC510",
+    "manifest": "data/tracking/csc510/notes_manifest.json",
+    "parser": "mineru",
+    "model": "vlm",
+    "originals_read_only": true,
+    "fallback_approved": true,
+    "fallback_approved_on": "2026-12-26",
+    "fallback": {
+      "approved": true,
+      "approved_by": "owner",
+      "approved_on": "2026-12-26",
+      "basis": "No additional CSC510 lecture notes are available; owner approved the suggested note fallback for topics absent from the 8 supplied note files.",
+      "applies_to_topics": [
+        "grammars_automata",
+        "program_correctness"
+      ],
+      "rule": "Answers for topics not covered by the 8 supplied lecture notes (grammars/automata and Hoare-triple program correctness) may be produced as model_unofficial using standard Discrete Structures reasoning with an explicit notes-fallback disclosure; they must not claim direct grounding in the supplied lecture notes. Solver-verified answers remain allowed when independently verified.",
+      "source": "Owner instruction 2026-12-26"
+    }
+  },
+  "extraction": {
+    "method": "mineru",
+    "model": "vlm",
+    "keep_full_zip": true,
+    "fallback": "page_crop"
+  }
 }
