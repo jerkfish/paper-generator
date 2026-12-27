@@ -1,0 +1,56 @@
+{
+  "code": "ITT400",
+  "title": "Introduction to Data Communication and Networking",
+  "status": "available",
+  "status_note": "",
+  "type": "D",
+  "header_text": "ITT400 INTRODUCTION TO DATA COMMUNICATION AND NETWORKING",
+  "enabled_computed_generators": [],
+  "has_practice_mode": false,
+  "has_placeholders": false,
+  "order": 12,
+  "has_past_papers": true,
+  "highlight_no_past_papers": false,
+  "capabilities": {
+    "subject_type": "D",
+    "generation": "recycle",
+    "prebuild": "recycle_assembler",
+    "public_documents": "copy_cached",
+    "needs_llm": false,
+    "uses_slides": false,
+    "uses_past_papers": true,
+    "deterministic": true,
+    "practice_mode": false,
+    "placeholders": false,
+    "public_scheme_requires_quote_marker": false
+  },
+  "strategy": "recycle",
+  "variants": {
+    "enabled": false
+  },
+  "library": {
+    "size_policy": "min(20, feasible)"
+  },
+  "answers": {
+    "sources": [
+      "model_unofficial",
+      "solver_verified"
+    ],
+    "basis": "No official ITT400 scheme supplied."
+  },
+  "documents": {
+    "versions": [
+      2
+    ],
+    "public_versions": [
+      "2"
+    ]
+  },
+  "paper_count": 16,
+  "library_manifest": "/library/ITT400/manifest.json",
+  "routes": {
+    "home": "/itt400",
+    "library": "/itt400/library",
+    "generate": "/itt400/generate"
+  }
+}

@@ -7,12 +7,22 @@ papers. Local study aid. No accounts, no uploads.</p>
 lecturer-marked. This is not an official exam paper.</p>
 
 <h2>Subjects</h2>
-<table>
-  <tr><th>Code</th><th>Subject</th><th>Status</th><th>Papers</th><th></th></tr>
+<div class="subject-filter">
+  <label for="elective-select">Elective subject that can be taken:</label>
+  <select id="elective-select">
+    <option value="">All subjects</option>
+    {% for subject in subjects if subject.elective %}
+    <option value="{{ subject.code }}">{{ subject.code }} &mdash; {{ subject.title }} ({{ subject.status.replace('_', ' ') }})</option>
+    {% endfor %}
+  </select>
+</div>
+<table id="subjects-table">
+  <tr><th>Code</th><th>Subject</th><th>Category</th><th>Status</th><th>Papers</th><th></th></tr>
   {% for subject in subjects %}
-  <tr class="{{ 'no-past-papers-row' if subject.highlight_no_past_papers or subject.status == 'not_available' else '' }}">
+  <tr data-code="{{ subject.code }}" data-elective="{{ 'true' if subject.elective else 'false' }}" class="{{ 'no-past-papers-row' if subject.highlight_no_past_papers or subject.status == 'not_available' else '' }}">
     <td>{{ subject.code }}</td>
     <td>{{ subject.title }}</td>
+    <td>{% if subject.elective %}<span class="elective-label">Elective</span>{% endif %}</td>
     <td class="{{ 'ok' if subject.available else 'muted' }}">
       {{ subject.status.replace('_', ' ') }}
       {% if subject.status_note %}<div class="small">{{ subject.status_note }}</div>{% endif %}
@@ -36,6 +46,22 @@ lecturer-marked. This is not an official exam paper.</p>
   </tr>
   {% endfor %}
 </table>
+<script>
+(function () {
+  var picker = document.getElementById("elective-select");
+  var table = document.getElementById("subjects-table");
+  if (!picker || !table) return;
+  var rows = table.querySelectorAll("tr[data-code]");
+  function applyFilter() {
+    var code = picker.value;
+    for (var i = 0; i < rows.length; i++) {
+      var row = rows[i];
+      row.style.display = !code || row.getAttribute("data-code") === code ? "" : "none";
+    }
+  }
+  picker.addEventListener("change", applyFilter);
+})();
+</script>
 
 <h2>Purpose</h2>
 <table>

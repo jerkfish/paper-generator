@@ -48,6 +48,7 @@ class Subject:
     title: str
     status: str
     status_note: str = ""
+    elective: bool = False
     header_text: str = ""
     template_path: str = ""
     fingerprint: dict = field(default_factory=dict)
@@ -120,7 +121,7 @@ class Subject:
             for key in PUBLIC_CAPABILITY_KEYS
             if key in self.capabilities
         }
-        return {
+        data = {
             "code": self.code,
             "title": self.title,
             "status": self.status,
@@ -143,6 +144,9 @@ class Subject:
                 "public_versions": sorted(self.public_document_versions),
             },
         }
+        if self.elective:
+            data["elective"] = True
+        return data
 
 
 def subjects_dir(root: Path | None = None) -> Path:
@@ -265,6 +269,7 @@ def _load_one(path: Path) -> Subject:
         title=title,
         status=status,
         status_note=str(data.get("status_note", "")),
+        elective=bool(data.get("elective", False)),
         header_text=str(data.get("header_text", "")),
         template_path=str(data.get("template_path", "")),
         fingerprint=dict(data.get("fingerprint") or {}),

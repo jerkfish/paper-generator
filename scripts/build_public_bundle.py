@@ -506,6 +506,7 @@ def _write_manifests(out: Path, subject_items: dict[str, list[dict]],
         "generated": generated,
         "subjects": [
             {"code": s.code, "title": s.title, "status": s.status,
+             **({"elective": True} if s.elective else {}),
              "papers": counts.get(s.code, 0),
              "manifest": (f"/library/{s.code}/manifest.json"
                           if counts.get(s.code, 0) else None)}
@@ -527,6 +528,7 @@ def _write_manifests(out: Path, subject_items: dict[str, list[dict]],
                 "route": s.route,
                 "available": s.available,
                 "type": s.subject_type,
+                **({"elective": True} if s.elective else {}),
                 "papers": counts.get(s.code, 0),
                 "library_manifest": (
                     f"/library/{s.code}/manifest.json"

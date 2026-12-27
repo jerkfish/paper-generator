@@ -351,4 +351,4 @@ def test_mat421_gate_c_publish_and_close_out():
         (ROOT / "outputs" / "r2_quota_ledger.json").read_text(
             encoding="utf-8"))
     assert ledger["objects"] == 1267
-    assert ledger["bytes"] == 373902040
+    assert ledger["bytes"] == 373911138

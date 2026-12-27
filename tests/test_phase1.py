@@ -484,3 +484,62 @@ def test_only_flagged_subjects_get_no_past_papers_highlight():
     assert get_subject("HBU111").highlight_no_past_papers is True
     assert get_subject("ICT450").highlight_no_past_papers is False
     assert get_subject("CSC429").highlight_no_past_papers is False
+
+
+FLAGGED_NOT_AVAILABLE = (
+    "HBU131", "LCC401", "TMC401", "TMC451", "TMC501", "CSC575",
+    "CSC577", "LCC500", "CSP600", "CSP650", "ENT600", "STA404",
+    "CSC562", "CSC683", "EET699", "ICT652", "CST688",
+)
+ELECTIVE_CODES = (
+    "HBU111", "HBU121", "HBU131", "TMC401", "TMC451", "TMC501",
+    "CSC575", "STA404", "CSC562", "CSC683",
+)
+
+
+def test_flagged_subjects_are_not_available():
+    subjects = load_subjects()
+    for code in FLAGGED_NOT_AVAILABLE:
+        subject = subjects[code]
+        assert subject.status == "not_available", code
+        assert subject.available is False, code
+        assert subject.status_note, code
+    for code in subjects:
+        assert subjects[code].status in {"available", "coming_soon",
+                                         "not_available"}
+
+
+def test_elective_metadata_is_exposed_only_for_electives():
+    subjects = load_subjects()
+    assert {code for code, subject in subjects.items()
+            if subject.elective} == set(ELECTIVE_CODES)
+    for code in ELECTIVE_CODES:
+        assert subjects[code].elective is True
+        assert subjects[code].public_dict().get("elective") is True
+    assert subjects["CSC402"].elective is False
+    assert "elective" not in subjects["CSC402"].public_dict()
+
+
+def test_homepage_has_category_column_and_elective_dropdown(monkeypatch,
+                                                           tmp_path):
+    from fastapi.testclient import TestClient
+    monkeypatch.setattr(jobs.config, "WEB_CACHE_DIR", tmp_path / "cache")
+    monkeypatch.setattr(jobs.config, "OUTPUTS_DIR", tmp_path)
+    html = TestClient(main.app).get("/").text
+    assert "<th>Category</th>" in html
+    assert 'id="subjects-table"' in html
+    assert 'id="elective-select"' in html
+    assert '<option value="">All subjects</option>' in html
+    for code in ELECTIVE_CODES:
+        assert f'<option value="{code}">' in html
+        assert f'data-code="{code}" data-elective="true"' in html
+    assert html.count('class="elective-label"') == len(ELECTIVE_CODES)
+    assert 'data-code="CSC402" data-elective="false"' in html
+    assert 'data-code="CSC402" data-elective="false" class="">' in html
+    for code in FLAGGED_NOT_AVAILABLE:
+        marker = f'<tr data-code="{code}"'
+        assert marker in html
+        row = html[html.index(marker):html.index("</tr>", html.index(marker))]
+        assert "no-past-papers-row" in row
+        assert "not available" in row
+    assert 'picker.addEventListener("change", applyFilter)' in html
