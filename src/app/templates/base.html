@@ -12,23 +12,44 @@
   {% endif %}
   <link rel="stylesheet" href="{{ asset_base|default('/static') }}/style.css?v={{ asset_version|default(0) }}">
 </head>
-<body>
+<body{% if subject is defined and subject and subject.course_codes %} data-subject-courses="{{ subject.course_codes|join(' ') }}"{% endif %}>
 <div class="brand">
   <a href="/"><img class="logo" src="{{ asset_base|default('/static') }}/logo.svg?v={{ asset_version|default(0) }}" alt="PastPapr logo" width="48" height="48"></a>
   <h1>{{ site_name }}</h1>
+  {% if course_options %}
+  <span class="course-picker">
+    <select id="course-select" class="course-select" aria-label="Course code">
+      {% for code in course_options %}
+      <option value="{{ code }}"{% if loop.first %} selected{% endif %}>{{ code }}</option>
+      {% endfor %}
+    </select>
+  </span>
+  {% endif %}
 </div>
-<div class="nav">
+<nav class="nav" aria-label="Main navigation">
   <a href="/">Subjects</a>
-  {% for nav_subject in subjects %}
-    {% if nav_subject.available %}
-    <a href="/{{ nav_subject.route }}">{{ nav_subject.code }}</a>
-    <!-- {% if not static_bundle|default(false) %}
-    <a href="/{{ nav_subject.route }}/generate">Generate {{ nav_subject.code }}</a>
-    {% endif %} -->
-    {% endif %}
-  {% endfor %}
+  {% set available_nav = subjects|selectattr('available')|list %}
+  <details class="nav-dropdown">
+    <summary id="nav-available-summary">Available subjects ({{ available_nav|length }})</summary>
+    <div class="nav-dropdown-panel">
+      {% for nav_subject in available_nav %}
+      <a class="nav-subject-link" href="/{{ nav_subject.route }}" data-courses="{{ nav_subject.course_codes|join(' ') }}" title="{{ nav_subject.code }} — {{ nav_subject.title }}"><strong>{{ nav_subject.code }}</strong> <span class="nav-subject-title">{{ nav_subject.title }}</span></a>
+      {% endfor %}
+    </div>
+  </details>
   <a href="/gallery">Gallery</a>
-</div>
+  {% if subject is defined and subject %}
+  <span class="nav-sep" aria-hidden="true">|</span>
+  <span class="nav-current">{{ subject.code }}</span>
+  {% if subject.available %}
+  <a href="/{{ subject.route }}">Overview</a>
+  {% if not library_disabled|default(false) %}<a href="/{{ subject.route }}/library">Library</a>{% endif %}
+  {% if not generate_disabled|default(false) %}<a href="/{{ subject.route }}/generate">Generate</a>{% endif %}
+  {% else %}
+  <span class="small">({{ subject.status.replace('_', ' ') }})</span>
+  {% endif %}
+  {% endif %}
+</nav>
 <hr>
 
 {% if public and not (static_bundle|default(false)) %}
@@ -59,5 +80,92 @@ files only.</div>
   Git repository:
   <a href="{{ repo_url }}">{{ repo_url }}</a></p>
 </div>
+<script>
+(function () {
+  var select = document.getElementById("course-select");
+  if (!select) return;
+  var table = document.getElementById("subjects-table");
+  var navLinks = Array.prototype.slice.call(
+    document.querySelectorAll(".nav-subject-link"));
+  var summary = document.getElementById("nav-available-summary");
+  var storageKey = "pastpapr.course";
+  var options = Array.prototype.map.call(select.options, function (option) {
+    return option.value;
+  });
+
+  function normalize(value) {
+    if (!value) return null;
+    var code = String(value).trim().toUpperCase();
+    return options.indexOf(code) !== -1 ? code : null;
+  }
+  function readStored() {
+    try { return normalize(window.localStorage.getItem(storageKey)); }
+    catch (e) { return null; }
+  }
+  function writeStored(value) {
+    try { window.localStorage.setItem(storageKey, value); }
+    catch (e) { /* storage may be blocked */ }
+  }
+  function courseFromQuery() {
+    try {
+      return normalize(new URLSearchParams(window.location.search)
+        .get("course"));
+    } catch (e) { return null; }
+  }
+  function matches(element, course) {
+    var raw = element.getAttribute("data-courses") || "";
+    return (" " + raw + " ").indexOf(" " + course + " ") !== -1;
+  }
+  function filterSubjects(course) {
+    var visibleAvailable = 0;
+    navLinks.forEach(function (link) {
+      var ok = matches(link, course);
+      link.hidden = !ok;
+      if (ok) visibleAvailable += 1;
+    });
+    if (summary) {
+      summary.textContent = "Available subjects (" + visibleAvailable + ")";
+    }
+    if (table && table.tBodies.length) {
+      Array.prototype.forEach.call(table.tBodies[0].rows, function (row) {
+        row.hidden = !matches(row, course);
+      });
+    }
+  }
+  function setCourse(course, updateUrl) {
+    select.value = course;
+    writeStored(course);
+    filterSubjects(course);
+    if (updateUrl && window.history && window.history.replaceState) {
+      var url = new URL(window.location.href);
+      url.searchParams.set("course", course);
+      window.history.replaceState(
+        null, "", url.pathname + url.search + url.hash);
+    }
+  }
+
+  var pageCourses = (document.body.getAttribute("data-subject-courses") || "")
+    .split(/\s+/).filter(Boolean);
+  var stored = readStored();
+  var initial = courseFromQuery();
+  if (!initial && pageCourses.length) {
+    initial = (stored && pageCourses.indexOf(stored) !== -1)
+      ? stored : normalize(pageCourses[0]);
+  }
+  if (!initial) initial = stored || options[0];
+  if (!initial) return;
+  setCourse(initial, false);
+
+  select.addEventListener("change", function () {
+    var chosen = normalize(select.value) || options[0];
+    if (table) {
+      setCourse(chosen, true);
+    } else {
+      writeStored(chosen);
+      window.location.href = "/?course=" + encodeURIComponent(chosen);
+    }
+  });
+})();
+</script>
 </body>
 </html>

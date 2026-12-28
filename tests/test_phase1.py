@@ -46,6 +46,13 @@ def test_registry_order_follows_curriculum():
         "CSC557", "CSC566", "CSC574", "CSC585", "CSC658", "CSC669",
         "DSC651", "ISP565", "ISP610",
         "TAC401", "TFC401", "TGC401", "TIC401", "TJC401", "TKC401",
+        "CSC116", "CSC126", "MAT210", "CTU101", "ELC121", "CSC186",
+        "CSC159", "MAT183", "ACC117", "CTU152", "ELC151", "CSC248",
+        "CSC204", "ICT200", "CSC253", "STA116", "CTU211", "ELC231",
+        "ITT300", "CSC264", "ISP250", "CSC305", "ITT320", "ENT300",
+        "MGT162", "ITT270", "CSC301",
+        "TAC451", "TFC451", "TGC451", "TIC451", "TJC451", "TKC451",
+        "TAC501", "TFC501", "TGC501", "TIC501", "TJC501", "TKC501",
     ]
     assert codes[14:] == expected_stubs
     assert subjects["ITT400"].available
@@ -54,7 +61,7 @@ def test_registry_order_follows_curriculum():
     assert subjects["CSC435"].available
     assert subjects["CSC510"].available
     assert subjects["ICT450"].available
-    assert len(subjects) == 59
+    assert len(subjects) == 98
     assert subjects["CSC580"].title == "Parallel Processing"
     assert subjects["CSC645"].title == "Algorithm Analysis and Design"
     assert subjects["CSC662"].order == 38
@@ -170,9 +177,14 @@ def test_local_generate_shortcut_and_nav(monkeypatch, tmp_path):
     assert response.status_code == 307
     assert response.headers["location"] == "/csc402/generate"
     html = client.get("/").text
-    assert 'href="/csc402/generate"' in html
-    assert 'href="/csc662/generate"' in html
-    assert 'href="/mat133/generate"' in html
+    assert "Available subjects (14)" in html
+    assert 'href="/csc402"' in html
+    assert 'href="/csc662"' in html
+    assert 'href="/mat133"' in html
+    assert 'href="/csc662/generate"' not in html
+    subject_html = client.get("/csc662").text
+    assert 'href="/csc662/generate"' in subject_html
+    assert 'href="/csc662/library"' in subject_html
 
 
 def test_subject_pages_and_coming_soon(monkeypatch, tmp_path):
@@ -496,6 +508,9 @@ FLAGGED_NOT_AVAILABLE = (
     "CSC557", "CSC566", "CSC574", "CSC585", "CSC658", "CSC669",
     "DSC651", "ISP565", "ISP610",
     "TAC401", "TFC401", "TGC401", "TIC401", "TJC401", "TKC401",
+    "TAC451", "TFC451", "TGC451", "TIC451", "TJC451", "TKC451",
+    "TAC501", "TFC501", "TGC501", "TIC501", "TJC501", "TKC501",
+    "ACC117", "CSC253", "CSC305", "ITT320", "CSC301",
 )
 ELECTIVE_CODES = (
     "HBU111", "HBU121", "HBU131", "TMC401", "TMC451", "TMC501",
@@ -503,10 +518,29 @@ ELECTIVE_CODES = (
     "CSC557", "CSC566", "CSC574", "CSC585", "CSC658", "CSC669",
     "DSC651", "ISP565", "ISP610",
     "TAC401", "TFC401", "TGC401", "TIC401", "TJC401", "TKC401",
+    "TAC451", "TFC451", "TGC451", "TIC451", "TJC451", "TKC451",
+    "TAC501", "TFC501", "TGC501", "TIC501", "TJC501", "TKC501",
+    "ACC117", "CSC253", "CSC305", "ITT320", "CSC301",
 )
+CS110_ONLY_CODES = (
+    "CSC116", "CSC126", "MAT210", "CTU101", "ELC121", "CSC186",
+    "CSC159", "MAT183", "ACC117", "CTU152", "ELC151", "CSC248",
+    "CSC204", "ICT200", "CSC253", "STA116", "CTU211", "ELC231",
+    "ITT300", "CSC264", "ISP250", "CSC305", "ITT320", "ENT300",
+    "MGT162", "ITT270", "CSC301",
+)
+CS110_COMING_SOON = (
+    "CSC116", "CSC126", "MAT210", "CTU101", "ELC121", "CSC186",
+    "CSC159", "MAT183", "CTU152", "ELC151", "CSC248", "CSC204",
+    "ICT200", "STA116", "CTU211", "ELC231", "ITT300", "CSC264",
+    "ISP250", "ENT300", "MGT162", "ITT270",
+)
+SHARED_COURSE_CODES = ("MAT133", "HBU111", "HBU121", "HBU131")
 LANGUAGE_ELECTIVES = (
     "TAC401", "TFC401", "TGC401", "TIC401", "TJC401", "TKC401",
     "TMC401", "TMC451", "TMC501",
+    "TAC451", "TFC451", "TGC451", "TIC451", "TJC451", "TKC451",
+    "TAC501", "TFC501", "TGC501", "TIC501", "TJC501", "TKC501",
 )
 
 
@@ -522,6 +556,31 @@ def test_flagged_subjects_are_not_available():
                                          "not_available"}
 
 
+LANGUAGE_BY_CODE = {
+    "TAC401": "Arabic",
+    "TFC401": "French",
+    "TGC401": "German",
+    "TIC401": "Italian",
+    "TJC401": "Japanese",
+    "TKC401": "Korean",
+    "TMC401": "Mandarin",
+    "TMC451": "Mandarin",
+    "TMC501": "Mandarin",
+    "TAC451": "Arabic",
+    "TFC451": "French",
+    "TGC451": "German",
+    "TIC451": "Italian",
+    "TJC451": "Japanese",
+    "TKC451": "Korean",
+    "TAC501": "Arabic",
+    "TFC501": "French",
+    "TGC501": "German",
+    "TIC501": "Italian",
+    "TJC501": "Japanese",
+    "TKC501": "Korean",
+}
+
+
 def test_elective_metadata_is_exposed_only_for_electives():
     subjects = load_subjects()
     assert {code for code, subject in subjects.items()
@@ -531,6 +590,9 @@ def test_elective_metadata_is_exposed_only_for_electives():
         public = subjects[code].public_dict()
         assert public.get("elective") is True
         assert public.get("elective_group") == subjects[code].elective_group
+        if code in LANGUAGE_BY_CODE:
+            assert subjects[code].elective_language == LANGUAGE_BY_CODE[code]
+            assert public.get("elective_language") == LANGUAGE_BY_CODE[code]
     assert {code for code, subject in subjects.items()
             if subject.elective_group == "language"} == set(LANGUAGE_ELECTIVES)
     assert {code for code, subject in subjects.items()
@@ -538,59 +600,236 @@ def test_elective_metadata_is_exposed_only_for_electives():
                 set(ELECTIVE_CODES) - set(LANGUAGE_ELECTIVES))
     assert subjects["CSC402"].elective is False
     assert subjects["CSC402"].elective_group == ""
+    assert subjects["CSC402"].elective_language == ""
     assert "elective" not in subjects["CSC402"].public_dict()
     assert "elective_group" not in subjects["CSC402"].public_dict()
+    assert "elective_language" not in subjects["CSC402"].public_dict()
+    assert "elective_language" not in subjects["CSC562"].public_dict()
 
 
-def test_homepage_has_category_column_and_elective_dropdown(monkeypatch,
-                                                           tmp_path):
+def test_homepage_navigation_sorting_and_elective_groups(monkeypatch,
+                                                        tmp_path):
     from fastapi.testclient import TestClient
     monkeypatch.setattr(jobs.config, "WEB_CACHE_DIR", tmp_path / "cache")
     monkeypatch.setattr(jobs.config, "OUTPUTS_DIR", tmp_path)
     html = TestClient(main.app).get("/").text
-    assert "<th>Category</th>" in html
+
+    # Compact nav: only a dropdown of available subjects, no long link list.
+    assert '<nav class="nav" aria-label="Main navigation">' in html
+    assert 'class="nav-dropdown"' in html
+    assert "Available subjects (14)" in html
+    nav_start = html.index('<nav class="nav"')
+    nav = html[nav_start:html.index("</nav>", nav_start)]
+    assert nav.count('<details class="nav-dropdown">') == 1
+    panel_start = nav.index('class="nav-dropdown-panel"')
+    panel = nav[panel_start:nav.index("</details>", panel_start)]
+    for code in ("CSC402", "CSC510", "CSC662", "MAT133"):
+        assert f'href="/{code.lower()}"' in panel
+
+    # Sortable table headers and row data attributes.
     assert 'id="subjects-table"' in html
-    assert "Select an elective subject row to see related electives." in html
+    for key, label in (("code", "Code"), ("title", "Subject"),
+                       ("category", "Category"), ("status", "Status"),
+                       ("papers", "Papers")):
+        assert f'data-sort="{key}"' in html
+        assert f'>{label}<span class="sort-mark"' in html
+    assert 'data-sort="status" data-type="boolean"' in html
+    assert 'data-sort="papers" data-type="number"' in html
+    assert "function defaultDir(type)" in html
+    assert 'return (type === "number" || type === "boolean") ? -1 : 1;' in html
+    assert 'table.querySelectorAll("thead button.sort")' in html
+    assert 'th.setAttribute("aria-sort"' in html
+    assert "tbody.appendChild(row)" in html
+
+    # Language electives are consecutive at the end, grouped by language.
+    import re as _re
+    row_codes = _re.findall(r'<tr id="subject-([A-Z0-9]+)"', html)
+    expected_language_rows = []
+    for prefix in ("TAC", "TFC", "TGC", "TIC", "TJC", "TKC", "TMC"):
+        for suffix in ("401", "451", "501"):
+            expected_language_rows.append(f"{prefix}{suffix}")
+    assert row_codes[-21:] == expected_language_rows
+    assert set(expected_language_rows) == set(LANGUAGE_ELECTIVES)
+    assert len(row_codes) == 98
+    # Elective dropdowns are gone; all electives are visible rows.
     assert 'id="elective-select"' not in html
-    for code in ELECTIVE_CODES:
-        assert f'id="subject-{code}"' in html
-        assert f'data-code="{code}" data-elective="true"' in html
-        assert f'id="elective-menu-{code}"' in html
-        assert f'aria-controls="elective-menu-{code}"' in html
-    assert html.count('class="elective-label elective-toggle"') == len(
-        ELECTIVE_CODES)
-    assert html.count('class="elective-dropdown-row"') == len(ELECTIVE_CODES)
-    assert 'data-code="CSC402" data-elective="false"' in html
-    assert 'data-code="CSC402" data-elective="false" data-elective-group=""' in html
-    for code in FLAGGED_NOT_AVAILABLE:
+    assert "elective-dropdown" not in html
+    assert "elective-toggle" not in html
+    assert "elective-related-link" not in html
+    assert "Select an elective subject row" not in html
+    assert html.count('class="elective-label') == len(ELECTIVE_CODES)
+
+    def row_html(code):
         marker = f'<tr id="subject-{code}"'
         assert marker in html
-        row = html[html.index(marker):html.index("</tr>", html.index(marker))]
+        return html[html.index(marker):html.index("</tr>",
+                                                  html.index(marker))]
+
+    core = row_html("CSC402")
+    assert 'data-category="core"' in core
+    assert 'data-status="1"' in core
+    assert 'data-papers="0"' in core
+    assert 'data-elective="false"' in core
+    assert "elective-label" not in core
+    assert 'class="ok"' in core
+
+    for code in ELECTIVE_CODES:
+        row = row_html(code)
+        assert 'data-elective="true"' in row
+        assert 'class="elective-label' in row
+        if code in LANGUAGE_BY_CODE:
+            language = LANGUAGE_BY_CODE[code]
+            assert f'data-category="language {language.lower()}"' in row
+            assert f"Elective &middot; {language}" in row
+        else:
+            assert 'data-category="elective"' in row
+            assert 'class="elective-label">Elective</span>' in row
+
+    for code in FLAGGED_NOT_AVAILABLE:
+        row = row_html(code)
         assert "no-past-papers-row" in row
         assert "not available" in row
+        assert 'data-status="0"' in row
+        assert 'data-papers="0"' in row
         if code in ELECTIVE_CODES:
             assert 'data-elective="true"' in row
         else:
             assert 'data-elective="false"' in row
 
-    def menu_block(code):
-        start = html.index(f'id="elective-menu-{code}"')
-        return html[start:html.index("</tr>", start)]
+    for code in CS110_COMING_SOON:
+        row = row_html(code)
+        assert "no-past-papers-row" not in row
+        assert "coming soon" in row
+        assert 'data-status="0"' in row
+        assert 'data-papers="0"' in row
+        assert 'data-courses="CS110"' in row
+        assert 'data-elective="false"' in row
+        assert "no-past-papers-badge" not in row
+        assert "not available" not in row
 
-    language_menu = menu_block("TMC401")
-    assert "Language electives" in language_menu
-    for related in ("TAC401", "TFC401", "TGC401", "TIC401", "TJC401",
-                    "TKC401", "TMC451", "TMC501"):
-        assert f'data-related-code="{related}"' in language_menu
-    assert 'data-related-code="TMC401"' not in language_menu
-    assert "CSC562" not in language_menu
 
-    other_menu = menu_block("CSC562")
-    assert "Other electives" in other_menu
-    for related in ("CSC557", "CSC566", "CSC574", "CSC575", "CSC683",
-                    "STA404"):
-        assert f'data-related-code="{related}"' in other_menu
-    assert 'data-related-code="CSC562"' not in other_menu
-    for language in LANGUAGE_ELECTIVES:
-        assert f'data-related-code="{language}"' not in other_menu
-    assert 'document.addEventListener("keydown"' in html
+def test_subject_page_nav_is_compact(monkeypatch, tmp_path):
+    from fastapi.testclient import TestClient
+    monkeypatch.setattr(jobs.config, "WEB_CACHE_DIR", tmp_path / "cache")
+    monkeypatch.setattr(jobs.config, "OUTPUTS_DIR", tmp_path)
+    client = TestClient(main.app)
+    html = client.get("/csc662").text
+    nav_start = html.index('<nav class="nav"')
+    nav = html[nav_start:html.index("</nav>", nav_start)]
+    assert "Available subjects (14)" in nav
+    assert '<span class="nav-current">CSC662</span>' in nav
+    assert 'href="/csc662"' in nav
+    assert 'href="/csc662/library"' in nav
+    assert 'href="/csc662/generate"' in nav
+    assert "CSC662" in nav and "Overview" in nav
+    assert nav.count('class="nav-current"') == 1
+    stub_html = client.get("/csc580").text
+    assert 'class="nav-current">CSC580</span>' in stub_html
+    assert '(coming soon)' in stub_html
+
+
+def test_brand_course_dropdown_filters_subjects(monkeypatch, tmp_path):
+    from fastapi.testclient import TestClient
+    from src.subjects.registry import Subject, course_options
+
+    monkeypatch.setattr(jobs.config, "WEB_CACHE_DIR", tmp_path / "cache")
+    monkeypatch.setattr(jobs.config, "OUTPUTS_DIR", tmp_path)
+    client = TestClient(main.app)
+    html = client.get("/").text
+    brand = html[html.index('<div class="brand">'):html.index("</div>",
+                                                             html.index('<div class="brand">'))]
+    assert '<select id="course-select" class="course-select"' in brand
+    assert '<option value="CS230" selected>CS230</option>' in brand
+    assert '<option value="CS110">CS110</option>' in brand
+    assert brand.count("<option ") == 2
+    assert 'data-courses="CS230"' in html
+    assert 'class="nav-subject-link" href="/csc402" data-courses="CS230"' in html
+    assert 'id="nav-available-summary"' in html
+    assert 'window.localStorage' in html
+    assert 'function filterSubjects(course)' in html
+    assert 'window.location.href = "/?course=" + encodeURIComponent(chosen)' in html
+    assert "data-courses" in html
+    assert 'data-courses="CS110"' in html
+    assert 'data-courses="CS110 CS230"' in html
+
+    subjects = get_subject("CSC402").course_codes
+    assert subjects == ("CS230",)
+    mixed = {
+        "CSC402": Subject(code="CSC402", title="Programming I",
+                          status="available", course_codes=("CS230",)),
+        "CSC1101": Subject(code="CSC1101", title="Intro",
+                           status="available", course_codes=("CS110",)),
+        "SHARED": Subject(code="SHARED", title="Shared",
+                          status="coming_soon",
+                          course_codes=("CS110", "CS230")),
+    }
+    assert course_options(mixed, ("CS230",)) == ("CS230", "CS110")
+    assert course_options(mixed, ()) == ("CS110", "CS230")
+
+    monkeypatch.setattr(main, "load_subjects", lambda: mixed)
+    multi_html = client.get("/").text
+    assert '<option value="CS230" selected>CS230</option>' in multi_html
+    assert '<option value="CS110">CS110</option>' in multi_html
+    assert 'data-courses="CS230"' in multi_html
+    assert 'data-courses="CS110"' in multi_html
+    assert 'data-courses="CS110 CS230"' in multi_html
+
+
+def test_all_registry_subjects_have_course_codes():
+    subjects = load_subjects()
+    assert set(subjects) == {code for code, subject in subjects.items()
+                             if subject.course_codes}
+    for code, subject in subjects.items():
+        if code in SHARED_COURSE_CODES:
+            assert subject.course_codes == ("CS110", "CS230"), code
+        elif code in CS110_ONLY_CODES:
+            assert subject.course_codes == ("CS110",), code
+        else:
+            assert subject.course_codes == ("CS230",), code
+    assert {code for code, subject in subjects.items()
+            if "CS110" in subject.course_codes} == (
+        set(SHARED_COURSE_CODES) | set(CS110_ONLY_CODES))
+    assert len(SHARED_COURSE_CODES) + len(CS110_ONLY_CODES) == 31
+
+
+def test_shared_and_cs110_code_aliases():
+    assert get_subject("MAT133").course_codes == ("CS110", "CS230")
+    assert get_subject("MAT133").status == "available"
+    assert get_subject("HBU111").course_codes == ("CS110", "CS230")
+    assert get_subject("HBU111").code_aliases == ("HB01111",)
+    assert get_subject("HBU121").code_aliases == ("HB0121",)
+    assert get_subject("HBU131").code_aliases == ("HB0131",)
+    assert get_subject("CSC116").code_aliases == ("CSC118",)
+    assert get_subject("CSC116").public_dict()["code_aliases"] == ["CSC118"]
+    assert get_subject("CSC186").code_aliases == ("CSC166",)
+    assert get_subject("ENT300").code_aliases == ("ENT200",)
+    assert get_subject("CSC301").code_aliases == ()
+    assert get_subject("CSC301").elective is True
+    assert get_subject("CSC305").elective is True
+    assert get_subject("ITT320").elective is True
+    assert get_subject("ACC117").elective is True
+    assert get_subject("CSC253").elective is True
+    assert get_subject("CSC253").title == "Interactive Multimedia"
+    assert get_subject("CSC253").course_codes == ("CS110",)
+    assert "LCC111" in get_subject("ELC121").code_aliases
+    assert "LCC111" in get_subject("ELC231").code_aliases
+
+
+def test_all_cs230_languages_have_three_levels():
+    subjects = load_subjects()
+    languages = {
+        "Arabic": "TAC", "French": "TFC", "German": "TGC",
+        "Italian": "TIC", "Japanese": "TJC", "Korean": "TKC",
+        "Mandarin": "TMC",
+    }
+    for language, prefix in languages.items():
+        for suffix, level in (("401", "I"), ("451", "II"), ("501", "III")):
+            code = f"{prefix}{suffix}"
+            subject = subjects[code]
+            assert subject.title == (
+                f"Introductory {language} (Level {level})")
+            assert subject.elective is True
+            assert subject.elective_group == "language"
+            assert subject.elective_language == language
+            assert subject.course_codes == ("CS230",)
+            assert subject.status == "not_available"

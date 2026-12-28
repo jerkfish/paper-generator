@@ -20,8 +20,9 @@ from src.app.safety import (ForbiddenPathError, assert_no_secret_leaks,
                             ensure_servable)
 from src.subjects.plugins import generator_labels as subject_generator_labels
 from src.subjects.registry import (Subject, SubjectNotFound,
-                                   default_subject_code, get_subject,
-                                   load_subjects)
+                                   course_options, default_subject_code,
+                                   get_subject, load_subjects,
+                                   subjects_for_table)
 
 APP_DIR = Path(__file__).resolve().parent
 app = FastAPI(title=config.SITE_NAME)
@@ -47,10 +48,12 @@ templates = Jinja2Templates(directory=str(APP_DIR / "templates"))
 
 
 def _context(request: Request, **extra) -> dict:
+    subjects = list(load_subjects().values())
     context = {
         "request": request,
         "site_name": config.SITE_NAME,
-        "subjects": list(load_subjects().values()),
+        "course_options": course_options(subjects, config.SITE_COURSE_CODES),
+        "subjects": subjects,
         "public": config.PUBLIC_BUILD,
         "library_disabled": config.PUBLIC_BUILD,
         "generate_disabled": False,
@@ -105,7 +108,9 @@ def index(request: Request) -> HTMLResponse:
               if s.available}
     return templates.TemplateResponse(
         request=request, name="index.html",
-        context=_context(request, subjects=subjects, counts=counts))
+        context=_context(request, subjects=subjects,
+                         subject_rows=subjects_for_table(subjects),
+                         counts=counts))
 
 
 @app.get("/generate")

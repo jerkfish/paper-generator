@@ -4,146 +4,76 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>STA416 Library</title>
-  <link rel="icon" type="image/svg+xml" href="/assets/logo.svg?v=1797685947">
-  <script src="/assets/htmx.min.js?v=1797685947" defer></script>
-  <script src="/assets/library.js?v=1797685947" defer></script>
+  <link rel="icon" type="image/svg+xml" href="/assets/logo.svg?v=1798473217">
+  <script src="/assets/htmx.min.js?v=1798473217" defer></script>
+  <script src="/assets/library.js?v=1798473217" defer></script>
   
-  <link rel="stylesheet" href="/assets/style.css?v=1797685947">
+  <link rel="stylesheet" href="/assets/style.css?v=1798473217">
 </head>
-<body>
+<body data-subject-courses="CS230">
 <div class="brand">
-  <a href="/"><img class="logo" src="/assets/logo.svg?v=1797685947" alt="PastPapr logo" width="48" height="48"></a>
+  <a href="/"><img class="logo" src="/assets/logo.svg?v=1798473217" alt="PastPapr logo" width="48" height="48"></a>
   <h1>PastPapr</h1>
+  
+  <span class="course-picker">
+    <select id="course-select" class="course-select" aria-label="Course code">
+      
+      <option value="CS230" selected>CS230</option>
+      
+      <option value="CS110">CS110</option>
+      
+    </select>
+  </span>
+  
 </div>
-<div class="nav">
+<nav class="nav" aria-label="Main navigation">
   <a href="/">Subjects</a>
   
-    
-    <a href="/csc402">CSC402</a>
-    <!--  -->
-    
-  
-    
-    <a href="/csc413">CSC413</a>
-    <!--  -->
-    
-  
-    
-    <a href="/csc429">CSC429</a>
-    <!--  -->
-    
-  
-    
-    <a href="/ict450">ICT450</a>
-    <!--  -->
-    
-  
-    
-    <a href="/mat406">MAT406</a>
-    <!--  -->
-    
-  
-    
-    <a href="/csc404">CSC404</a>
-    <!--  -->
-    
-  
-    
-    <a href="/ict502">ICT502</a>
-    <!--  -->
-    
-  
-    
-    <a href="/itt400">ITT400</a>
-    <!--  -->
-    
-  
-    
-    <a href="/mat421">MAT421</a>
-    <!--  -->
-    
-  
-    
-    <a href="/sta416">STA416</a>
-    <!--  -->
-    
-  
-    
-    <a href="/csc662">CSC662</a>
-    <!--  -->
-    
-  
-    
-    <a href="/mat133">MAT133</a>
-    <!--  -->
-    
-  
-    
-  
-    
-  
-    
-  
-    
-  
-    
-  
-    
-  
-    
-  
-    
-  
-    
-  
-    
-  
-    
-  
-    
-  
-    
-  
-    
-  
-    
-  
-    
-  
-    
-  
-    
-  
-    
-  
-    
-  
-    
-  
-    
-  
-    
-  
-    
-  
-    
-  
-    
-  
-    
-  
-    
-  
-    
-  
-    
-  
-    
-  
-    
-  
+  <details class="nav-dropdown">
+    <summary id="nav-available-summary">Available subjects (14)</summary>
+    <div class="nav-dropdown-panel">
+      
+      <a class="nav-subject-link" href="/csc402" data-courses="CS230" title="CSC402 — Programming I"><strong>CSC402</strong> <span class="nav-subject-title">Programming I</span></a>
+      
+      <a class="nav-subject-link" href="/csc413" data-courses="CS230" title="CSC413 — Introduction to Interactive Multimedia"><strong>CSC413</strong> <span class="nav-subject-title">Introduction to Interactive Multimedia</span></a>
+      
+      <a class="nav-subject-link" href="/csc429" data-courses="CS230" title="CSC429 — Computer Organization and Architecture"><strong>CSC429</strong> <span class="nav-subject-title">Computer Organization and Architecture</span></a>
+      
+      <a class="nav-subject-link" href="/ict450" data-courses="CS230" title="ICT450 — Database Design and Development"><strong>ICT450</strong> <span class="nav-subject-title">Database Design and Development</span></a>
+      
+      <a class="nav-subject-link" href="/mat406" data-courses="CS230" title="MAT406 — Foundation Mathematics"><strong>MAT406</strong> <span class="nav-subject-title">Foundation Mathematics</span></a>
+      
+      <a class="nav-subject-link" href="/csc404" data-courses="CS230" title="CSC404 — Programming II"><strong>CSC404</strong> <span class="nav-subject-title">Programming II</span></a>
+      
+      <a class="nav-subject-link" href="/ict502" data-courses="CS230" title="ICT502 — Database Engineering"><strong>ICT502</strong> <span class="nav-subject-title">Database Engineering</span></a>
+      
+      <a class="nav-subject-link" href="/itt400" data-courses="CS230" title="ITT400 — Introduction to Data Communication and Networking"><strong>ITT400</strong> <span class="nav-subject-title">Introduction to Data Communication and Networking</span></a>
+      
+      <a class="nav-subject-link" href="/mat421" data-courses="CS230" title="MAT421 — Calculus I"><strong>MAT421</strong> <span class="nav-subject-title">Calculus I</span></a>
+      
+      <a class="nav-subject-link" href="/sta416" data-courses="CS230" title="STA416 — Applied Probability and Statistics"><strong>STA416</strong> <span class="nav-subject-title">Applied Probability and Statistics</span></a>
+      
+      <a class="nav-subject-link" href="/csc435" data-courses="CS230" title="CSC435 — Object-Oriented Programming"><strong>CSC435</strong> <span class="nav-subject-title">Object-Oriented Programming</span></a>
+      
+      <a class="nav-subject-link" href="/csc510" data-courses="CS230" title="CSC510 — Discrete Structures"><strong>CSC510</strong> <span class="nav-subject-title">Discrete Structures</span></a>
+      
+      <a class="nav-subject-link" href="/csc662" data-courses="CS230" title="CSC662 — Computer Security"><strong>CSC662</strong> <span class="nav-subject-title">Computer Security</span></a>
+      
+      <a class="nav-subject-link" href="/mat133" data-courses="CS110 CS230" title="MAT133 — Pre-Calculus"><strong>MAT133</strong> <span class="nav-subject-title">Pre-Calculus</span></a>
+      
+    </div>
+  </details>
   <a href="/gallery">Gallery</a>
-</div>
+  
+  <span class="nav-sep" aria-hidden="true">|</span>
+  <span class="nav-current">STA416</span>
+  
+  <a href="/sta416">Overview</a>
+  <a href="/sta416/library">Library</a>
+  
+  
+  
+</nav>
 <hr>
 
 
@@ -241,9 +171,9 @@ files only.</div>
         
         
         
-        <a href="/library/STA416/papers/STA416%20Seed%2001%202026%20%28v2%29.docx?v=1798014232" title="STA416 Seed 01 2026 (v2).docx">DOCX</a>
+        <a href="/library/STA416/papers/STA416%20Seed%2001%202026%20%28v2%29.docx?v=1798176026" title="STA416 Seed 01 2026 (v2).docx">DOCX</a>
          / 
-        <a href="/library/STA416/papers/STA416%20Seed%2001%202026%20%28v2%29.pdf?v=1798014236" title="STA416 Seed 01 2026 (v2).pdf">PDF</a>
+        <a href="/library/STA416/papers/STA416%20Seed%2001%202026%20%28v2%29.pdf?v=1798176026" title="STA416 Seed 01 2026 (v2).pdf">PDF</a>
         
       </td>
       <td class="nowrap">
@@ -251,9 +181,9 @@ files only.</div>
         
         
         
-        <a href="/library/STA416/schemes/STA416%20Seed%2001%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1798014251" title="STA416 Seed 01 2026 - Marking Scheme (v2).docx">DOCX</a>
+        <a href="/library/STA416/schemes/STA416%20Seed%2001%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1798176026" title="STA416 Seed 01 2026 - Marking Scheme (v2).docx">DOCX</a>
          / 
-        <a href="/library/STA416/schemes/STA416%20Seed%2001%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1798014260" title="STA416 Seed 01 2026 - Marking Scheme (v2).pdf">PDF</a>
+        <a href="/library/STA416/schemes/STA416%20Seed%2001%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1798176026" title="STA416 Seed 01 2026 - Marking Scheme (v2).pdf">PDF</a>
         
       </td>
       
@@ -281,9 +211,9 @@ files only.</div>
         
         
         
-        <a href="/library/STA416/papers/STA416%20Seed%2002%202026%20%28v2%29.docx?v=1798014272" title="STA416 Seed 02 2026 (v2).docx">DOCX</a>
+        <a href="/library/STA416/papers/STA416%20Seed%2002%202026%20%28v2%29.docx?v=1798176026" title="STA416 Seed 02 2026 (v2).docx">DOCX</a>
          / 
-        <a href="/library/STA416/papers/STA416%20Seed%2002%202026%20%28v2%29.pdf?v=1798014276" title="STA416 Seed 02 2026 (v2).pdf">PDF</a>
+        <a href="/library/STA416/papers/STA416%20Seed%2002%202026%20%28v2%29.pdf?v=1798176026" title="STA416 Seed 02 2026 (v2).pdf">PDF</a>
         
       </td>
       <td class="nowrap">
@@ -291,9 +221,9 @@ files only.</div>
         
         
         
-        <a href="/library/STA416/schemes/STA416%20Seed%2002%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1798014290" title="STA416 Seed 02 2026 - Marking Scheme (v2).docx">DOCX</a>
+        <a href="/library/STA416/schemes/STA416%20Seed%2002%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1798176026" title="STA416 Seed 02 2026 - Marking Scheme (v2).docx">DOCX</a>
          / 
-        <a href="/library/STA416/schemes/STA416%20Seed%2002%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1798014298" title="STA416 Seed 02 2026 - Marking Scheme (v2).pdf">PDF</a>
+        <a href="/library/STA416/schemes/STA416%20Seed%2002%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1798176026" title="STA416 Seed 02 2026 - Marking Scheme (v2).pdf">PDF</a>
         
       </td>
       
@@ -321,9 +251,9 @@ files only.</div>
         
         
         
-        <a href="/library/STA416/papers/STA416%20Seed%2003%202026%20%28v2%29.docx?v=1798014309" title="STA416 Seed 03 2026 (v2).docx">DOCX</a>
+        <a href="/library/STA416/papers/STA416%20Seed%2003%202026%20%28v2%29.docx?v=1798176026" title="STA416 Seed 03 2026 (v2).docx">DOCX</a>
          / 
-        <a href="/library/STA416/papers/STA416%20Seed%2003%202026%20%28v2%29.pdf?v=1798014313" title="STA416 Seed 03 2026 (v2).pdf">PDF</a>
+        <a href="/library/STA416/papers/STA416%20Seed%2003%202026%20%28v2%29.pdf?v=1798176026" title="STA416 Seed 03 2026 (v2).pdf">PDF</a>
         
       </td>
       <td class="nowrap">
@@ -331,9 +261,9 @@ files only.</div>
         
         
         
-        <a href="/library/STA416/schemes/STA416%20Seed%2003%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1798014327" title="STA416 Seed 03 2026 - Marking Scheme (v2).docx">DOCX</a>
+        <a href="/library/STA416/schemes/STA416%20Seed%2003%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1798176026" title="STA416 Seed 03 2026 - Marking Scheme (v2).docx">DOCX</a>
          / 
-        <a href="/library/STA416/schemes/STA416%20Seed%2003%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1798014334" title="STA416 Seed 03 2026 - Marking Scheme (v2).pdf">PDF</a>
+        <a href="/library/STA416/schemes/STA416%20Seed%2003%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1798176026" title="STA416 Seed 03 2026 - Marking Scheme (v2).pdf">PDF</a>
         
       </td>
       
@@ -361,9 +291,9 @@ files only.</div>
         
         
         
-        <a href="/library/STA416/papers/STA416%20Seed%2004%202026%20%28v2%29.docx?v=1798014346" title="STA416 Seed 04 2026 (v2).docx">DOCX</a>
+        <a href="/library/STA416/papers/STA416%20Seed%2004%202026%20%28v2%29.docx?v=1798176026" title="STA416 Seed 04 2026 (v2).docx">DOCX</a>
          / 
-        <a href="/library/STA416/papers/STA416%20Seed%2004%202026%20%28v2%29.pdf?v=1798014350" title="STA416 Seed 04 2026 (v2).pdf">PDF</a>
+        <a href="/library/STA416/papers/STA416%20Seed%2004%202026%20%28v2%29.pdf?v=1798176026" title="STA416 Seed 04 2026 (v2).pdf">PDF</a>
         
       </td>
       <td class="nowrap">
@@ -371,9 +301,9 @@ files only.</div>
         
         
         
-        <a href="/library/STA416/schemes/STA416%20Seed%2004%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1798014363" title="STA416 Seed 04 2026 - Marking Scheme (v2).docx">DOCX</a>
+        <a href="/library/STA416/schemes/STA416%20Seed%2004%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1798176026" title="STA416 Seed 04 2026 - Marking Scheme (v2).docx">DOCX</a>
          / 
-        <a href="/library/STA416/schemes/STA416%20Seed%2004%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1798014371" title="STA416 Seed 04 2026 - Marking Scheme (v2).pdf">PDF</a>
+        <a href="/library/STA416/schemes/STA416%20Seed%2004%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1798176026" title="STA416 Seed 04 2026 - Marking Scheme (v2).pdf">PDF</a>
         
       </td>
       
@@ -401,9 +331,9 @@ files only.</div>
         
         
         
-        <a href="/library/STA416/papers/STA416%20Seed%2005%202026%20%28v2%29.docx?v=1798014382" title="STA416 Seed 05 2026 (v2).docx">DOCX</a>
+        <a href="/library/STA416/papers/STA416%20Seed%2005%202026%20%28v2%29.docx?v=1798176026" title="STA416 Seed 05 2026 (v2).docx">DOCX</a>
          / 
-        <a href="/library/STA416/papers/STA416%20Seed%2005%202026%20%28v2%29.pdf?v=1798014386" title="STA416 Seed 05 2026 (v2).pdf">PDF</a>
+        <a href="/library/STA416/papers/STA416%20Seed%2005%202026%20%28v2%29.pdf?v=1798176026" title="STA416 Seed 05 2026 (v2).pdf">PDF</a>
         
       </td>
       <td class="nowrap">
@@ -411,9 +341,9 @@ files only.</div>
         
         
         
-        <a href="/library/STA416/schemes/STA416%20Seed%2005%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1798014400" title="STA416 Seed 05 2026 - Marking Scheme (v2).docx">DOCX</a>
+        <a href="/library/STA416/schemes/STA416%20Seed%2005%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1798176026" title="STA416 Seed 05 2026 - Marking Scheme (v2).docx">DOCX</a>
          / 
-        <a href="/library/STA416/schemes/STA416%20Seed%2005%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1798014408" title="STA416 Seed 05 2026 - Marking Scheme (v2).pdf">PDF</a>
+        <a href="/library/STA416/schemes/STA416%20Seed%2005%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1798176026" title="STA416 Seed 05 2026 - Marking Scheme (v2).pdf">PDF</a>
         
       </td>
       
@@ -441,9 +371,9 @@ files only.</div>
         
         
         
-        <a href="/library/STA416/papers/STA416%20Seed%2006%202026%20%28v2%29.docx?v=1798014420" title="STA416 Seed 06 2026 (v2).docx">DOCX</a>
+        <a href="/library/STA416/papers/STA416%20Seed%2006%202026%20%28v2%29.docx?v=1798176026" title="STA416 Seed 06 2026 (v2).docx">DOCX</a>
          / 
-        <a href="/library/STA416/papers/STA416%20Seed%2006%202026%20%28v2%29.pdf?v=1798014424" title="STA416 Seed 06 2026 (v2).pdf">PDF</a>
+        <a href="/library/STA416/papers/STA416%20Seed%2006%202026%20%28v2%29.pdf?v=1798176026" title="STA416 Seed 06 2026 (v2).pdf">PDF</a>
         
       </td>
       <td class="nowrap">
@@ -451,9 +381,9 @@ files only.</div>
         
         
         
-        <a href="/library/STA416/schemes/STA416%20Seed%2006%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1798014438" title="STA416 Seed 06 2026 - Marking Scheme (v2).docx">DOCX</a>
+        <a href="/library/STA416/schemes/STA416%20Seed%2006%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1798176026" title="STA416 Seed 06 2026 - Marking Scheme (v2).docx">DOCX</a>
          / 
-        <a href="/library/STA416/schemes/STA416%20Seed%2006%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1798014447" title="STA416 Seed 06 2026 - Marking Scheme (v2).pdf">PDF</a>
+        <a href="/library/STA416/schemes/STA416%20Seed%2006%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1798176026" title="STA416 Seed 06 2026 - Marking Scheme (v2).pdf">PDF</a>
         
       </td>
       
@@ -481,9 +411,9 @@ files only.</div>
         
         
         
-        <a href="/library/STA416/papers/STA416%20Seed%2007%202026%20%28v2%29.docx?v=1798014458" title="STA416 Seed 07 2026 (v2).docx">DOCX</a>
+        <a href="/library/STA416/papers/STA416%20Seed%2007%202026%20%28v2%29.docx?v=1798176026" title="STA416 Seed 07 2026 (v2).docx">DOCX</a>
          / 
-        <a href="/library/STA416/papers/STA416%20Seed%2007%202026%20%28v2%29.pdf?v=1798014462" title="STA416 Seed 07 2026 (v2).pdf">PDF</a>
+        <a href="/library/STA416/papers/STA416%20Seed%2007%202026%20%28v2%29.pdf?v=1798176026" title="STA416 Seed 07 2026 (v2).pdf">PDF</a>
         
       </td>
       <td class="nowrap">
@@ -491,9 +421,9 @@ files only.</div>
         
         
         
-        <a href="/library/STA416/schemes/STA416%20Seed%2007%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1798014451" title="STA416 Seed 07 2026 - Marking Scheme (v2).docx">DOCX</a>
+        <a href="/library/STA416/schemes/STA416%20Seed%2007%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1798176026" title="STA416 Seed 07 2026 - Marking Scheme (v2).docx">DOCX</a>
          / 
-        <a href="/library/STA416/schemes/STA416%20Seed%2007%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1798014475" title="STA416 Seed 07 2026 - Marking Scheme (v2).pdf">PDF</a>
+        <a href="/library/STA416/schemes/STA416%20Seed%2007%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1798176026" title="STA416 Seed 07 2026 - Marking Scheme (v2).pdf">PDF</a>
         
       </td>
       
@@ -521,9 +451,9 @@ files only.</div>
         
         
         
-        <a href="/library/STA416/papers/STA416%20Seed%2008%202026%20%28v2%29.docx?v=1798014487" title="STA416 Seed 08 2026 (v2).docx">DOCX</a>
+        <a href="/library/STA416/papers/STA416%20Seed%2008%202026%20%28v2%29.docx?v=1798176026" title="STA416 Seed 08 2026 (v2).docx">DOCX</a>
          / 
-        <a href="/library/STA416/papers/STA416%20Seed%2008%202026%20%28v2%29.pdf?v=1798014492" title="STA416 Seed 08 2026 (v2).pdf">PDF</a>
+        <a href="/library/STA416/papers/STA416%20Seed%2008%202026%20%28v2%29.pdf?v=1798176026" title="STA416 Seed 08 2026 (v2).pdf">PDF</a>
         
       </td>
       <td class="nowrap">
@@ -531,9 +461,9 @@ files only.</div>
         
         
         
-        <a href="/library/STA416/schemes/STA416%20Seed%2008%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1798014506" title="STA416 Seed 08 2026 - Marking Scheme (v2).docx">DOCX</a>
+        <a href="/library/STA416/schemes/STA416%20Seed%2008%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1798176026" title="STA416 Seed 08 2026 - Marking Scheme (v2).docx">DOCX</a>
          / 
-        <a href="/library/STA416/schemes/STA416%20Seed%2008%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1798014516" title="STA416 Seed 08 2026 - Marking Scheme (v2).pdf">PDF</a>
+        <a href="/library/STA416/schemes/STA416%20Seed%2008%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1798176026" title="STA416 Seed 08 2026 - Marking Scheme (v2).pdf">PDF</a>
         
       </td>
       
@@ -561,9 +491,9 @@ files only.</div>
         
         
         
-        <a href="/library/STA416/papers/STA416%20Seed%2009%202026%20%28v2%29.docx?v=1798014530" title="STA416 Seed 09 2026 (v2).docx">DOCX</a>
+        <a href="/library/STA416/papers/STA416%20Seed%2009%202026%20%28v2%29.docx?v=1798176026" title="STA416 Seed 09 2026 (v2).docx">DOCX</a>
          / 
-        <a href="/library/STA416/papers/STA416%20Seed%2009%202026%20%28v2%29.pdf?v=1798014535" title="STA416 Seed 09 2026 (v2).pdf">PDF</a>
+        <a href="/library/STA416/papers/STA416%20Seed%2009%202026%20%28v2%29.pdf?v=1798176026" title="STA416 Seed 09 2026 (v2).pdf">PDF</a>
         
       </td>
       <td class="nowrap">
@@ -571,9 +501,9 @@ files only.</div>
         
         
         
-        <a href="/library/STA416/schemes/STA416%20Seed%2009%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1798014549" title="STA416 Seed 09 2026 - Marking Scheme (v2).docx">DOCX</a>
+        <a href="/library/STA416/schemes/STA416%20Seed%2009%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1798176026" title="STA416 Seed 09 2026 - Marking Scheme (v2).docx">DOCX</a>
          / 
-        <a href="/library/STA416/schemes/STA416%20Seed%2009%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1798014557" title="STA416 Seed 09 2026 - Marking Scheme (v2).pdf">PDF</a>
+        <a href="/library/STA416/schemes/STA416%20Seed%2009%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1798176026" title="STA416 Seed 09 2026 - Marking Scheme (v2).pdf">PDF</a>
         
       </td>
       
@@ -601,9 +531,9 @@ files only.</div>
         
         
         
-        <a href="/library/STA416/papers/STA416%20Seed%2010%202026%20%28v2%29.docx?v=1798014569" title="STA416 Seed 10 2026 (v2).docx">DOCX</a>
+        <a href="/library/STA416/papers/STA416%20Seed%2010%202026%20%28v2%29.docx?v=1798176026" title="STA416 Seed 10 2026 (v2).docx">DOCX</a>
          / 
-        <a href="/library/STA416/papers/STA416%20Seed%2010%202026%20%28v2%29.pdf?v=1798014573" title="STA416 Seed 10 2026 (v2).pdf">PDF</a>
+        <a href="/library/STA416/papers/STA416%20Seed%2010%202026%20%28v2%29.pdf?v=1798176026" title="STA416 Seed 10 2026 (v2).pdf">PDF</a>
         
       </td>
       <td class="nowrap">
@@ -611,9 +541,9 @@ files only.</div>
         
         
         
-        <a href="/library/STA416/schemes/STA416%20Seed%2010%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1798014588" title="STA416 Seed 10 2026 - Marking Scheme (v2).docx">DOCX</a>
+        <a href="/library/STA416/schemes/STA416%20Seed%2010%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1798176026" title="STA416 Seed 10 2026 - Marking Scheme (v2).docx">DOCX</a>
          / 
-        <a href="/library/STA416/schemes/STA416%20Seed%2010%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1798014597" title="STA416 Seed 10 2026 - Marking Scheme (v2).pdf">PDF</a>
+        <a href="/library/STA416/schemes/STA416%20Seed%2010%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1798176026" title="STA416 Seed 10 2026 - Marking Scheme (v2).pdf">PDF</a>
         
       </td>
       
@@ -641,9 +571,9 @@ files only.</div>
         
         
         
-        <a href="/library/STA416/papers/STA416%20Seed%2011%202026%20%28v2%29.docx?v=1798014609" title="STA416 Seed 11 2026 (v2).docx">DOCX</a>
+        <a href="/library/STA416/papers/STA416%20Seed%2011%202026%20%28v2%29.docx?v=1798176026" title="STA416 Seed 11 2026 (v2).docx">DOCX</a>
          / 
-        <a href="/library/STA416/papers/STA416%20Seed%2011%202026%20%28v2%29.pdf?v=1798014613" title="STA416 Seed 11 2026 (v2).pdf">PDF</a>
+        <a href="/library/STA416/papers/STA416%20Seed%2011%202026%20%28v2%29.pdf?v=1798176026" title="STA416 Seed 11 2026 (v2).pdf">PDF</a>
         
       </td>
       <td class="nowrap">
@@ -651,9 +581,9 @@ files only.</div>
         
         
         
-        <a href="/library/STA416/schemes/STA416%20Seed%2011%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1798014628" title="STA416 Seed 11 2026 - Marking Scheme (v2).docx">DOCX</a>
+        <a href="/library/STA416/schemes/STA416%20Seed%2011%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1798176026" title="STA416 Seed 11 2026 - Marking Scheme (v2).docx">DOCX</a>
          / 
-        <a href="/library/STA416/schemes/STA416%20Seed%2011%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1798014636" title="STA416 Seed 11 2026 - Marking Scheme (v2).pdf">PDF</a>
+        <a href="/library/STA416/schemes/STA416%20Seed%2011%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1798176026" title="STA416 Seed 11 2026 - Marking Scheme (v2).pdf">PDF</a>
         
       </td>
       
@@ -681,9 +611,9 @@ files only.</div>
         
         
         
-        <a href="/library/STA416/papers/STA416%20Seed%2012%202026%20%28v2%29.docx?v=1798014648" title="STA416 Seed 12 2026 (v2).docx">DOCX</a>
+        <a href="/library/STA416/papers/STA416%20Seed%2012%202026%20%28v2%29.docx?v=1798176026" title="STA416 Seed 12 2026 (v2).docx">DOCX</a>
          / 
-        <a href="/library/STA416/papers/STA416%20Seed%2012%202026%20%28v2%29.pdf?v=1798014652" title="STA416 Seed 12 2026 (v2).pdf">PDF</a>
+        <a href="/library/STA416/papers/STA416%20Seed%2012%202026%20%28v2%29.pdf?v=1798176026" title="STA416 Seed 12 2026 (v2).pdf">PDF</a>
         
       </td>
       <td class="nowrap">
@@ -691,9 +621,9 @@ files only.</div>
         
         
         
-        <a href="/library/STA416/schemes/STA416%20Seed%2012%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1798014667" title="STA416 Seed 12 2026 - Marking Scheme (v2).docx">DOCX</a>
+        <a href="/library/STA416/schemes/STA416%20Seed%2012%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1798176026" title="STA416 Seed 12 2026 - Marking Scheme (v2).docx">DOCX</a>
          / 
-        <a href="/library/STA416/schemes/STA416%20Seed%2012%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1798014675" title="STA416 Seed 12 2026 - Marking Scheme (v2).pdf">PDF</a>
+        <a href="/library/STA416/schemes/STA416%20Seed%2012%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1798176026" title="STA416 Seed 12 2026 - Marking Scheme (v2).pdf">PDF</a>
         
       </td>
       
@@ -721,9 +651,9 @@ files only.</div>
         
         
         
-        <a href="/library/STA416/papers/STA416%20Seed%2013%202026%20%28v2%29.docx?v=1798014687" title="STA416 Seed 13 2026 (v2).docx">DOCX</a>
+        <a href="/library/STA416/papers/STA416%20Seed%2013%202026%20%28v2%29.docx?v=1798176026" title="STA416 Seed 13 2026 (v2).docx">DOCX</a>
          / 
-        <a href="/library/STA416/papers/STA416%20Seed%2013%202026%20%28v2%29.pdf?v=1798014691" title="STA416 Seed 13 2026 (v2).pdf">PDF</a>
+        <a href="/library/STA416/papers/STA416%20Seed%2013%202026%20%28v2%29.pdf?v=1798176026" title="STA416 Seed 13 2026 (v2).pdf">PDF</a>
         
       </td>
       <td class="nowrap">
@@ -731,9 +661,9 @@ files only.</div>
         
         
         
-        <a href="/library/STA416/schemes/STA416%20Seed%2013%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1798014707" title="STA416 Seed 13 2026 - Marking Scheme (v2).docx">DOCX</a>
+        <a href="/library/STA416/schemes/STA416%20Seed%2013%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1798176026" title="STA416 Seed 13 2026 - Marking Scheme (v2).docx">DOCX</a>
          / 
-        <a href="/library/STA416/schemes/STA416%20Seed%2013%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1798014716" title="STA416 Seed 13 2026 - Marking Scheme (v2).pdf">PDF</a>
+        <a href="/library/STA416/schemes/STA416%20Seed%2013%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1798176026" title="STA416 Seed 13 2026 - Marking Scheme (v2).pdf">PDF</a>
         
       </td>
       
@@ -761,9 +691,9 @@ files only.</div>
         
         
         
-        <a href="/library/STA416/papers/STA416%20Seed%2014%202026%20%28v2%29.docx?v=1798014727" title="STA416 Seed 14 2026 (v2).docx">DOCX</a>
+        <a href="/library/STA416/papers/STA416%20Seed%2014%202026%20%28v2%29.docx?v=1798176026" title="STA416 Seed 14 2026 (v2).docx">DOCX</a>
          / 
-        <a href="/library/STA416/papers/STA416%20Seed%2014%202026%20%28v2%29.pdf?v=1798014732" title="STA416 Seed 14 2026 (v2).pdf">PDF</a>
+        <a href="/library/STA416/papers/STA416%20Seed%2014%202026%20%28v2%29.pdf?v=1798176026" title="STA416 Seed 14 2026 (v2).pdf">PDF</a>
         
       </td>
       <td class="nowrap">
@@ -771,9 +701,9 @@ files only.</div>
         
         
         
-        <a href="/library/STA416/schemes/STA416%20Seed%2014%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1798014747" title="STA416 Seed 14 2026 - Marking Scheme (v2).docx">DOCX</a>
+        <a href="/library/STA416/schemes/STA416%20Seed%2014%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1798176026" title="STA416 Seed 14 2026 - Marking Scheme (v2).docx">DOCX</a>
          / 
-        <a href="/library/STA416/schemes/STA416%20Seed%2014%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1798014755" title="STA416 Seed 14 2026 - Marking Scheme (v2).pdf">PDF</a>
+        <a href="/library/STA416/schemes/STA416%20Seed%2014%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1798176026" title="STA416 Seed 14 2026 - Marking Scheme (v2).pdf">PDF</a>
         
       </td>
       
@@ -801,9 +731,9 @@ files only.</div>
         
         
         
-        <a href="/library/STA416/papers/STA416%20Seed%2015%202026%20%28v2%29.docx?v=1798014767" title="STA416 Seed 15 2026 (v2).docx">DOCX</a>
+        <a href="/library/STA416/papers/STA416%20Seed%2015%202026%20%28v2%29.docx?v=1798176026" title="STA416 Seed 15 2026 (v2).docx">DOCX</a>
          / 
-        <a href="/library/STA416/papers/STA416%20Seed%2015%202026%20%28v2%29.pdf?v=1798014771" title="STA416 Seed 15 2026 (v2).pdf">PDF</a>
+        <a href="/library/STA416/papers/STA416%20Seed%2015%202026%20%28v2%29.pdf?v=1798176026" title="STA416 Seed 15 2026 (v2).pdf">PDF</a>
         
       </td>
       <td class="nowrap">
@@ -811,9 +741,9 @@ files only.</div>
         
         
         
-        <a href="/library/STA416/schemes/STA416%20Seed%2015%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1798014786" title="STA416 Seed 15 2026 - Marking Scheme (v2).docx">DOCX</a>
+        <a href="/library/STA416/schemes/STA416%20Seed%2015%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1798176026" title="STA416 Seed 15 2026 - Marking Scheme (v2).docx">DOCX</a>
          / 
-        <a href="/library/STA416/schemes/STA416%20Seed%2015%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1798014794" title="STA416 Seed 15 2026 - Marking Scheme (v2).pdf">PDF</a>
+        <a href="/library/STA416/schemes/STA416%20Seed%2015%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1798176026" title="STA416 Seed 15 2026 - Marking Scheme (v2).pdf">PDF</a>
         
       </td>
       
@@ -841,9 +771,9 @@ files only.</div>
         
         
         
-        <a href="/library/STA416/papers/STA416%20Seed%2016%202026%20%28v2%29.docx?v=1798014806" title="STA416 Seed 16 2026 (v2).docx">DOCX</a>
+        <a href="/library/STA416/papers/STA416%20Seed%2016%202026%20%28v2%29.docx?v=1798176026" title="STA416 Seed 16 2026 (v2).docx">DOCX</a>
          / 
-        <a href="/library/STA416/papers/STA416%20Seed%2016%202026%20%28v2%29.pdf?v=1798014811" title="STA416 Seed 16 2026 (v2).pdf">PDF</a>
+        <a href="/library/STA416/papers/STA416%20Seed%2016%202026%20%28v2%29.pdf?v=1798176026" title="STA416 Seed 16 2026 (v2).pdf">PDF</a>
         
       </td>
       <td class="nowrap">
@@ -851,9 +781,9 @@ files only.</div>
         
         
         
-        <a href="/library/STA416/schemes/STA416%20Seed%2016%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1798014826" title="STA416 Seed 16 2026 - Marking Scheme (v2).docx">DOCX</a>
+        <a href="/library/STA416/schemes/STA416%20Seed%2016%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1798176026" title="STA416 Seed 16 2026 - Marking Scheme (v2).docx">DOCX</a>
          / 
-        <a href="/library/STA416/schemes/STA416%20Seed%2016%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1798014835" title="STA416 Seed 16 2026 - Marking Scheme (v2).pdf">PDF</a>
+        <a href="/library/STA416/schemes/STA416%20Seed%2016%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1798176026" title="STA416 Seed 16 2026 - Marking Scheme (v2).pdf">PDF</a>
         
       </td>
       
@@ -881,9 +811,9 @@ files only.</div>
         
         
         
-        <a href="/library/STA416/papers/STA416%20Seed%2017%202026%20%28v2%29.docx?v=1798014847" title="STA416 Seed 17 2026 (v2).docx">DOCX</a>
+        <a href="/library/STA416/papers/STA416%20Seed%2017%202026%20%28v2%29.docx?v=1798176026" title="STA416 Seed 17 2026 (v2).docx">DOCX</a>
          / 
-        <a href="/library/STA416/papers/STA416%20Seed%2017%202026%20%28v2%29.pdf?v=1798014851" title="STA416 Seed 17 2026 (v2).pdf">PDF</a>
+        <a href="/library/STA416/papers/STA416%20Seed%2017%202026%20%28v2%29.pdf?v=1798176026" title="STA416 Seed 17 2026 (v2).pdf">PDF</a>
         
       </td>
       <td class="nowrap">
@@ -891,9 +821,9 @@ files only.</div>
         
         
         
-        <a href="/library/STA416/schemes/STA416%20Seed%2017%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1798014867" title="STA416 Seed 17 2026 - Marking Scheme (v2).docx">DOCX</a>
+        <a href="/library/STA416/schemes/STA416%20Seed%2017%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1798176026" title="STA416 Seed 17 2026 - Marking Scheme (v2).docx">DOCX</a>
          / 
-        <a href="/library/STA416/schemes/STA416%20Seed%2017%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1798014876" title="STA416 Seed 17 2026 - Marking Scheme (v2).pdf">PDF</a>
+        <a href="/library/STA416/schemes/STA416%20Seed%2017%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1798176026" title="STA416 Seed 17 2026 - Marking Scheme (v2).pdf">PDF</a>
         
       </td>
       
@@ -921,9 +851,9 @@ files only.</div>
         
         
         
-        <a href="/library/STA416/papers/STA416%20Seed%2018%202026%20%28v2%29.docx?v=1798014887" title="STA416 Seed 18 2026 (v2).docx">DOCX</a>
+        <a href="/library/STA416/papers/STA416%20Seed%2018%202026%20%28v2%29.docx?v=1798176026" title="STA416 Seed 18 2026 (v2).docx">DOCX</a>
          / 
-        <a href="/library/STA416/papers/STA416%20Seed%2018%202026%20%28v2%29.pdf?v=1798014892" title="STA416 Seed 18 2026 (v2).pdf">PDF</a>
+        <a href="/library/STA416/papers/STA416%20Seed%2018%202026%20%28v2%29.pdf?v=1798176026" title="STA416 Seed 18 2026 (v2).pdf">PDF</a>
         
       </td>
       <td class="nowrap">
@@ -931,9 +861,9 @@ files only.</div>
         
         
         
-        <a href="/library/STA416/schemes/STA416%20Seed%2018%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1798014906" title="STA416 Seed 18 2026 - Marking Scheme (v2).docx">DOCX</a>
+        <a href="/library/STA416/schemes/STA416%20Seed%2018%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1798176026" title="STA416 Seed 18 2026 - Marking Scheme (v2).docx">DOCX</a>
          / 
-        <a href="/library/STA416/schemes/STA416%20Seed%2018%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1798014914" title="STA416 Seed 18 2026 - Marking Scheme (v2).pdf">PDF</a>
+        <a href="/library/STA416/schemes/STA416%20Seed%2018%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1798176026" title="STA416 Seed 18 2026 - Marking Scheme (v2).pdf">PDF</a>
         
       </td>
       
@@ -961,9 +891,9 @@ files only.</div>
         
         
         
-        <a href="/library/STA416/papers/STA416%20Seed%2019%202026%20%28v2%29.docx?v=1798014926" title="STA416 Seed 19 2026 (v2).docx">DOCX</a>
+        <a href="/library/STA416/papers/STA416%20Seed%2019%202026%20%28v2%29.docx?v=1798176026" title="STA416 Seed 19 2026 (v2).docx">DOCX</a>
          / 
-        <a href="/library/STA416/papers/STA416%20Seed%2019%202026%20%28v2%29.pdf?v=1798014931" title="STA416 Seed 19 2026 (v2).pdf">PDF</a>
+        <a href="/library/STA416/papers/STA416%20Seed%2019%202026%20%28v2%29.pdf?v=1798176026" title="STA416 Seed 19 2026 (v2).pdf">PDF</a>
         
       </td>
       <td class="nowrap">
@@ -971,9 +901,9 @@ files only.</div>
         
         
         
-        <a href="/library/STA416/schemes/STA416%20Seed%2019%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1798014946" title="STA416 Seed 19 2026 - Marking Scheme (v2).docx">DOCX</a>
+        <a href="/library/STA416/schemes/STA416%20Seed%2019%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1798176026" title="STA416 Seed 19 2026 - Marking Scheme (v2).docx">DOCX</a>
          / 
-        <a href="/library/STA416/schemes/STA416%20Seed%2019%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1798014954" title="STA416 Seed 19 2026 - Marking Scheme (v2).pdf">PDF</a>
+        <a href="/library/STA416/schemes/STA416%20Seed%2019%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1798176026" title="STA416 Seed 19 2026 - Marking Scheme (v2).pdf">PDF</a>
         
       </td>
       
@@ -1001,9 +931,9 @@ files only.</div>
         
         
         
-        <a href="/library/STA416/papers/STA416%20Seed%2020%202026%20%28v2%29.docx?v=1798014967" title="STA416 Seed 20 2026 (v2).docx">DOCX</a>
+        <a href="/library/STA416/papers/STA416%20Seed%2020%202026%20%28v2%29.docx?v=1798176026" title="STA416 Seed 20 2026 (v2).docx">DOCX</a>
          / 
-        <a href="/library/STA416/papers/STA416%20Seed%2020%202026%20%28v2%29.pdf?v=1798014971" title="STA416 Seed 20 2026 (v2).pdf">PDF</a>
+        <a href="/library/STA416/papers/STA416%20Seed%2020%202026%20%28v2%29.pdf?v=1798176026" title="STA416 Seed 20 2026 (v2).pdf">PDF</a>
         
       </td>
       <td class="nowrap">
@@ -1011,9 +941,9 @@ files only.</div>
         
         
         
-        <a href="/library/STA416/schemes/STA416%20Seed%2020%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1798014987" title="STA416 Seed 20 2026 - Marking Scheme (v2).docx">DOCX</a>
+        <a href="/library/STA416/schemes/STA416%20Seed%2020%202026%20-%20Marking%20Scheme%20%28v2%29.docx?v=1798176026" title="STA416 Seed 20 2026 - Marking Scheme (v2).docx">DOCX</a>
          / 
-        <a href="/library/STA416/schemes/STA416%20Seed%2020%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1798014997" title="STA416 Seed 20 2026 - Marking Scheme (v2).pdf">PDF</a>
+        <a href="/library/STA416/schemes/STA416%20Seed%2020%202026%20-%20Marking%20Scheme%20%28v2%29.pdf?v=1798176026" title="STA416 Seed 20 2026 - Marking Scheme (v2).pdf">PDF</a>
         
       </td>
       
@@ -1043,5 +973,92 @@ files only.</div>
   Git repository:
   <a href="https://github.com/jerkfish/paper-generator">https://github.com/jerkfish/paper-generator</a></p>
 </div>
+<script>
+(function () {
+  var select = document.getElementById("course-select");
+  if (!select) return;
+  var table = document.getElementById("subjects-table");
+  var navLinks = Array.prototype.slice.call(
+    document.querySelectorAll(".nav-subject-link"));
+  var summary = document.getElementById("nav-available-summary");
+  var storageKey = "pastpapr.course";
+  var options = Array.prototype.map.call(select.options, function (option) {
+    return option.value;
+  });
+
+  function normalize(value) {
+    if (!value) return null;
+    var code = String(value).trim().toUpperCase();
+    return options.indexOf(code) !== -1 ? code : null;
+  }
+  function readStored() {
+    try { return normalize(window.localStorage.getItem(storageKey)); }
+    catch (e) { return null; }
+  }
+  function writeStored(value) {
+    try { window.localStorage.setItem(storageKey, value); }
+    catch (e) { /* storage may be blocked */ }
+  }
+  function courseFromQuery() {
+    try {
+      return normalize(new URLSearchParams(window.location.search)
+        .get("course"));
+    } catch (e) { return null; }
+  }
+  function matches(element, course) {
+    var raw = element.getAttribute("data-courses") || "";
+    return (" " + raw + " ").indexOf(" " + course + " ") !== -1;
+  }
+  function filterSubjects(course) {
+    var visibleAvailable = 0;
+    navLinks.forEach(function (link) {
+      var ok = matches(link, course);
+      link.hidden = !ok;
+      if (ok) visibleAvailable += 1;
+    });
+    if (summary) {
+      summary.textContent = "Available subjects (" + visibleAvailable + ")";
+    }
+    if (table && table.tBodies.length) {
+      Array.prototype.forEach.call(table.tBodies[0].rows, function (row) {
+        row.hidden = !matches(row, course);
+      });
+    }
+  }
+  function setCourse(course, updateUrl) {
+    select.value = course;
+    writeStored(course);
+    filterSubjects(course);
+    if (updateUrl && window.history && window.history.replaceState) {
+      var url = new URL(window.location.href);
+      url.searchParams.set("course", course);
+      window.history.replaceState(
+        null, "", url.pathname + url.search + url.hash);
+    }
+  }
+
+  var pageCourses = (document.body.getAttribute("data-subject-courses") || "")
+    .split(/\s+/).filter(Boolean);
+  var stored = readStored();
+  var initial = courseFromQuery();
+  if (!initial && pageCourses.length) {
+    initial = (stored && pageCourses.indexOf(stored) !== -1)
+      ? stored : normalize(pageCourses[0]);
+  }
+  if (!initial) initial = stored || options[0];
+  if (!initial) return;
+  setCourse(initial, false);
+
+  select.addEventListener("change", function () {
+    var chosen = normalize(select.value) || options[0];
+    if (table) {
+      setCourse(chosen, true);
+    } else {
+      writeStored(chosen);
+      window.location.href = "/?course=" + encodeURIComponent(chosen);
+    }
+  });
+})();
+</script>
 </body>
 </html>

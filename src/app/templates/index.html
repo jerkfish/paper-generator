@@ -7,24 +7,43 @@ papers. Local study aid. No accounts, no uploads.</p>
 lecturer-marked. This is not an official exam paper.</p>
 
 <h2>Subjects</h2>
-<p class="small">Select an elective subject row to see related electives.</p>
 <table id="subjects-table">
-  <tr><th>Code</th><th>Subject</th><th>Category</th><th>Status</th><th>Papers</th><th></th></tr>
-  {% for subject in subjects %}
-  {% set elective_group = subject.elective_group or 'other' %}
-  <tr id="subject-{{ subject.code }}" data-code="{{ subject.code }}" data-elective="{{ 'true' if subject.elective else 'false' }}" data-elective-group="{{ elective_group if subject.elective else '' }}" class="{% if subject.highlight_no_past_papers or subject.status == 'not_available' %}no-past-papers-row {% endif %}{% if subject.elective %}elective-row{% endif %}">
-    <td>{{ subject.code }}</td>
+  <thead>
+  <tr>
+    <th data-sort="code"><button type="button" class="sort" data-sort="code" data-type="text">Code<span class="sort-mark" aria-hidden="true"></span></button></th>
+    <th data-sort="title"><button type="button" class="sort" data-sort="title" data-type="text">Subject<span class="sort-mark" aria-hidden="true"></span></button></th>
+    <th data-sort="category"><button type="button" class="sort" data-sort="category" data-type="text">Category<span class="sort-mark" aria-hidden="true"></span></button></th>
+    <th data-sort="status"><button type="button" class="sort" data-sort="status" data-type="boolean">Status<span class="sort-mark" aria-hidden="true"></span></button></th>
+    <th data-sort="papers"><button type="button" class="sort" data-sort="papers" data-type="number">Papers<span class="sort-mark" aria-hidden="true"></span></button></th>
+    <th></th>
+  </tr>
+  </thead>
+  <tbody>
+  {% for subject in subject_rows|default(subjects) %}
+  {% set paper_count = counts.get(subject.code, 0) %}
+  {% if not subject.elective %}
+    {% set category_sort = 'core' %}
+  {% elif subject.elective_group == 'language' %}
+    {% set category_sort = 'language ' ~ ((subject.elective_language or 'other')|lower) %}
+  {% else %}
+    {% set category_sort = 'elective' %}
+  {% endif %}
+  <tr id="subject-{{ subject.code }}" class="subject-row{% if subject.highlight_no_past_papers or subject.status == 'not_available' %} no-past-papers-row{% endif %}" data-code="{{ subject.code }}" data-title="{{ subject.title }}" data-category="{{ category_sort }}" data-status="{{ '1' if subject.available else '0' }}" data-papers="{{ paper_count }}" data-courses="{{ subject.course_codes|join(' ') }}" data-elective="{{ 'true' if subject.elective else 'false' }}" data-elective-group="{{ subject.elective_group if subject.elective else '' }}">
+    <td>{{ subject.code }}{% for alias in subject.code_aliases %}<span class="code-alias"> / {{ alias }}</span>{% endfor %}</td>
     <td>{{ subject.title }}</td>
     <td>
       {% if subject.elective %}
-      <button type="button" class="elective-label elective-toggle" aria-expanded="false" aria-controls="elective-menu-{{ subject.code }}">Elective <span class="elective-caret" aria-hidden="true">&#9662;</span></button>
+        {% if subject.elective_group == 'language' %}
+        <span class="elective-label elective-language-label">Elective &middot; {{ subject.elective_language or 'Language' }}</span>
+        {% else %}
+        <span class="elective-label">Elective</span>
+        {% endif %}
       {% endif %}
     </td>
     <td class="{{ 'ok' if subject.available else 'muted' }}">
       {{ subject.status.replace('_', ' ') }}
       {% if subject.status_note %}<div class="small">{{ subject.status_note }}</div>{% endif %}
     </td>
-    {% set paper_count = counts.get(subject.code, 0) %}
     <td>
       {% if subject.highlight_no_past_papers %}<span class="no-past-papers-badge">no past papers</span>
       {% elif subject.status == 'not_available' %}<span class="no-past-papers-badge">not available</span>
@@ -41,108 +60,79 @@ lecturer-marked. This is not an official exam paper.</p>
       {% else %}&mdash;{% endif %}
     </td>
   </tr>
-  {% if subject.elective %}
-  <tr id="elective-menu-{{ subject.code }}" class="elective-dropdown-row" data-menu-for="{{ subject.code }}" hidden>
-    <td colspan="6">
-      <div class="elective-dropdown">
-        <div class="elective-dropdown-title">
-          {% if elective_group == 'language' %}Language electives{% else %}Other electives{% endif %}
-        </div>
-        <ul class="elective-related-list">
-          {% set ns = namespace(found=false) %}
-          {% for related in subjects if related.elective and (related.elective_group or 'other') == elective_group and related.code != subject.code %}
-          {% set ns.found = true %}
-          <li>
-            <a href="#subject-{{ related.code }}" class="elective-related-link" data-related-code="{{ related.code }}"><strong>{{ related.code }}</strong> &mdash; {{ related.title }}</a>
-            <span class="small">({{ related.status.replace('_', ' ') }})</span>
-          </li>
-          {% endfor %}
-          {% if not ns.found %}<li class="small">No other related electives.</li>{% endif %}
-        </ul>
-      </div>
-    </td>
-  </tr>
-  {% endif %}
   {% endfor %}
+  </tbody>
 </table>
 <script>
 (function () {
   var table = document.getElementById("subjects-table");
-  if (!table) return;
-  var electiveRows = Array.prototype.slice.call(
-    table.querySelectorAll("tr.elective-row"));
-  function menuFor(code) {
-    return table.querySelector(
-      'tr.elective-dropdown-row[data-menu-for="' + code + '"]');
+  if (!table || !table.tBodies.length) return;
+  var tbody = table.tBodies[0];
+  var rows = Array.prototype.slice.call(tbody.rows);
+  var sortKey = null;
+  var sortDir = 1;
+
+  function value(row, key) {
+    return row.getAttribute("data-" + key) || "";
   }
-  function close(row) {
-    var code = row.getAttribute("data-code");
-    var menu = menuFor(code);
-    var toggleButton = row.querySelector(".elective-toggle");
-    if (menu) menu.hidden = true;
-    row.classList.remove("elective-row-open");
-    if (toggleButton) toggleButton.setAttribute("aria-expanded", "false");
+
+  function compareText(a, b) {
+    return a.localeCompare(b, undefined,
+      {numeric: true, sensitivity: "base"});
   }
-  function closeAll(except) {
-    electiveRows.forEach(function (row) {
-      if (row !== except) close(row);
+
+  function defaultDir(type) {
+    return (type === "number" || type === "boolean") ? -1 : 1;
+  }
+
+  function compare(key, type) {
+    return function (a, b) {
+      var av = value(a, key);
+      var bv = value(b, key);
+      var cmp = 0;
+      if (type === "number") {
+        cmp = parseFloat(av || "0") - parseFloat(bv || "0");
+      } else if (type === "boolean") {
+        cmp = (av === "1" ? 1 : 0) - (bv === "1" ? 1 : 0);
+      } else {
+        cmp = compareText(av, bv);
+      }
+      if (cmp !== 0) return cmp * sortDir;
+      return compareText(value(a, "code"), value(b, "code"));
+    };
+  }
+
+  function setIndicators() {
+    table.querySelectorAll("thead th[data-sort]").forEach(function (th) {
+      var active = th.getAttribute("data-sort") === sortKey;
+      th.setAttribute("aria-sort", active
+        ? (sortDir > 0 ? "ascending" : "descending") : "none");
+      var mark = th.querySelector(".sort-mark");
+      if (mark) {
+        mark.textContent = active ? (sortDir > 0 ? " ▲" : " ▼") : "";
+      }
     });
   }
-  function open(row) {
-    var code = row.getAttribute("data-code");
-    var menu = menuFor(code);
-    var toggleButton = row.querySelector(".elective-toggle");
-    if (!menu) return;
-    closeAll(row);
-    menu.hidden = false;
-    row.classList.add("elective-row-open");
-    if (toggleButton) toggleButton.setAttribute("aria-expanded", "true");
-  }
-  function toggle(row) {
-    var code = row.getAttribute("data-code");
-    var menu = menuFor(code);
-    if (!menu) return;
-    if (menu.hidden) open(row); else close(row);
-  }
-  electiveRows.forEach(function (row) {
-    row.addEventListener("click", function (ev) {
-      if (ev.target.closest("a")) return;
-      toggle(row);
-    });
-    var toggleButton = row.querySelector(".elective-toggle");
-    if (toggleButton) {
-      toggleButton.addEventListener("click", function (ev) {
-        ev.stopPropagation();
-        toggle(row);
-      });
+
+  function sortBy(key, type) {
+    if (sortKey === key) {
+      sortDir = -sortDir;
+    } else {
+      sortKey = key;
+      sortDir = defaultDir(type);
     }
-    var menu = menuFor(row.getAttribute("data-code"));
-    if (!menu) return;
-    menu.querySelectorAll(".elective-related-link").forEach(function (link) {
-      link.addEventListener("click", function (ev) {
-        ev.preventDefault();
-        var code = link.getAttribute("data-related-code");
-        var target = table.querySelector(
-          'tr.elective-row[data-code="' + code + '"]');
-        if (!target) return;
-        closeAll(null);
-        target.scrollIntoView({block: "center", behavior: "smooth"});
-        target.classList.add("elective-row-highlight");
-        window.setTimeout(function () {
-          target.classList.remove("elective-row-highlight");
-        }, 1500);
-      });
+    rows.sort(compare(key, type));
+    rows.forEach(function (row) { tbody.appendChild(row); });
+    setIndicators();
+  }
+
+  table.querySelectorAll("thead button.sort").forEach(function (button) {
+    button.addEventListener("click", function () {
+      sortBy(button.getAttribute("data-sort"),
+             button.getAttribute("data-type") || "text");
     });
   });
-  document.addEventListener("click", function (ev) {
-    if (!ev.target.closest(
-          "#subjects-table tr.elective-row, #subjects-table tr.elective-dropdown-row")) {
-      closeAll(null);
-    }
-  });
-  document.addEventListener("keydown", function (ev) {
-    if (ev.key === "Escape") closeAll(null);
-  });
+  setIndicators();
 })();
 </script>
 

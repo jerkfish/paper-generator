@@ -184,6 +184,13 @@ def llm_key_ready(model: str | None = None) -> bool:
 PUBLIC_STRIP_BRANDING = os.environ.get(
     "MOCKGEN_PUBLIC_STRIP_BRANDING", "0") == "1"
 SITE_NAME = os.environ.get("MOCKGEN_SITE_NAME", "PastPapr")
+# Course/programme codes shown next to the brand. Future codes can be added
+# with a comma-separated MOCKGEN_COURSE_CODES environment variable.
+SITE_COURSE_CODES = tuple(
+    code.strip().upper()
+    for code in os.environ.get("MOCKGEN_COURSE_CODES", "CS230").split(",")
+    if code.strip()
+)
 # Public deployment used by the local app's gallery-share proxy.
 PUBLIC_SITE_URL = os.environ.get(
     "MOCKGEN_PUBLIC_SITE_URL", "https://uitmpapergen.download").rstrip("/")

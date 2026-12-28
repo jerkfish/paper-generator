@@ -47,9 +47,11 @@ from src.subjects.plugins import (
 )
 from src.subjects.registry import (
     Subject,
+    course_options,
     default_subject_code,
     get_subject,
     load_subjects,
+    subjects_for_table,
 )
 
 APP_DIR = ROOT / "src" / "app"
@@ -93,6 +95,18 @@ def _check_scheme(path: Path, *, require_marker: bool = True) -> list[str]:
 
 def _generator_labels(subject: Subject) -> list[str]:
     return subject_generator_labels(subject)
+
+
+def _elective_meta(subject: Subject) -> dict:
+    if not subject.elective:
+        return {}
+    data = {
+        "elective": True,
+        "elective_group": subject.elective_group or "other",
+    }
+    if subject.elective_language:
+        data["elective_language"] = subject.elective_language
+    return data
 
 
 def _public_item(item: dict, subject: Subject) -> dict:
@@ -338,6 +352,7 @@ def _render_pages(out: Path, subject_items: dict[str, list[dict]],
         asset_version = 0
     base = {
         "site_name": config.SITE_NAME,
+        "course_options": course_options(subjects, config.SITE_COURSE_CODES),
         "subjects": subjects,
         "public": True,
         "static_bundle": True,
@@ -357,7 +372,9 @@ def _render_pages(out: Path, subject_items: dict[str, list[dict]],
         context.update(extra)
         return env.get_template(template).render(**context)
 
-    pages = {"index.html": render("index.html", counts=counts)}
+    pages = {"index.html": render(
+        "index.html", counts=counts,
+        subject_rows=subjects_for_table(subjects))}
     for code, items in subject_items.items():
         subject = get_subject(code)
         item_urls = {str(item["seed"]): _urls(item, out, code)
@@ -506,8 +523,10 @@ def _write_manifests(out: Path, subject_items: dict[str, list[dict]],
         "generated": generated,
         "subjects": [
             {"code": s.code, "title": s.title, "status": s.status,
-             **({"elective": True,
-                 "elective_group": s.elective_group} if s.elective else {}),
+             "course_codes": list(s.course_codes),
+             **({"code_aliases": list(s.code_aliases)}
+                if s.code_aliases else {}),
+             **_elective_meta(s),
              "papers": counts.get(s.code, 0),
              "manifest": (f"/library/{s.code}/manifest.json"
                           if counts.get(s.code, 0) else None)}
@@ -529,8 +548,10 @@ def _write_manifests(out: Path, subject_items: dict[str, list[dict]],
                 "route": s.route,
                 "available": s.available,
                 "type": s.subject_type,
-                **({"elective": True,
-                    "elective_group": s.elective_group} if s.elective else {}),
+                "course_codes": list(s.course_codes),
+                **({"code_aliases": list(s.code_aliases)}
+                   if s.code_aliases else {}),
+                **_elective_meta(s),
                 "papers": counts.get(s.code, 0),
                 "library_manifest": (
                     f"/library/{s.code}/manifest.json"

@@ -50,6 +50,9 @@ class Subject:
     status_note: str = ""
     elective: bool = False
     elective_group: str = ""
+    elective_language: str = ""
+    course_codes: tuple[str, ...] = ()
+    code_aliases: tuple[str, ...] = ()
     header_text: str = ""
     template_path: str = ""
     fingerprint: dict = field(default_factory=dict)
@@ -127,6 +130,7 @@ class Subject:
             "title": self.title,
             "status": self.status,
             "status_note": self.status_note,
+            "course_codes": list(self.course_codes),
             "type": self.subject_type,
             "header_text": self.header_text,
             "enabled_computed_generators": list(self.enabled_computed_generators),
@@ -148,6 +152,10 @@ class Subject:
         if self.elective:
             data["elective"] = True
             data["elective_group"] = self.elective_group or "other"
+            if self.elective_language:
+                data["elective_language"] = self.elective_language
+        if self.code_aliases:
+            data["code_aliases"] = list(self.code_aliases)
         return data
 
 
@@ -269,6 +277,28 @@ def _load_one(path: Path) -> Subject:
     elective_group = str(data.get("elective_group", "")).strip().lower()
     if elective and not elective_group:
         elective_group = "other"
+    raw_courses = data.get("course_codes")
+    if isinstance(raw_courses, str):
+        raw_courses = [raw_courses]
+    elif not isinstance(raw_courses, list):
+        raw_courses = []
+    course_codes = tuple(sorted({
+        str(value).strip().upper()
+        for value in raw_courses
+        if str(value).strip()
+    }))
+    if not course_codes:
+        course_codes = tuple(config.SITE_COURSE_CODES[:1])
+    raw_aliases = data.get("code_aliases")
+    if isinstance(raw_aliases, str):
+        raw_aliases = [raw_aliases]
+    elif not isinstance(raw_aliases, list):
+        raw_aliases = []
+    code_aliases = tuple(sorted({
+        str(value).strip().upper()
+        for value in raw_aliases
+        if str(value).strip() and str(value).strip().upper() != code
+    }))
 
     return Subject(
         code=code,
@@ -277,6 +307,9 @@ def _load_one(path: Path) -> Subject:
         status_note=str(data.get("status_note", "")),
         elective=elective,
         elective_group=elective_group,
+        elective_language=str(data.get("elective_language", "")).strip(),
+        course_codes=course_codes,
+        code_aliases=code_aliases,
         header_text=str(data.get("header_text", "")),
         template_path=str(data.get("template_path", "")),
         fingerprint=dict(data.get("fingerprint") or {}),
@@ -335,6 +368,46 @@ def get_subject(code: str, root: Path | None = None) -> Subject:
 
 def available_subjects(root: Path | None = None) -> list[Subject]:
     return [s for s in load_subjects(root).values() if s.available]
+
+
+def subjects_for_table(
+        subjects: dict[str, Subject] | list[Subject]) -> list[Subject]:
+    """Display order for the homepage table.
+
+    Language electives are kept together at the end, grouped by language with
+    Level I/II/III consecutive; all other subjects keep registry order.
+    """
+    items = list(subjects.values() if isinstance(subjects, dict)
+                 else subjects)
+    language = [subject for subject in items
+                if subject.elective_group == "language"]
+    others = [subject for subject in items
+              if subject.elective_group != "language"]
+    language.sort(key=lambda subject: (
+        (subject.elective_language or "").lower(),
+        subject.code,
+    ))
+    return others + language
+
+
+def course_options(subjects: dict[str, Subject] | list[Subject],
+                   preferred: tuple[str, ...] | list[str] = ()) -> tuple[str, ...]:
+    """Course codes present in the registry, preferred order first."""
+    found = {
+        code
+        for subject in (subjects.values() if isinstance(subjects, dict)
+                        else subjects)
+        for code in subject.course_codes
+    }
+    ordered = [
+        str(code).strip().upper()
+        for code in preferred
+        if str(code).strip().upper() in found
+    ]
+    for code in sorted(found):
+        if code not in ordered:
+            ordered.append(code)
+    return tuple(ordered)
 
 
 def default_subject_code(root: Path | None = None) -> str:
