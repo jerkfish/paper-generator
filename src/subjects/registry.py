@@ -49,6 +49,7 @@ class Subject:
     status: str
     status_note: str = ""
     elective: bool = False
+    elective_group: str = ""
     header_text: str = ""
     template_path: str = ""
     fingerprint: dict = field(default_factory=dict)
@@ -146,6 +147,7 @@ class Subject:
         }
         if self.elective:
             data["elective"] = True
+            data["elective_group"] = self.elective_group or "other"
         return data
 
 
@@ -263,13 +265,18 @@ def _load_one(path: Path) -> Subject:
     extraction = dict(data.get("extraction") or {})
     documents = {"versions": [1], "public_versions": [1]}
     documents.update(dict(data.get("documents") or {}))
+    elective = bool(data.get("elective", False))
+    elective_group = str(data.get("elective_group", "")).strip().lower()
+    if elective and not elective_group:
+        elective_group = "other"
 
     return Subject(
         code=code,
         title=title,
         status=status,
         status_note=str(data.get("status_note", "")),
-        elective=bool(data.get("elective", False)),
+        elective=elective,
+        elective_group=elective_group,
         header_text=str(data.get("header_text", "")),
         template_path=str(data.get("template_path", "")),
         fingerprint=dict(data.get("fingerprint") or {}),

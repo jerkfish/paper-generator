@@ -7,22 +7,19 @@ papers. Local study aid. No accounts, no uploads.</p>
 lecturer-marked. This is not an official exam paper.</p>
 
 <h2>Subjects</h2>
-<div class="subject-filter">
-  <label for="elective-select">Elective subject that can be taken:</label>
-  <select id="elective-select">
-    <option value="">All subjects</option>
-    {% for subject in subjects if subject.elective %}
-    <option value="{{ subject.code }}">{{ subject.code }} &mdash; {{ subject.title }} ({{ subject.status.replace('_', ' ') }})</option>
-    {% endfor %}
-  </select>
-</div>
+<p class="small">Select an elective subject row to see related electives.</p>
 <table id="subjects-table">
   <tr><th>Code</th><th>Subject</th><th>Category</th><th>Status</th><th>Papers</th><th></th></tr>
   {% for subject in subjects %}
-  <tr data-code="{{ subject.code }}" data-elective="{{ 'true' if subject.elective else 'false' }}" class="{{ 'no-past-papers-row' if subject.highlight_no_past_papers or subject.status == 'not_available' else '' }}">
+  {% set elective_group = subject.elective_group or 'other' %}
+  <tr id="subject-{{ subject.code }}" data-code="{{ subject.code }}" data-elective="{{ 'true' if subject.elective else 'false' }}" data-elective-group="{{ elective_group if subject.elective else '' }}" class="{% if subject.highlight_no_past_papers or subject.status == 'not_available' %}no-past-papers-row {% endif %}{% if subject.elective %}elective-row{% endif %}">
     <td>{{ subject.code }}</td>
     <td>{{ subject.title }}</td>
-    <td>{% if subject.elective %}<span class="elective-label">Elective</span>{% endif %}</td>
+    <td>
+      {% if subject.elective %}
+      <button type="button" class="elective-label elective-toggle" aria-expanded="false" aria-controls="elective-menu-{{ subject.code }}">Elective <span class="elective-caret" aria-hidden="true">&#9662;</span></button>
+      {% endif %}
+    </td>
     <td class="{{ 'ok' if subject.available else 'muted' }}">
       {{ subject.status.replace('_', ' ') }}
       {% if subject.status_note %}<div class="small">{{ subject.status_note }}</div>{% endif %}
@@ -44,22 +41,108 @@ lecturer-marked. This is not an official exam paper.</p>
       {% else %}&mdash;{% endif %}
     </td>
   </tr>
+  {% if subject.elective %}
+  <tr id="elective-menu-{{ subject.code }}" class="elective-dropdown-row" data-menu-for="{{ subject.code }}" hidden>
+    <td colspan="6">
+      <div class="elective-dropdown">
+        <div class="elective-dropdown-title">
+          {% if elective_group == 'language' %}Language electives{% else %}Other electives{% endif %}
+        </div>
+        <ul class="elective-related-list">
+          {% set ns = namespace(found=false) %}
+          {% for related in subjects if related.elective and (related.elective_group or 'other') == elective_group and related.code != subject.code %}
+          {% set ns.found = true %}
+          <li>
+            <a href="#subject-{{ related.code }}" class="elective-related-link" data-related-code="{{ related.code }}"><strong>{{ related.code }}</strong> &mdash; {{ related.title }}</a>
+            <span class="small">({{ related.status.replace('_', ' ') }})</span>
+          </li>
+          {% endfor %}
+          {% if not ns.found %}<li class="small">No other related electives.</li>{% endif %}
+        </ul>
+      </div>
+    </td>
+  </tr>
+  {% endif %}
   {% endfor %}
 </table>
 <script>
 (function () {
-  var picker = document.getElementById("elective-select");
   var table = document.getElementById("subjects-table");
-  if (!picker || !table) return;
-  var rows = table.querySelectorAll("tr[data-code]");
-  function applyFilter() {
-    var code = picker.value;
-    for (var i = 0; i < rows.length; i++) {
-      var row = rows[i];
-      row.style.display = !code || row.getAttribute("data-code") === code ? "" : "none";
-    }
+  if (!table) return;
+  var electiveRows = Array.prototype.slice.call(
+    table.querySelectorAll("tr.elective-row"));
+  function menuFor(code) {
+    return table.querySelector(
+      'tr.elective-dropdown-row[data-menu-for="' + code + '"]');
   }
-  picker.addEventListener("change", applyFilter);
+  function close(row) {
+    var code = row.getAttribute("data-code");
+    var menu = menuFor(code);
+    var toggleButton = row.querySelector(".elective-toggle");
+    if (menu) menu.hidden = true;
+    row.classList.remove("elective-row-open");
+    if (toggleButton) toggleButton.setAttribute("aria-expanded", "false");
+  }
+  function closeAll(except) {
+    electiveRows.forEach(function (row) {
+      if (row !== except) close(row);
+    });
+  }
+  function open(row) {
+    var code = row.getAttribute("data-code");
+    var menu = menuFor(code);
+    var toggleButton = row.querySelector(".elective-toggle");
+    if (!menu) return;
+    closeAll(row);
+    menu.hidden = false;
+    row.classList.add("elective-row-open");
+    if (toggleButton) toggleButton.setAttribute("aria-expanded", "true");
+  }
+  function toggle(row) {
+    var code = row.getAttribute("data-code");
+    var menu = menuFor(code);
+    if (!menu) return;
+    if (menu.hidden) open(row); else close(row);
+  }
+  electiveRows.forEach(function (row) {
+    row.addEventListener("click", function (ev) {
+      if (ev.target.closest("a")) return;
+      toggle(row);
+    });
+    var toggleButton = row.querySelector(".elective-toggle");
+    if (toggleButton) {
+      toggleButton.addEventListener("click", function (ev) {
+        ev.stopPropagation();
+        toggle(row);
+      });
+    }
+    var menu = menuFor(row.getAttribute("data-code"));
+    if (!menu) return;
+    menu.querySelectorAll(".elective-related-link").forEach(function (link) {
+      link.addEventListener("click", function (ev) {
+        ev.preventDefault();
+        var code = link.getAttribute("data-related-code");
+        var target = table.querySelector(
+          'tr.elective-row[data-code="' + code + '"]');
+        if (!target) return;
+        closeAll(null);
+        target.scrollIntoView({block: "center", behavior: "smooth"});
+        target.classList.add("elective-row-highlight");
+        window.setTimeout(function () {
+          target.classList.remove("elective-row-highlight");
+        }, 1500);
+      });
+    });
+  });
+  document.addEventListener("click", function (ev) {
+    if (!ev.target.closest(
+          "#subjects-table tr.elective-row, #subjects-table tr.elective-dropdown-row")) {
+      closeAll(null);
+    }
+  });
+  document.addEventListener("keydown", function (ev) {
+    if (ev.key === "Escape") closeAll(null);
+  });
 })();
 </script>
 

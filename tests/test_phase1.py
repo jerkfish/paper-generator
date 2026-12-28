@@ -43,6 +43,9 @@ def test_registry_order_follows_curriculum():
         "CSC575", "CSC577", "CSC584", "LCC500", "TMC451", "CSC580",
         "CSC645", "CSC649", "CSP600", "ENT600", "STA404", "TMC501",
         "CSC562", "CSC683", "CSP650", "EET699", "ICT652", "CST688",
+        "CSC557", "CSC566", "CSC574", "CSC585", "CSC658", "CSC669",
+        "DSC651", "ISP565", "ISP610",
+        "TAC401", "TFC401", "TGC401", "TIC401", "TJC401", "TKC401",
     ]
     assert codes[14:] == expected_stubs
     assert subjects["ITT400"].available
@@ -51,7 +54,7 @@ def test_registry_order_follows_curriculum():
     assert subjects["CSC435"].available
     assert subjects["CSC510"].available
     assert subjects["ICT450"].available
-    assert len(subjects) == 44
+    assert len(subjects) == 59
     assert subjects["CSC580"].title == "Parallel Processing"
     assert subjects["CSC645"].title == "Algorithm Analysis and Design"
     assert subjects["CSC662"].order == 38
@@ -490,10 +493,20 @@ FLAGGED_NOT_AVAILABLE = (
     "HBU131", "LCC401", "TMC401", "TMC451", "TMC501", "CSC575",
     "CSC577", "LCC500", "CSP600", "CSP650", "ENT600", "STA404",
     "CSC562", "CSC683", "EET699", "ICT652", "CST688",
+    "CSC557", "CSC566", "CSC574", "CSC585", "CSC658", "CSC669",
+    "DSC651", "ISP565", "ISP610",
+    "TAC401", "TFC401", "TGC401", "TIC401", "TJC401", "TKC401",
 )
 ELECTIVE_CODES = (
     "HBU111", "HBU121", "HBU131", "TMC401", "TMC451", "TMC501",
     "CSC575", "STA404", "CSC562", "CSC683",
+    "CSC557", "CSC566", "CSC574", "CSC585", "CSC658", "CSC669",
+    "DSC651", "ISP565", "ISP610",
+    "TAC401", "TFC401", "TGC401", "TIC401", "TJC401", "TKC401",
+)
+LANGUAGE_ELECTIVES = (
+    "TAC401", "TFC401", "TGC401", "TIC401", "TJC401", "TKC401",
+    "TMC401", "TMC451", "TMC501",
 )
 
 
@@ -515,9 +528,18 @@ def test_elective_metadata_is_exposed_only_for_electives():
             if subject.elective} == set(ELECTIVE_CODES)
     for code in ELECTIVE_CODES:
         assert subjects[code].elective is True
-        assert subjects[code].public_dict().get("elective") is True
+        public = subjects[code].public_dict()
+        assert public.get("elective") is True
+        assert public.get("elective_group") == subjects[code].elective_group
+    assert {code for code, subject in subjects.items()
+            if subject.elective_group == "language"} == set(LANGUAGE_ELECTIVES)
+    assert {code for code, subject in subjects.items()
+            if subject.elective and subject.elective_group == "other"} == (
+                set(ELECTIVE_CODES) - set(LANGUAGE_ELECTIVES))
     assert subjects["CSC402"].elective is False
+    assert subjects["CSC402"].elective_group == ""
     assert "elective" not in subjects["CSC402"].public_dict()
+    assert "elective_group" not in subjects["CSC402"].public_dict()
 
 
 def test_homepage_has_category_column_and_elective_dropdown(monkeypatch,
@@ -528,18 +550,47 @@ def test_homepage_has_category_column_and_elective_dropdown(monkeypatch,
     html = TestClient(main.app).get("/").text
     assert "<th>Category</th>" in html
     assert 'id="subjects-table"' in html
-    assert 'id="elective-select"' in html
-    assert '<option value="">All subjects</option>' in html
+    assert "Select an elective subject row to see related electives." in html
+    assert 'id="elective-select"' not in html
     for code in ELECTIVE_CODES:
-        assert f'<option value="{code}">' in html
+        assert f'id="subject-{code}"' in html
         assert f'data-code="{code}" data-elective="true"' in html
-    assert html.count('class="elective-label"') == len(ELECTIVE_CODES)
+        assert f'id="elective-menu-{code}"' in html
+        assert f'aria-controls="elective-menu-{code}"' in html
+    assert html.count('class="elective-label elective-toggle"') == len(
+        ELECTIVE_CODES)
+    assert html.count('class="elective-dropdown-row"') == len(ELECTIVE_CODES)
     assert 'data-code="CSC402" data-elective="false"' in html
-    assert 'data-code="CSC402" data-elective="false" class="">' in html
+    assert 'data-code="CSC402" data-elective="false" data-elective-group=""' in html
     for code in FLAGGED_NOT_AVAILABLE:
-        marker = f'<tr data-code="{code}"'
+        marker = f'<tr id="subject-{code}"'
         assert marker in html
         row = html[html.index(marker):html.index("</tr>", html.index(marker))]
         assert "no-past-papers-row" in row
         assert "not available" in row
-    assert 'picker.addEventListener("change", applyFilter)' in html
+        if code in ELECTIVE_CODES:
+            assert 'data-elective="true"' in row
+        else:
+            assert 'data-elective="false"' in row
+
+    def menu_block(code):
+        start = html.index(f'id="elective-menu-{code}"')
+        return html[start:html.index("</tr>", start)]
+
+    language_menu = menu_block("TMC401")
+    assert "Language electives" in language_menu
+    for related in ("TAC401", "TFC401", "TGC401", "TIC401", "TJC401",
+                    "TKC401", "TMC451", "TMC501"):
+        assert f'data-related-code="{related}"' in language_menu
+    assert 'data-related-code="TMC401"' not in language_menu
+    assert "CSC562" not in language_menu
+
+    other_menu = menu_block("CSC562")
+    assert "Other electives" in other_menu
+    for related in ("CSC557", "CSC566", "CSC574", "CSC575", "CSC683",
+                    "STA404"):
+        assert f'data-related-code="{related}"' in other_menu
+    assert 'data-related-code="CSC562"' not in other_menu
+    for language in LANGUAGE_ELECTIVES:
+        assert f'data-related-code="{language}"' not in other_menu
+    assert 'document.addEventListener("keydown"' in html

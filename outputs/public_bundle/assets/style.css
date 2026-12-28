@@ -237,4 +237,24 @@ th .sort-mark { font-family: "Courier New", Courier, monospace; }
   border: 1px solid #999;
   white-space: nowrap;
 }
-.subject-filter { margin: 6px 0; }
+.elective-toggle {
+  cursor: pointer;
+  font: 11px Verdana, Arial, Helvetica, sans-serif;
+  color: #000;
+}
+.elective-row { cursor: pointer; }
+.elective-row-open td { background: #ffe58f; }
+.no-past-papers-row.elective-row-open td { background: #ffe58f; }
+.elective-dropdown-row td {
+  background: #f7f7f7;
+  padding: 6px 8px;
+}
+.elective-dropdown {
+  border: 1px solid #999;
+  background: #fff;
+  padding: 5px 8px;
+}
+.elective-dropdown-title { font-weight: bold; margin-bottom: 3px; }
+.elective-related-list { margin: 0; padding-left: 18px; }
+.elective-related-list li { margin: 2px 0; }
+.elective-row-highlight td { background: #dff3ff; }
