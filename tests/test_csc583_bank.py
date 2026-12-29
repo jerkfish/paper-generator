@@ -36,23 +36,28 @@ def test_csc583_contract_and_pre_v0_v0_evidence():
     assert state["stages"]["pre_v0"]["status"] == "done"
     assert state["stages"]["V0_intake"]["status"] == "done"
     assert state["stages"]["V1_extract"]["status"] == "done"
-    assert state["stages"]["V2_bank"]["status"] == "in_progress"
-    assert state["stages"]["V3_format"]["status"] == "pending"
-    assert state["gates"]["A"]["status"] == "pending"
+    assert state["stages"]["V2_bank"]["status"] == "done"
+    assert state["stages"]["V3_format"]["status"] == "done"
+    assert state["stages"]["V4_answers"]["status"] == "done"
+    assert state["stages"]["V5_seeds_1_3"]["status"] == "in_progress"
+    assert state["gates"]["A"]["status"] == "approved"
+    assert state["gates"]["A"]["by"] == "owner"
+    assert state["gates"]["A"]["on"] == "2026-12-29"
     assert state["gates"]["B"]["status"] == "pending"
     assert state["gates"]["C"]["status"] == "pending"
     assert state["lifecycle_status"] != "complete"
-    assert "Gate A" in state["stop_reason"]
+    assert "Gate B" in state["stop_reason"]
     assert state["bank"]["questions"] == 174
-    assert state["bank"]["approved"] == 171
-    assert state["bank"]["needs_fix"] == 3
+    assert state["bank"]["approved"] == 174
+    assert state["bank"]["needs_fix"] == 0
     assert state["bank"]["rejected"] == 0
     assert state["bank"]["extracted"] == 0
     assert state["bank"]["assets"] == 51
     assert state["bank"]["duplicate_clusters"] == 0
     assert state["bank"]["marks_total"] == 1200
     assert state["bank"]["unresolved_references"] == 0
-    for stage in ("pre_v0", "V0_intake", "V1_extract", "V2_bank"):
+    for stage in ("pre_v0", "V0_intake", "V1_extract", "V2_bank",
+                  "V3_format", "V4_answers", "V5_seeds_1_3"):
         for evidence in state["stages"][stage]["evidence"]:
             assert (ROOT / evidence).exists(), evidence
 
@@ -90,8 +95,8 @@ def test_csc583_v2_bank_pending_gate_a():
     assert counts["papers_missing"] == 0
     assert counts["questions"] == 174
     assert counts["extracted"] == 0
-    assert counts["needs_fix"] == 3
-    assert counts["approved"] == 171
+    assert counts["needs_fix"] == 0
+    assert counts["approved"] == 174
     assert counts["rejected"] == 0
     assert counts["marks_total"] == 1200
     assert counts["assets"] == 51
@@ -112,24 +117,23 @@ def test_csc583_v2_bank_pending_gate_a():
         assert validate_question(question, require_hash=True) == [], path.name
         assert question["status"] in statuses, path.name
         statuses[question["status"]] += 1
-    assert statuses == {"approved": 171, "needs_fix": 3}
+    assert statuses == {"approved": 174, "needs_fix": 0}
     verdicts = {"approved": 0, "pending": 0, "rejected": 0}
     for path in assets:
         asset = _load(path)
         assert validate_asset(asset) == [], path.name
         assert asset["verdict"] in verdicts, path.name
         verdicts[asset["verdict"]] += 1
-    assert verdicts == {"approved": 45, "pending": 6, "rejected": 3}
+    assert verdicts == {"approved": 51, "pending": 0, "rejected": 3}
 
     report = _load(BANK / "gate1_report.json")
     assert report["gate"] == "A"
-    assert report["status"] == "pending"
-    assert sorted(row["id"] for row in report["needs_fix"]) == [
-        "CSC583-2024-JAN-Q2", "CSC583-2024-JUL-Q2", "CSC583-2026-FEB-Q2"]
+    assert report["status"] == "approved"
+    assert report["needs_fix"] == []
     assert report["owner_approval"]["required"] is True
-    assert report["owner_approval"]["approved"] is False
+    assert report["owner_approval"]["approved"] is True
     approvals = _load(BANK / "approvals.json")
-    assert approvals["gate_a"]["status"] == "pending"
+    assert approvals["gate_a"]["status"] == "approved"
     assert approvals["by_qid"] == {}
     assert (REVIEW / "index.html").is_file()
     assert (REVIEW / "index_by_paper.html").is_file()
@@ -137,11 +141,15 @@ def test_csc583_v2_bank_pending_gate_a():
     assert (REVIEW / "all.html").is_file()
     assert (REVIEW / "ROUND2.md").is_file()
     assert (REVIEW / "ROUND3.md").is_file()
+    assert (REVIEW / "ROUND4.md").is_file()
     assert (REVIEW / "review_decisions.json").is_file()
     assert (REVIEW / "review_decisions_round2.json").is_file()
+    assert (REVIEW / "review_decisions_round3.json").is_file()
     assert (REVIEW / "review_apply_report.md").is_file()
     assert (REVIEW / "review_apply_report_round2.md").is_file()
+    assert (REVIEW / "review_apply_report_round3.md").is_file()
     assert (REVIEW / "round2.html").is_file()
+    assert (REVIEW / "round3.html").is_file()
     owner_dir = REVIEW / "owner_recreations"
     assert len(list(owner_dir.glob("*.html"))) == 51
     assert len(list(owner_dir.glob("*.png"))) == 51
@@ -150,13 +158,10 @@ def test_csc583_v2_bank_pending_gate_a():
                 "A-CSC583-2026-FEB-Q1-F1"):
         assert by_exact_id[aid]["verdict"] == "rejected"
         assert by_exact_id[aid]["selected_treatment"] == "deleted"
-    assert by_exact_id["A-CSC583-2026-JUL-Q2-T1"]["verdict"] == "approved"
-    assert by_exact_id["A-CSC583-2023-FEB-Q3-T1"]["verdict"] == "approved"
-    for aid in ("A-CSC583-2024-JAN-Q2-T1", "A-CSC583-2024-JAN-Q2-T2",
-                "A-CSC583-2024-JUL-Q2-T1", "A-CSC583-2024-JUL-Q2-T2",
-                "A-CSC583-2026-FEB-Q2-T1", "A-CSC583-2026-FEB-Q2-T2"):
-        assert by_exact_id[aid]["verdict"] == "pending"
-        assert by_exact_id[aid]["selected_treatment"] == "html_recreation"
+    for aid, asset in by_exact_id.items():
+        if aid not in ("A-CSC583-2025-JUL-A15-F1", "A-CSC583-2025-JUL-Q4-F1",
+                       "A-CSC583-2026-FEB-Q1-F1"):
+            assert asset["verdict"] == "approved", aid
 
     audit = _load(ROOT / "src" / "subjects" / "csc583" / "mark_audit.json")
     assert len(audit["corrections"]) == 3
