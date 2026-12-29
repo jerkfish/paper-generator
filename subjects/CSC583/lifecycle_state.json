@@ -7,7 +7,7 @@
   "strategy": "recycle",
   "lifecycle_status": "in_progress",
   "created": "2026-12-29T04:45:23Z",
-  "updated": "2026-12-29T05:05:12Z",
+  "updated": "2026-12-29T10:49:24Z",
   "stages": {
     "pre_v0": {
       "status": "done",
@@ -72,7 +72,7 @@
       "notes": "MinerU vlm: 12/12 papers, 90 pages, 54 normalised questions, 61 asset blocks, 4 page-crop fallbacks, 0 failures, $0.00."
     },
     "V2_bank": {
-      "status": "in_progress",
+      "status": "done",
       "evidence": [
         "data/tracking/csc583/V2_REPORT.md",
         "data/tracking/csc583/bank/index.json",
@@ -90,12 +90,24 @@
         "data/tracking/csc583/page_checks/",
         "src/subjects/csc583/bank_build.py",
         "src/subjects/csc583/mark_audit.json",
-        "docs/CSC583.md"
+        "docs/CSC583.md",
+        "data/tracking/csc583/bank/review/review_decisions.json",
+        "data/tracking/csc583/bank/review/review_apply_report.json",
+        "data/tracking/csc583/bank/review/review_apply_report.md",
+        "data/tracking/csc583/bank/review/ROUND2.md",
+        "data/tracking/csc583/bank/review/all.html",
+        "data/tracking/csc583/bank/review/owner_recreations/",
+        "data/tracking/csc583/bank/review/review_decisions_round2.json",
+        "data/tracking/csc583/bank/review/review_apply_report_round2.json",
+        "data/tracking/csc583/bank/review/review_apply_report_round2.md",
+        "data/tracking/csc583/bank/review/round2.html",
+        "data/tracking/csc583/bank/review/review_decisions_round3.json",
+        "data/tracking/csc583/bank/review/review_apply_report_round3.json",
+        "data/tracking/csc583/bank/review/review_apply_report_round3.md",
+        "data/tracking/csc583/bank/review/round3.html"
       ],
       "llm_cost_usd": 0.0,
-      "blockers": [
-        "Gate A owner approval pending for the CSC583 bank."
-      ],
+      "blockers": [],
       "human_approval": {
         "required": false,
         "approved": false,
@@ -103,7 +115,7 @@
         "on": "",
         "note": ""
       },
-      "notes": "V2 bank built from 12 MinerU dossiers: 174 questions (120 objective Part A + 32 structured Part B from 2023-2026; 22 structured from 2018-2019), 1,200 marks (all 12 papers 100 marks), 54 assets (40 tables + 14 figures), 0 unresolved references, 0 exact duplicate clusters, 1 near-duplicate review pair. Source-verified mark repairs recorded in src/subjects/csc583/mark_audit.json. Gate A owner review pending."
+      "notes": "V2 bank built 2026-12-29 from 12 MinerU dossiers: 174 questions (120 PART A objective + 54 PART B/Q structured), 1200 marks (100 per paper), 54 source assets, 0 exact duplicate clusters, 1 near-duplicate pair, 0 unresolved references. Owner round 1 review applied (151 approved, 23 needs_fix); owner round 3 review applied on 2026-12-29: 174/174 questions approved, 0 needs_fix, 0 rejected. Gate A approved."
     },
     "V3_format": {
       "status": "pending",
@@ -192,10 +204,21 @@
   },
   "gates": {
     "A": {
-      "status": "pending",
-      "by": "",
-      "on": "",
-      "evidence": []
+      "status": "approved",
+      "by": "owner",
+      "on": "2026-12-29",
+      "evidence": [
+        "data/tracking/csc583/bank/review/review_decisions.json",
+        "data/tracking/csc583/bank/review/review_apply_report.md",
+        "data/tracking/csc583/bank/review/ROUND2.md",
+        "data/tracking/csc583/bank/gate1_report.md",
+        "data/tracking/csc583/bank/review/review_decisions_round2.json",
+        "data/tracking/csc583/bank/review/review_apply_report_round2.md",
+        "data/tracking/csc583/bank/review/round2.html",
+        "data/tracking/csc583/bank/review/review_decisions_round3.json",
+        "data/tracking/csc583/bank/review/review_apply_report_round3.md",
+        "data/tracking/csc583/bank/review/round3.html"
+      ]
     },
     "B": {
       "status": "pending",
@@ -212,11 +235,11 @@
   },
   "bank": {
     "questions": 174,
-    "approved": 0,
+    "approved": 174,
     "needs_fix": 0,
     "rejected": 0,
-    "extracted": 174,
-    "assets": 54,
+    "extracted": 0,
+    "assets": 51,
     "duplicate_clusters": 0,
     "marks_total": 1200,
     "unresolved_references": 0
@@ -230,13 +253,7 @@
   "unsure": [
     {
       "stage": "V2_bank",
-      "item": "CSC583-2018-DEC-Q1 has a single printed (20 marks) after all parts; parts have no individual marks printed.",
-      "blocking": false,
-      "opened": "2026-12-29"
-    },
-    {
-      "stage": "V2_bank",
-      "item": "No official CSC583 marking scheme was supplied; answers must remain model_unofficial or solver_verified.",
+      "item": "No official CSC583 answer scheme was supplied; answers must remain model_unofficial or solver_verified.",
       "blocking": false,
       "opened": "2026-12-29"
     }
@@ -367,5 +384,5 @@
       "V8_close_out": 0.0
     }
   },
-  "stop_reason": "Gate A owner review pending: 174 questions and 54 assets await approval."
+  "stop_reason": "Gate A approved; V3 format next."
 }
