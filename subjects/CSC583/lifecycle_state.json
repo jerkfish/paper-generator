@@ -1,213 +1,475 @@
 {
-  "schema_version": 1,
+  "schema_version": 3,
+  "playbook_version": "3.0",
   "subject": "CSC583",
-  "type": "C",
-  "template_path": "",
-  "created": "2026-11-04T06:27:42Z",
-  "updated": "2026-11-04T06:27:42Z",
+  "title": "Artificial Intelligence Algorithms",
+  "type": "D",
+  "strategy": "recycle",
+  "lifecycle_status": "complete",
+  "created": "2026-12-29T04:45:23Z",
+  "updated": "2026-12-29T17:07:44Z",
   "stages": {
-    "0_intake": {
-      "status": "pending",
-      "evidence": [],
+    "pre_v0": {
+      "status": "done",
+      "evidence": [
+        "data/tracking/csc583/pre_v0_report.md",
+        "data/tracking/csc583/pre_v0_summary.json",
+        "data/tracking/csc583/papers_manifest.csv",
+        "data/papers/CSC583/"
+      ],
       "llm_cost_usd": 0.0,
       "blockers": [],
       "human_approval": {
-        "required": true,
+        "required": false,
         "approved": false,
         "by": "",
         "on": "",
         "note": ""
       },
-      "notes": ""
+      "notes": "PERMATA Pre-V0 complete 2026-12-29: 14 records, 12 unique PDFs, 2 byte-identical duplicate records, 0 failures, 90 pages. Credentials not logged."
     },
-    "1_preprocess": {
-      "status": "pending",
-      "evidence": [],
+    "V0_intake": {
+      "status": "done",
+      "evidence": [
+        "subjects/CSC583/subject.json",
+        "subjects/CSC583/lifecycle_state.json",
+        "docs/CSC583.md",
+        "data/tracking/csc583/intake_inventory.json",
+        "data/tracking/csc583/papers_register.json",
+        "data/tracking/csc583/papers_summary.json",
+        "data/tracking/csc583/cover_text.json",
+        "data/tracking/csc583/paper_text/"
+      ],
       "llm_cost_usd": 0.0,
       "blockers": [],
       "human_approval": {
-        "required": true,
+        "required": false,
         "approved": false,
         "by": "",
         "on": "",
         "note": ""
       },
-      "notes": ""
+      "notes": "V0 intake complete: 12 unique PDFs from Pre-V0 PERMATA scrape (90 pages; 2 byte-identical duplicate catalogue records skipped). Type D recycle; papers and cloud processing allowed; scheme, slides and publication not allowed. 12/12 covers high confidence; no low-confidence cover. Title Artificial Intelligence Algorithms, course code CSC583 (CS230)."
     },
-    "2_scheme_slides": {
-      "status": "pending",
-      "evidence": [],
+    "V1_extract": {
+      "status": "done",
+      "evidence": [
+        "data/tracking/csc583/V1_REPORT.md",
+        "data/tracking/csc583/extraction_status.json",
+        "data/tracking/csc583/parser_provenance.json",
+        "data/tracking/csc583/mineru/",
+        "data/tracking/csc583/papers_summary.json"
+      ],
       "llm_cost_usd": 0.0,
       "blockers": [],
       "human_approval": {
-        "required": true,
+        "required": false,
         "approved": false,
         "by": "",
         "on": "",
         "note": ""
       },
-      "notes": ""
+      "notes": "MinerU vlm: 12/12 papers, 90 pages, 54 normalised questions, 61 asset blocks, 4 page-crop fallbacks, 0 failures, $0.00."
     },
-    "3_template": {
-      "status": "pending",
-      "evidence": [],
+    "V2_bank": {
+      "status": "done",
+      "evidence": [
+        "data/tracking/csc583/V2_REPORT.md",
+        "data/tracking/csc583/bank/index.json",
+        "data/tracking/csc583/bank/questions/",
+        "data/tracking/csc583/bank/assets/",
+        "data/tracking/csc583/bank/unsure.json",
+        "data/tracking/csc583/bank/duplicates.json",
+        "data/tracking/csc583/bank/corrections.json",
+        "data/tracking/csc583/bank/approvals.json",
+        "data/tracking/csc583/bank/gate1_report.md",
+        "data/tracking/csc583/bank/gate1_report.json",
+        "data/tracking/csc583/bank/review/index.html",
+        "data/tracking/csc583/bank/review/index_by_paper.html",
+        "data/tracking/csc583/bank/review/marks.csv",
+        "data/tracking/csc583/page_checks/",
+        "src/subjects/csc583/bank_build.py",
+        "src/subjects/csc583/mark_audit.json",
+        "docs/CSC583.md",
+        "data/tracking/csc583/bank/review/review_decisions.json",
+        "data/tracking/csc583/bank/review/review_apply_report.json",
+        "data/tracking/csc583/bank/review/review_apply_report.md",
+        "data/tracking/csc583/bank/review/ROUND2.md",
+        "data/tracking/csc583/bank/review/all.html",
+        "data/tracking/csc583/bank/review/owner_recreations/",
+        "data/tracking/csc583/bank/review/review_decisions_round2.json",
+        "data/tracking/csc583/bank/review/review_apply_report_round2.json",
+        "data/tracking/csc583/bank/review/review_apply_report_round2.md",
+        "data/tracking/csc583/bank/review/round2.html",
+        "data/tracking/csc583/bank/review/review_decisions_round3.json",
+        "data/tracking/csc583/bank/review/review_apply_report_round3.json",
+        "data/tracking/csc583/bank/review/review_apply_report_round3.md",
+        "data/tracking/csc583/bank/review/round3.html"
+      ],
       "llm_cost_usd": 0.0,
       "blockers": [],
       "human_approval": {
-        "required": true,
+        "required": false,
         "approved": false,
         "by": "",
         "on": "",
         "note": ""
       },
-      "notes": ""
+      "notes": "V2 bank built 2026-12-29 from 12 MinerU dossiers: 174 questions (120 PART A objective + 54 PART B/Q structured), 1200 marks (100 per paper), 54 source assets, 0 exact duplicate clusters, 1 near-duplicate pair, 0 unresolved references. Owner round 1 review applied (151 approved, 23 needs_fix); owner round 3 review applied on 2026-12-29: 174/174 questions approved, 0 needs_fix, 0 rejected. Gate A approved."
     },
-    "4_taxonomy_question_log": {
-      "status": "pending",
-      "evidence": [],
+    "V3_format": {
+      "status": "done",
+      "evidence": [
+        "data/tracking/csc583/format_profile.json",
+        "data/tracking/csc583/template_check.json",
+        "data/tracking/csc583/feasibility.json",
+        "data/tracking/csc583/templates_preview/paper_template_page_1.png",
+        "data/tracking/csc583/templates_preview/scheme_template_page_1.png",
+        "data/reference/CSC583/CSC583 TEMPLATE.docx",
+        "data/reference/CSC583/CSC583 SCHEME.docx",
+        "data/reference/CSC583/coverpage_paper_v3.html",
+        "data/reference/CSC583/coverpage_scheme_v3.html"
+      ],
       "llm_cost_usd": 0.0,
       "blockers": [],
       "human_approval": {
-        "required": true,
+        "required": false,
         "approved": false,
         "by": "",
         "on": "",
         "note": ""
       },
-      "notes": ""
+      "notes": "V3 current format from the eight 2023-2026 papers: PART A 15 objective questions x 2 marks (30) + PART B 4 structured questions whose printed marks total 70; total 100 marks, 3 HOURS. Structured per-question marks are three 20-mark questions and one 10-mark question per paper; selection requires four distinct current-format source papers whose printed marks sum exactly to 70 (no tolerance). Paper and scheme covers use the new uniform HTML cover standard mirrored into DOCX templates (course name 11.5pt, scheme cover notes cleanly laid out). Feasibility: 8 distinct seeds without reuse; 20 feasible with reuse cap 4."
     },
-    "5_fingerprint_planner": {
-      "status": "pending",
-      "evidence": [],
-      "llm_cost_usd": 0.0,
+    "V4_answers": {
+      "status": "done",
+      "evidence": [
+        "data/tracking/csc583/bank/answers.json",
+        "data/tracking/csc583/bank/answers_report.json",
+        "data/tracking/csc583/V4_REPORT.md",
+        "data/tracking/csc583/answers/cost_ledger.json",
+        "data/tracking/csc583/answers/raw/",
+        "data/tracking/csc583/answer_sample_review.md"
+      ],
+      "llm_cost_usd": 0.190924,
       "blockers": [],
       "human_approval": {
-        "required": true,
+        "required": false,
         "approved": false,
         "by": "",
         "on": "",
         "note": ""
       },
-      "notes": ""
+      "notes": "V4 answers: 174/174 answered, 174 usable, all model_unofficial (no official CSC583 scheme); model deepseek-flash; cost $0.190924. 120 objective Part A answers select option A-D with explanation; 54 structured answers cover every printed part and nested subpart (text, Markdown tables or Mermaid diagrams where appropriate; 31 diagram/mixed answers)."
     },
-    "6_generators": {
-      "status": "pending",
-      "evidence": [],
+    "V5_seeds_1_3": {
+      "status": "done",
+      "evidence": [
+        "outputs/review/csc583_v2/gate_b_approval.json",
+        "data/tracking/csc583/V5_REPORT.md",
+        "data/tracking/csc583/GATE_B_REPORT.md",
+        "data/tracking/csc583/feasibility.json",
+        "data/tracking/csc583/build_summary.json",
+        "data/tracking/csc583/answer_sample_review.md",
+        "outputs/review/csc583_v2/GATE_B.md",
+        "outputs/review/csc583_v2/index.html",
+        "outputs/review/csc583_v2/feasibility.json",
+        "outputs/review/csc583_v2/seeds/seed_01/",
+        "outputs/review/csc583_v2/seeds/seed_02/",
+        "outputs/review/csc583_v2/seeds/seed_03/",
+        "data/tracking/csc583/diagrams/scheme/"
+      ],
       "llm_cost_usd": 0.0,
       "blockers": [],
       "human_approval": {
         "required": true,
-        "approved": false,
-        "by": "",
-        "on": "",
-        "note": ""
+        "approved": true,
+        "by": "owner",
+        "on": "2026-12-29",
+        "note": "Owner reviewed revised seeds 1-3 after layout fixes and approved Gate B in chat: 'approved continue.'"
       },
-      "notes": ""
+      "notes": "Seeds 1-3 built: 19 questions each (PART A 15 objective x 2 marks = 30; PART B 4 structured from four distinct current-format papers whose printed marks sum exactly to 70: seed 1 20/20/10/20; seed 2 20/20/20/10; seed 3 10/20/20/20), 100 marks; 8 distinct source papers per seed; 57 unique question IDs and 57 unique cluster IDs across seeds 1-3; QA 0 problems each. Covers use the uniform HTML cover standard mirrored into DOCX (course name 11.5pt). Scheme PART A has separate compact ANSWER KEY and ANSWER EXPLANATIONS; marking points are not rendered. All answers are model_unofficial (no official CSC583 marking scheme). Feasibility: 8 distinct seeds without reuse and 20 seeds under reuse cap 4. Owner Gate B approved; V6 library next."
     },
-    "7_builders_qa": {
-      "status": "pending",
-      "evidence": [],
+    "V6_library": {
+      "status": "done",
+      "evidence": [
+        "data/tracking/csc583/V6_REPORT.md",
+        "data/tracking/csc583/feasibility.json",
+        "outputs/web_cache/CSC583/manifest.json",
+        "outputs/web_cache/CSC583/library_manifest.json",
+        "outputs/web_cache/CSC583/library_manifest.md",
+        "outputs/web_cache/CSC583/reuse_report.json",
+        "outputs/web_cache/CSC583/qa_summary.json",
+        "outputs/web_cache/CSC583/seed_01/",
+        "outputs/web_cache/CSC583/seed_20/"
+      ],
       "llm_cost_usd": 0.0,
       "blockers": [],
       "human_approval": {
-        "required": true,
+        "required": false,
         "approved": false,
         "by": "",
         "on": "",
         "note": ""
       },
-      "notes": ""
+      "notes": "V6 Library built: 20 seeds = min(20, feasible) under reuse cap 4; 20 papers, 2000 marks; 152 distinct questions used; max reuse 3; QA problems 0; cost $0.00. Current 2023-2026 CSC583 format (PART A 15 x 2 marks; PART B 4 structured questions from four distinct papers summing exactly to 70); uniform HTML covers, separate Part A ANSWER KEY / ANSWER EXPLANATIONS, no marking points, layout fixes (Part A spacing, Part B justified 1.5, scheme table/figure 1.5 spacing); all answers model_unofficial."
     },
-    "8_library_prebuild": {
-      "status": "pending",
-      "evidence": [],
+    "V7_publish": {
+      "status": "done",
+      "evidence": [
+        "outputs/review/csc583_v2/gate_c_approval.json",
+        "outputs/review/csc583_v2/GATE_C_REVIEW.md",
+        "outputs/review/csc583_v2/gate_c/index.html",
+        "outputs/review/csc583_v2/gate_c/live_checks.json",
+        "outputs/review/csc583_v2/GATE_C_REPORT.md",
+        "data/tracking/csc583/GATE_C_REPORT.md",
+        "data/tracking/csc583/live_checks.json",
+        "data/tracking/csc583/GATE_C_R2_UPLOAD.log",
+        "data/tracking/csc583/GATE_C_WORKER_DEPLOY.log",
+        "data/tracking/csc583/gate_c_bundle_build.log",
+        "outputs/public_bundle/library/CSC583/manifest.json",
+        "outputs/public_bundle/subjects/CSC583/subject.json",
+        "outputs/public_bundle/subjects.json",
+        "outputs/r2_quota_ledger.json",
+        "outputs/r2_sync_state.json",
+        "outputs/public_bundle_backups/20261229T170423Z/"
+      ],
       "llm_cost_usd": 0.0,
       "blockers": [],
       "human_approval": {
         "required": true,
-        "approved": false,
-        "by": "",
-        "on": "",
-        "note": ""
+        "approved": true,
+        "by": "owner",
+        "on": "2026-12-30",
+        "note": "Owner approved Gate C in chat: \"approved continue , git it\"."
       },
-      "notes": ""
+      "notes": "Gate C approved by owner on 2026-12-30; published library-only CSC583 v2: 20 seeds, 80 DOCX/PDF documents, manifest count 20 versions [2]; R2 upload 91 changed objects, bucket ledger 1489 objects / 411.25 MiB, Class A 1105; Worker papergen deployed version 1ea1de76-aa82-4bca-80b2-265c29cc36a1; live routes/PDFs returned 200 (14/14 checks)."
     },
-    "9_publish": {
-      "status": "pending",
-      "evidence": [],
+    "V8_close_out": {
+      "status": "done",
+      "evidence": [
+        "docs/CSC583.md",
+        "data/tracking/csc583/GATE_C_REPORT.md",
+        "outputs/review/csc583_v2/GATE_C_REPORT.md",
+        "subjects/CSC583/lifecycle_state.json",
+        "outputs/web_cache/CSC583/manifest.json",
+        "outputs/public_bundle/library/CSC583/manifest.json",
+        "outputs/review/csc583_v2/gate_c/live_checks.json"
+      ],
       "llm_cost_usd": 0.0,
       "blockers": [],
       "human_approval": {
-        "required": true,
+        "required": false,
         "approved": false,
         "by": "",
         "on": "",
         "note": ""
       },
-      "notes": ""
-    },
-    "10_close_out": {
-      "status": "pending",
-      "evidence": [],
-      "llm_cost_usd": 0.0,
-      "blockers": [],
-      "human_approval": {
-        "required": true,
-        "approved": false,
-        "by": "",
-        "on": "",
-        "note": ""
-      },
-      "notes": ""
+      "notes": "V8 close-out complete: Pre-V0 through V8 done; Gates A, B and C approved; 174/174 bank questions approved, 51 assets, 1,200 marks; 20-seed Library QA 0 problems (max reuse 3, 152 distinct questions/clusters, 2,000 marks); final LLM cost $0.190924; subject published library-only at https://uitmpapergen.download/csc583/ with generation disabled and all answers model_unofficial."
     }
+  },
+  "gates": {
+    "A": {
+      "status": "approved",
+      "by": "owner",
+      "on": "2026-12-29",
+      "evidence": [
+        "data/tracking/csc583/bank/review/review_decisions.json",
+        "data/tracking/csc583/bank/review/review_apply_report.md",
+        "data/tracking/csc583/bank/review/ROUND2.md",
+        "data/tracking/csc583/bank/gate1_report.md",
+        "data/tracking/csc583/bank/review/review_decisions_round2.json",
+        "data/tracking/csc583/bank/review/review_apply_report_round2.md",
+        "data/tracking/csc583/bank/review/round2.html",
+        "data/tracking/csc583/bank/review/review_decisions_round3.json",
+        "data/tracking/csc583/bank/review/review_apply_report_round3.md",
+        "data/tracking/csc583/bank/review/round3.html"
+      ]
+    },
+    "B": {
+      "status": "approved",
+      "by": "owner",
+      "on": "2026-12-29",
+      "evidence": [
+        "outputs/review/csc583_v2/gate_b_approval.json",
+        "data/tracking/csc583/GATE_B_REPORT.md",
+        "outputs/review/csc583_v2/GATE_B.md",
+        "outputs/review/csc583_v2/index.html",
+        "outputs/review/csc583_v2/seeds/seed_01/paper.pdf",
+        "outputs/review/csc583_v2/seeds/seed_01/scheme.pdf",
+        "outputs/review/csc583_v2/seeds/seed_02/paper.pdf",
+        "outputs/review/csc583_v2/seeds/seed_02/scheme.pdf",
+        "outputs/review/csc583_v2/seeds/seed_03/paper.pdf",
+        "outputs/review/csc583_v2/seeds/seed_03/scheme.pdf"
+      ]
+    },
+    "C": {
+      "status": "approved",
+      "by": "owner",
+      "on": "2026-12-30",
+      "evidence": [
+        "outputs/review/csc583_v2/gate_c_approval.json",
+        "outputs/review/csc583_v2/GATE_C_REVIEW.md",
+        "outputs/review/csc583_v2/gate_c/index.html",
+        "outputs/review/csc583_v2/gate_c/live_checks.json",
+        "outputs/review/csc583_v2/GATE_C_REPORT.md",
+        "data/tracking/csc583/GATE_C_REPORT.md",
+        "outputs/public_bundle/library/CSC583/manifest.json",
+        "outputs/public_bundle/subjects/CSC583/subject.json"
+      ],
+      "note": "Gate C approved by owner on 2026-12-30 (\"approved continue , git it\") for library-only publication of CSC583 v2 seeds 1-20; scoped to CSC583 documents/metadata with shared index refresh; unrelated subject documents untouched."
+    }
+  },
+  "bank": {
+    "questions": 174,
+    "approved": 174,
+    "needs_fix": 0,
+    "rejected": 0,
+    "extracted": 0,
+    "assets": 51,
+    "duplicate_clusters": 0,
+    "marks_total": 1200,
+    "unresolved_references": 0
+  },
+  "answers": {
+    "official": 0,
+    "solver_verified": 0,
+    "model_unofficial": 174,
+    "human_checked": 0
   },
   "unsure": [
     {
-      "stage": "0_intake",
-      "item": "Confirm CSC583 title, subject type (C) and curriculum order with the subject owner.",
-      "blocking": true,
-      "opened": "2026-11-04"
+      "stage": "V2_bank",
+      "item": "No official CSC583 answer scheme was supplied; answers must remain model_unofficial or solver_verified.",
+      "blocking": false,
+      "opened": "2026-12-29"
+    }
+  ],
+  "parser_provenance": [
+    {
+      "paper_id": "CSC583-2018-DEC",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 4,
+      "task_id": "e042a074-e948-4a3a-aeb2-a9ac475c3965",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc583\\mineru\\CSC583-2018-DEC\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc583\\mineru\\CSC583-2018-DEC\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
     },
     {
-      "stage": "0_intake",
-      "item": "Record papers permission for CSC583.",
-      "blocking": true,
-      "opened": "2026-11-04"
+      "paper_id": "CSC583-2018-JUN",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 5,
+      "task_id": "4494ef4d-5d2b-4ff7-b985-78e02a96bce2",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc583\\mineru\\CSC583-2018-JUN\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc583\\mineru\\CSC583-2018-JUN\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
     },
     {
-      "stage": "0_intake",
-      "item": "Record scheme permission for CSC583.",
-      "blocking": true,
-      "opened": "2026-11-04"
+      "paper_id": "CSC583-2019-DEC",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 6,
+      "task_id": "54b0363a-dbb2-43e4-b5c2-344c171587c9",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc583\\mineru\\CSC583-2019-DEC\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc583\\mineru\\CSC583-2019-DEC\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
     },
     {
-      "stage": "0_intake",
-      "item": "Record lecture-slides permission for CSC583.",
-      "blocking": true,
-      "opened": "2026-11-04"
+      "paper_id": "CSC583-2019-JUN",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 6,
+      "task_id": "28a14c39-08f4-45fe-8d12-4a11ee9156a3",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc583\\mineru\\CSC583-2019-JUN\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc583\\mineru\\CSC583-2019-JUN\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
     },
     {
-      "stage": "9_publish",
-      "item": "Record publication permission for CSC583 before any upload or deploy.",
-      "blocking": true,
-      "opened": "2026-11-04"
+      "paper_id": "CSC583-2023-FEB",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 9,
+      "task_id": "586940e2-a131-43d1-8116-f1d16b741620",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc583\\mineru\\CSC583-2023-FEB\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc583\\mineru\\CSC583-2023-FEB\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
+    },
+    {
+      "paper_id": "CSC583-2023-JUL",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 8,
+      "task_id": "533ed00a-09a7-4580-b3df-ec300a0a1fe3",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc583\\mineru\\CSC583-2023-JUL\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc583\\mineru\\CSC583-2023-JUL\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
+    },
+    {
+      "paper_id": "CSC583-2024-JAN",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 8,
+      "task_id": "ce4386d6-e7fd-4b81-b084-dfc2732f3d34",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc583\\mineru\\CSC583-2024-JAN\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc583\\mineru\\CSC583-2024-JAN\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
+    },
+    {
+      "paper_id": "CSC583-2024-JUL",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 8,
+      "task_id": "43f2750c-0368-439e-bff4-ea0a2b4d4717",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc583\\mineru\\CSC583-2024-JUL\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc583\\mineru\\CSC583-2024-JUL\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
+    },
+    {
+      "paper_id": "CSC583-2025-FEB",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 8,
+      "task_id": "c49c9fb2-a298-40c8-8080-5eee65fcf055",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc583\\mineru\\CSC583-2025-FEB\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc583\\mineru\\CSC583-2025-FEB\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
+    },
+    {
+      "paper_id": "CSC583-2025-JUL",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 10,
+      "task_id": "6cd9f42a-e8c9-416a-ab3a-38fb51826a56",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc583\\mineru\\CSC583-2025-JUL\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc583\\mineru\\CSC583-2025-JUL\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
+    },
+    {
+      "paper_id": "CSC583-2026-FEB",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 9,
+      "task_id": "268ceb5a-cc60-4b4e-997c-e5c68aab83eb",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc583\\mineru\\CSC583-2026-FEB\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc583\\mineru\\CSC583-2026-FEB\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
+    },
+    {
+      "paper_id": "CSC583-2026-JUL",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 9,
+      "task_id": "4518fe95-ef85-49cc-aef4-e0fcf3b095f0",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc583\\mineru\\CSC583-2026-JUL\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc583\\mineru\\CSC583-2026-JUL\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
     }
   ],
   "llm_cost": {
     "currency": "USD",
-    "total_usd": 0.0,
+    "total_usd": 0.190924,
     "by_stage": {
-      "0_intake": 0.0,
-      "1_preprocess": 0.0,
-      "2_scheme_slides": 0.0,
-      "3_template": 0.0,
-      "4_taxonomy_question_log": 0.0,
-      "5_fingerprint_planner": 0.0,
-      "6_generators": 0.0,
-      "7_builders_qa": 0.0,
-      "8_library_prebuild": 0.0,
-      "9_publish": 0.0,
-      "10_close_out": 0.0
+      "pre_v0": 0.0,
+      "V0_intake": 0.0,
+      "V1_extract": 0.0,
+      "V2_bank": 0.0,
+      "V3_format": 0.0,
+      "V4_answers": 0.190924,
+      "V5_seeds_1_3": 0.0,
+      "V6_library": 0.0,
+      "V7_publish": 0.0,
+      "V8_close_out": 0.0
     }
-  }
+  },
+  "stop_reason": "Complete: published library-only under Gate C; V8 close-out done."
 }

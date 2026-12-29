@@ -467,10 +467,10 @@ def test_csc520_gate_c_publish_and_close_out():
     assert "None — CSC520 is complete" in docs
     assert "https://uitmpapergen.download/csc520/" in docs
     ledger = _load(ROOT / "outputs" / "r2_quota_ledger.json")
-    assert ledger["objects"] == 1405
-    assert ledger["bytes"] == 408977264
+    assert ledger["objects"] == 1489
+    assert ledger["bytes"] == 431224791
     assert ledger["month"] == "2026-12"
-    assert ledger["class_a"] == 1012
+    assert ledger["class_a"] == 1105
     sync_state = _load(ROOT / "outputs" / "r2_sync_state.json")
     assert "library/CSC520/manifest.json" in sync_state["objects"]
     assert "subjects/CSC520/subject.json" in sync_state["objects"]

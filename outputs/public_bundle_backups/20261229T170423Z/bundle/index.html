@@ -1,0 +1,2751 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PastPapr</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/logo.svg?v=1798473217">
+  <script src="/assets/htmx.min.js?v=1798473217" defer></script>
+  <script src="/assets/library.js?v=1798473217" defer></script>
+  
+  <link rel="stylesheet" href="/assets/style.css?v=1798473217">
+</head>
+<body>
+<div class="brand">
+  <a href="/"><img class="logo" src="/assets/logo.svg?v=1798473217" alt="PastPapr logo" width="48" height="48"></a>
+  <h1>PastPapr</h1>
+  
+  <span class="course-picker">
+    <select id="course-select" class="course-select" aria-label="Course code">
+      
+      <option value="CS230" selected>CS230</option>
+      
+      <option value="CS110">CS110</option>
+      
+    </select>
+  </span>
+  
+</div>
+<nav class="nav" aria-label="Main navigation">
+  <a href="/">Subjects</a>
+  
+  <details class="nav-dropdown">
+    <summary id="nav-available-summary">Available subjects (16)</summary>
+    <div class="nav-dropdown-panel">
+      
+      <a class="nav-subject-link" href="/csc402" data-courses="CS230" title="CSC402 — Programming I"><strong>CSC402</strong> <span class="nav-subject-title">Programming I</span></a>
+      
+      <a class="nav-subject-link" href="/csc413" data-courses="CS230" title="CSC413 — Introduction to Interactive Multimedia"><strong>CSC413</strong> <span class="nav-subject-title">Introduction to Interactive Multimedia</span></a>
+      
+      <a class="nav-subject-link" href="/csc429" data-courses="CS230" title="CSC429 — Computer Organization and Architecture"><strong>CSC429</strong> <span class="nav-subject-title">Computer Organization and Architecture</span></a>
+      
+      <a class="nav-subject-link" href="/ict450" data-courses="CS230" title="ICT450 — Database Design and Development"><strong>ICT450</strong> <span class="nav-subject-title">Database Design and Development</span></a>
+      
+      <a class="nav-subject-link" href="/mat406" data-courses="CS230" title="MAT406 — Foundation Mathematics"><strong>MAT406</strong> <span class="nav-subject-title">Foundation Mathematics</span></a>
+      
+      <a class="nav-subject-link" href="/csc404" data-courses="CS230" title="CSC404 — Programming II"><strong>CSC404</strong> <span class="nav-subject-title">Programming II</span></a>
+      
+      <a class="nav-subject-link" href="/ict502" data-courses="CS230" title="ICT502 — Database Engineering"><strong>ICT502</strong> <span class="nav-subject-title">Database Engineering</span></a>
+      
+      <a class="nav-subject-link" href="/itt400" data-courses="CS230" title="ITT400 — Introduction to Data Communication and Networking"><strong>ITT400</strong> <span class="nav-subject-title">Introduction to Data Communication and Networking</span></a>
+      
+      <a class="nav-subject-link" href="/mat421" data-courses="CS230" title="MAT421 — Calculus I"><strong>MAT421</strong> <span class="nav-subject-title">Calculus I</span></a>
+      
+      <a class="nav-subject-link" href="/sta416" data-courses="CS230" title="STA416 — Applied Probability and Statistics"><strong>STA416</strong> <span class="nav-subject-title">Applied Probability and Statistics</span></a>
+      
+      <a class="nav-subject-link" href="/csc435" data-courses="CS230" title="CSC435 — Object-Oriented Programming"><strong>CSC435</strong> <span class="nav-subject-title">Object-Oriented Programming</span></a>
+      
+      <a class="nav-subject-link" href="/csc510" data-courses="CS230" title="CSC510 — Discrete Structures"><strong>CSC510</strong> <span class="nav-subject-title">Discrete Structures</span></a>
+      
+      <a class="nav-subject-link" href="/csc520" data-courses="CS230" title="CSC520 — Principles of Operating Systems"><strong>CSC520</strong> <span class="nav-subject-title">Principles of Operating Systems</span></a>
+      
+      <a class="nav-subject-link" href="/csc583" data-courses="CS230" title="CSC583 — Artificial Intelligence Algorithms"><strong>CSC583</strong> <span class="nav-subject-title">Artificial Intelligence Algorithms</span></a>
+      
+      <a class="nav-subject-link" href="/csc662" data-courses="CS230" title="CSC662 — Computer Security"><strong>CSC662</strong> <span class="nav-subject-title">Computer Security</span></a>
+      
+      <a class="nav-subject-link" href="/mat133" data-courses="CS110 CS230" title="MAT133 — Pre-Calculus"><strong>MAT133</strong> <span class="nav-subject-title">Pre-Calculus</span></a>
+      
+    </div>
+  </details>
+  <a href="/gallery">Gallery</a>
+  
+</nav>
+<hr>
+
+
+<div class="notice">Public bundle: papers keep the original local-build cover;
+public schemes omit verbatim slide quotes. The Library contains PUBLIC_BUILD
+files only.</div>
+
+
+
+<p>Generate practice papers from lecture material, or browse pre-generated
+papers. Local study aid. No accounts, no uploads.</p>
+<p class="small">Theory answers are supported by lecture slides, not
+lecturer-marked. This is not an official exam paper.</p>
+
+<h2>Subjects</h2>
+<table id="subjects-table">
+  <thead>
+  <tr>
+    <th data-sort="code"><button type="button" class="sort" data-sort="code" data-type="text">Code<span class="sort-mark" aria-hidden="true"></span></button></th>
+    <th data-sort="title"><button type="button" class="sort" data-sort="title" data-type="text">Subject<span class="sort-mark" aria-hidden="true"></span></button></th>
+    <th data-sort="category"><button type="button" class="sort" data-sort="category" data-type="text">Category<span class="sort-mark" aria-hidden="true"></span></button></th>
+    <th data-sort="status"><button type="button" class="sort" data-sort="status" data-type="boolean">Status<span class="sort-mark" aria-hidden="true"></span></button></th>
+    <th data-sort="papers"><button type="button" class="sort" data-sort="papers" data-type="number">Papers<span class="sort-mark" aria-hidden="true"></span></button></th>
+    <th></th>
+  </tr>
+  </thead>
+  <tbody>
+  
+  
+  
+    
+  
+  <tr id="subject-CSC402" class="subject-row" data-code="CSC402" data-title="Programming I" data-category="core" data-status="1" data-papers="20" data-courses="CS230" data-elective="false" data-elective-group="">
+    <td>CSC402</td>
+    <td>Programming I</td>
+    <td>
+      
+    </td>
+    <td class="ok">
+      available
+      
+    </td>
+    <td>
+      
+        20 public papers
+      
+    </td>
+    <td>
+      <a href="/csc402">open</a>
+      
+    </td>
+  </tr>
+  
+  
+  
+    
+  
+  <tr id="subject-CSC413" class="subject-row" data-code="CSC413" data-title="Introduction to Interactive Multimedia" data-category="core" data-status="1" data-papers="20" data-courses="CS230" data-elective="false" data-elective-group="">
+    <td>CSC413</td>
+    <td>Introduction to Interactive Multimedia</td>
+    <td>
+      
+    </td>
+    <td class="ok">
+      available
+      
+    </td>
+    <td>
+      
+        20 public papers
+      
+    </td>
+    <td>
+      <a href="/csc413">open</a>
+      
+    </td>
+  </tr>
+  
+  
+  
+    
+  
+  <tr id="subject-CSC429" class="subject-row" data-code="CSC429" data-title="Computer Organization and Architecture" data-category="core" data-status="1" data-papers="20" data-courses="CS230" data-elective="false" data-elective-group="">
+    <td>CSC429</td>
+    <td>Computer Organization and Architecture</td>
+    <td>
+      
+    </td>
+    <td class="ok">
+      available
+      
+    </td>
+    <td>
+      
+        20 public papers
+      
+    </td>
+    <td>
+      <a href="/csc429">open</a>
+      
+    </td>
+  </tr>
+  
+  
+  
+    
+  
+  <tr id="subject-ICT450" class="subject-row" data-code="ICT450" data-title="Database Design and Development" data-category="core" data-status="1" data-papers="20" data-courses="CS230" data-elective="false" data-elective-group="">
+    <td>ICT450</td>
+    <td>Database Design and Development</td>
+    <td>
+      
+    </td>
+    <td class="ok">
+      available
+      
+    </td>
+    <td>
+      
+        20 public papers
+      
+    </td>
+    <td>
+      <a href="/ict450">open</a>
+      
+    </td>
+  </tr>
+  
+  
+  
+    
+  
+  <tr id="subject-MAT406" class="subject-row" data-code="MAT406" data-title="Foundation Mathematics" data-category="core" data-status="1" data-papers="12" data-courses="CS230" data-elective="false" data-elective-group="">
+    <td>MAT406</td>
+    <td>Foundation Mathematics</td>
+    <td>
+      
+    </td>
+    <td class="ok">
+      available
+      
+    </td>
+    <td>
+      
+        12 public papers
+      
+    </td>
+    <td>
+      <a href="/mat406">open</a>
+      
+    </td>
+  </tr>
+  
+  
+  
+    
+  
+  <tr id="subject-CSC404" class="subject-row" data-code="CSC404" data-title="Programming II" data-category="core" data-status="1" data-papers="20" data-courses="CS230" data-elective="false" data-elective-group="">
+    <td>CSC404</td>
+    <td>Programming II</td>
+    <td>
+      
+    </td>
+    <td class="ok">
+      available
+      
+    </td>
+    <td>
+      
+        20 public papers
+      
+    </td>
+    <td>
+      <a href="/csc404">open</a>
+      
+    </td>
+  </tr>
+  
+  
+  
+    
+  
+  <tr id="subject-ICT502" class="subject-row" data-code="ICT502" data-title="Database Engineering" data-category="core" data-status="1" data-papers="20" data-courses="CS230" data-elective="false" data-elective-group="">
+    <td>ICT502</td>
+    <td>Database Engineering</td>
+    <td>
+      
+    </td>
+    <td class="ok">
+      available
+      
+    </td>
+    <td>
+      
+        20 public papers
+      
+    </td>
+    <td>
+      <a href="/ict502">open</a>
+      
+    </td>
+  </tr>
+  
+  
+  
+    
+  
+  <tr id="subject-ITT400" class="subject-row" data-code="ITT400" data-title="Introduction to Data Communication and Networking" data-category="core" data-status="1" data-papers="16" data-courses="CS230" data-elective="false" data-elective-group="">
+    <td>ITT400</td>
+    <td>Introduction to Data Communication and Networking</td>
+    <td>
+      
+    </td>
+    <td class="ok">
+      available
+      
+    </td>
+    <td>
+      
+        16 public papers
+      
+    </td>
+    <td>
+      <a href="/itt400">open</a>
+      
+    </td>
+  </tr>
+  
+  
+  
+    
+  
+  <tr id="subject-MAT421" class="subject-row" data-code="MAT421" data-title="Calculus I" data-category="core" data-status="1" data-papers="20" data-courses="CS230" data-elective="false" data-elective-group="">
+    <td>MAT421</td>
+    <td>Calculus I</td>
+    <td>
+      
+    </td>
+    <td class="ok">
+      available
+      
+    </td>
+    <td>
+      
+        20 public papers
+      
+    </td>
+    <td>
+      <a href="/mat421">open</a>
+      
+    </td>
+  </tr>
+  
+  
+  
+    
+  
+  <tr id="subject-STA416" class="subject-row" data-code="STA416" data-title="Applied Probability and Statistics" data-category="core" data-status="1" data-papers="20" data-courses="CS230" data-elective="false" data-elective-group="">
+    <td>STA416</td>
+    <td>Applied Probability and Statistics</td>
+    <td>
+      
+    </td>
+    <td class="ok">
+      available
+      
+    </td>
+    <td>
+      
+        20 public papers
+      
+    </td>
+    <td>
+      <a href="/sta416">open</a>
+      
+    </td>
+  </tr>
+  
+  
+  
+    
+  
+  <tr id="subject-CSC435" class="subject-row" data-code="CSC435" data-title="Object-Oriented Programming" data-category="core" data-status="1" data-papers="20" data-courses="CS230" data-elective="false" data-elective-group="">
+    <td>CSC435</td>
+    <td>Object-Oriented Programming</td>
+    <td>
+      
+    </td>
+    <td class="ok">
+      available
+      
+    </td>
+    <td>
+      
+        20 public papers
+      
+    </td>
+    <td>
+      <a href="/csc435">open</a>
+      
+    </td>
+  </tr>
+  
+  
+  
+    
+  
+  <tr id="subject-CSC510" class="subject-row" data-code="CSC510" data-title="Discrete Structures" data-category="core" data-status="1" data-papers="20" data-courses="CS230" data-elective="false" data-elective-group="">
+    <td>CSC510</td>
+    <td>Discrete Structures</td>
+    <td>
+      
+    </td>
+    <td class="ok">
+      available
+      
+    </td>
+    <td>
+      
+        20 public papers
+      
+    </td>
+    <td>
+      <a href="/csc510">open</a>
+      
+    </td>
+  </tr>
+  
+  
+  
+    
+  
+  <tr id="subject-CSC520" class="subject-row" data-code="CSC520" data-title="Principles of Operating Systems" data-category="core" data-status="1" data-papers="20" data-courses="CS230" data-elective="false" data-elective-group="">
+    <td>CSC520</td>
+    <td>Principles of Operating Systems</td>
+    <td>
+      
+    </td>
+    <td class="ok">
+      available
+      
+    </td>
+    <td>
+      
+        20 public papers
+      
+    </td>
+    <td>
+      <a href="/csc520">open</a>
+      
+    </td>
+  </tr>
+  
+  
+  
+    
+  
+  <tr id="subject-CSC583" class="subject-row" data-code="CSC583" data-title="Artificial Intelligence Algorithms" data-category="core" data-status="1" data-papers="20" data-courses="CS230" data-elective="false" data-elective-group="">
+    <td>CSC583</td>
+    <td>Artificial Intelligence Algorithms</td>
+    <td>
+      
+    </td>
+    <td class="ok">
+      available
+      
+    </td>
+    <td>
+      
+        20 public papers
+      
+    </td>
+    <td>
+      <a href="/csc583">open</a>
+      
+    </td>
+  </tr>
+  
+  
+  
+    
+  
+  <tr id="subject-CSC662" class="subject-row" data-code="CSC662" data-title="Computer Security" data-category="core" data-status="1" data-papers="20" data-courses="CS230" data-elective="false" data-elective-group="">
+    <td>CSC662</td>
+    <td>Computer Security</td>
+    <td>
+      
+    </td>
+    <td class="ok">
+      available
+      
+    </td>
+    <td>
+      
+        20 public papers
+      
+    </td>
+    <td>
+      <a href="/csc662">open</a>
+      
+    </td>
+  </tr>
+  
+  
+  
+    
+  
+  <tr id="subject-MAT133" class="subject-row" data-code="MAT133" data-title="Pre-Calculus" data-category="core" data-status="1" data-papers="20" data-courses="CS110 CS230" data-elective="false" data-elective-group="">
+    <td>MAT133</td>
+    <td>Pre-Calculus</td>
+    <td>
+      
+    </td>
+    <td class="ok">
+      available
+      
+    </td>
+    <td>
+      
+        20 public papers
+      
+    </td>
+    <td>
+      <a href="/mat133">open</a>
+      
+    </td>
+  </tr>
+  
+  
+  
+    
+  
+  <tr id="subject-CTU552" class="subject-row no-past-papers-row" data-code="CTU552" data-title="Philosophy and Current Issues" data-category="core" data-status="0" data-papers="0" data-courses="CS230" data-elective="false" data-elective-group="">
+    <td>CTU552</td>
+    <td>Philosophy and Current Issues</td>
+    <td>
+      
+    </td>
+    <td class="muted">
+      not available
+      
+    </td>
+    <td>
+      <span class="no-past-papers-badge">no past papers</span>
+      
+    </td>
+    <td>
+      &mdash;
+    </td>
+  </tr>
+  
+  
+  
+    
+  
+  <tr id="subject-HBU111" class="subject-row no-past-papers-row" data-code="HBU111" data-title="National Kesatria I" data-category="elective" data-status="0" data-papers="0" data-courses="CS110 CS230" data-elective="true" data-elective-group="other">
+    <td>HBU111<span class="code-alias"> / HB01111</span></td>
+    <td>National Kesatria I</td>
+    <td>
+      
+        
+        <span class="elective-label">Elective</span>
+        
+      
+    </td>
+    <td class="muted">
+      not available
+      
+    </td>
+    <td>
+      <span class="no-past-papers-badge">no past papers</span>
+      
+    </td>
+    <td>
+      &mdash;
+    </td>
+  </tr>
+  
+  
+  
+    
+  
+  <tr id="subject-CTU554" class="subject-row no-past-papers-row" data-code="CTU554" data-title="Values and Civilization II" data-category="core" data-status="0" data-papers="0" data-courses="CS230" data-elective="false" data-elective-group="">
+    <td>CTU554</td>
+    <td>Values and Civilization II</td>
+    <td>
+      
+    </td>
+    <td class="muted">
+      not available
+      <div class="small">Too few past papers to build a Library.</div>
+    </td>
+    <td>
+      <span class="no-past-papers-badge">not available</span>
+      
+    </td>
+    <td>
+      &mdash;
+    </td>
+  </tr>
+  
+  
+  
+    
+  
+  <tr id="subject-HBU121" class="subject-row no-past-papers-row" data-code="HBU121" data-title="National Kesatria II" data-category="elective" data-status="0" data-papers="0" data-courses="CS110 CS230" data-elective="true" data-elective-group="other">
+    <td>HBU121<span class="code-alias"> / HB0121</span></td>
+    <td>National Kesatria II</td>
+    <td>
+      
+        
+        <span class="elective-label">Elective</span>
+        
+      
+    </td>
+    <td class="muted">
+      not available
+      
+    </td>
+    <td>
+      <span class="no-past-papers-badge">not available</span>
+      
+    </td>
+    <td>
+      &mdash;
+    </td>
+  </tr>
+  
+  
+  
+    
+  
+  <tr id="subject-HBU131" class="subject-row no-past-papers-row" data-code="HBU131" data-title="National Kesatria III" data-category="elective" data-status="0" data-papers="0" data-courses="CS110 CS230" data-elective="true" data-elective-group="other">
+    <td>HBU131<span class="code-alias"> / HB0131</span></td>
+    <td>National Kesatria III</td>
+    <td>
+      
+        
+        <span class="elective-label">Elective</span>
+        
+      
+    </td>
+    <td class="muted">
+      not available
+      <div class="small">Not available: no usable past exam papers.</div>
+    </td>
+    <td>
+      <span class="no-past-papers-badge">not available</span>
+      
+    </td>
+    <td>
+      &mdash;
+    </td>
+  </tr>
+  
+  
+  
+    
+  
+  <tr id="subject-LCC401" class="subject-row no-past-papers-row" data-code="LCC401" data-title="English for Mediating Texts" data-category="core" data-status="0" data-papers="0" data-courses="CS230" data-elective="false" data-elective-group="">
+    <td>LCC401</td>
+    <td>English for Mediating Texts</td>
+    <td>
+      
+    </td>
+    <td class="muted">
+      not available
+      <div class="small">Not available: no usable past exam papers.</div>
+    </td>
+    <td>
+      <span class="no-past-papers-badge">not available</span>
+      
+    </td>
+    <td>
+      &mdash;
+    </td>
+  </tr>
+  
+  
+  
+    
+  
+  <tr id="subject-MAT423" class="subject-row" data-code="MAT423" data-title="Linear Algebra I" data-category="core" data-status="0" data-papers="0" data-courses="CS230" data-elective="false" data-elective-group="">
+    <td>MAT423</td>
+    <td>Linear Algebra I</td>
+    <td>
+      
+    </td>
+    <td class="muted">
+      coming soon
+      
+    </td>
+    <td>
+      no data
+      
+    </td>
+    <td>
+      &mdash;
+    </td>
+  </tr>
+  
+  
+  
+    
+  
+  <tr id="subject-CSC508" class="subject-row" data-code="CSC508" data-title="Data Structures" data-category="core" data-status="0" data-papers="0" data-courses="CS230" data-elective="false" data-elective-group="">
+    <td>CSC508</td>
+    <td>Data Structures</td>
+    <td>
+      
+    </td>
+    <td class="muted">
+      coming soon
+      
+    </td>
+    <td>
+      no data
+      
+    </td>
+    <td>
+      &mdash;
+    </td>
+  </tr>
+  
+  
+  
+    
+  
+  <tr id="subject-CSC569" class="subject-row" data-code="CSC569" data-title="Principles of Compilers" data-category="core" data-status="0" data-papers="0" data-courses="CS230" data-elective="false" data-elective-group="">
+    <td>CSC569</td>
+    <td>Principles of Compilers</td>
+    <td>
+      
+    </td>
+    <td class="muted">
+      coming soon
+      
+    </td>
+    <td>
+      no data
+      
+    </td>
+    <td>
+      &mdash;
+    </td>
+  </tr>
+  
+  
+  
+    
+  
+  <tr id="subject-CSC575" class="subject-row no-past-papers-row" data-code="CSC575" data-title="Software Project Management" data-category="elective" data-status="0" data-papers="0" data-courses="CS230" data-elective="true" data-elective-group="other">
+    <td>CSC575</td>
+    <td>Software Project Management</td>
+    <td>
+      
+        
+        <span class="elective-label">Elective</span>
+        
+      
+    </td>
+    <td class="muted">
+      not available
+      <div class="small">Not available: no usable past exam papers.</div>
+    </td>
+    <td>
+      <span class="no-past-papers-badge">not available</span>
+      
+    </td>
+    <td>
+      &mdash;
+    </td>
+  </tr>
+  
+  
+  
+    
+  
+  <tr id="subject-CSC577" class="subject-row no-past-papers-row" data-code="CSC577" data-title="Software Engineering - Theories and Principles" data-category="core" data-status="0" data-papers="0" data-courses="CS230" data-elective="false" data-elective-group="">
+    <td>CSC577</td>
+    <td>Software Engineering - Theories and Principles</td>
+    <td>
+      
+    </td>
+    <td class="muted">
+      not available
+      <div class="small">Not available: no usable past exam papers.</div>
+    </td>
+    <td>
+      <span class="no-past-papers-badge">not available</span>
+      
+    </td>
+    <td>
+      &mdash;
+    </td>
+  </tr>
+  
+  
+  
+    
+  
+  <tr id="subject-CSC584" class="subject-row" data-code="CSC584" data-title="Enterprise Programming" data-category="core" data-status="0" data-papers="0" data-courses="CS230" data-elective="false" data-elective-group="">
+    <td>CSC584</td>
+    <td>Enterprise Programming</td>
+    <td>
+      
+    </td>
+    <td class="muted">
+      coming soon
+      
+    </td>
+    <td>
+      no data
+      
+    </td>
+    <td>
+      &mdash;
+    </td>
+  </tr>
+  
+  
+  
+    
+  
+  <tr id="subject-LCC500" class="subject-row no-past-papers-row" data-code="LCC500" data-title="English for Workplace Communication" data-category="core" data-status="0" data-papers="0" data-courses="CS230" data-elective="false" data-elective-group="">
+    <td>LCC500</td>
+    <td>English for Workplace Communication</td>
+    <td>
+      
+    </td>
+    <td class="muted">
+      not available
+      <div class="small">Not available: no usable past exam papers.</div>
+    </td>
+    <td>
+      <span class="no-past-papers-badge">not available</span>
+      
+    </td>
+    <td>
+      &mdash;
+    </td>
+  </tr>
+  
+  
+  
+    
+  
+  <tr id="subject-CSC580" class="subject-row" data-code="CSC580" data-title="Parallel Processing" data-category="core" data-status="0" data-papers="0" data-courses="CS230" data-elective="false" data-elective-group="">
+    <td>CSC580</td>
+    <td>Parallel Processing</td>
+    <td>
+      
+    </td>
+    <td class="muted">
+      coming soon
+      
+    </td>
+    <td>
+      no data
+      
+    </td>
+    <td>
+      &mdash;
+    </td>
+  </tr>
+  
+  
+  
+    
+  
+  <tr id="subject-CSC645" class="subject-row" data-code="CSC645" data-title="Algorithm Analysis and Design" data-category="core" data-status="0" data-papers="0" data-courses="CS230" data-elective="false" data-elective-group="">
+    <td>CSC645</td>
+    <td>Algorithm Analysis and Design</td>
+    <td>
+      
+    </td>
+    <td class="muted">
+      coming soon
+      
+    </td>
+    <td>
+      no data
+      
+    </td>
+    <td>
+      &mdash;
+    </td>
+  </tr>
+  
+  
+  
+    
+  
+  <tr id="subject-CSC649" class="subject-row" data-code="CSC649" data-title="Special Topics in Computer Science" data-category="core" data-status="0" data-papers="0" data-courses="CS230" data-elective="false" data-elective-group="">
+    <td>CSC649</td>
+    <td>Special Topics in Computer Science</td>
+    <td>
+      
+    </td>
+    <td class="muted">
+      coming soon
+      
+    </td>
+    <td>
+      no data
+      
+    </td>
+    <td>
+      &mdash;
+    </td>
+  </tr>
+  
+  
+  
+    
+  
+  <tr id="subject-CSP600" class="subject-row no-past-papers-row" data-code="CSP600" data-title="Project Formulation" data-category="core" data-status="0" data-papers="0" data-courses="CS230" data-elective="false" data-elective-group="">
+    <td>CSP600</td>
+    <td>Project Formulation</td>
+    <td>
+      
+    </td>
+    <td class="muted">
+      not available
+      <div class="small">Not available: no usable past exam papers.</div>
+    </td>
+    <td>
+      <span class="no-past-papers-badge">not available</span>
+      
+    </td>
+    <td>
+      &mdash;
+    </td>
+  </tr>
+  
+  
+  
+    
+  
+  <tr id="subject-ENT600" class="subject-row no-past-papers-row" data-code="ENT600" data-title="Technology Entrepreneurship" data-category="core" data-status="0" data-papers="0" data-courses="CS230" data-elective="false" data-elective-group="">
+    <td>ENT600</td>
+    <td>Technology Entrepreneurship</td>
+    <td>
+      
+    </td>
+    <td class="muted">
+      not available
+      <div class="small">Not available: no usable past exam papers.</div>
+    </td>
+    <td>
+      <span class="no-past-papers-badge">not available</span>
+      
+    </td>
+    <td>
+      &mdash;
+    </td>
+  </tr>
+  
+  
+  
+    
+  
+  <tr id="subject-STA404" class="subject-row no-past-papers-row" data-code="STA404" data-title="Statistics for Business and Social Sciences" data-category="elective" data-status="0" data-papers="0" data-courses="CS230" data-elective="true" data-elective-group="other">
+    <td>STA404</td>
+    <td>Statistics for Business and Social Sciences</td>
+    <td>
+      
+        
+        <span class="elective-label">Elective</span>
+        
+      
+    </td>
+    <td class="muted">
+      not available
+      <div class="small">Not available: no usable past exam papers.</div>
+    </td>
+    <td>
+      <span class="no-past-papers-badge">not available</span>
+      
+    </td>
+    <td>
+      &mdash;
+    </td>
+  </tr>
+  
+  
+  
+    
+  
+  <tr id="subject-CSC562" class="subject-row no-past-papers-row" data-code="CSC562" data-title="Information Retrieval and Searching Algorithms" data-category="elective" data-status="0" data-papers="0" data-courses="CS230" data-elective="true" data-elective-group="other">
+    <td>CSC562</td>
+    <td>Information Retrieval and Searching Algorithms</td>
+    <td>
+      
+        
+        <span class="elective-label">Elective</span>
+        
+      
+    </td>
+    <td class="muted">
+      not available
+      <div class="small">Not available: no usable past exam papers.</div>
+    </td>
+    <td>
+      <span class="no-past-papers-badge">not available</span>
+      
+    </td>
+    <td>
+      &mdash;
+    </td>
+  </tr>
+  
+  
+  
+    
+  
+  <tr id="subject-CSC683" class="subject-row no-past-papers-row" data-code="CSC683" data-title="Game Design and Development" data-category="elective" data-status="0" data-papers="0" data-courses="CS230" data-elective="true" data-elective-group="other">
+    <td>CSC683</td>
+    <td>Game Design and Development</td>
+    <td>
+      
+        
+        <span class="elective-label">Elective</span>
+        
+      
+    </td>
+    <td class="muted">
+      not available
+      <div class="small">Not available: no usable past exam papers.</div>
+    </td>
+    <td>
+      <span class="no-past-papers-badge">not available</span>
+      
+    </td>
+    <td>
+      &mdash;
+    </td>
+  </tr>
+  
+  
+  
+    
+  
+  <tr id="subject-CSP650" class="subject-row no-past-papers-row" data-code="CSP650" data-title="Project" data-category="core" data-status="0" data-papers="0" data-courses="CS230" data-elective="false" data-elective-group="">
+    <td>CSP650</td>
+    <td>Project</td>
+    <td>
+      
+    </td>
+    <td class="muted">
+      not available
+      <div class="small">Not available: no usable past exam papers.</div>
+    </td>
+    <td>
+      <span class="no-past-papers-badge">not available</span>
+      
+    </td>
+    <td>
+      &mdash;
+    </td>
+  </tr>
+  
+  
+  
+    
+  
+  <tr id="subject-EET699" class="subject-row no-past-papers-row" data-code="EET699" data-title="English Exit Test" data-category="core" data-status="0" data-papers="0" data-courses="CS230" data-elective="false" data-elective-group="">
+    <td>EET699</td>
+    <td>English Exit Test</td>
+    <td>
+      
+    </td>
+    <td class="muted">
+      not available
+      <div class="small">Not available: no usable past exam papers.</div>
+    </td>
+    <td>
+      <span class="no-past-papers-badge">not available</span>
+      
+    </td>
+    <td>
+      &mdash;
+    </td>
+  </tr>
+  
+  
+  
+    
+  
+  <tr id="subject-ICT652" class="subject-row no-past-papers-row" data-code="ICT652" data-title="Ethical, Social, and Professional Issues in ICT" data-category="core" data-status="0" data-papers="0" data-courses="CS230" data-elective="false" data-elective-group="">
+    <td>ICT652</td>
+    <td>Ethical, Social, and Professional Issues in ICT</td>
+    <td>
+      
+    </td>
+    <td class="muted">
+      not available
+      <div class="small">Not available: no usable past exam papers.</div>
+    </td>
+    <td>
+      <span class="no-past-papers-badge">not available</span>
+      
+    </td>
+    <td>
+      &mdash;
+    </td>
+  </tr>
+  
+  
+  
+    
+  
+  <tr id="subject-CST688" class="subject-row no-past-papers-row" data-code="CST688" data-title="Computing Science Industrial Training" data-category="core" data-status="0" data-papers="0" data-courses="CS230" data-elective="false" data-elective-group="">
+    <td>CST688</td>
+    <td>Computing Science Industrial Training</td>
+    <td>
+      
+    </td>
+    <td class="muted">
+      not available
+      <div class="small">Not available: no usable past exam papers.</div>
+    </td>
+    <td>
+      <span class="no-past-papers-badge">not available</span>
+      
+    </td>
+    <td>
+      &mdash;
+    </td>
+  </tr>
+  
+  
+  
+    
+  
+  <tr id="subject-CSC557" class="subject-row no-past-papers-row" data-code="CSC557" data-title="Mobile Programming" data-category="elective" data-status="0" data-papers="0" data-courses="CS230" data-elective="true" data-elective-group="other">
+    <td>CSC557</td>
+    <td>Mobile Programming</td>
+    <td>
+      
+        
+        <span class="elective-label">Elective</span>
+        
+      
+    </td>
+    <td class="muted">
+      not available
+      <div class="small">Not available: no usable past exam papers.</div>
+    </td>
+    <td>
+      <span class="no-past-papers-badge">not available</span>
+      
+    </td>
+    <td>
+      &mdash;
+    </td>
+  </tr>
+  
+  
+  
+    
+  
+  <tr id="subject-CSC566" class="subject-row no-past-papers-row" data-code="CSC566" data-title="Image Processing" data-category="elective" data-status="0" data-papers="0" data-courses="CS230" data-elective="true" data-elective-group="other">
+    <td>CSC566</td>
+    <td>Image Processing</td>
+    <td>
+      
+        
+        <span class="elective-label">Elective</span>
+        
+      
+    </td>
+    <td class="muted">
+      not available
+      <div class="small">Not available: no usable past exam papers.</div>
+    </td>
+    <td>
+      <span class="no-past-papers-badge">not available</span>
+      
+    </td>
+    <td>
+      &mdash;
+    </td>
+  </tr>
+  
+  
+  
+    
+  
+  <tr id="subject-CSC574" class="subject-row no-past-papers-row" data-code="CSC574" data-title="Dynamic Web Application Development" data-category="elective" data-status="0" data-papers="0" data-courses="CS230" data-elective="true" data-elective-group="other">
+    <td>CSC574</td>
+    <td>Dynamic Web Application Development</td>
+    <td>
+      
+        
+        <span class="elective-label">Elective</span>
+        
+      
+    </td>
+    <td class="muted">
+      not available
+      <div class="small">Not available: no usable past exam papers.</div>
+    </td>
+    <td>
+      <span class="no-past-papers-badge">not available</span>
+      
+    </td>
+    <td>
+      &mdash;
+    </td>
+  </tr>
+  
+  
+  
+    
+  
+  <tr id="subject-CSC585" class="subject-row no-past-papers-row" data-code="CSC585" data-title="Hybrid Programming" data-category="elective" data-status="0" data-papers="0" data-courses="CS230" data-elective="true" data-elective-group="other">
+    <td>CSC585</td>
+    <td>Hybrid Programming</td>
+    <td>
+      
+        
+        <span class="elective-label">Elective</span>
+        
+      
+    </td>
+    <td class="muted">
+      not available
+      <div class="small">Not available: no usable past exam papers.</div>
+    </td>
+    <td>
+      <span class="no-past-papers-badge">not available</span>
+      
+    </td>
+    <td>
+      &mdash;
+    </td>
+  </tr>
+  
+  
+  
+    
+  
+  <tr id="subject-CSC658" class="subject-row no-past-papers-row" data-code="CSC658" data-title="Computer Graphics" data-category="elective" data-status="0" data-papers="0" data-courses="CS230" data-elective="true" data-elective-group="other">
+    <td>CSC658</td>
+    <td>Computer Graphics</td>
+    <td>
+      
+        
+        <span class="elective-label">Elective</span>
+        
+      
+    </td>
+    <td class="muted">
+      not available
+      <div class="small">Not available: no usable past exam papers.</div>
+    </td>
+    <td>
+      <span class="no-past-papers-badge">not available</span>
+      
+    </td>
+    <td>
+      &mdash;
+    </td>
+  </tr>
+  
+  
+  
+    
+  
+  <tr id="subject-CSC669" class="subject-row no-past-papers-row" data-code="CSC669" data-title="Cryptographic Algorithms" data-category="elective" data-status="0" data-papers="0" data-courses="CS230" data-elective="true" data-elective-group="other">
+    <td>CSC669</td>
+    <td>Cryptographic Algorithms</td>
+    <td>
+      
+        
+        <span class="elective-label">Elective</span>
+        
+      
+    </td>
+    <td class="muted">
+      not available
+      <div class="small">Not available: no usable past exam papers.</div>
+    </td>
+    <td>
+      <span class="no-past-papers-badge">not available</span>
+      
+    </td>
+    <td>
+      &mdash;
+    </td>
+  </tr>
+  
+  
+  
+    
+  
+  <tr id="subject-DSC651" class="subject-row no-past-papers-row" data-code="DSC651" data-title="Data Representation and Reporting Techniques" data-category="elective" data-status="0" data-papers="0" data-courses="CS230" data-elective="true" data-elective-group="other">
+    <td>DSC651</td>
+    <td>Data Representation and Reporting Techniques</td>
+    <td>
+      
+        
+        <span class="elective-label">Elective</span>
+        
+      
+    </td>
+    <td class="muted">
+      not available
+      <div class="small">Not available: no usable past exam papers.</div>
+    </td>
+    <td>
+      <span class="no-past-papers-badge">not available</span>
+      
+    </td>
+    <td>
+      &mdash;
+    </td>
+  </tr>
+  
+  
+  
+    
+  
+  <tr id="subject-ISP565" class="subject-row no-past-papers-row" data-code="ISP565" data-title="Data Mining" data-category="elective" data-status="0" data-papers="0" data-courses="CS230" data-elective="true" data-elective-group="other">
+    <td>ISP565</td>
+    <td>Data Mining</td>
+    <td>
+      
+        
+        <span class="elective-label">Elective</span>
+        
+      
+    </td>
+    <td class="muted">
+      not available
+      <div class="small">Not available: no usable past exam papers.</div>
+    </td>
+    <td>
+      <span class="no-past-papers-badge">not available</span>
+      
+    </td>
+    <td>
+      &mdash;
+    </td>
+  </tr>
+  
+  
+  
+    
+  
+  <tr id="subject-ISP610" class="subject-row no-past-papers-row" data-code="ISP610" data-title="Business Data Analytics" data-category="elective" data-status="0" data-papers="0" data-courses="CS230" data-elective="true" data-elective-group="other">
+    <td>ISP610</td>
+    <td>Business Data Analytics</td>
+    <td>
+      
+        
+        <span class="elective-label">Elective</span>
+        
+      
+    </td>
+    <td class="muted">
+      not available
+      <div class="small">Not available: no usable past exam papers.</div>
+    </td>
+    <td>
+      <span class="no-past-papers-badge">not available</span>
+      
+    </td>
+    <td>
+      &mdash;
+    </td>
+  </tr>
+  
+  
+  
+    
+  
+  <tr id="subject-CSC116" class="subject-row" data-code="CSC116" data-title="Introduction to Computer and Programming" data-category="core" data-status="0" data-papers="0" data-courses="CS110" data-elective="false" data-elective-group="">
+    <td>CSC116<span class="code-alias"> / CSC118</span></td>
+    <td>Introduction to Computer and Programming</td>
+    <td>
+      
+    </td>
+    <td class="muted">
+      coming soon
+      
+    </td>
+    <td>
+      no data
+      
+    </td>
+    <td>
+      &mdash;
+    </td>
+  </tr>
+  
+  
+  
+    
+  
+  <tr id="subject-CSC126" class="subject-row" data-code="CSC126" data-title="Fundamentals of Algorithms and Computer Problem Solving" data-category="core" data-status="0" data-papers="0" data-courses="CS110" data-elective="false" data-elective-group="">
+    <td>CSC126<span class="code-alias"> / CSC128</span></td>
+    <td>Fundamentals of Algorithms and Computer Problem Solving</td>
+    <td>
+      
+    </td>
+    <td class="muted">
+      coming soon
+      
+    </td>
+    <td>
+      no data
+      
+    </td>
+    <td>
+      &mdash;
+    </td>
+  </tr>
+  
+  
+  
+    
+  
+  <tr id="subject-MAT210" class="subject-row" data-code="MAT210" data-title="Discrete Mathematics" data-category="core" data-status="0" data-papers="0" data-courses="CS110" data-elective="false" data-elective-group="">
+    <td>MAT210</td>
+    <td>Discrete Mathematics</td>
+    <td>
+      
+    </td>
+    <td class="muted">
+      coming soon
+      
+    </td>
+    <td>
+      no data
+      
+    </td>
+    <td>
+      &mdash;
+    </td>
+  </tr>
+  
+  
+  
+    
+  
+  <tr id="subject-CTU101" class="subject-row" data-code="CTU101" data-title="Fundamental of Islam" data-category="core" data-status="0" data-papers="0" data-courses="CS110" data-elective="false" data-elective-group="">
+    <td>CTU101</td>
+    <td>Fundamental of Islam</td>
+    <td>
+      
+    </td>
+    <td class="muted">
+      coming soon
+      
+    </td>
+    <td>
+      no data
+      
+    </td>
+    <td>
+      &mdash;
+    </td>
+  </tr>
+  
+  
+  
+    
+  
+  <tr id="subject-ELC121" class="subject-row" data-code="ELC121" data-title="Integrated Language Skill: Listening" data-category="core" data-status="0" data-papers="0" data-courses="CS110" data-elective="false" data-elective-group="">
+    <td>ELC121<span class="code-alias"> / LCC111</span></td>
+    <td>Integrated Language Skill: Listening</td>
+    <td>
+      
+    </td>
+    <td class="muted">
+      coming soon
+      
+    </td>
+    <td>
+      no data
+      
+    </td>
+    <td>
+      &mdash;
+    </td>
+  </tr>
+  
+  
+  
+    
+  
+  <tr id="subject-CSC186" class="subject-row" data-code="CSC186" data-title="Object Oriented Programming" data-category="core" data-status="0" data-papers="0" data-courses="CS110" data-elective="false" data-elective-group="">
+    <td>CSC186<span class="code-alias"> / CSC166</span></td>
+    <td>Object Oriented Programming</td>
+    <td>
+      
+    </td>
+    <td class="muted">
+      coming soon
+      
+    </td>
+    <td>
+      no data
+      
+    </td>
+    <td>
+      &mdash;
+    </td>
+  </tr>
+  
+  
+  
+    
+  
+  <tr id="subject-CSC159" class="subject-row" data-code="CSC159" data-title="Computer Organization" data-category="core" data-status="0" data-papers="0" data-courses="CS110" data-elective="false" data-elective-group="">
+    <td>CSC159<span class="code-alias"> / CSC169</span></td>
+    <td>Computer Organization</td>
+    <td>
+      
+    </td>
+    <td class="muted">
+      coming soon
+      
+    </td>
+    <td>
+      no data
+      
+    </td>
+    <td>
+      &mdash;
+    </td>
+  </tr>
+  
+  
+  
+    
+  
+  <tr id="subject-MAT183" class="subject-row" data-code="MAT183" data-title="Calculus 1" data-category="core" data-status="0" data-papers="0" data-courses="CS110" data-elective="false" data-elective-group="">
+    <td>MAT183</td>
+    <td>Calculus 1</td>
+    <td>
+      
+    </td>
+    <td class="muted">
+      coming soon
+      
+    </td>
+    <td>
+      no data
+      
+    </td>
+    <td>
+      &mdash;
+    </td>
+  </tr>
+  
+  
+  
+    
+  
+  <tr id="subject-ACC117" class="subject-row no-past-papers-row" data-code="ACC117" data-title="Introduction to Financial Accounting and Reporting" data-category="elective" data-status="0" data-papers="0" data-courses="CS110" data-elective="true" data-elective-group="other">
+    <td>ACC117<span class="code-alias"> / ACC106</span></td>
+    <td>Introduction to Financial Accounting and Reporting</td>
+    <td>
+      
+        
+        <span class="elective-label">Elective</span>
+        
+      
+    </td>
+    <td class="muted">
+      not available
+      <div class="small">Not available: no usable past exam papers.</div>
+    </td>
+    <td>
+      <span class="no-past-papers-badge">not available</span>
+      
+    </td>
+    <td>
+      &mdash;
+    </td>
+  </tr>
+  
+  
+  
+    
+  
+  <tr id="subject-CTU152" class="subject-row" data-code="CTU152" data-title="Islamic Thought and Civilization" data-category="core" data-status="0" data-papers="0" data-courses="CS110" data-elective="false" data-elective-group="">
+    <td>CTU152<span class="code-alias"> / CTU151</span></td>
+    <td>Islamic Thought and Civilization</td>
+    <td>
+      
+    </td>
+    <td class="muted">
+      coming soon
+      
+    </td>
+    <td>
+      no data
+      
+    </td>
+    <td>
+      &mdash;
+    </td>
+  </tr>
+  
+  
+  
+    
+  
+  <tr id="subject-ELC151" class="subject-row" data-code="ELC151" data-title="Integrated Language Skill: Reading" data-category="core" data-status="0" data-papers="0" data-courses="CS110" data-elective="false" data-elective-group="">
+    <td>ELC151<span class="code-alias"> / LCC112</span></td>
+    <td>Integrated Language Skill: Reading</td>
+    <td>
+      
+    </td>
+    <td class="muted">
+      coming soon
+      
+    </td>
+    <td>
+      no data
+      
+    </td>
+    <td>
+      &mdash;
+    </td>
+  </tr>
+  
+  
+  
+    
+  
+  <tr id="subject-CSC248" class="subject-row" data-code="CSC248" data-title="Fundamental of Data Structure" data-category="core" data-status="0" data-papers="0" data-courses="CS110" data-elective="false" data-elective-group="">
+    <td>CSC248</td>
+    <td>Fundamental of Data Structure</td>
+    <td>
+      
+    </td>
+    <td class="muted">
+      coming soon
+      
+    </td>
+    <td>
+      no data
+      
+    </td>
+    <td>
+      &mdash;
+    </td>
+  </tr>
+  
+  
+  
+    
+  
+  <tr id="subject-CSC204" class="subject-row" data-code="CSC204" data-title="Practical Approach of Operating Systems" data-category="core" data-status="0" data-papers="0" data-courses="CS110" data-elective="false" data-elective-group="">
+    <td>CSC204<span class="code-alias"> / CSC207</span></td>
+    <td>Practical Approach of Operating Systems</td>
+    <td>
+      
+    </td>
+    <td class="muted">
+      coming soon
+      
+    </td>
+    <td>
+      no data
+      
+    </td>
+    <td>
+      &mdash;
+    </td>
+  </tr>
+  
+  
+  
+    
+  
+  <tr id="subject-ICT200" class="subject-row" data-code="ICT200" data-title="Introduction to Database Design" data-category="core" data-status="0" data-papers="0" data-courses="CS110" data-elective="false" data-elective-group="">
+    <td>ICT200</td>
+    <td>Introduction to Database Design</td>
+    <td>
+      
+    </td>
+    <td class="muted">
+      coming soon
+      
+    </td>
+    <td>
+      no data
+      
+    </td>
+    <td>
+      &mdash;
+    </td>
+  </tr>
+  
+  
+  
+    
+  
+  <tr id="subject-CSC253" class="subject-row no-past-papers-row" data-code="CSC253" data-title="Interactive Multimedia" data-category="elective" data-status="0" data-papers="0" data-courses="CS110" data-elective="true" data-elective-group="other">
+    <td>CSC253</td>
+    <td>Interactive Multimedia</td>
+    <td>
+      
+        
+        <span class="elective-label">Elective</span>
+        
+      
+    </td>
+    <td class="muted">
+      not available
+      <div class="small">Not available: no usable past exam papers.</div>
+    </td>
+    <td>
+      <span class="no-past-papers-badge">not available</span>
+      
+    </td>
+    <td>
+      &mdash;
+    </td>
+  </tr>
+  
+  
+  
+    
+  
+  <tr id="subject-STA116" class="subject-row" data-code="STA116" data-title="Introduction to Probability and Statistics" data-category="core" data-status="0" data-papers="0" data-courses="CS110" data-elective="false" data-elective-group="">
+    <td>STA116</td>
+    <td>Introduction to Probability and Statistics</td>
+    <td>
+      
+    </td>
+    <td class="muted">
+      coming soon
+      
+    </td>
+    <td>
+      no data
+      
+    </td>
+    <td>
+      &mdash;
+    </td>
+  </tr>
+  
+  
+  
+    
+  
+  <tr id="subject-CTU211" class="subject-row" data-code="CTU211" data-title="Science and Technology in Islam" data-category="core" data-status="0" data-papers="0" data-courses="CS110" data-elective="false" data-elective-group="">
+    <td>CTU211</td>
+    <td>Science and Technology in Islam</td>
+    <td>
+      
+    </td>
+    <td class="muted">
+      coming soon
+      
+    </td>
+    <td>
+      no data
+      
+    </td>
+    <td>
+      &mdash;
+    </td>
+  </tr>
+  
+  
+  
+    
+  
+  <tr id="subject-ELC231" class="subject-row" data-code="ELC231" data-title="Integrated Language Skill: Writing" data-category="core" data-status="0" data-papers="0" data-courses="CS110" data-elective="false" data-elective-group="">
+    <td>ELC231<span class="code-alias"> / LCC111</span></td>
+    <td>Integrated Language Skill: Writing</td>
+    <td>
+      
+    </td>
+    <td class="muted">
+      coming soon
+      
+    </td>
+    <td>
+      no data
+      
+    </td>
+    <td>
+      &mdash;
+    </td>
+  </tr>
+  
+  
+  
+    
+  
+  <tr id="subject-ITT300" class="subject-row" data-code="ITT300" data-title="Introduction to Data Communication and Networking" data-category="core" data-status="0" data-papers="0" data-courses="CS110" data-elective="false" data-elective-group="">
+    <td>ITT300</td>
+    <td>Introduction to Data Communication and Networking</td>
+    <td>
+      
+    </td>
+    <td class="muted">
+      coming soon
+      
+    </td>
+    <td>
+      no data
+      
+    </td>
+    <td>
+      &mdash;
+    </td>
+  </tr>
+  
+  
+  
+    
+  
+  <tr id="subject-CSC264" class="subject-row" data-code="CSC264" data-title="Introduction to Web and Mobile Application" data-category="core" data-status="0" data-papers="0" data-courses="CS110" data-elective="false" data-elective-group="">
+    <td>CSC264</td>
+    <td>Introduction to Web and Mobile Application</td>
+    <td>
+      
+    </td>
+    <td class="muted">
+      coming soon
+      
+    </td>
+    <td>
+      no data
+      
+    </td>
+    <td>
+      &mdash;
+    </td>
+  </tr>
+  
+  
+  
+    
+  
+  <tr id="subject-ISP250" class="subject-row" data-code="ISP250" data-title="Information System Development" data-category="core" data-status="0" data-papers="0" data-courses="CS110" data-elective="false" data-elective-group="">
+    <td>ISP250</td>
+    <td>Information System Development</td>
+    <td>
+      
+    </td>
+    <td class="muted">
+      coming soon
+      
+    </td>
+    <td>
+      no data
+      
+    </td>
+    <td>
+      &mdash;
+    </td>
+  </tr>
+  
+  
+  
+    
+  
+  <tr id="subject-CSC305" class="subject-row no-past-papers-row" data-code="CSC305" data-title="Programming Paradigms" data-category="elective" data-status="0" data-papers="0" data-courses="CS110" data-elective="true" data-elective-group="other">
+    <td>CSC305</td>
+    <td>Programming Paradigms</td>
+    <td>
+      
+        
+        <span class="elective-label">Elective</span>
+        
+      
+    </td>
+    <td class="muted">
+      not available
+      <div class="small">Not available: no usable past exam papers.</div>
+    </td>
+    <td>
+      <span class="no-past-papers-badge">not available</span>
+      
+    </td>
+    <td>
+      &mdash;
+    </td>
+  </tr>
+  
+  
+  
+    
+  
+  <tr id="subject-ITT320" class="subject-row no-past-papers-row" data-code="ITT320" data-title="Introduction to Computer Security" data-category="elective" data-status="0" data-papers="0" data-courses="CS110" data-elective="true" data-elective-group="other">
+    <td>ITT320</td>
+    <td>Introduction to Computer Security</td>
+    <td>
+      
+        
+        <span class="elective-label">Elective</span>
+        
+      
+    </td>
+    <td class="muted">
+      not available
+      <div class="small">Not available: no usable past exam papers.</div>
+    </td>
+    <td>
+      <span class="no-past-papers-badge">not available</span>
+      
+    </td>
+    <td>
+      &mdash;
+    </td>
+  </tr>
+  
+  
+  
+    
+  
+  <tr id="subject-ENT300" class="subject-row" data-code="ENT300" data-title="Fundamentals of Entrepreneurship" data-category="core" data-status="0" data-papers="0" data-courses="CS110" data-elective="false" data-elective-group="">
+    <td>ENT300<span class="code-alias"> / ENT200</span></td>
+    <td>Fundamentals of Entrepreneurship</td>
+    <td>
+      
+    </td>
+    <td class="muted">
+      coming soon
+      
+    </td>
+    <td>
+      no data
+      
+    </td>
+    <td>
+      &mdash;
+    </td>
+  </tr>
+  
+  
+  
+    
+  
+  <tr id="subject-MGT162" class="subject-row" data-code="MGT162" data-title="Fundamentals of Management" data-category="core" data-status="0" data-papers="0" data-courses="CS110" data-elective="false" data-elective-group="">
+    <td>MGT162</td>
+    <td>Fundamentals of Management</td>
+    <td>
+      
+    </td>
+    <td class="muted">
+      coming soon
+      
+    </td>
+    <td>
+      no data
+      
+    </td>
+    <td>
+      &mdash;
+    </td>
+  </tr>
+  
+  
+  
+    
+  
+  <tr id="subject-ITT270" class="subject-row" data-code="ITT270" data-title="Digital Electronics" data-category="core" data-status="0" data-papers="0" data-courses="CS110" data-elective="false" data-elective-group="">
+    <td>ITT270</td>
+    <td>Digital Electronics</td>
+    <td>
+      
+    </td>
+    <td class="muted">
+      coming soon
+      
+    </td>
+    <td>
+      no data
+      
+    </td>
+    <td>
+      &mdash;
+    </td>
+  </tr>
+  
+  
+  
+    
+  
+  <tr id="subject-CSC301" class="subject-row no-past-papers-row" data-code="CSC301" data-title="Visual Programming" data-category="elective" data-status="0" data-papers="0" data-courses="CS110" data-elective="true" data-elective-group="other">
+    <td>CSC301</td>
+    <td>Visual Programming</td>
+    <td>
+      
+        
+        <span class="elective-label">Elective</span>
+        
+      
+    </td>
+    <td class="muted">
+      not available
+      <div class="small">Not available: no usable past exam papers.</div>
+    </td>
+    <td>
+      <span class="no-past-papers-badge">not available</span>
+      
+    </td>
+    <td>
+      &mdash;
+    </td>
+  </tr>
+  
+  
+  
+    
+  
+  <tr id="subject-TAC401" class="subject-row no-past-papers-row" data-code="TAC401" data-title="Introductory Arabic (Level I)" data-category="language arabic" data-status="0" data-papers="0" data-courses="CS230" data-elective="true" data-elective-group="language">
+    <td>TAC401</td>
+    <td>Introductory Arabic (Level I)</td>
+    <td>
+      
+        
+        <span class="elective-label elective-language-label">Elective &middot; Arabic</span>
+        
+      
+    </td>
+    <td class="muted">
+      not available
+      <div class="small">Not available: no usable past exam papers.</div>
+    </td>
+    <td>
+      <span class="no-past-papers-badge">not available</span>
+      
+    </td>
+    <td>
+      &mdash;
+    </td>
+  </tr>
+  
+  
+  
+    
+  
+  <tr id="subject-TAC451" class="subject-row no-past-papers-row" data-code="TAC451" data-title="Introductory Arabic (Level II)" data-category="language arabic" data-status="0" data-papers="0" data-courses="CS230" data-elective="true" data-elective-group="language">
+    <td>TAC451</td>
+    <td>Introductory Arabic (Level II)</td>
+    <td>
+      
+        
+        <span class="elective-label elective-language-label">Elective &middot; Arabic</span>
+        
+      
+    </td>
+    <td class="muted">
+      not available
+      <div class="small">Not available: no usable past exam papers.</div>
+    </td>
+    <td>
+      <span class="no-past-papers-badge">not available</span>
+      
+    </td>
+    <td>
+      &mdash;
+    </td>
+  </tr>
+  
+  
+  
+    
+  
+  <tr id="subject-TAC501" class="subject-row no-past-papers-row" data-code="TAC501" data-title="Introductory Arabic (Level III)" data-category="language arabic" data-status="0" data-papers="0" data-courses="CS230" data-elective="true" data-elective-group="language">
+    <td>TAC501</td>
+    <td>Introductory Arabic (Level III)</td>
+    <td>
+      
+        
+        <span class="elective-label elective-language-label">Elective &middot; Arabic</span>
+        
+      
+    </td>
+    <td class="muted">
+      not available
+      <div class="small">Not available: no usable past exam papers.</div>
+    </td>
+    <td>
+      <span class="no-past-papers-badge">not available</span>
+      
+    </td>
+    <td>
+      &mdash;
+    </td>
+  </tr>
+  
+  
+  
+    
+  
+  <tr id="subject-TFC401" class="subject-row no-past-papers-row" data-code="TFC401" data-title="Introductory French (Level I)" data-category="language french" data-status="0" data-papers="0" data-courses="CS230" data-elective="true" data-elective-group="language">
+    <td>TFC401</td>
+    <td>Introductory French (Level I)</td>
+    <td>
+      
+        
+        <span class="elective-label elective-language-label">Elective &middot; French</span>
+        
+      
+    </td>
+    <td class="muted">
+      not available
+      <div class="small">Not available: no usable past exam papers.</div>
+    </td>
+    <td>
+      <span class="no-past-papers-badge">not available</span>
+      
+    </td>
+    <td>
+      &mdash;
+    </td>
+  </tr>
+  
+  
+  
+    
+  
+  <tr id="subject-TFC451" class="subject-row no-past-papers-row" data-code="TFC451" data-title="Introductory French (Level II)" data-category="language french" data-status="0" data-papers="0" data-courses="CS230" data-elective="true" data-elective-group="language">
+    <td>TFC451</td>
+    <td>Introductory French (Level II)</td>
+    <td>
+      
+        
+        <span class="elective-label elective-language-label">Elective &middot; French</span>
+        
+      
+    </td>
+    <td class="muted">
+      not available
+      <div class="small">Not available: no usable past exam papers.</div>
+    </td>
+    <td>
+      <span class="no-past-papers-badge">not available</span>
+      
+    </td>
+    <td>
+      &mdash;
+    </td>
+  </tr>
+  
+  
+  
+    
+  
+  <tr id="subject-TFC501" class="subject-row no-past-papers-row" data-code="TFC501" data-title="Introductory French (Level III)" data-category="language french" data-status="0" data-papers="0" data-courses="CS230" data-elective="true" data-elective-group="language">
+    <td>TFC501</td>
+    <td>Introductory French (Level III)</td>
+    <td>
+      
+        
+        <span class="elective-label elective-language-label">Elective &middot; French</span>
+        
+      
+    </td>
+    <td class="muted">
+      not available
+      <div class="small">Not available: no usable past exam papers.</div>
+    </td>
+    <td>
+      <span class="no-past-papers-badge">not available</span>
+      
+    </td>
+    <td>
+      &mdash;
+    </td>
+  </tr>
+  
+  
+  
+    
+  
+  <tr id="subject-TGC401" class="subject-row no-past-papers-row" data-code="TGC401" data-title="Introductory German (Level I)" data-category="language german" data-status="0" data-papers="0" data-courses="CS230" data-elective="true" data-elective-group="language">
+    <td>TGC401</td>
+    <td>Introductory German (Level I)</td>
+    <td>
+      
+        
+        <span class="elective-label elective-language-label">Elective &middot; German</span>
+        
+      
+    </td>
+    <td class="muted">
+      not available
+      <div class="small">Not available: no usable past exam papers.</div>
+    </td>
+    <td>
+      <span class="no-past-papers-badge">not available</span>
+      
+    </td>
+    <td>
+      &mdash;
+    </td>
+  </tr>
+  
+  
+  
+    
+  
+  <tr id="subject-TGC451" class="subject-row no-past-papers-row" data-code="TGC451" data-title="Introductory German (Level II)" data-category="language german" data-status="0" data-papers="0" data-courses="CS230" data-elective="true" data-elective-group="language">
+    <td>TGC451</td>
+    <td>Introductory German (Level II)</td>
+    <td>
+      
+        
+        <span class="elective-label elective-language-label">Elective &middot; German</span>
+        
+      
+    </td>
+    <td class="muted">
+      not available
+      <div class="small">Not available: no usable past exam papers.</div>
+    </td>
+    <td>
+      <span class="no-past-papers-badge">not available</span>
+      
+    </td>
+    <td>
+      &mdash;
+    </td>
+  </tr>
+  
+  
+  
+    
+  
+  <tr id="subject-TGC501" class="subject-row no-past-papers-row" data-code="TGC501" data-title="Introductory German (Level III)" data-category="language german" data-status="0" data-papers="0" data-courses="CS230" data-elective="true" data-elective-group="language">
+    <td>TGC501</td>
+    <td>Introductory German (Level III)</td>
+    <td>
+      
+        
+        <span class="elective-label elective-language-label">Elective &middot; German</span>
+        
+      
+    </td>
+    <td class="muted">
+      not available
+      <div class="small">Not available: no usable past exam papers.</div>
+    </td>
+    <td>
+      <span class="no-past-papers-badge">not available</span>
+      
+    </td>
+    <td>
+      &mdash;
+    </td>
+  </tr>
+  
+  
+  
+    
+  
+  <tr id="subject-TIC401" class="subject-row no-past-papers-row" data-code="TIC401" data-title="Introductory Italian (Level I)" data-category="language italian" data-status="0" data-papers="0" data-courses="CS230" data-elective="true" data-elective-group="language">
+    <td>TIC401</td>
+    <td>Introductory Italian (Level I)</td>
+    <td>
+      
+        
+        <span class="elective-label elective-language-label">Elective &middot; Italian</span>
+        
+      
+    </td>
+    <td class="muted">
+      not available
+      <div class="small">Not available: no usable past exam papers.</div>
+    </td>
+    <td>
+      <span class="no-past-papers-badge">not available</span>
+      
+    </td>
+    <td>
+      &mdash;
+    </td>
+  </tr>
+  
+  
+  
+    
+  
+  <tr id="subject-TIC451" class="subject-row no-past-papers-row" data-code="TIC451" data-title="Introductory Italian (Level II)" data-category="language italian" data-status="0" data-papers="0" data-courses="CS230" data-elective="true" data-elective-group="language">
+    <td>TIC451</td>
+    <td>Introductory Italian (Level II)</td>
+    <td>
+      
+        
+        <span class="elective-label elective-language-label">Elective &middot; Italian</span>
+        
+      
+    </td>
+    <td class="muted">
+      not available
+      <div class="small">Not available: no usable past exam papers.</div>
+    </td>
+    <td>
+      <span class="no-past-papers-badge">not available</span>
+      
+    </td>
+    <td>
+      &mdash;
+    </td>
+  </tr>
+  
+  
+  
+    
+  
+  <tr id="subject-TIC501" class="subject-row no-past-papers-row" data-code="TIC501" data-title="Introductory Italian (Level III)" data-category="language italian" data-status="0" data-papers="0" data-courses="CS230" data-elective="true" data-elective-group="language">
+    <td>TIC501</td>
+    <td>Introductory Italian (Level III)</td>
+    <td>
+      
+        
+        <span class="elective-label elective-language-label">Elective &middot; Italian</span>
+        
+      
+    </td>
+    <td class="muted">
+      not available
+      <div class="small">Not available: no usable past exam papers.</div>
+    </td>
+    <td>
+      <span class="no-past-papers-badge">not available</span>
+      
+    </td>
+    <td>
+      &mdash;
+    </td>
+  </tr>
+  
+  
+  
+    
+  
+  <tr id="subject-TJC401" class="subject-row no-past-papers-row" data-code="TJC401" data-title="Introductory Japanese (Level I)" data-category="language japanese" data-status="0" data-papers="0" data-courses="CS230" data-elective="true" data-elective-group="language">
+    <td>TJC401</td>
+    <td>Introductory Japanese (Level I)</td>
+    <td>
+      
+        
+        <span class="elective-label elective-language-label">Elective &middot; Japanese</span>
+        
+      
+    </td>
+    <td class="muted">
+      not available
+      <div class="small">Not available: no usable past exam papers.</div>
+    </td>
+    <td>
+      <span class="no-past-papers-badge">not available</span>
+      
+    </td>
+    <td>
+      &mdash;
+    </td>
+  </tr>
+  
+  
+  
+    
+  
+  <tr id="subject-TJC451" class="subject-row no-past-papers-row" data-code="TJC451" data-title="Introductory Japanese (Level II)" data-category="language japanese" data-status="0" data-papers="0" data-courses="CS230" data-elective="true" data-elective-group="language">
+    <td>TJC451</td>
+    <td>Introductory Japanese (Level II)</td>
+    <td>
+      
+        
+        <span class="elective-label elective-language-label">Elective &middot; Japanese</span>
+        
+      
+    </td>
+    <td class="muted">
+      not available
+      <div class="small">Not available: no usable past exam papers.</div>
+    </td>
+    <td>
+      <span class="no-past-papers-badge">not available</span>
+      
+    </td>
+    <td>
+      &mdash;
+    </td>
+  </tr>
+  
+  
+  
+    
+  
+  <tr id="subject-TJC501" class="subject-row no-past-papers-row" data-code="TJC501" data-title="Introductory Japanese (Level III)" data-category="language japanese" data-status="0" data-papers="0" data-courses="CS230" data-elective="true" data-elective-group="language">
+    <td>TJC501</td>
+    <td>Introductory Japanese (Level III)</td>
+    <td>
+      
+        
+        <span class="elective-label elective-language-label">Elective &middot; Japanese</span>
+        
+      
+    </td>
+    <td class="muted">
+      not available
+      <div class="small">Not available: no usable past exam papers.</div>
+    </td>
+    <td>
+      <span class="no-past-papers-badge">not available</span>
+      
+    </td>
+    <td>
+      &mdash;
+    </td>
+  </tr>
+  
+  
+  
+    
+  
+  <tr id="subject-TKC401" class="subject-row no-past-papers-row" data-code="TKC401" data-title="Introductory Korean (Level I)" data-category="language korean" data-status="0" data-papers="0" data-courses="CS230" data-elective="true" data-elective-group="language">
+    <td>TKC401</td>
+    <td>Introductory Korean (Level I)</td>
+    <td>
+      
+        
+        <span class="elective-label elective-language-label">Elective &middot; Korean</span>
+        
+      
+    </td>
+    <td class="muted">
+      not available
+      <div class="small">Not available: no usable past exam papers.</div>
+    </td>
+    <td>
+      <span class="no-past-papers-badge">not available</span>
+      
+    </td>
+    <td>
+      &mdash;
+    </td>
+  </tr>
+  
+  
+  
+    
+  
+  <tr id="subject-TKC451" class="subject-row no-past-papers-row" data-code="TKC451" data-title="Introductory Korean (Level II)" data-category="language korean" data-status="0" data-papers="0" data-courses="CS230" data-elective="true" data-elective-group="language">
+    <td>TKC451</td>
+    <td>Introductory Korean (Level II)</td>
+    <td>
+      
+        
+        <span class="elective-label elective-language-label">Elective &middot; Korean</span>
+        
+      
+    </td>
+    <td class="muted">
+      not available
+      <div class="small">Not available: no usable past exam papers.</div>
+    </td>
+    <td>
+      <span class="no-past-papers-badge">not available</span>
+      
+    </td>
+    <td>
+      &mdash;
+    </td>
+  </tr>
+  
+  
+  
+    
+  
+  <tr id="subject-TKC501" class="subject-row no-past-papers-row" data-code="TKC501" data-title="Introductory Korean (Level III)" data-category="language korean" data-status="0" data-papers="0" data-courses="CS230" data-elective="true" data-elective-group="language">
+    <td>TKC501</td>
+    <td>Introductory Korean (Level III)</td>
+    <td>
+      
+        
+        <span class="elective-label elective-language-label">Elective &middot; Korean</span>
+        
+      
+    </td>
+    <td class="muted">
+      not available
+      <div class="small">Not available: no usable past exam papers.</div>
+    </td>
+    <td>
+      <span class="no-past-papers-badge">not available</span>
+      
+    </td>
+    <td>
+      &mdash;
+    </td>
+  </tr>
+  
+  
+  
+    
+  
+  <tr id="subject-TMC401" class="subject-row no-past-papers-row" data-code="TMC401" data-title="Introductory Mandarin (Level I)" data-category="language mandarin" data-status="0" data-papers="0" data-courses="CS230" data-elective="true" data-elective-group="language">
+    <td>TMC401</td>
+    <td>Introductory Mandarin (Level I)</td>
+    <td>
+      
+        
+        <span class="elective-label elective-language-label">Elective &middot; Mandarin</span>
+        
+      
+    </td>
+    <td class="muted">
+      not available
+      <div class="small">Not available: no usable past exam papers.</div>
+    </td>
+    <td>
+      <span class="no-past-papers-badge">not available</span>
+      
+    </td>
+    <td>
+      &mdash;
+    </td>
+  </tr>
+  
+  
+  
+    
+  
+  <tr id="subject-TMC451" class="subject-row no-past-papers-row" data-code="TMC451" data-title="Introductory Mandarin (Level II)" data-category="language mandarin" data-status="0" data-papers="0" data-courses="CS230" data-elective="true" data-elective-group="language">
+    <td>TMC451</td>
+    <td>Introductory Mandarin (Level II)</td>
+    <td>
+      
+        
+        <span class="elective-label elective-language-label">Elective &middot; Mandarin</span>
+        
+      
+    </td>
+    <td class="muted">
+      not available
+      <div class="small">Not available: no usable past exam papers.</div>
+    </td>
+    <td>
+      <span class="no-past-papers-badge">not available</span>
+      
+    </td>
+    <td>
+      &mdash;
+    </td>
+  </tr>
+  
+  
+  
+    
+  
+  <tr id="subject-TMC501" class="subject-row no-past-papers-row" data-code="TMC501" data-title="Introductory Mandarin (Level III)" data-category="language mandarin" data-status="0" data-papers="0" data-courses="CS230" data-elective="true" data-elective-group="language">
+    <td>TMC501</td>
+    <td>Introductory Mandarin (Level III)</td>
+    <td>
+      
+        
+        <span class="elective-label elective-language-label">Elective &middot; Mandarin</span>
+        
+      
+    </td>
+    <td class="muted">
+      not available
+      <div class="small">Not available: no usable past exam papers.</div>
+    </td>
+    <td>
+      <span class="no-past-papers-badge">not available</span>
+      
+    </td>
+    <td>
+      &mdash;
+    </td>
+  </tr>
+  
+  </tbody>
+</table>
+<script>
+(function () {
+  var table = document.getElementById("subjects-table");
+  if (!table || !table.tBodies.length) return;
+  var tbody = table.tBodies[0];
+  var rows = Array.prototype.slice.call(tbody.rows);
+  var sortKey = null;
+  var sortDir = 1;
+
+  function value(row, key) {
+    return row.getAttribute("data-" + key) || "";
+  }
+
+  function compareText(a, b) {
+    return a.localeCompare(b, undefined,
+      {numeric: true, sensitivity: "base"});
+  }
+
+  function defaultDir(type) {
+    return (type === "number" || type === "boolean") ? -1 : 1;
+  }
+
+  function compare(key, type) {
+    return function (a, b) {
+      var av = value(a, key);
+      var bv = value(b, key);
+      var cmp = 0;
+      if (type === "number") {
+        cmp = parseFloat(av || "0") - parseFloat(bv || "0");
+      } else if (type === "boolean") {
+        cmp = (av === "1" ? 1 : 0) - (bv === "1" ? 1 : 0);
+      } else {
+        cmp = compareText(av, bv);
+      }
+      if (cmp !== 0) return cmp * sortDir;
+      return compareText(value(a, "code"), value(b, "code"));
+    };
+  }
+
+  function setIndicators() {
+    table.querySelectorAll("thead th[data-sort]").forEach(function (th) {
+      var active = th.getAttribute("data-sort") === sortKey;
+      th.setAttribute("aria-sort", active
+        ? (sortDir > 0 ? "ascending" : "descending") : "none");
+      var mark = th.querySelector(".sort-mark");
+      if (mark) {
+        mark.textContent = active ? (sortDir > 0 ? " ▲" : " ▼") : "";
+      }
+    });
+  }
+
+  function sortBy(key, type) {
+    if (sortKey === key) {
+      sortDir = -sortDir;
+    } else {
+      sortKey = key;
+      sortDir = defaultDir(type);
+    }
+    rows.sort(compare(key, type));
+    rows.forEach(function (row) { tbody.appendChild(row); });
+    setIndicators();
+  }
+
+  table.querySelectorAll("thead button.sort").forEach(function (button) {
+    button.addEventListener("click", function () {
+      sortBy(button.getAttribute("data-sort"),
+             button.getAttribute("data-type") || "text");
+    });
+  });
+  setIndicators();
+})();
+</script>
+
+<h2>Purpose</h2>
+<table>
+  <tr><th>Path</th><th>What it does</th><th>Needs a key?</th><th>Cost</th></tr>
+  <tr><td>Generate a new paper</td>
+      <td>Background generation with slot-by-slot status from the subject
+        planner or deterministic generator plugin</td>
+      <td>LLM theory subjects only; deterministic subjects need no key</td>
+      <td>LLM per-run cap $0.05; deterministic $0</td></tr>
+  <tr><td>Browse pre-generated papers</td>
+      <td>Cached realistic papers, instant download</td>
+      <td>no</td><td>$0</td></tr>
+  <tr><td>Public gallery</td>
+      <td>Opt-in shared papers, deleted after 7 days</td>
+      <td>no</td><td>$0</td></tr>
+</table>
+
+
+<div class="footer">
+  <hr>
+  <p class="small disclaimer"><strong>Unofficial paper generator</strong> —
+  not affiliated with, endorsed by, or connected to Universiti Teknologi MARA
+  (UiTM) or any other institution. Generated papers and marking schemes are
+  unofficial study aids, not official exam materials, and are not
+  lecturer-marked.</p>
+  <p class="small">Study aid, not an official paper. Theory answers are
+  supported by lecture slides where a subject supplies them; deterministic
+  subjects use paper-derived generators. Not lecturer-marked.
+  <a href="/gallery#takedown">Takedown contact</a>.</p>
+  <p class="small">Contact:
+  <a href="mailto:auzair1990@gmail.com">auzair1990@gmail.com</a><br>
+  Git repository:
+  <a href="https://github.com/jerkfish/paper-generator">https://github.com/jerkfish/paper-generator</a></p>
+</div>
+<script>
+(function () {
+  var select = document.getElementById("course-select");
+  if (!select) return;
+  var table = document.getElementById("subjects-table");
+  var navLinks = Array.prototype.slice.call(
+    document.querySelectorAll(".nav-subject-link"));
+  var summary = document.getElementById("nav-available-summary");
+  var storageKey = "pastpapr.course";
+  var options = Array.prototype.map.call(select.options, function (option) {
+    return option.value;
+  });
+
+  function normalize(value) {
+    if (!value) return null;
+    var code = String(value).trim().toUpperCase();
+    return options.indexOf(code) !== -1 ? code : null;
+  }
+  function readStored() {
+    try { return normalize(window.localStorage.getItem(storageKey)); }
+    catch (e) { return null; }
+  }
+  function writeStored(value) {
+    try { window.localStorage.setItem(storageKey, value); }
+    catch (e) { /* storage may be blocked */ }
+  }
+  function courseFromQuery() {
+    try {
+      return normalize(new URLSearchParams(window.location.search)
+        .get("course"));
+    } catch (e) { return null; }
+  }
+  function matches(element, course) {
+    var raw = element.getAttribute("data-courses") || "";
+    return (" " + raw + " ").indexOf(" " + course + " ") !== -1;
+  }
+  function filterSubjects(course) {
+    var visibleAvailable = 0;
+    navLinks.forEach(function (link) {
+      var ok = matches(link, course);
+      link.hidden = !ok;
+      if (ok) visibleAvailable += 1;
+    });
+    if (summary) {
+      summary.textContent = "Available subjects (" + visibleAvailable + ")";
+    }
+    if (table && table.tBodies.length) {
+      Array.prototype.forEach.call(table.tBodies[0].rows, function (row) {
+        row.hidden = !matches(row, course);
+      });
+    }
+  }
+  function setCourse(course, updateUrl) {
+    select.value = course;
+    writeStored(course);
+    filterSubjects(course);
+    if (updateUrl && window.history && window.history.replaceState) {
+      var url = new URL(window.location.href);
+      url.searchParams.set("course", course);
+      window.history.replaceState(
+        null, "", url.pathname + url.search + url.hash);
+    }
+  }
+
+  var pageCourses = (document.body.getAttribute("data-subject-courses") || "")
+    .split(/\s+/).filter(Boolean);
+  var stored = readStored();
+  var initial = courseFromQuery();
+  if (!initial && pageCourses.length) {
+    initial = (stored && pageCourses.indexOf(stored) !== -1)
+      ? stored : normalize(pageCourses[0]);
+  }
+  if (!initial) initial = stored || options[0];
+  if (!initial) return;
+  setCourse(initial, false);
+
+  select.addEventListener("change", function () {
+    var chosen = normalize(select.value) || options[0];
+    if (table) {
+      setCourse(chosen, true);
+    } else {
+      writeStored(chosen);
+      window.location.href = "/?course=" + encodeURIComponent(chosen);
+    }
+  });
+})();
+</script>
+</body>
+</html>

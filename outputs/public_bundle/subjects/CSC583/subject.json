@@ -1,33 +1,33 @@
 {
   "code": "CSC583",
   "title": "Artificial Intelligence Algorithms",
-  "status": "coming_soon",
+  "status": "available",
   "status_note": "",
   "course_codes": [
     "CS230"
   ],
-  "type": "C",
+  "type": "D",
   "header_text": "CSC583 ARTIFICIAL INTELLIGENCE ALGORITHMS",
   "enabled_computed_generators": [],
-  "has_practice_mode": true,
-  "has_placeholders": true,
+  "has_practice_mode": false,
+  "has_placeholders": false,
   "order": 18,
   "has_past_papers": false,
   "highlight_no_past_papers": false,
   "capabilities": {
-    "subject_type": "C",
-    "generation": "hybrid",
-    "prebuild": "plugin",
-    "public_documents": "rebuild_scheme",
-    "needs_llm": true,
-    "uses_slides": true,
+    "subject_type": "D",
+    "generation": "recycle",
+    "prebuild": "recycle_assembler",
+    "public_documents": "copy_cached",
+    "needs_llm": false,
+    "uses_slides": false,
     "uses_past_papers": true,
-    "deterministic": false,
-    "practice_mode": true,
-    "placeholders": true,
-    "public_scheme_requires_quote_marker": true
+    "deterministic": true,
+    "practice_mode": false,
+    "placeholders": false,
+    "public_scheme_requires_quote_marker": false
   },
-  "strategy": "generate",
+  "strategy": "recycle",
   "variants": {
     "enabled": false
   },
@@ -35,15 +35,24 @@
     "size_policy": "min(20, feasible)"
   },
   "answers": {
-    "sources": []
+    "sources": [
+      "model_unofficial",
+      "solver_verified"
+    ]
   },
   "documents": {
     "versions": [
-      1
+      2
     ],
     "public_versions": [
-      "1"
+      "2"
     ]
   },
-  "paper_count": 0
+  "paper_count": 20,
+  "library_manifest": "/library/CSC583/manifest.json",
+  "routes": {
+    "home": "/csc583",
+    "library": "/csc583/library",
+    "generate": "/csc583/generate"
+  }
 }

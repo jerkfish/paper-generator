@@ -210,8 +210,8 @@ def test_csc435_gate_c_publish_and_close_out():
     ledger = json.loads(
         (ROOT / "outputs" / "r2_quota_ledger.json").read_text(
             encoding="utf-8"))
-    assert ledger["objects"] == 1405
-    assert ledger["bytes"] == 408977264
+    assert ledger["objects"] == 1489
+    assert ledger["bytes"] == 431224791
     assert ledger["month"] == "2026-12"
     assert "outputs/public_bundle_backups/20261224T162414Z/" in (
         state["stages"]["V7_publish"]["evidence"])
