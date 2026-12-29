@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-29T03:42:06Z",
+  "generated": "2026-12-29T17:02:18Z",
   "subjects": [
     {
       "code": "CSC402",
@@ -236,6 +236,24 @@
       }
     },
     {
+      "code": "CSC583",
+      "title": "Artificial Intelligence Algorithms",
+      "status": "available",
+      "route": "csc583",
+      "available": true,
+      "type": "D",
+      "course_codes": [
+        "CS230"
+      ],
+      "papers": 20,
+      "library_manifest": "/library/CSC583/manifest.json",
+      "routes": {
+        "home": "/csc583",
+        "library": "/csc583/library",
+        "generate": "/csc583/generate"
+      }
+    },
+    {
       "code": "CSC662",
       "title": "Computer Security",
       "status": "available",
@@ -336,20 +354,6 @@
       ],
       "elective": true,
       "elective_group": "other",
-      "papers": 0,
-      "library_manifest": null,
-      "routes": null
-    },
-    {
-      "code": "CSC583",
-      "title": "Artificial Intelligence Algorithms",
-      "status": "coming_soon",
-      "route": "csc583",
-      "available": false,
-      "type": "C",
-      "course_codes": [
-        "CS230"
-      ],
       "papers": 0,
       "library_manifest": null,
       "routes": null

@@ -21,14 +21,16 @@ def test_csc583_contract_and_pre_v0_v0_evidence():
     subject = get_subject("CSC583")
     assert subject.title == "Artificial Intelligence Algorithms"
     assert subject.subject_type == "D"
-    assert subject.status == "coming_soon"
+    assert subject.status == "available"
     assert subject.strategy == "recycle"
     assert subject.course_codes == ("CS230",)
     assert subject.permissions["papers"]["allowed"] is True
     assert subject.permissions["scheme"]["allowed"] is False
     assert subject.permissions["slides"]["allowed"] is False
     assert subject.permissions["cloud_processing"]["allowed"] is True
-    assert subject.permissions["publication"]["allowed"] is False
+    assert subject.permissions["publication"]["allowed"] is True
+    assert subject.permissions["publication"]["confirmed_by"] == "owner"
+    assert subject.permissions["publication"]["confirmed_on"] == "2026-12-30"
 
     state = _load(ROOT / "subjects" / "CSC583" / "lifecycle_state.json")
     assert state["schema_version"] == 3
@@ -39,14 +41,22 @@ def test_csc583_contract_and_pre_v0_v0_evidence():
     assert state["stages"]["V2_bank"]["status"] == "done"
     assert state["stages"]["V3_format"]["status"] == "done"
     assert state["stages"]["V4_answers"]["status"] == "done"
-    assert state["stages"]["V5_seeds_1_3"]["status"] == "in_progress"
+    assert state["stages"]["V5_seeds_1_3"]["status"] == "done"
+    assert state["stages"]["V6_library"]["status"] == "done"
+    assert state["stages"]["V7_publish"]["status"] == "done"
+    assert state["stages"]["V8_close_out"]["status"] == "done"
     assert state["gates"]["A"]["status"] == "approved"
     assert state["gates"]["A"]["by"] == "owner"
     assert state["gates"]["A"]["on"] == "2026-12-29"
-    assert state["gates"]["B"]["status"] == "pending"
-    assert state["gates"]["C"]["status"] == "pending"
-    assert state["lifecycle_status"] != "complete"
-    assert "Gate B" in state["stop_reason"]
+    assert state["gates"]["B"]["status"] == "approved"
+    assert state["gates"]["B"]["by"] == "owner"
+    assert state["gates"]["B"]["on"] == "2026-12-29"
+    assert state["gates"]["C"]["status"] == "approved"
+    assert state["gates"]["C"]["by"] == "owner"
+    assert state["gates"]["C"]["on"] == "2026-12-30"
+    assert state["lifecycle_status"] == "complete"
+    assert state["stop_reason"] == (
+        "Complete: published library-only under Gate C; V8 close-out done.")
     assert state["bank"]["questions"] == 174
     assert state["bank"]["approved"] == 174
     assert state["bank"]["needs_fix"] == 0
@@ -57,7 +67,8 @@ def test_csc583_contract_and_pre_v0_v0_evidence():
     assert state["bank"]["marks_total"] == 1200
     assert state["bank"]["unresolved_references"] == 0
     for stage in ("pre_v0", "V0_intake", "V1_extract", "V2_bank",
-                  "V3_format", "V4_answers", "V5_seeds_1_3"):
+                  "V3_format", "V4_answers", "V5_seeds_1_3",
+                  "V6_library", "V7_publish", "V8_close_out"):
         for evidence in state["stages"][stage]["evidence"]:
             assert (ROOT / evidence).exists(), evidence
 

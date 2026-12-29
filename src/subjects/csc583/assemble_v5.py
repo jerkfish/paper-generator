@@ -1816,6 +1816,8 @@ def qa_seed(plan: dict, out_dir: Path) -> dict:
         mapping = _mapping_for_slot(row)
         rewritten = _rewrite_slot_text(
             str(question.get("native_text") or ""), row)
+        rewritten = re.sub(
+            r"\[(?:Figure|Table)\s+\d+\]", "", rewritten, flags=re.I)
         for match in re.finditer(r"\b(Figure|Table)\s+(\d+)\b", rewritten):
             ref = f"{match.group(1).title()} {int(match.group(2))}"
             if ref not in labels and question.get("assets"):

@@ -150,7 +150,7 @@ def build_library(seeds: list[int] | None = None, *,
             "seeds_possible": seed_cap(),
             "plans_available_max_20": plans_available,
             "distinct_seeds_without_reuse": feasibility.get(
-                "distinct_seeds_without_reuse", 6),
+                "distinct_seeds_without_reuse", 8),
             "feasible_seeds_with_cap": feasibility.get(
                 "feasible_seeds", 20),
             "library_size_policy": "min(20, feasible)",
@@ -159,7 +159,7 @@ def build_library(seeds: list[int] | None = None, *,
                 "marks (30) and PART B 4 structured questions from four "
                 "distinct current-format papers whose printed marks sum "
                 "exactly to 70 (70); total 100 marks, 3 HOURS, 8 distinct "
-                "source papers per seed. Six seeds possible without reuse; "
+                "source papers per seed. Eight seeds possible without reuse; "
                 "20 seeds feasible under reuse cap 4."),
         },
         "answers": {
@@ -168,10 +168,6 @@ def build_library(seeds: list[int] | None = None, *,
             "cost_usd": float(load_json(
                 TRACKING / "bank" / "answers_report.json", {}).get(
                     "cost_usd", 0.0)),
-            "notes_grounding_mode_counts": {
-                "notes": 193,
-                "notes_fallback": 74,
-            },
         },
         "cost_usd": 0.0,
     }
@@ -247,9 +243,6 @@ def _write_markdown(rows: list[dict], counts: dict,
         f"**{counts['distinct_questions_used']}** · distinct clusters used: "
         f"**{counts['distinct_clusters_used']}**",
         f"- QA problems: **{counts['qa_problems']}**",
-        f"- Formatted code blocks: **{counts['code_blocks']}** "
-        f"({counts['code_block_lines']} lines, "
-        f"{counts['code_syntax_runs']} syntax runs)",
         "",
         "| Seed | Paper pp | Scheme pp | Marks | Papers | QA |",
         "|---:|---:|---:|---:|---:|---|",
@@ -263,14 +256,13 @@ def _write_markdown(rows: list[dict], counts: dict,
     lines += [
         "",
         "All seeds use approved past-paper questions in the current 2023–2026 "
-        "format with the new uniform HTML frontpage covers mirrored into DOCX "
-        "(course meta 11.5pt, clean scheme notes). Paper code snippets are "
-        "formatted in shaded syntax-coloured code blocks; scheme PART A shows "
-        "a compact ANSWER KEY separated from ANSWER EXPLANATIONS; marking "
-        "points are not rendered; every scheme item carries notes grounding "
-        "citations or the owner-approved notes-fallback disclosure. All "
-        "answers are `model_unofficial`. Cached deterministic build cost: "
-        "**$0.00**.",
+        "format with the uniform HTML frontpage covers mirrored into DOCX "
+        "(course meta 11.5pt). Scheme PART A shows a compact ANSWER KEY "
+        "separated from ANSWER EXPLANATIONS; marking points are not rendered. "
+        "Owner-requested layout fixes: Part A has a space after each question, "
+        "Part B is 1.5 line spacing and justified, and scheme tables/figures "
+        "have 1.5 line spacing before and after. All answers are "
+        "`model_unofficial`. Cached deterministic build cost: **$0.00**.",
         "",
     ]
     LIBRARY_MANIFEST_MD.write_text("\n".join(lines), encoding="utf-8")
@@ -301,17 +293,12 @@ def _write_report(rows: list[dict], counts: dict,
         f"{counts['seeds_with_internal_duplicates'] or 'none'}; over-cap "
         f"questions: {counts['over_cap_questions'] or 'none'}; over-cap "
         f"clusters: {counts['over_cap_clusters'] or 'none'}.",
-        f"- Formatted paper code blocks across the Library: "
-        f"{counts['code_blocks']} blocks / {counts['code_block_lines']} lines "
-        f"/ {counts['code_syntax_runs']} syntax runs.",
-        "- All answers are `model_unofficial`; actual V4 cost recorded "
-        "$0.618938 (notes citations for 193 answers, owner-approved notes "
-        "fallback for 74); V6 cached build cost **$0.00**.",
-        "- Gate B approved 2026-12-26 after the owner review rework: new "
-        "uniform HTML paper/scheme covers mirrored into DOCX (11.5pt course "
-        "meta, clean scheme cover notes), formatted syntax-coloured paper code "
-        "blocks, scheme PART A compact ANSWER KEY separated from ANSWER "
-        "EXPLANATIONS, and marking points removed from schemes. Gate C "
+        f"- All answers are `model_unofficial`; actual V4 cost recorded "
+        f"${float(manifest['answers']['cost_usd']):.6f}; V6 cached build cost "
+        "**$0.00**.",
+        "- Gate B approved by owner on 2026-12-29 after layout fixes "
+        "(paper Part A spacing after each question, Part B justified 1.5 line "
+        "spacing, scheme table/figure 1.5 spacing before and after). Gate C "
         "publication remains pending.",
         "",
         "| Seed | Paper pp | Scheme pp | Marks | Papers | QA |",
@@ -390,10 +377,10 @@ def _update_lifecycle(rows: list[dict], counts: dict,
         f"{counts['max_question_reuse']}; QA problems "
         f"{counts['qa_problems']}; cost $0.00. Current 2023-2026 CSC583 "
         "format (PART A 15 x 2 marks; PART B 4 structured questions from four "
-        "distinct papers summing exactly to 70); new uniform HTML covers, "
-        "formatted code blocks, separate Part A ANSWER KEY / ANSWER "
-        "EXPLANATIONS, no marking points, notes-grounded answers; all answers "
-        "model_unofficial.")
+        "distinct papers summing exactly to 70); uniform HTML covers, separate "
+        "Part A ANSWER KEY / ANSWER EXPLANATIONS, no marking points, layout "
+        "fixes (Part A spacing, Part B justified 1.5, scheme table/figure 1.5 "
+        "spacing); all answers model_unofficial.")
     state["stop_reason"] = (
         "V6 Library done; Gate C publication approval pending.")
     by_stage = state.setdefault("llm_cost", {}).setdefault("by_stage", {})

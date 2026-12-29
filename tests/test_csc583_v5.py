@@ -121,11 +121,15 @@ def test_csc583_v4_answers():
     assert state["answers"] == report["provenance"]
 
 
-def test_csc583_v5_seeds_and_gate_b_pending():
+def test_csc583_v5_seeds_and_gate_b_approved():
     state = _load(ROOT / "subjects" / "CSC583" / "lifecycle_state.json")
-    assert state["stages"]["V5_seeds_1_3"]["status"] == "in_progress"
-    assert state["gates"]["B"]["status"] == "pending"
-    assert "Gate B" in state["stop_reason"]
+    assert state["stages"]["V5_seeds_1_3"]["status"] == "done"
+    assert state["gates"]["B"]["status"] == "approved"
+    assert state["gates"]["B"]["by"] == "owner"
+    assert state["gates"]["B"]["on"] == "2026-12-29"
+    assert state["gates"]["C"]["status"] == "approved"
+    assert state["lifecycle_status"] == "complete"
+    assert (OUT / "gate_b_approval.json").is_file()
     summary = _load(TRACKING / "build_summary.json")
     assert summary["subject"] == "CSC583"
     counts = summary["counts"]
@@ -248,3 +252,177 @@ def test_csc583_v5_owner_layout_fixes():
         assert_spacing_15(children[index - 1])
         assert children[index + 1].tag == qn("w:p")
         assert_spacing_15(children[index + 2])
+
+
+def test_csc583_v6_library():
+    manifest = _load(ROOT / "outputs" / "web_cache" / "CSC583" / "manifest.json")
+    assert manifest["subject"] == "CSC583"
+    assert manifest["seed_cap"] == 20
+    counts = manifest["counts"]
+    assert counts["seeds"] == 20
+    assert counts["total_papers"] == 20
+    assert counts["total_marks"] == 2000
+    assert counts["marks_per_seed"] == [100] * 20
+    assert counts["questions_per_seed"] == 19
+    assert counts["part_a_per_seed"] == 15
+    assert counts["part_b_per_seed"] == 4
+    assert counts["distinct_questions_used"] == 152
+    assert counts["distinct_clusters_used"] == 152
+    assert counts["max_question_reuse"] == 3
+    assert counts["max_cluster_reuse"] == 3
+    assert counts["reuse_cap"] == 4
+    assert counts["qa_problems"] == 0
+    assert counts["seeds_with_internal_duplicates"] == []
+    assert counts["over_cap_questions"] == []
+    assert counts["over_cap_clusters"] == []
+    assert manifest["feasibility"]["distinct_seeds_without_reuse"] == 8
+    assert manifest["feasibility"]["feasible_seeds_with_cap"] == 20
+    assert manifest["answers"]["provenance"] == "model_unofficial"
+    assert manifest["answers"]["cost_usd"] == 0.190924
+    assert manifest["cost_usd"] == 0.0
+
+    cache = ROOT / "outputs" / "web_cache" / "CSC583"
+    for name in ("library_manifest.json", "library_manifest.md",
+                 "reuse_report.json", "qa_summary.json"):
+        assert (cache / name).is_file(), name
+    assert (TRACKING / "V6_REPORT.md").is_file()
+    assert len(list(cache.glob("seed_*"))) == 20
+    qa = _load(cache / "qa_summary.json")
+    assert qa["qa_problems"] == 0
+    reuse = _load(cache / "reuse_report.json")
+    assert reuse["max_reuse"] == 3
+    assert reuse["max_cluster_reuse"] == 3
+    assert reuse["over_cap_questions"] == []
+    assert reuse["over_cap_clusters"] == []
+
+    all_ids = []
+    all_clusters = []
+    for seed in range(1, 21):
+        root = cache / f"seed_{seed:02d}"
+        plan = _load(root / "plan.json")
+        seed_qa = _load(root / "qa.json")
+        meta = _load(root / "meta.json")
+        assert seed_qa["problems"] == []
+        assert len(plan["slots"]) == 19
+        assert sum(s["marks"] for s in plan["slots"]) == 100
+        assert plan["total_marks"] == 100
+        assert plan["distinct_papers"] == 8
+        assert sum(1 for s in plan["slots"] if s["part"] == "A") == 15
+        assert sum(1 for s in plan["slots"] if s["part"] == "B") == 4
+        ids = [s["question_id"] for s in plan["slots"]]
+        clusters = [s["duplicate_cluster"] for s in plan["slots"]]
+        assert len(set(ids)) == 19
+        assert len(set(clusters)) == 19
+        all_ids.extend(ids)
+        all_clusters.extend(clusters)
+        for name in ("paper.pdf", "scheme.pdf", "paper.docx",
+                     "scheme.docx", "meta.json", "evidence.json"):
+            assert (root / name).is_file(), (seed, name)
+        assert meta["subject"] == "CSC583"
+        assert meta["total_marks"] == 100
+        assert meta["document_version"] == 2
+        assert meta["playbook_version"] == "3.0"
+    from collections import Counter
+    uses = Counter(all_ids)
+    cluster_uses = Counter(all_clusters)
+    assert len(uses) == 152
+    assert max(uses.values()) == 3
+    assert max(cluster_uses.values()) == 3
+    assert all(count <= 4 for count in uses.values())
+    assert all(count <= 4 for count in cluster_uses.values())
+
+    state = _load(ROOT / "subjects" / "CSC583" / "lifecycle_state.json")
+    assert state["stages"]["V6_library"]["status"] == "done"
+    assert state["stages"]["V7_publish"]["status"] == "done"
+    assert state["stages"]["V8_close_out"]["status"] == "done"
+    assert state["gates"]["C"]["status"] == "approved"
+    assert state["lifecycle_status"] == "complete"
+    assert state["stop_reason"] == (
+        "Complete: published library-only under Gate C; V8 close-out done.")
+    subject = _load(ROOT / "subjects" / "CSC583" / "subject.json")
+    assert subject["status"] == "available"
+    assert subject["permissions"]["publication"]["allowed"] is True
+    assert subject["documents"]["versions"] == [2]
+    assert subject["documents"]["public_versions"] == [2]
+    assert subject["documents"]["v2_built_seeds"] == list(range(1, 21))
+    assert subject["documents"]["v2_status"] == (
+        "V8 complete; published library-only under Gate C")
+    assert subject["documents"]["v2_publication"] == (
+        "published library-only on 2026-12-30 under Gate C; v1 is legacy "
+        "and not public")
+
+
+def test_csc583_gate_c_publish_and_close_out():
+    review = ROOT / "outputs" / "review" / "csc583_v2"
+    approval = _load(review / "gate_c_approval.json")
+    assert approval["subject"] == "CSC583"
+    assert approval["gate"] == "C"
+    assert approval["status"] == "approved"
+    assert approval["by"] == "owner"
+    assert approval["on"] == "2026-12-30"
+    assert "git it" in approval["note"]
+    assert "v2" in approval["scope"]
+    for name in ("GATE_C_REVIEW.md", "GATE_C_REPORT.md",
+                 "gate_c/index.html", "gate_c/live_checks.json"):
+        assert (review / name).is_file(), name
+    assert (TRACKING / "GATE_C_REPORT.md").is_file()
+    assert (TRACKING / "live_checks.json").is_file()
+    assert (TRACKING / "GATE_C_R2_UPLOAD.log").is_file()
+    assert (TRACKING / "GATE_C_WORKER_DEPLOY.log").is_file()
+    live = _load(review / "gate_c" / "live_checks.json")
+    assert live["all_ok"] is True
+    assert len(live["checks"]) == 14
+    assert all(row["ok"] for row in live["checks"])
+
+    bundle = ROOT / "outputs" / "public_bundle"
+    manifest = _load(bundle / "library" / "CSC583" / "manifest.json")
+    assert manifest["subject"] == "CSC583"
+    assert manifest["count"] == 20
+    assert len(manifest["papers"]) == 20
+    for paper in manifest["papers"]:
+        assert [doc["version"] for doc in paper["documents"]] == [2]
+        for version in paper["documents"]:
+            assert set(version["files"]) == {
+                "paper_v2_docx", "paper_v2_pdf",
+                "scheme_v2_docx", "scheme_v2_pdf"}
+            for rel in version["files"].values():
+                assert (bundle / rel).is_file(), rel
+    papers = list((bundle / "library" / "CSC583" / "papers").iterdir())
+    schemes = list((bundle / "library" / "CSC583" / "schemes").iterdir())
+    assert len(papers) == 40
+    assert len(schemes) == 40
+    subject_public = _load(bundle / "subjects" / "CSC583" / "subject.json")
+    assert subject_public["status"] == "available"
+    assert subject_public["paper_count"] == 20
+    assert subject_public["title"] == "Artificial Intelligence Algorithms"
+    assert subject_public["documents"]["versions"] == [2]
+    public_index = _load(bundle / "library" / "manifest.json")
+    row = next(x for x in public_index["subjects"] if x["code"] == "CSC583")
+    assert row["status"] == "available" and row["papers"] == 20
+    subjects_index = _load(bundle / "subjects.json")
+    row = next(x for x in subjects_index["subjects"] if x["code"] == "CSC583")
+    assert row["available"] is True and row["papers"] == 20
+    assert row["route"] == "csc583"
+    for rel in ("csc583/index.html", "csc583/library/index.html",
+                "csc583/generate/index.html"):
+        assert (bundle / rel).is_file(), rel
+    assert "CSC583" in (bundle / "index.html").read_text(encoding="utf-8")
+    assert "CSC583" in (bundle / "subjects.json").read_text(encoding="utf-8")
+    # Scoped publication: existing unrelated subject bundle data remains.
+    assert (bundle / "library" / "CSC520" / "manifest.json").is_file()
+
+    subject = _load(ROOT / "subjects" / "CSC583" / "subject.json")
+    assert subject["status"] == "available"
+    assert subject["permissions"]["publication"]["allowed"] is True
+    assert subject["permissions"]["publication"]["confirmed_by"] == "owner"
+    assert subject["permissions"]["publication"]["confirmed_on"] == "2026-12-30"
+    state = _load(ROOT / "subjects" / "CSC583" / "lifecycle_state.json")
+    assert state["lifecycle_status"] == "complete"
+    assert state["gates"]["C"]["on"] == "2026-12-30"
+    assert state["stages"]["V7_publish"]["status"] == "done"
+    assert state["stages"]["V8_close_out"]["status"] == "done"
+    ledger = _load(ROOT / "outputs" / "r2_quota_ledger.json")
+    assert ledger["objects"] >= 1489
+    assert ledger["class_a"] <= 10000
+    backup = ROOT / "outputs" / "public_bundle_backups" / "20261229T170423Z"
+    assert backup.is_dir()

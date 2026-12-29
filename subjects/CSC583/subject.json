@@ -1,7 +1,7 @@
 {
   "code": "CSC583",
   "title": "Artificial Intelligence Algorithms",
-  "status": "coming_soon",
+  "status": "available",
   "type": "D",
   "course_codes": [
     "CS230"
@@ -59,11 +59,11 @@
       "notes": "MinerU only; credentials stay in the environment."
     },
     "publication": {
-      "allowed": false,
-      "basis": "Gate C approval required before publication.",
-      "confirmed_by": "",
-      "confirmed_on": "",
-      "notes": "Library-only public bundle after Gate C; v2 only."
+      "allowed": true,
+      "basis": "Owner approved Gate C on 2026-12-30 (\"approved continue , git it\") for library-only publication of CSC583 v2 seeds 1-20.",
+      "confirmed_by": "owner",
+      "confirmed_on": "2026-12-30",
+      "notes": "Library-only public bundle; v2 only; generation remains disabled."
     }
   },
   "plugins": {
@@ -93,5 +93,41 @@
     "keep_full_zip": true,
     "fallback": "page_crop"
   },
-  "scheme_template_path": "data/reference/CSC583/CSC583 SCHEME.docx"
+  "scheme_template_path": "data/reference/CSC583/CSC583 SCHEME.docx",
+  "documents": {
+    "versions": [
+      2
+    ],
+    "public_versions": [
+      2
+    ],
+    "labels": {
+      "2": "v2"
+    },
+    "v2_playbook_version": "3.0",
+    "v2_status": "V8 complete; published library-only under Gate C",
+    "v2_built_seeds": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "v2_publication": "published library-only on 2026-12-30 under Gate C; v1 is legacy and not public"
+  }
 }

@@ -31,14 +31,13 @@ def test_registry_discovers_csc402_and_stubs():
 def test_registry_order_follows_curriculum():
     subjects = load_subjects()
     codes = list(subjects)
-    assert codes[:15] == [
+    assert codes[:16] == [
         "CSC402", "CSC413", "CSC429", "ICT450", "MAT406", "CSC404",
         "ICT502", "ITT400", "MAT421", "STA416", "CSC435", "CSC510",
-        "CSC520", "CSC662", "MAT133"]
+        "CSC520", "CSC583", "CSC662", "MAT133"]
     expected_stubs = [
         "CTU552", "HBU111",
         "CTU554", "HBU121",
-        "CSC583",
         "HBU131", "LCC401", "MAT423", "TMC401", "CSC508", "CSC569",
         "CSC575", "CSC577", "CSC584", "LCC500", "TMC451", "CSC580",
         "CSC645", "CSC649", "CSP600", "ENT600", "STA404", "TMC501",
@@ -54,13 +53,14 @@ def test_registry_order_follows_curriculum():
         "TAC451", "TFC451", "TGC451", "TIC451", "TJC451", "TKC451",
         "TAC501", "TFC501", "TGC501", "TIC501", "TJC501", "TKC501",
     ]
-    assert codes[15:] == expected_stubs
+    assert codes[16:] == expected_stubs
     assert subjects["ITT400"].available
     assert subjects["MAT421"].available
     assert subjects["STA416"].available
     assert subjects["CSC435"].available
     assert subjects["CSC510"].available
     assert subjects["CSC520"].available
+    assert subjects["CSC583"].available
     assert subjects["ICT450"].available
     assert len(subjects) == 98
     assert subjects["CSC580"].title == "Parallel Processing"
@@ -178,7 +178,7 @@ def test_local_generate_shortcut_and_nav(monkeypatch, tmp_path):
     assert response.status_code == 307
     assert response.headers["location"] == "/csc402/generate"
     html = client.get("/").text
-    assert "Available subjects (15)" in html
+    assert "Available subjects (16)" in html
     assert 'href="/csc402"' in html
     assert 'href="/csc662"' in html
     assert 'href="/mat133"' in html
@@ -618,7 +618,7 @@ def test_homepage_navigation_sorting_and_elective_groups(monkeypatch,
     # Compact nav: only a dropdown of available subjects, no long link list.
     assert '<nav class="nav" aria-label="Main navigation">' in html
     assert 'class="nav-dropdown"' in html
-    assert "Available subjects (15)" in html
+    assert "Available subjects (16)" in html
     nav_start = html.index('<nav class="nav"')
     nav = html[nav_start:html.index("</nav>", nav_start)]
     assert nav.count('<details class="nav-dropdown">') == 1
@@ -717,7 +717,7 @@ def test_subject_page_nav_is_compact(monkeypatch, tmp_path):
     html = client.get("/csc662").text
     nav_start = html.index('<nav class="nav"')
     nav = html[nav_start:html.index("</nav>", nav_start)]
-    assert "Available subjects (15)" in nav
+    assert "Available subjects (16)" in nav
     assert '<span class="nav-current">CSC662</span>' in nav
     assert 'href="/csc662"' in nav
     assert 'href="/csc662/library"' in nav

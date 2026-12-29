@@ -135,5 +135,5 @@ def test_sta416_gate_c_publish_and_close_out():
     ledger = json.loads(
         (ROOT / "outputs" / "r2_quota_ledger.json").read_text(
             encoding="utf-8"))
-    assert ledger["objects"] == 1405
-    assert ledger["bytes"] == 408977264
+    assert ledger["objects"] == 1489
+    assert ledger["bytes"] == 431224791

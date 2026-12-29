@@ -1,6 +1,6 @@
 # CSC583 — Gate B review (seeds 1–3)
 
-Status: **pending owner approval** (2026-12-29)
+Status: **approved by owner, 2026-12-29**
 
 Each seed has 19 real approved past-paper questions in the current format: PART A 15 objective (2 marks each, 30 marks) and PART B 4 structured questions from four distinct current-format source papers whose printed marks sum exactly to 70 marks — 100 marks, 3 HOURS, 8 distinct source papers per seed.
 
@@ -24,4 +24,4 @@ Each seed has 19 real approved past-paper questions in the current format: PART 
 
 ## Decision
 
-Gate B is **pending**. Seeds 4+ and V6 do not start until the owner reviews the three papers/schemes and records Gate B approval.
+Gate B is **approved** by the owner on 2026-12-29. Owner reviewed revised seeds 1-3 after layout fixes and approved Gate B in chat: 'approved continue.' Seeds 4+ and V6 may proceed.
