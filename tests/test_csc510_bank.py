@@ -1139,10 +1139,10 @@ def test_csc510_gate_c_publish_and_close_out():
     ledger = json.loads(
         (ROOT / "outputs" / "r2_quota_ledger.json").read_text(
             encoding="utf-8"))
-    assert ledger["objects"] == 1321
-    assert ledger["bytes"] == 374325299
+    assert ledger["objects"] == 1405
+    assert ledger["bytes"] == 408977264
     assert ledger["month"] == "2026-12"
-    assert ledger["class_a"] == 919
+    assert ledger["class_a"] == 1012
     sync_state = json.loads(
         (ROOT / "outputs" / "r2_sync_state.json").read_text(
             encoding="utf-8"))

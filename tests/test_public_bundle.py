@@ -51,7 +51,7 @@ def test_shared_public_pages_include_electives_and_availability(tmp_path):
     assert 'data-sort="papers" data-type="number"' in html
     assert 'data-sort="status" data-type="boolean"' in html
     assert 'class="nav-dropdown"' in html
-    assert "Available subjects (14)" in html
+    assert "Available subjects (15)" in html
     assert '<select id="course-select" class="course-select"' in html
     assert '<option value="CS230" selected>CS230</option>' in html
     assert '<option value="CS110">CS110</option>' in html

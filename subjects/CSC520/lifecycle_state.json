@@ -5,9 +5,9 @@
   "title": "Principles of Operating Systems",
   "type": "D",
   "strategy": "recycle",
-  "lifecycle_status": "in_progress",
+  "lifecycle_status": "complete",
   "created": "2026-12-28T16:35:53Z",
-  "updated": "2026-12-28T16:59:14Z",
+  "updated": "2026-12-29T03:47:30Z",
   "stages": {
     "pre_v0": {
       "status": "done",
@@ -72,7 +72,7 @@
       "notes": "MinerU vlm: 19/19 papers, 106 pages, 200 normalised questions, 60 asset blocks, 1 page-crop fallbacks, 0 failures, $0.00."
     },
     "V2_bank": {
-      "status": "in_progress",
+      "status": "done",
       "evidence": [
         "data/tracking/csc520/V2_REPORT.md",
         "data/tracking/csc520/bank/index.json",
@@ -90,12 +90,20 @@
         "data/tracking/csc520/page_checks/",
         "src/subjects/csc520/bank_build.py",
         "src/subjects/csc520/mark_audit.json",
-        "docs/CSC520.md"
+        "docs/CSC520.md",
+        "data/tracking/csc520/bank/review/review_decisions.json",
+        "data/tracking/csc520/bank/review/review_apply_report.json",
+        "data/tracking/csc520/bank/review/review_apply_report.md",
+        "data/tracking/csc520/bank/review/ROUND2.md",
+        "data/tracking/csc520/bank/review/all.html",
+        "data/tracking/csc520/bank/review/owner_recreations/",
+        "data/tracking/csc520/bank/review/review_decisions_round2.json",
+        "data/tracking/csc520/bank/review/review_apply_report_round2.json",
+        "data/tracking/csc520/bank/review/review_apply_report_round2.md",
+        "data/tracking/csc520/bank/review/round2.html"
       ],
       "llm_cost_usd": 0.0,
-      "blockers": [
-        "Gate A owner review and approval pending."
-      ],
+      "blockers": [],
       "human_approval": {
         "required": false,
         "approved": false,
@@ -103,11 +111,21 @@
         "on": "",
         "note": ""
       },
-      "notes": "V2 bank complete pending Gate A: 19 papers, 200 questions (all extracted, 0 needs_fix, 1900 marks), 61 assets (0 fallbacks), 15 references (0 unresolved), 0 duplicate clusters. Source-verified mark corrections recorded in src/subjects/csc520/mark_audit.json. Deterministic build, $0.00."
+      "notes": "V2 bank built from 19 MinerU dossiers: 200 questions, 1,900 marks (100 per paper), 61 assets, 0 unresolved references. Owner round 1 review applied 2026-12-28: 145 approved, 55 needs_fix. Owner round 2 review applied 2026-12-28: 55/55 approved, 0 needs_fix, 0 rejected; 61 assets approved. Gate A approved."
     },
     "V3_format": {
-      "status": "pending",
-      "evidence": [],
+      "status": "done",
+      "evidence": [
+        "data/tracking/csc520/format_profile.json",
+        "data/tracking/csc520/template_check.json",
+        "data/tracking/csc520/feasibility.json",
+        "data/tracking/csc520/templates_preview/paper_template_page_1.png",
+        "data/tracking/csc520/templates_preview/scheme_template_page_1.png",
+        "data/reference/CSC520/CSC520 TEMPLATE.docx",
+        "data/reference/CSC520/CSC520 SCHEME.docx",
+        "data/reference/CSC520/coverpage_paper_v3.html",
+        "data/reference/CSC520/coverpage_scheme_v3.html"
+      ],
       "llm_cost_usd": 0.0,
       "blockers": [],
       "human_approval": {
@@ -117,12 +135,19 @@
         "on": "",
         "note": ""
       },
-      "notes": ""
+      "notes": "V3 current format from the eleven 2014-2019 ten-question papers: 10 structured questions from ten distinct current-format source papers whose printed marks sum exactly to 100 marks (per-question marks vary 7-14), duration 3 HOURS, no tolerance. Paper and scheme covers use the owner-approved uniform HTML cover standard mirrored into DOCX templates (course name 11.5pt; CSC520 paper instructions for ten questions; scheme notes reference 200 approved bank questions and 19 approved past papers). Feasibility: 11 distinct seeds without reuse; 20 feasible with reuse cap 4."
     },
     "V4_answers": {
-      "status": "pending",
-      "evidence": [],
-      "llm_cost_usd": 0.0,
+      "status": "done",
+      "evidence": [
+        "data/tracking/csc520/bank/answers.json",
+        "data/tracking/csc520/bank/answers_report.json",
+        "data/tracking/csc520/V4_REPORT.md",
+        "data/tracking/csc520/answers/cost_ledger.json",
+        "data/tracking/csc520/answers/raw/",
+        "data/tracking/csc520/answer_sample_review.md"
+      ],
+      "llm_cost_usd": 0.403912,
       "blockers": [],
       "human_approval": {
         "required": false,
@@ -131,25 +156,49 @@
         "on": "",
         "note": ""
       },
-      "notes": ""
+      "notes": "V4 answers: 200/200 answered, 200/200 usable, all model_unofficial (no official CSC520 scheme); model deepseek-flash; actual accounted cost $0.403912. Answers cover all printed structured parts; per owner instruction 2026-12-29 the LLM chose text, Markdown tables or Mermaid diagram form (121 diagram/mixed answers; 161 Mermaid diagrams rendered successfully). Two questions use part-allocation marking points; all other marking points are model_detailed and balance to the printed total."
     },
     "V5_seeds_1_3": {
-      "status": "pending",
-      "evidence": [],
+      "status": "done",
+      "evidence": [
+        "outputs/review/csc520_v2/gate_b_approval.json",
+        "data/tracking/csc520/V5_REPORT.md",
+        "data/tracking/csc520/GATE_B_REPORT.md",
+        "data/tracking/csc520/feasibility.json",
+        "data/tracking/csc520/build_summary.json",
+        "data/tracking/csc520/answer_sample_review.md",
+        "outputs/review/csc520_v2/GATE_B.md",
+        "outputs/review/csc520_v2/index.html",
+        "outputs/review/csc520_v2/feasibility.json",
+        "outputs/review/csc520_v2/seeds/seed_01/",
+        "outputs/review/csc520_v2/seeds/seed_02/",
+        "outputs/review/csc520_v2/seeds/seed_03/",
+        "data/tracking/csc520/diagrams/scheme/"
+      ],
       "llm_cost_usd": 0.0,
       "blockers": [],
       "human_approval": {
-        "required": false,
-        "approved": false,
-        "by": "",
-        "on": "",
-        "note": ""
+        "required": true,
+        "approved": true,
+        "by": "owner",
+        "on": "2026-12-29",
+        "note": "Owner approved Gate B in chat: 'approved Gate B continue'."
       },
-      "notes": ""
+      "notes": "Seeds 1-3 built: 10 structured questions each from ten distinct current-format source papers whose printed marks sum exactly to 100 (3 HOURS): seed 1 8/10/9/8/12/12/9/12/9/11, seed 2 12/10/8/8/12/9/12/10/9/10, seed 3 8/8/10/10/12/9/10/10/12/11; 30 unique question IDs across seeds 1-3; QA 0 problems each. Covers use the uniform HTML cover standard mirrored into DOCX; assets renumbered sequentially and inserted at printed references; answers model_unofficial with LLM-chosen text/table/Mermaid diagram forms rendered in schemes. Feasibility: 11 distinct seeds without reuse and 20 seeds under reuse cap 4. Owner Gate B approved; V6 library next."
     },
     "V6_library": {
-      "status": "pending",
-      "evidence": [],
+      "status": "done",
+      "evidence": [
+        "data/tracking/csc520/V6_REPORT.md",
+        "data/tracking/csc520/feasibility.json",
+        "outputs/web_cache/CSC520/manifest.json",
+        "outputs/web_cache/CSC520/library_manifest.json",
+        "outputs/web_cache/CSC520/library_manifest.md",
+        "outputs/web_cache/CSC520/reuse_report.json",
+        "outputs/web_cache/CSC520/qa_summary.json",
+        "outputs/web_cache/CSC520/seed_01/",
+        "outputs/web_cache/CSC520/seed_20/"
+      ],
       "llm_cost_usd": 0.0,
       "blockers": [],
       "human_approval": {
@@ -159,25 +208,50 @@
         "on": "",
         "note": ""
       },
-      "notes": ""
+      "notes": "V6 Library built: 20 seeds = min(20, feasible) under reuse cap 4; 20 papers, 2000 marks; 102 distinct questions used; max reuse 3; QA problems 0; cost $0.00. Current 2014-2019 CSC520 format (10 structured questions from ten distinct papers summing exactly to 100; 3 HOURS); uniform HTML covers, renumbered approved assets, model_unofficial answers with LLM-chosen text/table/Mermaid diagram forms."
     },
     "V7_publish": {
-      "status": "pending",
-      "evidence": [],
+      "status": "done",
+      "evidence": [
+        "outputs/review/csc520_v2/gate_c_approval.json",
+        "outputs/review/csc520_v2/GATE_C_REVIEW.md",
+        "outputs/review/csc520_v2/gate_c/index.html",
+        "outputs/review/csc520_v2/gate_c/live_checks.json",
+        "outputs/review/csc520_v2/GATE_C_REPORT.md",
+        "data/tracking/csc520/GATE_C_REPORT.md",
+        "data/tracking/csc520/live_checks.json",
+        "data/tracking/csc520/GATE_C_R2_UPLOAD.log",
+        "data/tracking/csc520/GATE_C_WORKER_DEPLOY.log",
+        "data/tracking/csc520/gate_c_bundle_build.log",
+        "outputs/public_bundle/library/CSC520/manifest.json",
+        "outputs/public_bundle/subjects/CSC520/subject.json",
+        "outputs/public_bundle/subjects.json",
+        "outputs/r2_quota_ledger.json",
+        "outputs/r2_sync_state.json",
+        "outputs/public_bundle_backups/20261229T034420Z/"
+      ],
       "llm_cost_usd": 0.0,
       "blockers": [],
       "human_approval": {
-        "required": false,
-        "approved": false,
-        "by": "",
-        "on": "",
-        "note": ""
+        "required": true,
+        "approved": true,
+        "by": "owner",
+        "on": "2026-12-29",
+        "note": "Owner approved Gate C in chat: \"approved , continue and publish. -commit\"."
       },
-      "notes": ""
+      "notes": "Gate C approved by owner on 2026-12-29; published library-only CSC520 v2: 20 seeds, 80 DOCX/PDF documents, manifest count 20 versions [2]; R2 upload 91 changed objects, bucket ledger 1405 objects / 408,977,264 bytes (390.03 MiB), Class A 1012; Worker papergen deployed version 25a72a79-2f66-41da-b8a6-173a8b272ea7; live routes/PDFs returned 200 (14/14 checks)."
     },
     "V8_close_out": {
-      "status": "pending",
-      "evidence": [],
+      "status": "done",
+      "evidence": [
+        "docs/CSC520.md",
+        "data/tracking/csc520/GATE_C_REPORT.md",
+        "outputs/review/csc520_v2/GATE_C_REPORT.md",
+        "subjects/CSC520/lifecycle_state.json",
+        "outputs/web_cache/CSC520/manifest.json",
+        "outputs/public_bundle/library/CSC520/manifest.json",
+        "outputs/review/csc520_v2/gate_c/live_checks.json"
+      ],
       "llm_cost_usd": 0.0,
       "blockers": [],
       "human_approval": {
@@ -187,35 +261,68 @@
         "on": "",
         "note": ""
       },
-      "notes": ""
+      "notes": "V8 close-out complete: Pre-V0 through V8 done; Gates A, B and C approved; 200/200 bank questions approved, 61 assets, 1,900 marks; 20-seed Library QA 0 problems (max reuse 3, 102 distinct questions/clusters, 2,000 marks); final LLM cost $0.403912; subject published library-only at https://uitmpapergen.download/csc520/ with generation disabled and all answers model_unofficial (121 diagram/mixed questions)."
     }
   },
   "gates": {
     "A": {
-      "status": "pending",
-      "by": "",
-      "on": "",
-      "evidence": []
+      "status": "approved",
+      "by": "owner",
+      "on": "2026-12-29",
+      "evidence": [
+        "data/tracking/csc520/bank/review/review_decisions.json",
+        "data/tracking/csc520/bank/review/review_decisions_round2.json",
+        "data/tracking/csc520/bank/review/review_apply_report.md",
+        "data/tracking/csc520/bank/review/review_apply_report_round2.md",
+        "data/tracking/csc520/bank/review/ROUND2.md",
+        "data/tracking/csc520/bank/review/ROUND3.md",
+        "data/tracking/csc520/bank/review/index.html",
+        "data/tracking/csc520/bank/review/round2.html",
+        "data/tracking/csc520/bank/gate1_report.md",
+        "data/tracking/csc520/bank/approvals.json"
+      ],
+      "note": "Gate A approved by owner on 2026-12-29 (approval message 'approved continue'; round 2 decisions review_decisions_round2 (8).json): 200/200 questions approved, 0 needs_fix, 0 rejected, 61 assets approved. Owner note for V4: some answers may require drawing diagrams, not necessarily all words; let the LLM decide."
     },
     "B": {
-      "status": "pending",
-      "by": "",
-      "on": "",
-      "evidence": []
+      "status": "approved",
+      "by": "owner",
+      "on": "2026-12-29",
+      "evidence": [
+        "outputs/review/csc520_v2/gate_b_approval.json",
+        "data/tracking/csc520/GATE_B_REPORT.md",
+        "outputs/review/csc520_v2/GATE_B.md",
+        "outputs/review/csc520_v2/index.html",
+        "outputs/review/csc520_v2/seeds/seed_01/paper.pdf",
+        "outputs/review/csc520_v2/seeds/seed_01/scheme.pdf",
+        "outputs/review/csc520_v2/seeds/seed_02/paper.pdf",
+        "outputs/review/csc520_v2/seeds/seed_02/scheme.pdf",
+        "outputs/review/csc520_v2/seeds/seed_03/paper.pdf",
+        "outputs/review/csc520_v2/seeds/seed_03/scheme.pdf"
+      ]
     },
     "C": {
-      "status": "pending",
-      "by": "",
-      "on": "",
-      "evidence": []
+      "status": "approved",
+      "by": "owner",
+      "on": "2026-12-29",
+      "evidence": [
+        "outputs/review/csc520_v2/gate_c_approval.json",
+        "outputs/review/csc520_v2/GATE_C_REVIEW.md",
+        "outputs/review/csc520_v2/gate_c/index.html",
+        "outputs/review/csc520_v2/gate_c/live_checks.json",
+        "outputs/review/csc520_v2/GATE_C_REPORT.md",
+        "data/tracking/csc520/GATE_C_REPORT.md",
+        "outputs/public_bundle/library/CSC520/manifest.json",
+        "outputs/public_bundle/subjects/CSC520/subject.json"
+      ],
+      "note": "Gate C approved by owner on 2026-12-29 (\"approved , continue and publish. -commit\") for library-only publication of CSC520 v2 seeds 1-20; scoped to CSC520 documents/metadata with shared index refresh; unrelated subject documents untouched."
     }
   },
   "bank": {
     "questions": 200,
-    "approved": 0,
+    "approved": 200,
     "needs_fix": 0,
     "rejected": 0,
-    "extracted": 200,
+    "extracted": 0,
     "assets": 61,
     "duplicate_clusters": 0,
     "marks_total": 1900,
@@ -224,70 +331,10 @@
   "answers": {
     "official": 0,
     "solver_verified": 0,
-    "model_unofficial": 0,
+    "model_unofficial": 200,
     "human_checked": 0
   },
   "unsure": [
-    {
-      "stage": "V0_intake",
-      "item": "Cover OCR/parse confidence low for CSC520 NOVEMBER 2005.pdf; verify month/year against the cover page before Gate A.",
-      "blocking": false,
-      "opened": "2026-12-29"
-    },
-    {
-      "stage": "V2_bank",
-      "paper_id": "CSC520-2005-NOV",
-      "question_id": "CSC520-2005-NOV-Q1",
-      "item": "single printed mark (10 marks) after all parts read as the whole-question total; parts have no individual marks printed",
-      "blocking": false,
-      "opened": "2026-12-29"
-    },
-    {
-      "stage": "V2_bank",
-      "paper_id": "CSC520-2012-JAN",
-      "question_id": "CSC520-2012-JAN-Q9",
-      "item": "single printed mark (3 marks) after all parts read as the whole-question total; parts have no individual marks printed",
-      "blocking": false,
-      "opened": "2026-12-29"
-    },
-    {
-      "stage": "V2_bank",
-      "paper_id": "CSC520-2012-JUN",
-      "question_id": "CSC520-2012-JUN-Q2-2",
-      "item": "mark block on page 6 attached by reading order (no same-page geometric anchor)",
-      "blocking": false,
-      "opened": "2026-12-29"
-    },
-    {
-      "stage": "V2_bank",
-      "paper_id": "CSC520-2013-DEC",
-      "question_id": "CSC520-2013-DEC-Q10",
-      "item": "single printed mark (5 marks) after all parts read as the whole-question total; parts have no individual marks printed",
-      "blocking": false,
-      "opened": "2026-12-29"
-    },
-    {
-      "stage": "V2_bank",
-      "paper_id": "CSC520-2014-DEC",
-      "question_id": "CSC520-2014-DEC-Q3",
-      "item": "mark block on page 3 attached by reading order (no same-page geometric anchor)",
-      "blocking": false,
-      "opened": "2026-12-29"
-    },
-    {
-      "stage": "V2_bank",
-      "paper_id": "CSC520-2014-JUN",
-      "question_id": "CSC520-2014-JUN-Q8",
-      "item": "part b: unlabelled mark-bearing item treated as subpart i before subpart ii",
-      "blocking": false,
-      "opened": "2026-12-29"
-    },
-    {
-      "stage": "V2_bank",
-      "item": "Gate A owner review pending.",
-      "blocking": true,
-      "opened": "2026-12-29"
-    },
     {
       "stage": "V2_bank",
       "item": "No official CSC520 answer scheme was supplied; answers must remain model_unofficial or solver_verified.",
@@ -470,19 +517,27 @@
   ],
   "llm_cost": {
     "currency": "USD",
-    "total_usd": 0.0,
+    "total_usd": 0.403912,
     "by_stage": {
       "pre_v0": 0.0,
       "V0_intake": 0.0,
       "V1_extract": 0.0,
       "V2_bank": 0.0,
       "V3_format": 0.0,
-      "V4_answers": 0.0,
+      "V4_answers": 0.403912,
       "V5_seeds_1_3": 0.0,
       "V6_library": 0.0,
       "V7_publish": 0.0,
       "V8_close_out": 0.0
     }
   },
-  "stop_reason": "Gate A owner review and approval pending."
+  "stop_reason": "Complete: published library-only under Gate C; V8 close-out done.",
+  "owner_instructions": [
+    {
+      "stage": "V4_answers",
+      "on": "2026-12-29",
+      "by": "owner",
+      "instruction": "Some answers might require drawing diagrams, not necessarily all words; let the LLM decide that."
+    }
+  ]
 }
