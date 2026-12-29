@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-28T16:25:07Z",
+  "generated": "2026-12-29T03:42:06Z",
   "subjects": [
     {
       "code": "CSC402",
@@ -218,6 +218,24 @@
       }
     },
     {
+      "code": "CSC520",
+      "title": "Principles of Operating Systems",
+      "status": "available",
+      "route": "csc520",
+      "available": true,
+      "type": "D",
+      "course_codes": [
+        "CS230"
+      ],
+      "papers": 20,
+      "library_manifest": "/library/CSC520/manifest.json",
+      "routes": {
+        "home": "/csc520",
+        "library": "/csc520/library",
+        "generate": "/csc520/generate"
+      }
+    },
+    {
       "code": "CSC662",
       "title": "Computer Security",
       "status": "available",
@@ -318,20 +336,6 @@
       ],
       "elective": true,
       "elective_group": "other",
-      "papers": 0,
-      "library_manifest": null,
-      "routes": null
-    },
-    {
-      "code": "CSC520",
-      "title": "Principles of Operating Systems",
-      "status": "coming_soon",
-      "route": "csc520",
-      "available": false,
-      "type": "C",
-      "course_codes": [
-        "CS230"
-      ],
       "papers": 0,
       "library_manifest": null,
       "routes": null

@@ -1,0 +1,128 @@
+{
+  "checked_on": "2026-12-29T03:46:00Z",
+  "base": "https://uitmpapergen.download",
+  "all_ok": true,
+  "checks": [
+    {
+      "url": "https://uitmpapergen.download/",
+      "check": "homepage 200 and lists CSC520",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 74501,
+      "ok": true
+    },
+    {
+      "url": "https://uitmpapergen.download/csc520/",
+      "check": "page 200",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 10970,
+      "ok": true
+    },
+    {
+      "url": "https://uitmpapergen.download/csc520/library/",
+      "check": "page 200",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 44352,
+      "ok": true
+    },
+    {
+      "url": "https://uitmpapergen.download/csc520/generate/",
+      "check": "page 200",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 9475,
+      "ok": true
+    },
+    {
+      "url": "https://uitmpapergen.download/library/CSC520/manifest.json",
+      "check": "status 200",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 40333,
+      "ok": true
+    },
+    {
+      "url": "https://uitmpapergen.download/library/CSC520/manifest.json",
+      "check": "manifest count 20 and versions [2]",
+      "count": 20,
+      "ok": true
+    },
+    {
+      "url": "https://uitmpapergen.download/subjects/CSC520/subject.json",
+      "check": "status 200",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 1328,
+      "ok": true
+    },
+    {
+      "url": "https://uitmpapergen.download/subjects/CSC520/subject.json",
+      "check": "available, paper_count 20, title Principles of Operating Systems",
+      "subject": {
+        "code": "CSC520",
+        "title": "Principles of Operating Systems",
+        "status": "available",
+        "paper_count": 20
+      },
+      "ok": true
+    },
+    {
+      "url": "https://uitmpapergen.download/library/CSC520/papers/CSC520%20Seed%2001%202026%20%28v2%29.pdf",
+      "check": "seed 1 paper_v2_pdf 200 application/pdf",
+      "status": 200,
+      "content_type": "application/pdf",
+      "bytes": 424373,
+      "ok": true
+    },
+    {
+      "url": "https://uitmpapergen.download/library/CSC520/schemes/CSC520%20Seed%2001%202026%20-%20Marking%20Scheme%20%28v2%29.pdf",
+      "check": "seed 1 scheme_v2_pdf 200 application/pdf",
+      "status": 200,
+      "content_type": "application/pdf",
+      "bytes": 614961,
+      "ok": true
+    },
+    {
+      "url": "https://uitmpapergen.download/library/CSC520/papers/CSC520%20Seed%2020%202026%20%28v2%29.pdf",
+      "check": "seed 20 paper_v2_pdf 200 application/pdf",
+      "status": 200,
+      "content_type": "application/pdf",
+      "bytes": 420905,
+      "ok": true
+    },
+    {
+      "url": "https://uitmpapergen.download/library/CSC520/schemes/CSC520%20Seed%2020%202026%20-%20Marking%20Scheme%20%28v2%29.pdf",
+      "check": "seed 20 scheme_v2_pdf 200 application/pdf",
+      "status": 200,
+      "content_type": "application/pdf",
+      "bytes": 594422,
+      "ok": true
+    },
+    {
+      "url": "https://uitmpapergen.download/library/manifest.json",
+      "check": "status 200",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 25937,
+      "ok": true
+    },
+    {
+      "url": "https://uitmpapergen.download/library/manifest.json",
+      "check": "CSC520 available 20 in library index",
+      "csc520": {
+        "code": "CSC520",
+        "title": "Principles of Operating Systems",
+        "status": "available",
+        "course_codes": [
+          "CS230"
+        ],
+        "papers": 20,
+        "manifest": "/library/CSC520/manifest.json"
+      },
+      "subjects": 98,
+      "ok": true
+    }
+  ]
+}

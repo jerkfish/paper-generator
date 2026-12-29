@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "subject": "CSC520",
+  "source_papers": [
+    "CSC520-2019-DEC",
+    "CSC520-2019-JUN",
+    "CSC520-2018-DEC",
+    "CSC520-2018-JUN"
+  ],
+  "current_format_papers": [
+    "CSC520-2014-DEC",
+    "CSC520-2014-JUN",
+    "CSC520-2015-DEC",
+    "CSC520-2016-DEC",
+    "CSC520-2016-JUN",
+    "CSC520-2017-JUL",
+    "CSC520-2018-DEC",
+    "CSC520-2018-JAN",
+    "CSC520-2018-JUN",
+    "CSC520-2019-DEC",
+    "CSC520-2019-JUN"
+  ],
+  "sections": [
+    {
+      "key": "Q",
+      "questions": 10,
+      "marks_selection": "sum_exact",
+      "total_marks": 100
+    }
+  ],
+  "total_marks": 100,
+  "duration": "3 HOURS",
+  "reuse_cap": 4,
+  "distinct_seeds_without_reuse": 11,
+  "feasible_seeds_with_cap": 20,
+  "valid_combinations_sum_100": 8985503860,
+  "plans_built_for_max_20": 20,
+  "library_size_policy": "min(20, feasible)",
+  "basis": "Current CSC520 format from the eleven 2014-2019 ten-question papers: 10 structured questions from ten distinct current-format source papers whose printed marks sum exactly to 100 (7-14 per question, no tolerance), total 100 marks, 3 HOURS. Valid distinct-paper ten-question combinations summing to 100: 8985503860. Eleven seeds are possible without reusing any question; twenty seeds are possible under reuse cap 4."
+}
