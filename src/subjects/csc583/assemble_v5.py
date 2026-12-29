@@ -774,7 +774,7 @@ def _add_objective_question(doc, question: dict, slot: dict, number: int,
         opf.left_indent = Inches(0.62)
         opf.first_line_indent = Inches(-0.3)
         opf.space_before = Pt(0)
-        opf.space_after = Pt(0)
+        opf.space_after = Pt(12 if index == len(keys) - 1 else 0)
         opf.line_spacing = 1.5
         opf.keep_together = True
         opf.keep_with_next = index < len(keys) - 1
@@ -807,6 +807,7 @@ def _add_structured_question(doc, question: dict, slot: dict, number: int,
                             line.strip(), re.I)).strip()
     if stem:
         paragraph = doc.add_paragraph()
+        paragraph.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
         paragraph.paragraph_format.line_spacing = 1.5
         paragraph.paragraph_format.space_after = Pt(3)
         paragraph.paragraph_format.keep_with_next = True
@@ -887,6 +888,7 @@ def _add_structured_question(doc, question: dict, slot: dict, number: int,
                 continue
             for line in payload:
                 p = doc.add_paragraph()
+                p.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
                 pf = p.paragraph_format
                 pf.left_indent = Inches(0.55 if not first_line else 0.32)
                 pf.first_line_indent = Inches(-0.32 if first_line else 0)
@@ -1203,9 +1205,19 @@ def _is_table_separator(line: str) -> bool:
         re.fullmatch(r":?-{3,}:?", cell) for cell in cells)
 
 
+def _add_spacing_15(doc) -> None:
+    spacer = doc.add_paragraph()
+    spacer.paragraph_format.space_before = Pt(0)
+    spacer.paragraph_format.space_after = Pt(0)
+    spacer.paragraph_format.line_spacing = 1.5
+    run = spacer.add_run(" ")
+    _set_run_font(run, 9.3)
+
+
 def _add_markdown_table(doc, headers: list[str], rows: list[list[str]],
                         size: float = 8.2) -> None:
     columns = len(headers)
+    _add_spacing_15(doc)
     table = doc.add_table(rows=1, cols=columns)
     table.alignment = WD_TABLE_ALIGNMENT.CENTER
     table.autofit = False
@@ -1259,10 +1271,7 @@ def _add_markdown_table(doc, headers: list[str], rows: list[list[str]],
         for cell in row.cells:
             for paragraph in cell.paragraphs:
                 paragraph.paragraph_format.space_after = Pt(0)
-    spacer = doc.add_paragraph()
-    spacer.paragraph_format.space_before = Pt(0)
-    spacer.paragraph_format.space_after = Pt(0)
-    spacer.paragraph_format.line_spacing = Pt(2)
+    _add_spacing_15(doc)
 
 
 def _add_code_block(doc, lines: list[str]) -> None:
@@ -1321,10 +1330,11 @@ def _add_diagram(doc, path: Path, caption: str) -> None:
             width_cm = height_cm * width_px / max(1, height_px)
     except Exception:
         width_cm, height_cm = 15.0, None
+    _add_spacing_15(doc)
     p = doc.add_paragraph()
     p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    p.paragraph_format.space_before = Pt(4)
-    p.paragraph_format.space_after = Pt(2)
+    p.paragraph_format.space_before = Pt(0)
+    p.paragraph_format.space_after = Pt(0)
     p.paragraph_format.keep_with_next = True
     if height_cm:
         p.add_run().add_picture(str(path), width=Cm(width_cm),
@@ -1334,10 +1344,11 @@ def _add_diagram(doc, path: Path, caption: str) -> None:
     cap = doc.add_paragraph()
     cap.alignment = WD_ALIGN_PARAGRAPH.CENTER
     cap.paragraph_format.space_before = Pt(0)
-    cap.paragraph_format.space_after = Pt(6)
+    cap.paragraph_format.space_after = Pt(0)
     cap.paragraph_format.keep_together = True
     run = cap.add_run(caption)
     _set_run_font(run, 8.0, italic=True)
+    _add_spacing_15(doc)
 
 
 def _mermaid_caption(source: str, fallback: str = "Mermaid diagram") -> str:

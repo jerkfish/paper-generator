@@ -4,6 +4,10 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+import docx
+from docx.enum.text import WD_ALIGN_PARAGRAPH
+from docx.oxml.ns import qn
+
 from src.subjects.registry import get_subject
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -189,3 +193,58 @@ def test_csc583_v5_seeds_and_gate_b_pending():
         assert meta["files"]["paper_pdf"].endswith("paper.pdf")
         all_ids.extend(ids)
     assert len(set(all_ids)) == 57
+
+
+def test_csc583_v5_owner_layout_fixes():
+    paper = docx.Document(str(OUT / "seeds" / "seed_01" / "paper.docx"))
+    part = ""
+    d_options = 0
+    part_b_body = 0
+    for paragraph in paper.paragraphs:
+        text = paragraph.text.strip()
+        if text.startswith("PART A"):
+            part = "A"
+            continue
+        if text.startswith("PART B"):
+            part = "B"
+            continue
+        if text == "END OF QUESTION PAPER":
+            part = "end"
+            continue
+        if part == "A" and text.startswith("D."):
+            assert paragraph.paragraph_format.space_after.pt == 12.0
+            d_options += 1
+        if part == "B":
+            is_part = text.startswith(("a)", "b)", "c)", "d)", "e)"))
+            is_stem = "Genetic algorithms (GA) have been applied" in text
+            if is_part or is_stem:
+                assert paragraph.alignment == WD_ALIGN_PARAGRAPH.JUSTIFY
+                assert paragraph.paragraph_format.line_spacing == 1.5
+                part_b_body += 1
+    assert d_options == 15
+    assert part_b_body >= 2
+
+    scheme = docx.Document(str(OUT / "seeds" / "seed_01" / "scheme.docx"))
+    children = list(scheme.element.body.iterchildren())
+
+    def assert_spacing_15(element):
+        assert element.tag == qn("w:p")
+        spacing = element.find(".//" + qn("w:spacing"))
+        assert spacing is not None
+        assert spacing.get(qn("w:line")) == "360"
+        assert spacing.get(qn("w:lineRule")) == "auto"
+
+    table_indexes = [index for index, element in enumerate(children)
+                     if element.tag == qn("w:tbl")]
+    assert len(table_indexes) >= 1
+    for index in table_indexes:
+        assert_spacing_15(children[index - 1])
+        assert_spacing_15(children[index + 1])
+
+    drawing_indexes = [index for index, element in enumerate(children)
+                       if list(element.iter(qn("w:drawing")))]
+    assert len(drawing_indexes) >= 1
+    for index in drawing_indexes:
+        assert_spacing_15(children[index - 1])
+        assert children[index + 1].tag == qn("w:p")
+        assert_spacing_15(children[index + 2])

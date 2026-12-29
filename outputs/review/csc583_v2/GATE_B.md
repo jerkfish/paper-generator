@@ -6,7 +6,7 @@ Each seed has 19 real approved past-paper questions in the current format: PART 
 
 | Seed | Paper PDF | Scheme PDF | Questions | QA |
 |---|---|---|---|---|
-| 1 | [paper](seeds/seed_01/paper.pdf) (8 pp) | [scheme](seeds/seed_01/scheme.pdf) (10 pp) | 19 | clean |
+| 1 | [paper](seeds/seed_01/paper.pdf) (9 pp) | [scheme](seeds/seed_01/scheme.pdf) (11 pp) | 19 | clean |
 | 2 | [paper](seeds/seed_02/paper.pdf) (7 pp) | [scheme](seeds/seed_02/scheme.pdf) (10 pp) | 19 | clean |
 | 3 | [paper](seeds/seed_03/paper.pdf) (8 pp) | [scheme](seeds/seed_03/scheme.pdf) (9 pp) | 19 | clean |
 
@@ -19,6 +19,7 @@ Each seed has 19 real approved past-paper questions in the current format: PART 
 - All selected questions are approved; all answers usable and labelled `model_unofficial`; marking points are not rendered.
 - Paper and scheme covers use the owner-approved new uniform HTML cover standard (`data/reference/CSC583/coverpage_paper_v3.html`, `coverpage_scheme_v3.html`) mirrored into `CSC583 TEMPLATE.docx` and `CSC583 SCHEME.docx` as native Word VML; course-details meta text is 11.5pt (default), and the scheme cover notes are cleanly formatted.
 - Scheme PART A has a compact **ANSWER KEY** (1. A, 2. B, …) separated from **ANSWER EXPLANATIONS**; no Marking points section is rendered anywhere in the scheme.
+- Owner-requested layout fixes applied: PART A has a blank space after every question; PART B body text is justified with 1.5 line spacing; every scheme table and figure has 1.5-line spacing before and after.
 - Feasibility: 8 distinct seeds without reuse; 20 seeds under reuse cap 4 (V6 Library size min(20, feasible)).
 
 ## Decision

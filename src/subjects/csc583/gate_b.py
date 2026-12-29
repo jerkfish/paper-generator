@@ -472,6 +472,10 @@ def build() -> dict:
         "- Scheme PART A shows a compact **ANSWER KEY** (1. A, 2. B, …) first, "
         "then a separate **ANSWER EXPLANATIONS** section; marking points are "
         "not rendered in the scheme.",
+        "- Owner-requested layout fixes applied: PART A has a blank space "
+        "after every question; PART B body text is justified with 1.5 line "
+        "spacing; every scheme table and figure has 1.5-line spacing before "
+        "and after.",
         "",
         "## Seed composition",
         "",
@@ -552,6 +556,10 @@ def build() -> dict:
         "- Scheme PART A has a compact **ANSWER KEY** (1. A, 2. B, …) "
         "separated from **ANSWER EXPLANATIONS**; no Marking points section is "
         "rendered anywhere in the scheme.",
+        "- Owner-requested layout fixes applied: PART A has a blank space "
+        "after every question; PART B body text is justified with 1.5 line "
+        "spacing; every scheme table and figure has 1.5-line spacing before "
+        "and after.",
         "- Feasibility: "
         f"{feasibility_summary['distinct_seeds_without_reuse']} distinct "
         "seeds without reuse; "
