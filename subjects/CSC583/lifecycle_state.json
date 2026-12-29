@@ -1,18 +1,117 @@
 {
-  "schema_version": 1,
+  "schema_version": 3,
+  "playbook_version": "3.0",
   "subject": "CSC583",
-  "type": "C",
-  "template_path": "",
-  "created": "2026-11-04T06:27:42Z",
-  "updated": "2026-11-04T06:27:42Z",
+  "title": "Artificial Intelligence Algorithms",
+  "type": "D",
+  "strategy": "recycle",
+  "lifecycle_status": "in_progress",
+  "created": "2026-12-29T04:45:23Z",
+  "updated": "2026-12-29T05:05:12Z",
   "stages": {
-    "0_intake": {
+    "pre_v0": {
+      "status": "done",
+      "evidence": [
+        "data/tracking/csc583/pre_v0_report.md",
+        "data/tracking/csc583/pre_v0_summary.json",
+        "data/tracking/csc583/papers_manifest.csv",
+        "data/papers/CSC583/"
+      ],
+      "llm_cost_usd": 0.0,
+      "blockers": [],
+      "human_approval": {
+        "required": false,
+        "approved": false,
+        "by": "",
+        "on": "",
+        "note": ""
+      },
+      "notes": "PERMATA Pre-V0 complete 2026-12-29: 14 records, 12 unique PDFs, 2 byte-identical duplicate records, 0 failures, 90 pages. Credentials not logged."
+    },
+    "V0_intake": {
+      "status": "done",
+      "evidence": [
+        "subjects/CSC583/subject.json",
+        "subjects/CSC583/lifecycle_state.json",
+        "docs/CSC583.md",
+        "data/tracking/csc583/intake_inventory.json",
+        "data/tracking/csc583/papers_register.json",
+        "data/tracking/csc583/papers_summary.json",
+        "data/tracking/csc583/cover_text.json",
+        "data/tracking/csc583/paper_text/"
+      ],
+      "llm_cost_usd": 0.0,
+      "blockers": [],
+      "human_approval": {
+        "required": false,
+        "approved": false,
+        "by": "",
+        "on": "",
+        "note": ""
+      },
+      "notes": "V0 intake complete: 12 unique PDFs from Pre-V0 PERMATA scrape (90 pages; 2 byte-identical duplicate catalogue records skipped). Type D recycle; papers and cloud processing allowed; scheme, slides and publication not allowed. 12/12 covers high confidence; no low-confidence cover. Title Artificial Intelligence Algorithms, course code CSC583 (CS230)."
+    },
+    "V1_extract": {
+      "status": "done",
+      "evidence": [
+        "data/tracking/csc583/V1_REPORT.md",
+        "data/tracking/csc583/extraction_status.json",
+        "data/tracking/csc583/parser_provenance.json",
+        "data/tracking/csc583/mineru/",
+        "data/tracking/csc583/papers_summary.json"
+      ],
+      "llm_cost_usd": 0.0,
+      "blockers": [],
+      "human_approval": {
+        "required": false,
+        "approved": false,
+        "by": "",
+        "on": "",
+        "note": ""
+      },
+      "notes": "MinerU vlm: 12/12 papers, 90 pages, 54 normalised questions, 61 asset blocks, 4 page-crop fallbacks, 0 failures, $0.00."
+    },
+    "V2_bank": {
+      "status": "in_progress",
+      "evidence": [
+        "data/tracking/csc583/V2_REPORT.md",
+        "data/tracking/csc583/bank/index.json",
+        "data/tracking/csc583/bank/questions/",
+        "data/tracking/csc583/bank/assets/",
+        "data/tracking/csc583/bank/unsure.json",
+        "data/tracking/csc583/bank/duplicates.json",
+        "data/tracking/csc583/bank/corrections.json",
+        "data/tracking/csc583/bank/approvals.json",
+        "data/tracking/csc583/bank/gate1_report.md",
+        "data/tracking/csc583/bank/gate1_report.json",
+        "data/tracking/csc583/bank/review/index.html",
+        "data/tracking/csc583/bank/review/index_by_paper.html",
+        "data/tracking/csc583/bank/review/marks.csv",
+        "data/tracking/csc583/page_checks/",
+        "src/subjects/csc583/bank_build.py",
+        "src/subjects/csc583/mark_audit.json",
+        "docs/CSC583.md"
+      ],
+      "llm_cost_usd": 0.0,
+      "blockers": [
+        "Gate A owner approval pending for the CSC583 bank."
+      ],
+      "human_approval": {
+        "required": false,
+        "approved": false,
+        "by": "",
+        "on": "",
+        "note": ""
+      },
+      "notes": "V2 bank built from 12 MinerU dossiers: 174 questions (120 objective Part A + 32 structured Part B from 2023-2026; 22 structured from 2018-2019), 1,200 marks (all 12 papers 100 marks), 54 assets (40 tables + 14 figures), 0 unresolved references, 0 exact duplicate clusters, 1 near-duplicate review pair. Source-verified mark repairs recorded in src/subjects/csc583/mark_audit.json. Gate A owner review pending."
+    },
+    "V3_format": {
       "status": "pending",
       "evidence": [],
       "llm_cost_usd": 0.0,
       "blockers": [],
       "human_approval": {
-        "required": true,
+        "required": false,
         "approved": false,
         "by": "",
         "on": "",
@@ -20,13 +119,13 @@
       },
       "notes": ""
     },
-    "1_preprocess": {
+    "V4_answers": {
       "status": "pending",
       "evidence": [],
       "llm_cost_usd": 0.0,
       "blockers": [],
       "human_approval": {
-        "required": true,
+        "required": false,
         "approved": false,
         "by": "",
         "on": "",
@@ -34,13 +133,13 @@
       },
       "notes": ""
     },
-    "2_scheme_slides": {
+    "V5_seeds_1_3": {
       "status": "pending",
       "evidence": [],
       "llm_cost_usd": 0.0,
       "blockers": [],
       "human_approval": {
-        "required": true,
+        "required": false,
         "approved": false,
         "by": "",
         "on": "",
@@ -48,13 +147,13 @@
       },
       "notes": ""
     },
-    "3_template": {
+    "V6_library": {
       "status": "pending",
       "evidence": [],
       "llm_cost_usd": 0.0,
       "blockers": [],
       "human_approval": {
-        "required": true,
+        "required": false,
         "approved": false,
         "by": "",
         "on": "",
@@ -62,13 +161,13 @@
       },
       "notes": ""
     },
-    "4_taxonomy_question_log": {
+    "V7_publish": {
       "status": "pending",
       "evidence": [],
       "llm_cost_usd": 0.0,
       "blockers": [],
       "human_approval": {
-        "required": true,
+        "required": false,
         "approved": false,
         "by": "",
         "on": "",
@@ -76,83 +175,13 @@
       },
       "notes": ""
     },
-    "5_fingerprint_planner": {
+    "V8_close_out": {
       "status": "pending",
       "evidence": [],
       "llm_cost_usd": 0.0,
       "blockers": [],
       "human_approval": {
-        "required": true,
-        "approved": false,
-        "by": "",
-        "on": "",
-        "note": ""
-      },
-      "notes": ""
-    },
-    "6_generators": {
-      "status": "pending",
-      "evidence": [],
-      "llm_cost_usd": 0.0,
-      "blockers": [],
-      "human_approval": {
-        "required": true,
-        "approved": false,
-        "by": "",
-        "on": "",
-        "note": ""
-      },
-      "notes": ""
-    },
-    "7_builders_qa": {
-      "status": "pending",
-      "evidence": [],
-      "llm_cost_usd": 0.0,
-      "blockers": [],
-      "human_approval": {
-        "required": true,
-        "approved": false,
-        "by": "",
-        "on": "",
-        "note": ""
-      },
-      "notes": ""
-    },
-    "8_library_prebuild": {
-      "status": "pending",
-      "evidence": [],
-      "llm_cost_usd": 0.0,
-      "blockers": [],
-      "human_approval": {
-        "required": true,
-        "approved": false,
-        "by": "",
-        "on": "",
-        "note": ""
-      },
-      "notes": ""
-    },
-    "9_publish": {
-      "status": "pending",
-      "evidence": [],
-      "llm_cost_usd": 0.0,
-      "blockers": [],
-      "human_approval": {
-        "required": true,
-        "approved": false,
-        "by": "",
-        "on": "",
-        "note": ""
-      },
-      "notes": ""
-    },
-    "10_close_out": {
-      "status": "pending",
-      "evidence": [],
-      "llm_cost_usd": 0.0,
-      "blockers": [],
-      "human_approval": {
-        "required": true,
+        "required": false,
         "approved": false,
         "by": "",
         "on": "",
@@ -161,53 +190,182 @@
       "notes": ""
     }
   },
+  "gates": {
+    "A": {
+      "status": "pending",
+      "by": "",
+      "on": "",
+      "evidence": []
+    },
+    "B": {
+      "status": "pending",
+      "by": "",
+      "on": "",
+      "evidence": []
+    },
+    "C": {
+      "status": "pending",
+      "by": "",
+      "on": "",
+      "evidence": []
+    }
+  },
+  "bank": {
+    "questions": 174,
+    "approved": 0,
+    "needs_fix": 0,
+    "rejected": 0,
+    "extracted": 174,
+    "assets": 54,
+    "duplicate_clusters": 0,
+    "marks_total": 1200,
+    "unresolved_references": 0
+  },
+  "answers": {
+    "official": 0,
+    "solver_verified": 0,
+    "model_unofficial": 0,
+    "human_checked": 0
+  },
   "unsure": [
     {
-      "stage": "0_intake",
-      "item": "Confirm CSC583 title, subject type (C) and curriculum order with the subject owner.",
-      "blocking": true,
-      "opened": "2026-11-04"
+      "stage": "V2_bank",
+      "item": "CSC583-2018-DEC-Q1 has a single printed (20 marks) after all parts; parts have no individual marks printed.",
+      "blocking": false,
+      "opened": "2026-12-29"
     },
     {
-      "stage": "0_intake",
-      "item": "Record papers permission for CSC583.",
-      "blocking": true,
-      "opened": "2026-11-04"
+      "stage": "V2_bank",
+      "item": "No official CSC583 marking scheme was supplied; answers must remain model_unofficial or solver_verified.",
+      "blocking": false,
+      "opened": "2026-12-29"
+    }
+  ],
+  "parser_provenance": [
+    {
+      "paper_id": "CSC583-2018-DEC",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 4,
+      "task_id": "e042a074-e948-4a3a-aeb2-a9ac475c3965",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc583\\mineru\\CSC583-2018-DEC\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc583\\mineru\\CSC583-2018-DEC\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
     },
     {
-      "stage": "0_intake",
-      "item": "Record scheme permission for CSC583.",
-      "blocking": true,
-      "opened": "2026-11-04"
+      "paper_id": "CSC583-2018-JUN",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 5,
+      "task_id": "4494ef4d-5d2b-4ff7-b985-78e02a96bce2",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc583\\mineru\\CSC583-2018-JUN\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc583\\mineru\\CSC583-2018-JUN\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
     },
     {
-      "stage": "0_intake",
-      "item": "Record lecture-slides permission for CSC583.",
-      "blocking": true,
-      "opened": "2026-11-04"
+      "paper_id": "CSC583-2019-DEC",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 6,
+      "task_id": "54b0363a-dbb2-43e4-b5c2-344c171587c9",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc583\\mineru\\CSC583-2019-DEC\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc583\\mineru\\CSC583-2019-DEC\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
     },
     {
-      "stage": "9_publish",
-      "item": "Record publication permission for CSC583 before any upload or deploy.",
-      "blocking": true,
-      "opened": "2026-11-04"
+      "paper_id": "CSC583-2019-JUN",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 6,
+      "task_id": "28a14c39-08f4-45fe-8d12-4a11ee9156a3",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc583\\mineru\\CSC583-2019-JUN\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc583\\mineru\\CSC583-2019-JUN\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
+    },
+    {
+      "paper_id": "CSC583-2023-FEB",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 9,
+      "task_id": "586940e2-a131-43d1-8116-f1d16b741620",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc583\\mineru\\CSC583-2023-FEB\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc583\\mineru\\CSC583-2023-FEB\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
+    },
+    {
+      "paper_id": "CSC583-2023-JUL",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 8,
+      "task_id": "533ed00a-09a7-4580-b3df-ec300a0a1fe3",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc583\\mineru\\CSC583-2023-JUL\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc583\\mineru\\CSC583-2023-JUL\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
+    },
+    {
+      "paper_id": "CSC583-2024-JAN",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 8,
+      "task_id": "ce4386d6-e7fd-4b81-b084-dfc2732f3d34",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc583\\mineru\\CSC583-2024-JAN\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc583\\mineru\\CSC583-2024-JAN\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
+    },
+    {
+      "paper_id": "CSC583-2024-JUL",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 8,
+      "task_id": "43f2750c-0368-439e-bff4-ea0a2b4d4717",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc583\\mineru\\CSC583-2024-JUL\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc583\\mineru\\CSC583-2024-JUL\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
+    },
+    {
+      "paper_id": "CSC583-2025-FEB",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 8,
+      "task_id": "c49c9fb2-a298-40c8-8080-5eee65fcf055",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc583\\mineru\\CSC583-2025-FEB\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc583\\mineru\\CSC583-2025-FEB\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
+    },
+    {
+      "paper_id": "CSC583-2025-JUL",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 10,
+      "task_id": "6cd9f42a-e8c9-416a-ab3a-38fb51826a56",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc583\\mineru\\CSC583-2025-JUL\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc583\\mineru\\CSC583-2025-JUL\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
+    },
+    {
+      "paper_id": "CSC583-2026-FEB",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 9,
+      "task_id": "268ceb5a-cc60-4b4e-997c-e5c68aab83eb",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc583\\mineru\\CSC583-2026-FEB\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc583\\mineru\\CSC583-2026-FEB\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
+    },
+    {
+      "paper_id": "CSC583-2026-JUL",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 9,
+      "task_id": "4518fe95-ef85-49cc-aef4-e0fcf3b095f0",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc583\\mineru\\CSC583-2026-JUL\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\csc583\\mineru\\CSC583-2026-JUL\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
     }
   ],
   "llm_cost": {
     "currency": "USD",
     "total_usd": 0.0,
     "by_stage": {
-      "0_intake": 0.0,
-      "1_preprocess": 0.0,
-      "2_scheme_slides": 0.0,
-      "3_template": 0.0,
-      "4_taxonomy_question_log": 0.0,
-      "5_fingerprint_planner": 0.0,
-      "6_generators": 0.0,
-      "7_builders_qa": 0.0,
-      "8_library_prebuild": 0.0,
-      "9_publish": 0.0,
-      "10_close_out": 0.0
+      "pre_v0": 0.0,
+      "V0_intake": 0.0,
+      "V1_extract": 0.0,
+      "V2_bank": 0.0,
+      "V3_format": 0.0,
+      "V4_answers": 0.0,
+      "V5_seeds_1_3": 0.0,
+      "V6_library": 0.0,
+      "V7_publish": 0.0,
+      "V8_close_out": 0.0
     }
-  }
+  },
+  "stop_reason": "Gate A owner review pending: 174 questions and 54 assets await approval."
 }
