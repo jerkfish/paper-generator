@@ -1,0 +1,132 @@
+{
+  "plan": {
+    "schema_version": 3,
+    "subject": "MAT423",
+    "seed": 2,
+    "slots": [
+      {
+        "slot": "Q1",
+        "part": "Q",
+        "question_no": 1,
+        "source_question_no": 1,
+        "question_id": "MAT423-2022-FEB-Q1",
+        "marks": 20,
+        "source_paper": "MAT423-2022-FEB",
+        "topic_tags": [
+          "matrices"
+        ],
+        "assets": [],
+        "refs": [],
+        "duplicate_cluster": "MAT423-2022-FEB-Q1",
+        "content_hash": "b9a9e4a2ede51da40de907392034e38c0371e4154b94f43881d5d15b58ac81cf",
+        "asset_labels": {},
+        "role": "Q1"
+      },
+      {
+        "slot": "Q2",
+        "part": "Q",
+        "question_no": 2,
+        "source_question_no": 1,
+        "question_id": "MAT423-2025-FEB-Q1",
+        "marks": 11,
+        "source_paper": "MAT423-2025-FEB",
+        "topic_tags": [
+          "matrices"
+        ],
+        "assets": [],
+        "refs": [],
+        "duplicate_cluster": "MAT423-2025-FEB-Q1",
+        "content_hash": "78aec8a75ce82d41d4c488d7a01cbe85ad439688b94a7c5a2e8fa51799c9954d",
+        "asset_labels": {},
+        "role": "Q2"
+      },
+      {
+        "slot": "Q3",
+        "part": "Q",
+        "question_no": 3,
+        "source_question_no": 2,
+        "question_id": "MAT423-2024-JUL-Q2",
+        "marks": 27,
+        "source_paper": "MAT423-2024-JUL",
+        "topic_tags": [
+          "systems_linear_equations"
+        ],
+        "assets": [],
+        "refs": [],
+        "duplicate_cluster": "MAT423-2024-JUL-Q2",
+        "content_hash": "d481d0f672715088f36020a3a459722b8ff5c17db0f394f2979da7dd7a69d6fc",
+        "asset_labels": {},
+        "role": "Q3"
+      },
+      {
+        "slot": "Q4",
+        "part": "Q",
+        "question_no": 4,
+        "source_question_no": 4,
+        "question_id": "MAT423-2026-JUL-Q4",
+        "marks": 22,
+        "source_paper": "MAT423-2026-JUL",
+        "topic_tags": [
+          "linear_transformations"
+        ],
+        "assets": [],
+        "refs": [],
+        "duplicate_cluster": "MAT423-2026-JUL-Q4",
+        "content_hash": "a66d1b33921bbe760d8bfa0951b801a69296e573d8fce1d00a63f04d91275186",
+        "asset_labels": {},
+        "role": "Q4"
+      },
+      {
+        "slot": "Q5",
+        "part": "Q",
+        "question_no": 5,
+        "source_question_no": 5,
+        "question_id": "MAT423-2021-JUL-Q5",
+        "marks": 20,
+        "source_paper": "MAT423-2021-JUL",
+        "topic_tags": [
+          "eigenvalues"
+        ],
+        "assets": [],
+        "refs": [],
+        "duplicate_cluster": "MAT423-2021-JUL-Q5",
+        "content_hash": "9573bbe10868dab384a83e6cf9edb152ba8db381a23ba261e69ec3b9f91d1f8b",
+        "asset_labels": {},
+        "role": "Q5"
+      }
+    ],
+    "total_marks": 100,
+    "question_count": 5,
+    "distinct_papers": 5,
+    "topic_coverage": [
+      "eigenvalues",
+      "linear_transformations",
+      "matrices",
+      "systems_linear_equations"
+    ],
+    "reuse_cap": 4,
+    "sources": [
+      "MAT423-2021-JUL",
+      "MAT423-2022-FEB",
+      "MAT423-2024-JUL",
+      "MAT423-2025-FEB",
+      "MAT423-2026-JUL"
+    ],
+    "selection": "sum_exact_structured_10_distinct_papers",
+    "asset_renumbering": "sequential"
+  },
+  "qa": {
+    "seed": 2,
+    "slots": 5,
+    "pieces": {
+      "Q": 5
+    },
+    "total_marks": 100,
+    "distinct_papers": 5,
+    "paper_pages": 4,
+    "scheme_pages": 13,
+    "problems": []
+  },
+  "paper_pages": 4,
+  "scheme_pages": 13
+}

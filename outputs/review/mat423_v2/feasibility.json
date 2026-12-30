@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "subject": "MAT423",
+  "source_papers": [
+    "MAT423-2021-JUL",
+    "MAT423-2022-FEB",
+    "MAT423-2023-FEB",
+    "MAT423-2023-JUL",
+    "MAT423-2024-JAN",
+    "MAT423-2024-JUL",
+    "MAT423-2025-FEB",
+    "MAT423-2025-JUL",
+    "MAT423-2026-FEB",
+    "MAT423-2026-JUL"
+  ],
+  "current_format_paper_count": 10,
+  "sections": [
+    {
+      "key": "Q",
+      "questions": 5,
+      "marks_selection": "sum_exact",
+      "total_marks": 100,
+      "marks_distribution": {
+        "11": 7,
+        "12": 1,
+        "17": 8,
+        "20": 11,
+        "22": 7,
+        "23": 7,
+        "25": 1,
+        "26": 1,
+        "27": 7
+      }
+    }
+  ],
+  "total_marks": 100,
+  "duration": "3 HOURS",
+  "question_marks_range": [
+    11,
+    27
+  ],
+  "reuse_cap": 4,
+  "distinct_seeds_without_reuse": 9,
+  "feasible_seeds_with_cap": 20,
+  "valid_structured_combinations": 25190,
+  "plans_built_for_max_20": 20,
+  "library_size_policy": "min(20, feasible)",
+  "basis": "Current MAT423 format from the ten 2021-2026 papers: five structured questions from five distinct current-format source papers whose printed marks sum exactly to 100 (no tolerance); per-question marks vary 11-27; total 100 marks, 3 HOURS. Valid combinations: 25190. 9 seeds are possible without reusing any question; twenty seeds are possible under reuse cap 4."
+}

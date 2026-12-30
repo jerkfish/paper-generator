@@ -1,16 +1,177 @@
 {
-  "schema_version": 1,
+  "schema_version": 3,
+  "playbook_version": "3.0",
   "subject": "MAT423",
-  "type": "C",
-  "template_path": "",
-  "created": "2026-11-04T06:27:42Z",
-  "updated": "2026-11-04T06:27:42Z",
+  "title": "Linear Algebra I",
+  "type": "D",
+  "strategy": "recycle",
+  "lifecycle_status": "in_progress",
+  "created": "2026-12-30T03:28:28Z",
+  "updated": "2026-12-30T09:00:14Z",
   "stages": {
-    "0_intake": {
-      "status": "pending",
-      "evidence": [],
+    "pre_v0": {
+      "status": "done",
+      "evidence": [
+        "data/tracking/mat423/pre_v0_report.md",
+        "data/tracking/mat423/pre_v0_summary.json",
+        "data/tracking/mat423/papers_manifest.csv",
+        "data/papers/MAT423/"
+      ],
       "llm_cost_usd": 0.0,
       "blockers": [],
+      "human_approval": {
+        "required": false,
+        "approved": false,
+        "by": "",
+        "on": "",
+        "note": ""
+      },
+      "notes": "PERMATA Pre-V0 complete 2026-12-30: 35 records, 33 unique PDFs, 2 byte-identical duplicate records, 0 failures, 184 pages. Credentials not logged."
+    },
+    "V0_intake": {
+      "status": "done",
+      "evidence": [
+        "subjects/MAT423/subject.json",
+        "subjects/MAT423/lifecycle_state.json",
+        "docs/MAT423.md",
+        "data/tracking/mat423/intake_inventory.json",
+        "data/tracking/mat423/papers_register.json",
+        "data/tracking/mat423/papers_summary.json",
+        "data/tracking/mat423/cover_text.json",
+        "data/tracking/mat423/paper_text/"
+      ],
+      "llm_cost_usd": 0.0,
+      "blockers": [],
+      "human_approval": {
+        "required": false,
+        "approved": false,
+        "by": "",
+        "on": "",
+        "note": ""
+      },
+      "notes": "V0 intake complete: 33 unique PDFs from Pre-V0 PERMATA scrape (184 pages; 2 duplicate catalogue records skipped). Type D recycle; papers and cloud processing allowed; scheme, slides and publication not allowed. 33/33 covers high confidence; 0 low-confidence cover. Title Linear Algebra I, course code MAT423 (CS230)."
+    },
+    "V1_extract": {
+      "status": "done",
+      "evidence": [
+        "data/tracking/mat423/V1_REPORT.md",
+        "data/tracking/mat423/extraction_status.json",
+        "data/tracking/mat423/parser_provenance.json",
+        "data/tracking/mat423/mineru/",
+        "data/tracking/mat423/papers_summary.json"
+      ],
+      "llm_cost_usd": 0.0,
+      "blockers": [],
+      "human_approval": {
+        "required": false,
+        "approved": false,
+        "by": "",
+        "on": "",
+        "note": ""
+      },
+      "notes": "MinerU vlm: 33/33 papers, 184 pages, 247 normalised questions, 4 asset blocks, 0 page-crop fallbacks, 0 failures, $0.00."
+    },
+    "V2_bank": {
+      "status": "done",
+      "evidence": [
+        "data/tracking/mat423/V2_REPORT.md",
+        "data/tracking/mat423/bank/index.json",
+        "data/tracking/mat423/bank/questions/",
+        "data/tracking/mat423/bank/assets/",
+        "data/tracking/mat423/bank/unsure.json",
+        "data/tracking/mat423/bank/duplicates.json",
+        "data/tracking/mat423/bank/corrections.json",
+        "data/tracking/mat423/bank/approvals.json",
+        "data/tracking/mat423/bank/gate1_report.md",
+        "data/tracking/mat423/bank/gate1_report.json",
+        "data/tracking/mat423/bank/review/index.html",
+        "data/tracking/mat423/bank/review/index_by_paper.html",
+        "data/tracking/mat423/bank/review/marks.csv",
+        "data/tracking/mat423/page_checks/",
+        "src/subjects/mat423/bank_build.py",
+        "src/subjects/mat423/mark_audit.json",
+        "docs/MAT423.md",
+        "data/tracking/mat423/bank/review/review_decisions.json",
+        "data/tracking/mat423/bank/review/review_apply_report.json",
+        "data/tracking/mat423/bank/review/review_apply_report.md",
+        "data/tracking/mat423/bank/review/all.html"
+      ],
+      "llm_cost_usd": 0.0,
+      "blockers": [],
+      "human_approval": {
+        "required": false,
+        "approved": false,
+        "by": "",
+        "on": "",
+        "note": ""
+      },
+      "notes": "V2 bank built 2026-12-30 from 33 MinerU dossiers: 247 questions (78 early PART A/B structured + 119 single-stream 2012-2019 + 50 single-stream 2021-2026), 3300 marks (100 per paper), 0 assets, 0 exact duplicate clusters, 121 near-duplicate pairs, 0 unresolved references. Owner Gate A review applied on 2026-12-30: 247/247 questions approved, 0 needs_fix, 0 rejected. Gate A approved."
+    },
+    "V3_format": {
+      "status": "done",
+      "evidence": [
+        "data/tracking/mat423/format_profile.json",
+        "data/tracking/mat423/template_check.json",
+        "data/tracking/mat423/feasibility.json",
+        "data/tracking/mat423/templates_preview/paper_template_page_1.png",
+        "data/tracking/mat423/templates_preview/scheme_template_page_1.png",
+        "data/reference/MAT423/MAT423 TEMPLATE.docx",
+        "data/reference/MAT423/MAT423 SCHEME.docx",
+        "data/reference/MAT423/coverpage_paper_v3.html",
+        "data/reference/MAT423/coverpage_scheme_v3.html"
+      ],
+      "llm_cost_usd": 0.0,
+      "blockers": [],
+      "human_approval": {
+        "required": false,
+        "approved": false,
+        "by": "",
+        "on": "",
+        "note": ""
+      },
+      "notes": "V3 current format from the ten 2021-2026 five-question papers: 5 structured questions from five distinct current-format source papers whose printed marks sum exactly to 100 marks (per-question marks vary 11-27), duration 3 HOURS, no tolerance. Paper and scheme covers use the owner-approved uniform HTML cover standard mirrored into DOCX templates (course name 11.5pt; MAT423 paper instructions for five questions; scheme notes reference 247 approved bank questions and 33 approved past papers). Generated scheme answers must use mathematics notation only (owner instruction 2026-12-30). Feasibility: 9 distinct seeds without reuse; 20 feasible with reuse cap 4."
+    },
+    "V4_answers": {
+      "status": "done",
+      "evidence": [
+        "data/tracking/mat423/bank/answers.json",
+        "data/tracking/mat423/bank/answers_report.json",
+        "data/tracking/mat423/V4_REPORT.md",
+        "data/tracking/mat423/answers/cost_ledger.json",
+        "data/tracking/mat423/answers/raw/",
+        "data/tracking/mat423/answer_sample_review.md",
+        "data/tracking/mat423/answers/cost_reconciliation.json"
+      ],
+      "llm_cost_usd": 0.882127,
+      "blockers": [],
+      "human_approval": {
+        "required": false,
+        "approved": false,
+        "by": "",
+        "on": "",
+        "note": ""
+      },
+      "notes": "V4 answers: 247/247 answered, 247 usable, all model_unofficial (no official MAT423 scheme); model deepseek-flash; actual cost $0.882127 (final-answer raw files $0.847664 plus $0.034463 discarded first attempts regenerated after delimiter validation). All 247 structured answers cover every printed top-level part and nested subpart in mathematics notation only (LaTeX), as detailed as possible, per owner instruction 2026-12-30."
+    },
+    "V5_seeds_1_3": {
+      "status": "in_progress",
+      "evidence": [
+        "data/tracking/mat423/V5_REPORT.md",
+        "data/tracking/mat423/GATE_B_REPORT.md",
+        "data/tracking/mat423/feasibility.json",
+        "data/tracking/mat423/build_summary.json",
+        "data/tracking/mat423/answer_sample_review.md",
+        "outputs/review/mat423_v2/GATE_B.md",
+        "outputs/review/mat423_v2/index.html",
+        "outputs/review/mat423_v2/feasibility.json",
+        "outputs/review/mat423_v2/seeds/seed_01/",
+        "outputs/review/mat423_v2/seeds/seed_02/",
+        "outputs/review/mat423_v2/seeds/seed_03/"
+      ],
+      "llm_cost_usd": 0.0,
+      "blockers": [
+        "Gate B owner approval pending for seeds 1-3."
+      ],
       "human_approval": {
         "required": true,
         "approved": false,
@@ -18,15 +179,15 @@
         "on": "",
         "note": ""
       },
-      "notes": ""
+      "notes": "Seeds 1-3 built: 5 structured questions each from five distinct current-format source papers whose printed marks sum exactly to 100 (seed 1 20+11+26+20+23=100; seed 2 20+11+27+22+20=100; seed 3 12+17+25+23+23=100), 100 marks, 3 HOURS; 5 distinct source papers per seed; 15 unique question IDs across seeds 1-3; QA 0 problems each. Covers use the owner-approved uniform HTML cover standard mirrored into DOCX. Scheme answers are mathematics notation only (LaTeX), maximally detailed, all model_unofficial (no official MAT423 marking scheme); marking points are not rendered. Feasibility: 9 distinct seeds without reuse and 20 seeds under reuse cap 4. Awaiting Gate B owner review."
     },
-    "1_preprocess": {
+    "V6_library": {
       "status": "pending",
       "evidence": [],
       "llm_cost_usd": 0.0,
       "blockers": [],
       "human_approval": {
-        "required": true,
+        "required": false,
         "approved": false,
         "by": "",
         "on": "",
@@ -34,13 +195,13 @@
       },
       "notes": ""
     },
-    "2_scheme_slides": {
+    "V7_publish": {
       "status": "pending",
       "evidence": [],
       "llm_cost_usd": 0.0,
       "blockers": [],
       "human_approval": {
-        "required": true,
+        "required": false,
         "approved": false,
         "by": "",
         "on": "",
@@ -48,111 +209,13 @@
       },
       "notes": ""
     },
-    "3_template": {
+    "V8_close_out": {
       "status": "pending",
       "evidence": [],
       "llm_cost_usd": 0.0,
       "blockers": [],
       "human_approval": {
-        "required": true,
-        "approved": false,
-        "by": "",
-        "on": "",
-        "note": ""
-      },
-      "notes": ""
-    },
-    "4_taxonomy_question_log": {
-      "status": "pending",
-      "evidence": [],
-      "llm_cost_usd": 0.0,
-      "blockers": [],
-      "human_approval": {
-        "required": true,
-        "approved": false,
-        "by": "",
-        "on": "",
-        "note": ""
-      },
-      "notes": ""
-    },
-    "5_fingerprint_planner": {
-      "status": "pending",
-      "evidence": [],
-      "llm_cost_usd": 0.0,
-      "blockers": [],
-      "human_approval": {
-        "required": true,
-        "approved": false,
-        "by": "",
-        "on": "",
-        "note": ""
-      },
-      "notes": ""
-    },
-    "6_generators": {
-      "status": "pending",
-      "evidence": [],
-      "llm_cost_usd": 0.0,
-      "blockers": [],
-      "human_approval": {
-        "required": true,
-        "approved": false,
-        "by": "",
-        "on": "",
-        "note": ""
-      },
-      "notes": ""
-    },
-    "7_builders_qa": {
-      "status": "pending",
-      "evidence": [],
-      "llm_cost_usd": 0.0,
-      "blockers": [],
-      "human_approval": {
-        "required": true,
-        "approved": false,
-        "by": "",
-        "on": "",
-        "note": ""
-      },
-      "notes": ""
-    },
-    "8_library_prebuild": {
-      "status": "pending",
-      "evidence": [],
-      "llm_cost_usd": 0.0,
-      "blockers": [],
-      "human_approval": {
-        "required": true,
-        "approved": false,
-        "by": "",
-        "on": "",
-        "note": ""
-      },
-      "notes": ""
-    },
-    "9_publish": {
-      "status": "pending",
-      "evidence": [],
-      "llm_cost_usd": 0.0,
-      "blockers": [],
-      "human_approval": {
-        "required": true,
-        "approved": false,
-        "by": "",
-        "on": "",
-        "note": ""
-      },
-      "notes": ""
-    },
-    "10_close_out": {
-      "status": "pending",
-      "evidence": [],
-      "llm_cost_usd": 0.0,
-      "blockers": [],
-      "human_approval": {
-        "required": true,
+        "required": false,
         "approved": false,
         "by": "",
         "on": "",
@@ -161,53 +224,469 @@
       "notes": ""
     }
   },
+  "gates": {
+    "A": {
+      "status": "approved",
+      "by": "owner",
+      "on": "2026-12-30",
+      "evidence": [
+        "data/tracking/mat423/bank/review/review_decisions.json",
+        "data/tracking/mat423/bank/review/review_apply_report.md",
+        "data/tracking/mat423/bank/review/review_apply_report.json",
+        "data/tracking/mat423/bank/review/all.html",
+        "data/tracking/mat423/bank/gate1_report.md"
+      ]
+    },
+    "B": {
+      "status": "pending",
+      "by": "",
+      "on": "",
+      "evidence": [
+        "data/tracking/mat423/GATE_B_REPORT.md",
+        "outputs/review/mat423_v2/GATE_B.md",
+        "outputs/review/mat423_v2/index.html",
+        "outputs/review/mat423_v2/seeds/seed_01/paper.pdf",
+        "outputs/review/mat423_v2/seeds/seed_01/scheme.pdf",
+        "outputs/review/mat423_v2/seeds/seed_02/paper.pdf",
+        "outputs/review/mat423_v2/seeds/seed_02/scheme.pdf",
+        "outputs/review/mat423_v2/seeds/seed_03/paper.pdf",
+        "outputs/review/mat423_v2/seeds/seed_03/scheme.pdf"
+      ]
+    },
+    "C": {
+      "status": "pending",
+      "by": "",
+      "on": "",
+      "evidence": []
+    }
+  },
+  "bank": {
+    "questions": 247,
+    "approved": 247,
+    "needs_fix": 0,
+    "rejected": 0,
+    "extracted": 0,
+    "assets": 0,
+    "duplicate_clusters": 0,
+    "marks_total": 3300,
+    "unresolved_references": 0
+  },
+  "answers": {
+    "official": 0,
+    "solver_verified": 0,
+    "model_unofficial": 247,
+    "human_checked": 0
+  },
   "unsure": [
     {
-      "stage": "0_intake",
-      "item": "Confirm MAT423 title, subject type (C) and curriculum order with the subject owner.",
-      "blocking": true,
-      "opened": "2026-11-04"
+      "stage": "V2_bank",
+      "item": "single printed mark (5 marks) after all parts read as the whole-question total; parts have no individual marks printed",
+      "blocking": false,
+      "opened": "2026-12-30",
+      "question_id": "MAT423-2004-MAR-A3",
+      "paper_id": "MAT423-2004-MAR"
     },
     {
-      "stage": "0_intake",
-      "item": "Record papers permission for MAT423.",
-      "blocking": true,
-      "opened": "2026-11-04"
+      "stage": "V2_bank",
+      "item": "single printed mark (6 marks) after all parts read as the whole-question total; parts have no individual marks printed",
+      "blocking": false,
+      "opened": "2026-12-30",
+      "question_id": "MAT423-2004-MAR-B1",
+      "paper_id": "MAT423-2004-MAR"
     },
     {
-      "stage": "0_intake",
-      "item": "Record scheme permission for MAT423.",
-      "blocking": true,
-      "opened": "2026-11-04"
+      "stage": "V2_bank",
+      "item": "part b: equation tag on the next labelled part moved to this part (printed beside it)",
+      "blocking": false,
+      "opened": "2026-12-30",
+      "question_id": "MAT423-2005-NOV-A6",
+      "paper_id": "MAT423-2005-NOV"
     },
     {
-      "stage": "0_intake",
-      "item": "Record lecture-slides permission for MAT423.",
-      "blocking": true,
-      "opened": "2026-11-04"
+      "stage": "V2_bank",
+      "item": "part b: unlabelled mark-bearing item treated as subpart i before subpart ii",
+      "blocking": false,
+      "opened": "2026-12-30",
+      "question_id": "MAT423-2012-JAN-Q3",
+      "paper_id": "MAT423-2012-JAN"
     },
     {
-      "stage": "9_publish",
-      "item": "Record publication permission for MAT423 before any upload or deploy.",
-      "blocking": true,
-      "opened": "2026-11-04"
+      "stage": "V2_bank",
+      "item": "part a label missing in MinerU output; subparts treated as part a because part b follows",
+      "blocking": false,
+      "opened": "2026-12-30",
+      "question_id": "MAT423-2013-JAN-Q2",
+      "paper_id": "MAT423-2013-JAN"
+    },
+    {
+      "stage": "V2_bank",
+      "item": "part a: unlabelled mark-bearing item treated as subpart i before subpart ii",
+      "blocking": false,
+      "opened": "2026-12-30",
+      "question_id": "MAT423-2013-JAN-Q4",
+      "paper_id": "MAT423-2013-JAN"
+    },
+    {
+      "stage": "V2_bank",
+      "item": "part a label missing in MinerU output; preamble treated as part a because part b follows",
+      "blocking": false,
+      "opened": "2026-12-30",
+      "question_id": "MAT423-2014-JUN-Q1",
+      "paper_id": "MAT423-2014-JUN"
+    },
+    {
+      "stage": "V2_bank",
+      "item": "part a label missing in MinerU output; subparts treated as part a because part b follows",
+      "blocking": false,
+      "opened": "2026-12-30",
+      "question_id": "MAT423-2014-JUN-Q3",
+      "paper_id": "MAT423-2014-JUN"
+    },
+    {
+      "stage": "V2_bank",
+      "item": "part a: unlabelled mark-bearing item treated as subpart i before subpart ii",
+      "blocking": false,
+      "opened": "2026-12-30",
+      "question_id": "MAT423-2014-JUN-Q5",
+      "paper_id": "MAT423-2014-JUN"
+    },
+    {
+      "stage": "V2_bank",
+      "item": "part a: equation tag moved to the previous unlabelled subpart because the printed mark sits beside it",
+      "blocking": false,
+      "opened": "2026-12-30",
+      "question_id": "MAT423-2015-JUN-Q5",
+      "paper_id": "MAT423-2015-JUN"
+    },
+    {
+      "stage": "V2_bank",
+      "item": "part a label missing in MinerU output; subparts treated as part a because part b follows",
+      "blocking": false,
+      "opened": "2026-12-30",
+      "question_id": "MAT423-2017-JUL-Q1",
+      "paper_id": "MAT423-2017-JUL"
+    },
+    {
+      "stage": "V2_bank",
+      "item": "No official MAT423 answer scheme was supplied; answers must remain model_unofficial or solver_verified.",
+      "blocking": false,
+      "opened": "2026-12-30"
+    }
+  ],
+  "parser_provenance": [
+    {
+      "paper_id": "MAT423-2004-MAR",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 5,
+      "task_id": "2289f8b1-9d5b-4f57-a3c9-1167e51ccb76",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\mat423\\mineru\\MAT423-2004-MAR\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\mat423\\mineru\\MAT423-2004-MAR\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
+    },
+    {
+      "paper_id": "MAT423-2005-NOV",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 7,
+      "task_id": "4f07ceac-c044-4594-ba3c-b4fd17750f10",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\mat423\\mineru\\MAT423-2005-NOV\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\mat423\\mineru\\MAT423-2005-NOV\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
+    },
+    {
+      "paper_id": "MAT423-2006-APR",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 7,
+      "task_id": "6eba70a9-4cfb-4cb8-abb2-cf9117b10fb0",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\mat423\\mineru\\MAT423-2006-APR\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\mat423\\mineru\\MAT423-2006-APR\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
+    },
+    {
+      "paper_id": "MAT423-2006-OCT",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 7,
+      "task_id": "ac3ba4ff-c460-4540-b93e-97032ac43ade",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\mat423\\mineru\\MAT423-2006-OCT\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\mat423\\mineru\\MAT423-2006-OCT\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
+    },
+    {
+      "paper_id": "MAT423-2007-APR",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 7,
+      "task_id": "06149933-0be1-4da6-b855-444708b18d5f",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\mat423\\mineru\\MAT423-2007-APR\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\mat423\\mineru\\MAT423-2007-APR\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
+    },
+    {
+      "paper_id": "MAT423-2007-OCT",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 8,
+      "task_id": "7210c083-1825-403f-91eb-af53e1891be6",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\mat423\\mineru\\MAT423-2007-OCT\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\mat423\\mineru\\MAT423-2007-OCT\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
+    },
+    {
+      "paper_id": "MAT423-2012-JAN",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 6,
+      "task_id": "1342a744-cef0-4f07-ac36-9e497b5d6d9f",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\mat423\\mineru\\MAT423-2012-JAN\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\mat423\\mineru\\MAT423-2012-JAN\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
+    },
+    {
+      "paper_id": "MAT423-2012-JUN",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 5,
+      "task_id": "ca8453f4-b691-4211-b626-dbe7c882a448",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\mat423\\mineru\\MAT423-2012-JUN\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\mat423\\mineru\\MAT423-2012-JUN\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
+    },
+    {
+      "paper_id": "MAT423-2013-DEC",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 5,
+      "task_id": "0bad7c9a-538f-42d0-93ff-ca43613f705e",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\mat423\\mineru\\MAT423-2013-DEC\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\mat423\\mineru\\MAT423-2013-DEC\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
+    },
+    {
+      "paper_id": "MAT423-2013-JAN",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 6,
+      "task_id": "3a775cc8-7415-40fb-a3dd-69afd4fa5087",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\mat423\\mineru\\MAT423-2013-JAN\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\mat423\\mineru\\MAT423-2013-JAN\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
+    },
+    {
+      "paper_id": "MAT423-2013-JUN",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 5,
+      "task_id": "964cf38e-83e3-4cce-8ebd-a38c8694295c",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\mat423\\mineru\\MAT423-2013-JUN\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\mat423\\mineru\\MAT423-2013-JUN\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
+    },
+    {
+      "paper_id": "MAT423-2014-DEC",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 6,
+      "task_id": "7a2226fe-45e5-40e8-8471-2a62475f2da2",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\mat423\\mineru\\MAT423-2014-DEC\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\mat423\\mineru\\MAT423-2014-DEC\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
+    },
+    {
+      "paper_id": "MAT423-2014-JUN",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 5,
+      "task_id": "530689be-fd86-4dc2-8a4d-b439553d9f60",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\mat423\\mineru\\MAT423-2014-JUN\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\mat423\\mineru\\MAT423-2014-JUN\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
+    },
+    {
+      "paper_id": "MAT423-2015-DEC",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 5,
+      "task_id": "c40bf114-689a-4516-b285-0ed735984d39",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\mat423\\mineru\\MAT423-2015-DEC\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\mat423\\mineru\\MAT423-2015-DEC\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
+    },
+    {
+      "paper_id": "MAT423-2015-JUN",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 5,
+      "task_id": "778a066b-652d-463e-8c69-d0ac9c4642d8",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\mat423\\mineru\\MAT423-2015-JUN\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\mat423\\mineru\\MAT423-2015-JUN\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
+    },
+    {
+      "paper_id": "MAT423-2016-DEC",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 5,
+      "task_id": "c4439268-50ab-4aa1-9e72-d42aa92a9742",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\mat423\\mineru\\MAT423-2016-DEC\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\mat423\\mineru\\MAT423-2016-DEC\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
+    },
+    {
+      "paper_id": "MAT423-2016-JUN",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 5,
+      "task_id": "887f2506-c487-4637-ae10-8d9bcc8681e2",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\mat423\\mineru\\MAT423-2016-JUN\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\mat423\\mineru\\MAT423-2016-JUN\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
+    },
+    {
+      "paper_id": "MAT423-2017-JUL",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 5,
+      "task_id": "6771cdec-a8a6-40f4-a1a6-2007884f0e7f",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\mat423\\mineru\\MAT423-2017-JUL\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\mat423\\mineru\\MAT423-2017-JUL\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
+    },
+    {
+      "paper_id": "MAT423-2018-DEC",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 5,
+      "task_id": "db7244d6-1007-45c0-abce-1f11099a0071",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\mat423\\mineru\\MAT423-2018-DEC\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\mat423\\mineru\\MAT423-2018-DEC\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
+    },
+    {
+      "paper_id": "MAT423-2018-JAN",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 5,
+      "task_id": "7dfba55f-f596-4720-b49d-3428c615d9a8",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\mat423\\mineru\\MAT423-2018-JAN\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\mat423\\mineru\\MAT423-2018-JAN\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
+    },
+    {
+      "paper_id": "MAT423-2018-JUN",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 5,
+      "task_id": "b3737a29-84f4-445a-9b8a-10ebc8b2ad75",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\mat423\\mineru\\MAT423-2018-JUN\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\mat423\\mineru\\MAT423-2018-JUN\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
+    },
+    {
+      "paper_id": "MAT423-2019-DEC",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 6,
+      "task_id": "0a416a8e-76e4-4a28-ba41-0cf156d92284",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\mat423\\mineru\\MAT423-2019-DEC\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\mat423\\mineru\\MAT423-2019-DEC\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
+    },
+    {
+      "paper_id": "MAT423-2019-JUN",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 5,
+      "task_id": "9a7a5de6-eec8-4676-b498-297135c97809",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\mat423\\mineru\\MAT423-2019-JUN\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\mat423\\mineru\\MAT423-2019-JUN\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
+    },
+    {
+      "paper_id": "MAT423-2021-JUL",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 5,
+      "task_id": "3bd05409-3bdc-4b70-8ebc-f668be6fa422",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\mat423\\mineru\\MAT423-2021-JUL\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\mat423\\mineru\\MAT423-2021-JUL\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
+    },
+    {
+      "paper_id": "MAT423-2022-FEB",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 6,
+      "task_id": "40b16857-614c-493b-9cd5-fef8fcce64cd",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\mat423\\mineru\\MAT423-2022-FEB\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\mat423\\mineru\\MAT423-2022-FEB\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
+    },
+    {
+      "paper_id": "MAT423-2023-FEB",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 5,
+      "task_id": "b9b3ebd0-061a-412b-b579-4828d8550611",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\mat423\\mineru\\MAT423-2023-FEB\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\mat423\\mineru\\MAT423-2023-FEB\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
+    },
+    {
+      "paper_id": "MAT423-2023-JUL",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 5,
+      "task_id": "b774aa4e-c4b5-4a01-8815-417e6bb8783d",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\mat423\\mineru\\MAT423-2023-JUL\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\mat423\\mineru\\MAT423-2023-JUL\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
+    },
+    {
+      "paper_id": "MAT423-2024-JAN",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 6,
+      "task_id": "bcc2d6c0-ad77-4760-b2b7-80b87c259f68",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\mat423\\mineru\\MAT423-2024-JAN\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\mat423\\mineru\\MAT423-2024-JAN\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
+    },
+    {
+      "paper_id": "MAT423-2024-JUL",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 6,
+      "task_id": "8f712586-95fe-443b-8d96-65eb2edead52",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\mat423\\mineru\\MAT423-2024-JUL\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\mat423\\mineru\\MAT423-2024-JUL\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
+    },
+    {
+      "paper_id": "MAT423-2025-FEB",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 6,
+      "task_id": "91438fa2-caae-4507-8f73-fb4205ca3727",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\mat423\\mineru\\MAT423-2025-FEB\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\mat423\\mineru\\MAT423-2025-FEB\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
+    },
+    {
+      "paper_id": "MAT423-2025-JUL",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 5,
+      "task_id": "e9740022-de99-4946-afdc-c4d762ead99e",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\mat423\\mineru\\MAT423-2025-JUL\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\mat423\\mineru\\MAT423-2025-JUL\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
+    },
+    {
+      "paper_id": "MAT423-2026-FEB",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 5,
+      "task_id": "d9088c92-878c-4a15-b5ab-4fe3571acde2",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\mat423\\mineru\\MAT423-2026-FEB\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\mat423\\mineru\\MAT423-2026-FEB\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
+    },
+    {
+      "paper_id": "MAT423-2026-JUL",
+      "parser": "mineru",
+      "model": "vlm",
+      "pages": 5,
+      "task_id": "fb1b83cb-8248-4c97-866d-ea57633aed70",
+      "cache_path": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\mat423\\mineru\\MAT423-2026-JUL\\vlm_c51270358e",
+      "report": "C:\\Users\\Ahmad\\Desktop\\paper-generator\\data\\tracking\\mat423\\mineru\\MAT423-2026-JUL\\vlm_c51270358e\\review\\EXTRACTION_REPORT.md"
     }
   ],
   "llm_cost": {
     "currency": "USD",
-    "total_usd": 0.0,
+    "total_usd": 0.882127,
     "by_stage": {
-      "0_intake": 0.0,
-      "1_preprocess": 0.0,
-      "2_scheme_slides": 0.0,
-      "3_template": 0.0,
-      "4_taxonomy_question_log": 0.0,
-      "5_fingerprint_planner": 0.0,
-      "6_generators": 0.0,
-      "7_builders_qa": 0.0,
-      "8_library_prebuild": 0.0,
-      "9_publish": 0.0,
-      "10_close_out": 0.0
+      "pre_v0": 0.0,
+      "V0_intake": 0.0,
+      "V1_extract": 0.0,
+      "V2_bank": 0.0,
+      "V3_format": 0.0,
+      "V4_answers": 0.882127,
+      "V5_seeds_1_3": 0.0,
+      "V6_library": 0.0,
+      "V7_publish": 0.0,
+      "V8_close_out": 0.0
     }
-  }
+  },
+  "stop_reason": "Gate B owner approval pending for seeds 1-3."
 }
